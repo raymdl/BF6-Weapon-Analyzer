@@ -119,12 +119,33 @@ python scripts/frosty-build.py --datamining "<datamining>" record <open build>  
 The only irreversible part: once the game files update, an unexported asset of the old build
 is gone.
 
+**When no new baseline is needed.** The open build's newest capture already is the
+pre-update baseline when both hold: `guard` passes (the installed client is the one that
+capture was taken on), and no file in the game folder is newer than the capture's
+`asset-catalog.json` apart from the anti-cheat launcher files (`EAAntiCheat*`, `preloader*`),
+which hold no game data. Then skip steps 1 to 4, write the two facts in the checklist, and do
+steps 6 to 8. Graph bodies, sight files and multiplayer copies each need a folder taken on
+that same client: capture any that is missing. (25 November 2026, before 2.1.2.5: the 2.1.2.0
+files were written 10 November 04:03 to 04:08, the capture finished at 07:41, and only three
+anti-cheat files were newer.)
+
+**One command.** From the research repo, `python scripts/frosty-update-run.py stage0` makes
+that check and stops when no baseline is needed. Otherwise (or with `--force`) it runs steps
+1 to 4, the multiplayer copies, `record` and `verify` in order, and prints what is left to do
+by hand: the rebuilt-cache follow-up capture, the `preUpdateCapture` entry, the gate checks
+and steps 6 and 7. `--dry-run` prints every command and copy and changes nothing. The steps
+below are what it runs; use them directly when it fails. (Written 25 November 2026 and
+checked by dry run only: read the output of its first real run against these steps.)
+
 1. **Baseline capture.** Capture the full catalog and the raw EBX for every watched route,
    and point the client's `preUpdateCapture` entry in `BUILD.json` at it:
 
    ```bash
-   python scripts/frosty-capture.py pre-update-<client>-<date> --into capture/pre-update-<client>-<date>/collection --catalog --routes-file "<datamining>/builds/<build>/capture/raw-routes-gameplay-shape-<date>.txt"
+   python scripts/frosty-capture.py pre-update-<client>-<date> --build <open build> --into capture/pre-update-<client>-<date>/collection --catalog --routes-file "<datamining>/builds/<build>/capture/<route list>"
    ```
+
+   `<route list>`, here and in Stage 1, is the open build's newest `capture\raw-routes*.txt`,
+   the one its `BUILD.json` notes name as the list for the next update (Stage 2, step 2).
 
    The route list is derived from the catalog by path shape, not grown by hand (L4059): every
    route under `Common/Hardware` (weapons with `_Bullets`, `_WeaponModifiers`, `_Attachments`
@@ -145,7 +166,7 @@ is gone.
    EBX routes:
 
    ```bash
-   python scripts/frosty-capture.py pre-update-<client>-<date>-graph-bodies --into capture/pre-update-<client>-<date>/graph-bodies --resource-ids-file "<datamining>/builds/<build>/capture/expression-graph-resource-ids.txt"
+   python scripts/frosty-capture.py pre-update-<client>-<date>-graph-bodies --build <open build> --into capture/pre-update-<client>-<date>/graph-bodies --resource-ids-file "<datamining>/builds/<build>/capture/expression-graph-resource-ids.txt"
    ```
 
    The IDs file holds one 16-digit resource ID per line, read from the open build's graph
@@ -181,8 +202,14 @@ is gone.
 6. **Checklist.** Write `docs/updates/<version>-checklist.md` in the research repo and add it
    to that folder's README index:
    - identity and baseline paths, and decisions made for this update;
-   - a run-order table with a tick column and one row for every stage, 0 to 9 (Stage 9 one
-     row per step), with that update's paths; a stage that does not apply says why;
+   - a run-order table with one row for every stage (0 to 3 and 6 to 10; Stage 6 one row
+     per scan, Stage 9 one row per step) and these columns: a tick; the step; the guide
+     stage; that update's paths and result; **cost** (wall-clock time, plus the model and
+     tokens of any worker); **found** (what the step changed or caught: site changes,
+     findings, corrections; `0` is a result and is written, not left blank). A stage that
+     does not apply says why. Cost and found are how the next review of this guide decides
+     which steps earn their place: the outcome section lists every step that found 0 on this
+     build and on the one before as a candidate to cut or narrow;
    - the patch-note watchlist (brief A: one line per note item with the asset home it points
      at) and, the day before, the located "from" values (brief B). These locate fields; they
      do not define the rows;
@@ -209,6 +236,14 @@ is gone.
 Start here when `guard` stops because the installed `bf6.exe` is not a recorded client. The
 game must be closed for steps 3 to 5.
 
+**One command.** From the research repo, `python scripts/frosty-update-run.py stage1` runs
+steps 1 to 5 in order (it refuses to start while the game or FrostyCmd is running), saves
+each output in the check folder, and writes `stage1-summary.md` there: each step's exit code
+and the inputs step 6 needs. It stops before step 6; the decision is never automated.
+`--dry-run` prints the plan. The steps below are what it runs; use them directly when it
+fails. (Written 25 November 2026 and checked by dry run only: read the output of its first
+real run against these steps.)
+
 1. **Executable identity.**
 
    ```bash
@@ -226,7 +261,7 @@ game must be closed for steps 3 to 5.
    client by design) and `record` (it follows the decision):
 
    ```bash
-   python scripts/frosty-capture.py <client>-check-<date> --build <open build> --into reports/<client>-check-<date>/collection --catalog --routes-file "<datamining>/builds/<build>/capture/raw-routes.txt" --update-check
+   python scripts/frosty-capture.py <client>-check-<date> --build <open build> --into reports/<client>-check-<date>/collection --catalog --routes-file "<datamining>/builds/<build>/capture/<route list>" --update-check
    ```
 4. **Compare the type layouts.**
 
@@ -236,7 +271,7 @@ game must be closed for steps 3 to 5.
 
    `BF6SDK.dll` and `SharedTypeDescriptors.ebx` are independent: the SDK is a local artefact,
    the descriptors ship with the game. **A descriptor change with an unchanged SDK is the
-   normal case, and it breaks Frosty's decoding** (Stage 4). A changed file with identical
+   normal case, and it breaks Frosty's decoding** (Decoding and diffing rules). A changed file with identical
    layouts only reorders type entries.
 5. **Compare the catalog and the raw watched routes** with the baseline:
 
@@ -393,7 +428,7 @@ Then:
 **Gate:** raw failures only for assets the catalog says were removed (any other failure is a
 real problem); missing descriptors captured; next-update route file named; `verify` clean.
 
-## Stage 3 — Decide what actually changed
+## Stage 3 — What changed, and how much of the run it needs
 
 | Signal | What it proves | Trap |
 |---|---|---|
@@ -406,9 +441,58 @@ as a **rename candidate**, never as proof of identical content. Where two signal
 cross-check them: agreement (in 1.4.3.0 the patch summary's net count matched the catalog's
 exactly) is what licenses trusting either.
 
-**Gate:** the changed-route list by area, from raw SHA-256, with additions and removals.
+### Scale the run to what changed
 
-## Stage 4 — Decode from the build's own descriptors
+Stages 6 to 10 are sized from the changed-route list, not from the fact that the build is
+new. Captures and scripts are never cut; worker time is.
+
+- **Always run:** every capture (Stages 0 to 2) and every maintained script that needs no
+  worker: the Stage 7 change lists and sight list with their controls, the multi-package scan,
+  the visual recoil census, `frosty-bug-rules.py`, the vehicle archetype comparison,
+  `frosty-check-all.py` and `checklist-site-check.py`. They are cheap, and they are what shows
+  that nothing else changed.
+- **A worker step runs only when its inputs changed.** Its inputs are the files it reads;
+  "changed" means a route of that family in the changed-route list, or a catalog addition or
+  removal in it. With none, no worker is launched and the run-order row reads "inputs
+  unchanged: <family>, <n> files identical by raw SHA-256; the <previous build> result
+  stands". This holds only when the previous build's result is recorded and the step's method
+  has not changed since; otherwise run it.
+
+  | Worker step | Runs when any of these changed |
+  |---|---|
+  | Stage 7, graph-body diff | A graph source's resource id (`Field_aa4fa860.$resourceRef`) |
+  | Stage 6, ladder, paired-field and flag/value checks | `_WeaponModifiers/CameraRecoil/GCR_*` |
+  | Stage 6, index bounds and fallback rows | A weapon, magazine, ammunition or bullet file, or the material-grid curve data |
+  | Stage 6, relative-to-default comparison | An attachment or magazine record, or its modifier package |
+  | Stage 6, description-versus-effect comparison | An attachment record, a modifier package, an `AD_*` descriptor, or the strings table |
+  | Stage 6, string-reference and text comparison | A UI metadata file, or the strings table |
+  | Stage 8, judging a known-issue entry | An asset behind the entry, or a note line that matches it |
+  | Stage 9, new weapon, sight drawings, screenshot import data | As each section says |
+
+  (2.1.2.0: the camera-recoil checks ran on 34 `GCR_*` files that were byte-identical to
+  2.1.1.0.)
+- **Row assignment by size (Stage 7).** A change list with fewer than 100 rows is assigned by
+  the main session, row by row. Brief J's worker is for longer lists. (2.1.2.0: the three
+  assignment workers used 654k tokens on 14,295 rows.)
+- **Review by size (Stage 10).** The review always runs with two planted controls, on what the
+  run produced. When the run changed no site data, the applied-rows, reach, leftovers and
+  tests items have nothing to read and are left out, and both controls are real changes filed
+  as noise or out of scope. When the three change lists total under 200 rows, every
+  assignment is read, not a sample.
+
+The 100 and 200 row figures are first settings (25 November 2026); change them here when a
+run shows they are wrong.
+
+**Gate:** the changed-route list by area, from raw SHA-256, with additions and removals; each
+worker step of Stages 6 to 10 marked to run or "inputs unchanged" in the run-order table.
+
+## Decoding and diffing rules
+
+Not a stage: no run-order row. These rules govern every decode and diff in Stages 6 to 9, and
+their two checks are part of the Stage 7 gate. (They were Stages 4 and 5 until 25 November
+2026; older checklists and notes cite those numbers.)
+
+### Decode from the build's own descriptors
 
 Decode with `scripts/frosty-ebx-decode.py`, which takes every class size, alignment, field
 offset and field type from the build's own `SharedTypeDescriptors.ebx` and never touches the
@@ -437,9 +521,9 @@ containers). Treat those as provisional: which layout is right per asset is unse
 same decoder on both builds does not prove unchanged behaviour. Any other disagreement is a
 decoder bug: fix it before using the output. Decoder changes are never delegated.
 
-**Gate:** decoder unchanged since its last validation, or re-validated.
+**Check (Stage 7 gate):** decoder unchanged since its last validation, or re-validated.
 
-## Stage 5 — Diff correctly
+### Diff correctly
 
 1. **Match objects by identity** (GUID and type), resolving local references before
    comparing; keep unresolved identities as a limitation. Line multisets help triage but
@@ -463,14 +547,15 @@ decoder bug: fix it before using the output. Decoder changes are never delegated
    both sides with each build's own `SoldierMotionMachine` variable table (it renumbers), and
    diff the listings (method, classifier and worked example under L4057 in Frosty tools).
 
-**Gate:** graph bodies diffed with a passing control; noise categories re-read for stat
-changes.
+**Check (Stage 7 gate):** graph bodies diffed with a passing control when a resource id
+changed; noise categories re-read for stat changes.
 
 ## Stage 6 — Consistency scans
 
 Diffing finds what changed; these scans find what is wrong, including defects sitting in the
-data for builds. Run every scan on every new build, each with the previous build as a control,
-and give each a run-order row.
+data for builds. Run every scan whose inputs changed (Stage 3, "Scale the run to what
+changed"), each with the previous build as a control, and give every scan a run-order row,
+run or not.
 
 - **Ladder checks.** Families that encode one value per magnification, tier or level: recover
   the intended ladder from the single-purpose members, then check every multi-member asset
@@ -600,6 +685,17 @@ Then:
    scope (REDSEC, vehicles, gadgets, record only). Keep the assignment in the run folder, one
    file per list (row key, assignment). The checklist records each list's total and the
    unassigned count.
+
+   Start from the last run's rules, not from nothing. Each 2.1.2.0 assignment worker wrote
+   its rules as a script (`J-sem\assign.py`, `J-equip\assign.py`, `J-reg\assign.py` under
+   `reports\weapon-analyzer-research\2026-11-10-update-2120-post` in the datamining folder),
+   and those rules put 11,455 of the 14,295 rows in noise or out of scope: string-id
+   re-pairing, layout fields at their default, offsets, graph re-bakes, REDSEC, levels and
+   modes, vehicles, gadgets, registry rows moved between files. Copy the scripts into the new
+   run folder, repoint their paths, take out the groups particular to that build (the Mk 1
+   Mod 0 rows), and run them on the new lists first. The main session or the worker then
+   reads only the rows no rule matched, plus a sample of each matched group. Name the new
+   run's rule scripts in the checklist so the next update starts from them.
 2. **Create the checklist rows from the changed rows.** Group rows that are one change (the
    same field on several weapons, a package with its bindings). For every change, read the
    same field on every other weapon and count the reach (Stage 9, "Reach of a shared
@@ -687,7 +783,8 @@ done. An item with all five that the roadmap dates later is a future release. Li
   conditions (the NSW4 in 2.1.1.0). Released weapons have `GRX_Weapons` rows and loot rows;
   an unreleased one has none (the Mk 1 Mod 0 in 2.1.2.0).
 
-**Gate:** the three lists and the sight list run with their controls; unassigned count 0; every note line
+**Gate:** decoder validated and graph bodies diffed (Decoding and diffing rules); the three
+lists and the sight list run with their controls; unassigned count 0; every note line
 attached or listed as "announced, nothing stored"; every contradiction settled by a second
 method, or on IN_GAME_CHECKS.md with what was tried;
 the result column filled for every row.
@@ -703,7 +800,7 @@ For each entry in [ATTACHMENT_BUGS.md](ATTACHMENT_BUGS.md):
 1. **Patch notes.** A "fixed" or "corrected" line that matches makes the entry a candidate
    for resolved; it does not prove it.
 2. **Source side.** Did any asset behind the entry change? This rests on hashes, not decoding.
-3. **Description side.** Compare string sets (Stage 6); decode metadata per Stage 4 rather
+3. **Description side.** Compare string sets (Stage 6); decode metadata per the decoding rules rather
    than recording the entry as unverified.
 4. Re-run the multi-package scan and the relative-to-default comparison. One script does this
    for every file-decidable entry across all weapons: in the Frosty Research repo run
@@ -907,200 +1004,22 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
 **Gate:** validators clean apart from the known rows; site check exits 0; tests for the
 changed areas pass; labels updated.
 
-### Adding a new weapon
+### New weapons, sight drawings and screenshot import data
 
-Finish the Stage 2 descriptor check and the Stage 7 availability census first.
+These three parts of Stage 9 are in [GAME_UPDATE_NEW_CONTENT.md](GAME_UPDATE_NEW_CONTENT.md).
+None of them blocks the rest of Stage 9. Read a section only when its condition holds; each
+gets a run-order row either way, and a row that does not apply says why.
 
-1. **Split the site data into three parts**, one worker each, all reading raw files through
-   `scripts/frosty-ebx-decode.py`: A, weapon records (fire rate, magazine, reloads, velocity,
-   recoil and spread tables, fire modes, role tags, description, Precision table); B,
-   ammunition, ballistics, hit zones, damage curves, collateral; C, attachments, magazines,
-   optic categories, tooltips, dependencies. The readers are in the research repo under
-   `scripts/update-readers/` (see its README): set the build label and a new working folder in
-   `settings.json`, run `regnames.py`, then the parts.
-2. **Each part proves its method first:** it reproduces the site's values for every existing
-   weapon from the new files and names the cause of every mismatch. A method that cannot
-   reproduce the roster is not used.
-3. **Parts write proposals, not site files:** fragments keyed by target file and JSON path,
-   with the route and field of each value, plus what was not found.
-4. **The main session checks the proposals against the files**, resolves cross-part
-   dependencies (magazine ids, reload exceptions), and integrates from a backup of the data
-   files so the integration can be re-run.
-5. **Site defaults:** basic barrel, standard ammunition, regular magazine, nothing else,
-   whatever the in-game default is.
-6. **Rows per weapon:** `reference-data/provenance/frosty-draw-time-*.json` and
-   `frosty-optic-category-mapping-*.json` (two tests read them),
-   `data/provenance/live-baseline.json`, and the weapon and ammunition counts in `README.md`
-   and `docs/`.
-7. **Check in the local site** that each weapon loads with its magazines, ammunition and
-   attachments, and compare with the operator's in-game panel where the loadouts match.
-8. **Operator list:** menus and default attachments come from the equipment list and the
-   weapon files, not from an in-game look. Only what passes Stage 8, "When an in-game check
-   is allowed" goes on IN_GAME_CHECKS.md; file values that look like game errors go to
-   ATTACHMENT_BUGS.md.
-9. **Wiring check, once part C is in the site** (the fire-mode test reads `data/weapons.json`):
-   `python -I scripts/frosty-attachment-wiring-check.py --raw <raw root> [--raw <later capture> ...] --descriptors <SharedTypeDescriptors.ebx> --catalog <asset-catalog.json> --new <folders>`
-   (usage at the top of the script). It lists attachment effects and gun-sway bindings the new weapons lack or add against the
-   roster (bugs 25 and 26). Add findings to the operator list; record confirmed ones in
-   ATTACHMENT_BUGS.md as suspected game errors.
-10. **Soldier class.** The site applies a class's signature weapon trait by weapon type
-    (`sim/soldier-classes.js`, `weaponClass`: assault rifles, SMGs, LMGs, sniper rifles), so a
-    new weapon needs no class entry. Check by import-table GUID that its `_WB` imports the
-    trait package of its type and no other (`WM_AssaultTrait`, `WPM_SupportTrait`,
-    `WM_ReconTrait` with `WPM_SwayPenalty`; the Engineer trait is a `GS_` binding), as L4070
-    did (2.1.2.0: the NSW4 carbine imports none; Mk 24 and ELR-40 were the controls). The
-    trait files are in the semantic diff; the class and training-path texts come from the
-    in-game Class Details screens, so a changed screen is the only signal for them.
-11. **KDM stats site name** (held: a commit to the bot repo). The KDM bot takes weapon names
-    from `config/bf6-equipment-catalogue.json` in the kdm-discord-bot repo and shows the
-    internal code name for any weapon missing there. Add one entry per new weapon:
-    `"wp_ar_mrgga": { "name": "Mk 24", "class": "ar" }`.
-    - **Name:** the weapon's `name` in this repo's `data/weapons.json` (the in-game name from the
-      UI metadata, Stage 7), copied exactly; never typed from memory or taken from GameTools.
-    - **Id:** the GameTools id is the stat id in
-      `Persistence/StatCategories/StatCategoryTrees/Category_Hardware`: list its `wp_*` strings
-      and take the one added for the weapon, whose suffix is the weapon's internal code name
-      (NSW4, internal Devgru: `wp_crb_devgru`). The class is the id's prefix. Stat ids can arrive
-      builds before the weapon (1.4.3.5 added the four 2.1.1.0 weapons, the NSW4 and the
-      unreleased Mk 1 Mod 0, each under its code name). Older ids do not follow it: 46 of the 67
-      earlier weapons use other names (`wp_mg_kts100mk8` for Ultimax), so check new ids only.
-    - **When:** prepare the entry on release day and hold the commit for the operator. Edit by
-      hand (the repo tool takes names from GameTools, which may not have them yet). The commit
-      goes on the bot repo `main` (the Mini PC pulls within five minutes). Afterwards compare the
-      live `equipment-index.json` with the catalogue for any name still missing. (The 2.1.1.0
-      weapons were missed until 18 October.)
-12. **Iron-sight drawing.** Once the weapon is in the site data, draw its iron sights
-    ("Sight drawings for new weapons and optics" below).
-13. **Screenshot import data.** Once the feature is live, refresh the importer's data so the
-    weapon and its attachments can be read ("Screenshot import data for new weapons and
-    attachments" below).
-
-### Sight drawings for new weapons and optics
-
-The Sight menu shows a drawing of each sight (added 17 November 2026 on 2.1.2.0: 41 optics,
-72 iron sights). A sight without a drawing still works: its tooltip shows the text only. So
-this step never blocks the rest of Stage 9, and it runs after the weapon or optic is in
-`data/attachments.json`.
-
-1. **Find what needs a drawing.** Run the site script on the current drawing folders; it
-   prints one line per sight with no drawing:
-
-   ```bash
-   node scripts/build-sight-previews.mjs "<optic svg folder>" "<iron-sight svg folder>"
-   ```
-
-   The current folders are `builds\2.1.2.0\reports\optic-icons-all-2026-11-17\svg` and
-   `builds\2.1.2.0\reports\iron-sights-all-2026-11-17\svg` in the datamining folder. The
-   script rewrites `assets/sights/` and `data/sight-previews.json`; with unchanged folders
-   `git status` stays clean. Expect every new weapon (its iron sights, and a second iron sight if it has one) and every
-   new optic. An existing optic added to more weapons needs nothing: an optic has one drawing
-   for all weapons.
-2. **Move the drawing scripts to the open build, once per build.** They are run-folder
-   scripts with the 2.1.2.0 paths written in, and 2.1.2.0 is sealed by then. Copy the script
-   folders and their kept inputs into dated folders under the new build's `reports\` and
-   change the build paths. This has not been done on a second build yet: record what had to
-   change in the checklist's "Decisions made during the run".
-3. **Draw** by the recipe in the research repo's
-   [sight drawings](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#sight-drawings-2120-17-november-2026)
-   section. Each recipe needs FrostyCmd exports of meshes (and for an optic its shader state
-   and reticle texture), so `guard` and the one-process rule apply as for any capture.
-   - **Iron sights** come from the files alone: outline from the meshes, size from
-     MD.Sight.Main and the ADS render FOV (within 5% on all 46 screenshots tested).
-   - **An optic's** housing, lens, reticle image, colour, tint and lens opening come from the
-     files. A red dot's size has a file rule. The reticle size of any other optic is **not
-     in the files**: use the size model (about 12% off) and say "reticle estimated" in the
-     report, as for the PA-SL 2.50x.
-4. **Operator screenshots, one list at the end.** Put on [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md),
-   one row per sight, combined per weapon:
-   - every new optic that is not a red dot: one aimed screenshot (it sets the reticle size,
-     which no file gives, so it passes Stage 8, "When an in-game check is allowed");
-   - a new weapon's iron sights only when the drawing rule fails: the rear sight does not
-     land on the sight line (the Z84M and L110 were placed from screenshots), or the variant
-     is ambiguous.
-
-   Ask for it aimed down the sight, saved under `reference-data/Optics/<class>/` as
-   `<weapon>_<optic name>.png` or `<in-game name>_Iron_Sights.png`. The existing set was
-   taken at 2560×1440 with game FOV 103; the same settings keep the measurements comparable. When a screenshot comes back, fit the reticle
-   to it, redraw, and remove the row.
-5. **Bring the drawings into the site** ([MAINTENANCE.md](../MAINTENANCE.md#regenerate-sight-drawings)):
-   run the step 1 command again on the complete folders, check that only the expected "no
-   drawing" lines remain, run `node scripts/validate-ship-surface.mjs`, look at each new
-   drawing in the Sight menu of the local site, and commit `assets/sights/` and
-   `data/sight-previews.json` with the header date.
-6. **Existing drawings follow the sight list.** Stage 7's sight list (`sight-changes.tsv`)
-   names every sight whose lens block, reticle texture, mesh or eye point changed. Redraw
-   those; the rest stand. A changed render FOV shows in the weapon list instead
-   (`Field_7768ebf2` on a `WPM_SCP_*` part or a `*_WB`), and changes the drawn size.
-
-Model: the main session or one Sonnet 5.5 worker per sight for the drawing; no Frosty run is
-delegated (Workers, "Not delegated"). Check each drawing by eye before it is committed.
-
-### Screenshot import data for new weapons and attachments
-
-The screenshot importer reads a loadout from a screenshot of the game's customisation screen.
-**Status on 20 November 2026:** it is on the branch `feature/screenshot-import` and not live.
-The reader is in `vendor/screenshot-import/` (see its README); its test tooling and test
-screenshots stay in the run folder `builds\2.1.2.0\reports\screenshot-import-prototype-2026-11-20`
-(datamining folder). Skip this section until the feature is live.
-
-The reader has two data files in `vendor/screenshot-import/`: `import-data.json` (weapons,
-choices with points, iron-sight costs, names), built from the site data, and
-`icon-features.json` (the icon library), built from the game's icon atlases. They go stale
-without failing: a weapon missing from them is "not found", and an attachment with a missing
-icon, a changed icon or a changed point cost is read as another attachment or left unread. So
-refresh them on every update that adds, removes or renames a weapon or attachment, changes a
-point cost, or changes what a weapon offers, not only for new content. Like the sight drawings,
-this never blocks the rest of Stage 9. It runs after the site data and the new site-to-game
-mapping file (step 1) are final.
-
-1. **Inputs from the new build** (the icon script takes each as an argument; the defaults are
-   the 2.1.2.0 paths):
-   - `--atlases`: the attachment icon atlases (pages, `sprites.json`, `ad-refs.json`; the
-     2.1.2.0 set is `reports\attachment-icon-atlases-2026-11-20` in the datamining folder),
-     captured again when the update adds attachments or the comparison shows a changed atlas;
-   - `--capture`: the build's capture folder, for the optics' AAM records;
-   - `--mapping`: the new `frosty-site-attachment-mapping-<date>.json` (step 1, research repo);
-   - `--optics`: the current `reference-data/provenance/frosty-individual-optics-<date>.json`;
-   - the site's `data/` as committed.
-2. **Rebuild, in this order:**
-
-   ```bash
-   node scripts/build-screenshot-import-data.mjs
-   python scripts/build-screenshot-import-icons.py --atlases "<atlas folder>" --capture "<capture folder>" --mapping "<mapping file>" --optics "<optics file>"
-   ```
-
-   The first writes `import-data.json` from the site data the way the loadout sidebar lists it
-   (`availableAttachments` and its points in `sim/loadout.js`), so the importer offers exactly
-   what the site offers, Optic Accessory choices included. The second decodes the AAM records
-   for the optics and the optic accessories (cached in
-   `.local-archive/screenshot-import-build/`; delete that folder when the capture changes) and
-   writes `icon-features.json` for those choices. Read the counts each prints.
-3. **Check coverage.** The icon script ends with every site choice that has no icon. On 2.1.2.0
-   that is one: the M1014 8 Rnd magazine. A choice without an icon is still offered by cost and
-   checked by the stat panel, but a new weapon or attachment in that list needs a look at its
-   icon link (the mapping's `uiLink.assets`, or the optic's AAM record). Iron sights are not
-   choices: they have no icon, the main irons are read by cost and position, and the dialog
-   offers a weapon's other irons (M16A4, M4A1, PW7A2, UMG-40) as corrections only.
-   Optic accessories get their icons from the same AAM records (their `OpticAccessory` atlas
-   sprites). The reader treats a tile on the accessory spot, right of the sight in the top row,
-   as an accessory, and no tile elsewhere as one. On 2.1.2.0 every accessory choice has an icon.
-   Two kept test screenshots show an equipped accessory: 43 (L115, Anti-Glare Coating) and 44
-   (M16A4, Canted Iron Sights). They have no recorded text reads, so only the `--real` run checks
-   them.
-4. **Run the reader check** on the kept test screenshots, from the run folder, against the
-   site's reader: set `ENGINE` to the site's `vendor/screenshot-import` folder and run
-   `node web-scratch/test-recognize.mjs`, then again with `--real`. Screenshots taken before the
-   update that show a changed cost or icon no longer read fully; that is expected (the importer
-   supports the current game version only), so drop them from the checked set with the reason
-   and do not add handling for them.
-5. **A new weapon has no test screenshot.** One screenshot of its customisation screen is the
-   only check of its header name and icons; put one row per new weapon on
-   [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md) and import it on the local site when it comes back.
-6. **Commit** the two data files with the header date, as a site change.
+| Section | Applies when |
+|---|---|
+| Adding a new weapon | The update adds a weapon |
+| Sight drawings for new weapons and optics | The update adds a weapon or an optic, or the Stage 7 sight list has a row for a sight the site draws |
+| Screenshot import data for new weapons and attachments | The update adds, removes or renames a weapon or attachment, changes a point cost, or changes what a weapon offers |
 
 ## Stage 10 — Independent review
 
-Run this on every new build, after Stage 9 and before the final report. The review is a
+Run this on every new build, after Stage 9 and before the final report, sized by Stage 3,
+"Scale the run to what changed". The review is a
 stage of the run, not something the operator has to start. (2.1.2.0: a review started by the
 operator found the DRS-IAR Synthetic Tip removal, the Magwell Flare count and a second L115
 override after the run had reported itself done.)
@@ -1161,7 +1080,7 @@ and the side task failed). Scripted steps stay scripts; workers assign or check 
 | The day before, once the notes are out | Locate the fields the notes point at in the files already held, and the same field on other items | B | Sonnet |
 | While the Stage 1 capture runs | Turn the notes into the watchlist: one line per item with the asset home it points at | A | Haiku |
 | Stage 3 | Cross-check catalog hash and raw hash (and a patch summary if taken); list disagreements | C | Haiku |
-| Stage 5 | Diff triage in batches of about 40 changed files | D | Sonnet |
+| Stage 7 | Diff triage in batches of about 40 changed files | D | Sonnet |
 | Stage 6 | One consistency scan per worker, with the previous build as control | E | Sonnet |
 | Stage 7 | Assign every row of one change list to a checklist row, noise or out of scope (one worker per list) | J | Opus, or two Sonnet compared |
 | Stage 7, watchlist pass | For each note line, find the rows that carry it and compare EA's values with the stored ones | G | Sonnet |
@@ -1170,7 +1089,7 @@ and the side task failed). Scripted steps stay scripts; workers assign or check 
 | Stage 9, new weapons | One worker per part (A, B, C): reproduce the roster, then propose | I | Sonnet |
 | Stage 10 | Independent review of the finished update, with two planted errors as controls | K | Opus |
 
-Launch independent workers together; Stages 5, 6 and 8 can start as soon as the changed-route
+Launch independent workers together; Stages 6 and 8 and the diff triage can start as soon as the changed-route
 list exists.
 
 **Not delegated:** any Frosty run, the Stage 1 decision, `seal`, `record`, `BUILD.json`,
@@ -1214,7 +1133,7 @@ new document per investigation:
 
 ## Appendix: the XML route
 
-Why the raw decoder (Stage 4) replaced Frosty's XML export. Kept as history; none of it is a
+Why the raw decoder (Decoding and diffing rules) replaced Frosty's XML export. Kept as history; none of it is a
 step.
 
 - **The failure mode.** `EbxReaderRiff` resolves a top-level instance by class GUID, which in
