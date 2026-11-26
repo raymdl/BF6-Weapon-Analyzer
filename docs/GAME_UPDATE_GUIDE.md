@@ -241,8 +241,9 @@ steps 1 to 5 in order (it refuses to start while the game or FrostyCmd is runnin
 each output in the check folder, and writes `stage1-summary.md` there: each step's exit code
 and the inputs step 6 needs. It stops before step 6; the decision is never automated.
 `--dry-run` prints the plan. The steps below are what it runs; use them directly when it
-fails. (Written 25 November 2026 and checked by dry run only: read the output of its first
-real run against these steps.)
+fails. (First real run 26 November 2026, for 2.1.2.5: the one step that failed was
+the watched values, which stopped on a file GUID the rebuilt-cache catalog gives to two
+assets. The command now reads the baseline catalog first, checked on that run's saved capture.)
 
 1. **Executable identity.**
 
@@ -291,7 +292,7 @@ real run against these steps.)
    `guard` failure:
 
    ```bash
-   python scripts/frosty-mutator-values.py <baseline collection> <new collection> --descriptors <baseline descriptors> <runtime SharedTypeDescriptors.ebx>
+   python scripts/frosty-mutator-values.py <baseline collection> <new collection> --descriptors <baseline descriptors> <runtime SharedTypeDescriptors.ebx> --catalog <baseline collection>\asset-catalog.json
    python scripts/frosty-hotfix-check.py <baseline collection> <new collection> --out-dir <check folder>/hotfix-check --old-descriptors <baseline descriptors> --new-descriptors <runtime SharedTypeDescriptors.ebx> [--old-extra <capture folder>]... [--new-extra <capture folder>]... [--old-catalog <baseline rebuilt-cache collection>]
    ```
 

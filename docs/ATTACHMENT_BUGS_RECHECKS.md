@@ -4,7 +4,19 @@ This file records how each entry in the [game bug list](ATTACHMENT_BUGS.md) was 
 The newest build is first, with one section per build.
 Resolved entries are in [ATTACHMENT_BUGS_RESOLVED.md](ATTACHMENT_BUGS_RESOLVED.md).
 
-## 2.1.2.0 recheck, 10 November 2026
+## 2.1.2.5 recheck, 26 November 2026
+
+Update 2.1.2.5 is a new build (type layouts differ), but only four watched routes changed by raw
+SHA-256: the Supply Pouch weapon file, its `GRX_Gadgets_Glacier` row, `EntryInputBindings_Default`
+(one 4-byte word outside every decoded field) and `DataVersion`. The weapon change list, the
+equipment-list diff and the sight list have no rows, and no patch-note line names a weapon or
+attachment. `frosty-bug-rules.py` gives identical entries and offer checks on 2.1.2.0 and 2.1.2.5.
+Run folder: `reports\weapon-analyzer-research\2026-11-26-update-2125` (`F-bugs`).
+
+| Entry | 2.1.2.5 result |
+|---|---|
+| All active entries | No asset behind any entry changed and no note line matches: every entry stands as recorded for 2.1.2.0 and 19 November. |
+
 
 Update 2.1.2.0 (Casino Heist) is a new build with new type layouts, so every changed file was
 decoded old against new with each build's own descriptors. Each entry was matched against the
