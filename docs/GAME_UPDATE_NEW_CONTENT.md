@@ -141,10 +141,10 @@ delegated (Workers, "Not delegated"). Check each drawing by eye before it is com
 ## Screenshot import data for new weapons and attachments
 
 The screenshot importer reads a loadout from a screenshot of the game's customisation screen.
-**Status on 20 November 2026:** it is on the branch `feature/screenshot-import` and not live.
+It is live on the site (on `main` since late November 2026).
 The reader is in `vendor/screenshot-import/` (see its README); its test tooling and test
 screenshots stay in the run folder `builds\2.1.2.0\reports\screenshot-import-prototype-2026-11-20`
-(datamining folder). Skip this section until the feature is live.
+(datamining folder).
 
 The reader has two data files in `vendor/screenshot-import/`: `import-data.json` (weapons,
 choices with points, iron-sight costs, names), built from the site data, and
