@@ -291,6 +291,19 @@
       "evidence": "data/provenance/fire-modes.json (source report countMeaning); M16A3_Ability, 2.1.1.0 and 2.1.2.0",
       "since": "2.1.1.0",
       "alsoIn": []
+    },
+    {
+      "overrideId": "WP-0015",
+      "generator": "frosty-weapons",
+      "kind": "observed",
+      "weapon": "sgx",
+      "field": "fireModes.single.hipNoBloomOnSwitch",
+      "sourceValue": true,
+      "siteValue": false,
+      "reason": "Game bug entry 26: the SGX binds GBM_NoIncrease_Semi_P00, but its weapon file no longer imports the semi-auto condition that binding is keyed on, so in semi-auto it still blooms per shot. The site follows the game. The other four weapons of entry 26 (EF88, BROD 3, Mk 24, NSW4) do not bind it, so the files already give false for them.",
+      "evidence": "docs/ATTACHMENT_BUGS.md entry 26 (SGX verified in game by the operator 19 November 2026); site change in commit 911281b; frosty-check-all weapons check lists this row on 2.1.2.0 and 2.1.2.5 (run folder 2026-11-26-update-2125, G-check-all and G-check-all-2120)",
+      "since": "2.1.2.0",
+      "alsoIn": []
     }
   ]
 }
