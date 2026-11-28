@@ -276,7 +276,10 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     for (const [k, v] of Object.entries(panel)) {
       const s = sim[k]; if (s === undefined || s === null || k.startsWith('_')) continue;
       const tol = k === 'reload' ? 0.0015 : 0.5;
-      if (Math.abs(s - v) > tol) bad.push(`${k} ${v} vs ${Math.round(s * 1000) / 1000}`);
+      // the panel font's flagged 1 can be read as 7 ("611" -> "617"): those digits alone don't count as a mismatch
+      const sv = String(Math.round(s)), rv = String(v);
+      const oneAsSeven = k !== 'reload' && sv.length === rv.length && [...rv].every((d, i) => d === sv[i] || (d === '7' && sv[i] === '1'));
+      if (Math.abs(s - v) > tol && !oneAsSeven) bad.push(`${k} ${v} vs ${Math.round(s * 1000) / 1000}`);
     }
     return bad;
   }
