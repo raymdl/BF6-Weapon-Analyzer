@@ -2,8 +2,10 @@
 // weapons (id, name, rpm, mag), each weapon's attachment choices (slot, id, points) as the loadout sidebar offers them,
 // iron-sight costs, and the sidebar's display names. Iron sights stay out of the choices: they have no icon, and the
 // reader finds them by cost and position (the review dialog offers a weapon's other irons as corrections).
+// Also each choice's tile label (the short name an in-game tile shows on hover, "CRYO", "20 FAST"), from the research
+// repo's latest attachment mapping and description files (BF6_RESEARCH=<folder>, default the sibling checkout).
 // Usage: node scripts/build-screenshot-import-data.mjs   (run before scripts/build-screenshot-import-icons.py)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as L from '../sim/loadout.js';
 
@@ -21,7 +23,22 @@ function points(w, slot, a) {
   return L.getAttPts(a, w);
 }
 
-const out = { weapons: [], choices: {}, iron: {}, names: {} };
+// tile labels: site choice -> its AD_* asset (mapping uiLink) -> that asset's label
+const research = process.env.BF6_RESEARCH ?? fileURLToPath(new URL('../BF6 Frosty Research/', root));
+const latest = prefix => { const dir = research.replace(/[\/]?$/, '/') + 'reference-data/provenance/';
+  const f = readdirSync(dir).filter(n => n.startsWith(prefix) && n.endsWith('.json')).sort().at(-1);
+  if (!f) throw new Error(`no ${prefix}*.json in ${dir}`); console.log(`labels from ${f}`); return [f.slice(prefix.length, -5), JSON.parse(readFileSync(dir + f, 'utf8'))]; };
+const [dDate, desc] = latest('frosty-attachment-descriptions-'), [mDate, mapping] = latest('frosty-site-attachment-mapping-');
+// a half-updated research checkout: the two files must come from the same build
+if (dDate !== mDate) console.warn(`WARNING: descriptions ${dDate} and mapping ${mDate} differ: check both are from the current build`);
+const adLabel = new Map(desc.attachments.filter(a => a.label?.text).map(a => [a.asset.toLowerCase(), a.label.text]));
+const labelOf = new Map();
+for (const c of mapping.choices) {
+  const texts = new Set(c.sources.flatMap(s => s.uiLink?.assets ?? []).map(a => adLabel.get(a.toLowerCase())).filter(Boolean));
+  if (texts.size === 1) labelOf.set(`${c.weapon}|${c.slot}|${c.attachment}`, [...texts][0]);  // two labels: leave it out
+}
+
+const out = { weapons: [], choices: {}, iron: {}, names: {}, labels: {} };
 for (const w of W) {
   out.weapons.push({ id: w.id, name: w.name, rpm: w.rpm, mag: w.mag });
   const rail = A.WEAPON_ATTS[w.id]?.slots?.rail?.accepts ?? [];
@@ -34,6 +51,7 @@ for (const w of W) {
       if (a.id === 'none') continue;
       const pts = points(w, slot, a);
       out.names[`${w.id}|${slot}|${a.id}`] = L.attDisplayName(a, w.id);
+      const lb = labelOf.get(`${w.id}|${slot}|${a.id}`); if (lb) out.labels[`${w.id}|${slot}|${a.id}`] = lb;
       if (slot === 'sight' && a.id === 'iron') out.iron[w.id] = pts;
       if (slot === 'sight' && isIron(a)) continue;
       choices.push([slot, a.id, pts]);
@@ -44,4 +62,5 @@ for (const w of W) {
 
 const file = fileURLToPath(new URL('vendor/screenshot-import/import-data.json', root));
 writeFileSync(file, JSON.stringify(out));
-console.log(`${out.weapons.length} weapons, ${Object.values(out.choices).reduce((n, c) => n + c.length, 0)} choices -> ${file}`);
+console.log(`${out.weapons.length} weapons, ${Object.values(out.choices).reduce((n, c) => n + c.length, 0)} choices, ${Object.keys(out.labels).length} tile labels -> ${file}`);
+console.log('sight labels: 0 until scripts/build-screenshot-import-icons.py runs (it adds them)');

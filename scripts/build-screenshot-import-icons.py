@@ -11,6 +11,9 @@ site's own data). Which icon each choice uses comes from the game:
   atlas export in the Datamining build folder (about 80 MB, not in this repository).
 Iron sights have no icon: the reader finds them by cost and position.
 
+It also adds each optic's tile label ("SIGHT 1.50X", "VARIABLE 1-4X", "THERMAL HYBRID": its AD_* asset's label in the
+research repo's latest attachment descriptions file) to import-data.json's labels, beside the ones the data script wrote.
+
 Prints the site choices left without an icon (the coverage check). Needs numpy, opencv-python and Pillow.
 """
 import argparse, base64, collections, gzip, json, re, subprocess, sys
@@ -26,6 +29,7 @@ ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
 ap.add_argument('--atlases', type=Path, default=BUILD / 'reports/attachment-icon-atlases-2026-11-20')
 ap.add_argument('--capture', type=Path, default=BUILD / 'capture')
 ap.add_argument('--mapping', type=Path, default=Path(r'C:\Users\royal\Documents\BF6 Frosty Research\reference-data\provenance\frosty-site-attachment-mapping-2026-11-19.json'))
+ap.add_argument('--descriptions', type=Path, default=None, help='attachment descriptions file (default: the newest in the research repo)')
 ap.add_argument('--optics', type=Path, default=REPO / 'reference-data/provenance/frosty-individual-optics-2026-11-10.json')
 ap.add_argument('--work', type=Path, default=REPO / '.local-archive/screenshot-import-build', help='decode cache (not committed)')
 args = ap.parse_args()
@@ -88,21 +92,21 @@ def aam_records():
 # --- the library: (weapon, slot, id) -> sprite, for site choices only, points from the site
 lib = []
 def add(w, slot, i, hit, ad):
-    if (w, slot, i) in site: lib.append({'weapon': w, 'slot': slot, 'id': i, 'pts': site[(w, slot, i)], 'atlas': hit[0], 'index': hit[1], 'ad': ad})
+    if (w, slot, i) in site: lib.append({'weapon': w, 'slot': slot, 'id': i, 'pts': site[(w, slot, i)], 'atlas': hit[0], 'index': hit[1], 'ad': ad.rsplit('/', 1)[-1], 'path': ad})
 for c in json.loads(args.mapping.read_text(encoding='utf-8'))['choices']:
     for ad in [a for s in c['sources'] for a in (s.get('uiLink') or {}).get('assets', [])]:
         hit = sprite_for_ad(ad)
-        if hit: add(c['weapon'], c['slot'], c['attachment'], hit, ad.rsplit('/', 1)[-1]); break
+        if hit: add(c['weapon'], c['slot'], c['attachment'], hit, ad); break
 optic_by_weapon, records = aam_records()
 for w, m in optic_by_weapon.items():
     for oid, ad in m.items():
         hit = sprite_for_ad(ad)
-        if hit: add(w, 'sight', oid, hit, ad.rsplit('/', 1)[-1])
+        if hit: add(w, 'sight', oid, hit, ad)
 # An optic uses one icon on nearly every weapon (variants are mounts): one with no AAM record on a weapon takes its
 # most common sprite.
 common = collections.defaultdict(collections.Counter)
 for e in lib:
-    if e['slot'] == 'sight': common[e['id']][(e['atlas'], e['index'], e['ad'])] += 1
+    if e['slot'] == 'sight': common[e['id']][(e['atlas'], e['index'], e['path'])] += 1
 have = {(e['weapon'], e['slot'], e['id']) for e in lib}
 for w, rows in optics['weapons'].items():
     for r in rows if isinstance(rows, list) else []:
@@ -122,7 +126,7 @@ for w, recs in records.items():
         if not hit or not hit[0].startswith('OpticAccessory'): continue
         k = (accessory_id(name), hit)
         if k in seen: continue
-        seen.add(k); add(w, 'accessory', k[0], hit, ad.rsplit('/', 1)[-1])
+        seen.add(k); add(w, 'accessory', k[0], hit, ad)
 
 # --- icon features (as the reader computes them for a screenshot tile)
 pages = {}
@@ -161,6 +165,17 @@ for e in lib:
 s = json.dumps({'n': N, 'sprites': out_sprites, 'entries': entries}, separators=(',', ':'))
 (OUT / 'icon-features.json').write_text(s)
 print(len(out_sprites), 'sprites', len(entries), 'entries', len(s) // 1024, 'KB raw', len(gzip.compress(s.encode())) // 1024, 'KB gzip')
+
+# --- optic tile labels into import-data.json (other slots' labels come from the data script)
+desc = args.descriptions or sorted((Path(args.mapping).parent).glob('frosty-attachment-descriptions-*.json'))[-1]
+if desc.name.split('descriptions-')[-1] != Path(args.mapping).name.split('mapping-')[-1]:
+    print(f'WARNING: {desc.name} and {Path(args.mapping).name} differ in date: check both are from the current build')
+adlabel = {a['asset'].lower(): a['label']['text'] for a in json.loads(desc.read_text(encoding='utf-8'))['attachments'] if (a.get('label') or {}).get('text')}
+sight_labels = {f"{e['weapon']}|sight|{e['id']}": adlabel[e['path'].lower()] for e in lib if e['slot'] == 'sight' and e['path'].lower() in adlabel}
+data['labels'] = {k: v for k, v in data.get('labels', {}).items() if k.split('|')[1] != 'sight'} | sight_labels
+(OUT / 'import-data.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+nsight = sum(1 for k in site if k[1] == 'sight')
+print(f'{len(sight_labels)} of {nsight} optic choices labelled from {desc.name}')
 
 # --- coverage: site choices with no icon (irons are not choices: found by cost and position)
 missing = sorted(set(site) - {(e['weapon'], e['slot'], e['id']) for e in lib})

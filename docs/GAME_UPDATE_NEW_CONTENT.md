@@ -163,6 +163,9 @@ mapping file (step 1) are final.
      captured again when the update adds attachments or the comparison shows a changed atlas;
    - `--capture`: the build's capture folder, for the optics' AAM records;
    - `--mapping`: the new `frosty-site-attachment-mapping-<date>.json` (step 1, research repo);
+     the data script reads the latest one itself, with the latest
+     `frosty-attachment-descriptions-<date>.json`, for the tile labels (set `BF6_RESEARCH` when
+     the research checkout is not beside this one), so both must be the new build's;
    - `--optics`: the current `reference-data/provenance/frosty-individual-optics-<date>.json`;
    - the site's `data/` as committed.
 2. **Rebuild, in this order:**
@@ -174,10 +177,18 @@ mapping file (step 1) are final.
 
    The first writes `import-data.json` from the site data the way the loadout sidebar lists it
    (`availableAttachments` and its points in `sim/loadout.js`), so the importer offers exactly
-   what the site offers, Optic Accessory choices included. The second decodes the AAM records
+   what the site offers, Optic Accessory choices included. It also writes each choice's tile
+   label, the short name a hovered tile shows ("CRYO", "20 FAST"): the attachment's `AD_*` asset
+   from the mapping's `uiLink.assets`, and that asset's label from the descriptions file. On
+   2.1.2.5 every choice but sights and optic accessories has one (3,396). The second decodes the AAM records
    for the optics and the optic accessories (cached in
    `.local-archive/screenshot-import-build/`; delete that folder when the capture changes) and
-   writes `icon-features.json` for those choices. Read the counts each prints.
+   writes `icon-features.json` for those choices. It also adds the optics' tile labels ("Sight
+   1.50x", "Variable 1-4x", "Thermal Hybrid", from each optic's `AD_*` asset in the same
+   descriptions file) to `import-data.json`; on 2.1.2.5 all 2,098 optic choices have one. So
+   run both scripts, in this order: the data script alone leaves the sight labels out. Optic
+   accessories stay unlabelled (the site's Secondary Optic choice covers several). Read the
+   counts each prints.
 3. **Check coverage.** The icon script ends with every site choice that has no icon. On 2.1.2.0
    that is one: the M1014 8 Rnd magazine. A choice without an icon is still offered by cost and
    checked by the stat panel, but a new weapon or attachment in that list needs a look at its

@@ -408,7 +408,15 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     const isAcc = ti => !!spots[ti]?.includes('accessory');  // on the optic accessory spot (top row, right of the sight)
     const gray = new cv.Mat(); cv.cvtColor(img, gray, cv.COLOR_BGR2GRAY);
     const tall = new Map();  // sight shape scores from the taller crop that keeps the hood
-    const has3 = s => /[A-Za-z]{3}/.test(s);
+    const has3 = s => /[A-Za-z]{3}|[A-Za-z]0[A-Za-z]/.test(s);  // a word, "SC0PE" included
+    // a hovered tile shows its short name ("CRYO", "20 FAST"): a read that is exactly one of this weapon's labels
+    // rules out choices with another label; one that matches none (a misread) is ignored
+    // O and 0 compare equal: the text reader often reads "SCOPE" as "SC0PE" (no two labels of a weapon differ only so)
+    const normL = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0'), labels = data.labels ?? {};
+    const labelOf = (sl, id) => normL(labels[`${wid}|${sl}|${id}`] ?? '');
+    // the panel's MAG against the id's count or the label's (DB-12 "7_rnd" is labelled "14 RND": two 7-shell tubes)
+    const magOk = (sl, i) => magn(i) === pmag || parseInt(labelOf(sl, i)) === pmag;
+    const known = new Set((CHOICES[wid] || []).map(([sl, id]) => labelOf(sl, id)).filter(Boolean));
     tiles.forEach((t, ti) => {
       const [x, y, bw, bh] = t.box;
       const inside = textboxes.filter(([a, b, c, d, s]) => a >= x && c <= x + bw && b >= y + 0.3 * bh && d <= y + bh && has3(s));
@@ -416,6 +424,14 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       t.asp = icon.asp;
       t.label = textboxes.filter(([a, b, c, d, s]) => a >= x && c <= x + bw && b >= y + 0.3 * bh && d <= y + bh + 5 && has3(s)).map(r => r[4]).join(' ');
       const mm = /(\d+\.\d+)\s*X/.exec(t.label.toUpperCase());
+      // not on the optic accessory spot: its labels are not in the data ("Canted" there is not the grip)
+      t.lab = !spots[ti]?.includes('accessory') && known.has(normL(t.label)) ? normL(t.label) : null;
+      // a magazine label the panel's MAG contradicts is a misread digit ("30 RND" read "20 RND"): ignore it
+      // slots where the read could be a longer label cut short ("HEAVY" for "HEAVY EXT."), same slot only ("LIGHT" is
+      // not cut from the ammo's "LIGHTWEIGHT")
+      const ch = CHOICES[wid] || [], exact = new Set(t.lab ? ch.filter(([sl, i]) => labelOf(sl, i) === t.lab).map(([sl]) => sl) : []);
+      t.cut = new Set(ch.filter(([sl, i]) => exact.has(sl) && labelOf(sl, i) !== t.lab && labelOf(sl, i).startsWith(t.lab)).map(([sl]) => sl));
+      if (t.lab && pmag && (CHOICES[wid] || []).filter(([sl, i]) => labelOf(sl, i) === t.lab).every(([sl, i]) => sl === 'mag' && !magOk(sl, i))) t.lab = null;
       for (const e of cands) {
         const sp = sprites[e.sprite];
         let s = shapeScore(icon, sp);
@@ -425,7 +441,10 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
         if (pmag && e.slot === 'mag' && magn(e.id) !== pmag) s -= 1.0;
         if (e.slot === 'sight' && y > 0.2 * H) s -= 1.0;
         if (spots[ti] !== null && !spots[ti].includes(e.slot)) s -= 1.0;  // the tile's spot never holds this slot
-        if (mm && e.slot === 'sight') s += e.id.endsWith(mm[1].replace('.', '_') + 'x') ? 0.5 : -0.5;
+        if (mm && !t.lab && e.slot === 'sight') s += e.id.endsWith(mm[1].replace('.', '_') + 'x') ? 0.5 : -0.5;
+        // a longer label that starts with the read one ("Heavy Ext." for "HEAVY", its second box missed) is not ruled out
+        // and then the read favours neither
+        if (t.lab && e.slot !== 'accessory') { const lb = labelOf(e.slot, e.id); s += lb === t.lab ? (t.cut.has(e.slot) ? 0 : 0.3) : t.cut.has(e.slot) && lb.startsWith(t.lab) ? 0 : -1.0; }
         if (tl) tall.set(ti + '|' + e.id, [...tl, s]);
         scored.push([s, ti, e]);
       }
@@ -463,12 +482,27 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       if (sl) { pick.set(ti, [1, { slot: sl, id: 'none' }]); usedS.add(sl); t.zero = true; } else pick.delete(ti);
     });
     const choices = CHOICES[wid] || [];
+    // a label with the tile's cost that only one choice has decides the tile: the panel check cannot drop it
+    tiles.forEach((t, ti) => {
+      if (!t.lab || t.cost === 0) return;
+      const m = choices.filter(([sl, i, p]) => p === t.cost && labelOf(sl, i) === t.lab);
+      if (m.length !== 1) return;
+      if (m[0][0] === 'sight') return;  // sights are outside the panel check: one misread digit ("4.50X" as "4.00X") would go unchecked
+      if (t.cut.has(m[0][0]) && choices.some(([sl, i, p]) => sl === m[0][0] && p === t.cost && labelOf(sl, i) !== t.lab && labelOf(sl, i).startsWith(t.lab))) return;  // could be cut short
+      // magazine labels differ by a digit ("20 RND"/"30 RND" at one cost): decide only when the panel's MAG agrees
+      if (m[0][0] === 'mag' && (!pmag || !magOk(...m[0]))) return;
+      const [sl, i] = m[0], other = [...pick].find(([tj, [, e]]) => tj !== ti && e && e.slot === sl);
+      if (other) return;
+      const cur = pick.get(ti);
+      if (cur && cur[1].slot !== sl) usedS.delete(cur[1].slot);
+      pick.set(ti, [cur && cur[1].slot === sl && cur[1].id === i ? cur[0] : 1, { slot: sl, id: i }]); usedS.add(sl); t.byLabel = true;
+    });
     tiles.forEach((t, ti) => {
       if (pick.has(ti)) return;
       // a tile on the optic accessory spot is an accessory; one elsewhere is not (before the label hint: "optic" is in secondary_optic)
       let opts = [...new Map(choices.filter(([sl, , p]) => p === t.cost && !usedS.has(sl) && (sl === 'accessory') === isAcc(ti)).map(([sl, i]) => [sl + '|' + i, [sl, i]])).values()].sort(cmpTuple);
       const words = new Set((t.label.match(/[A-Za-z]{4,}/g) || []).map(w => w.toLowerCase()));
-      const hinted = opts.filter(o => [...words].some(w => o[1].includes(w) || w.startsWith(o[0])));
+      const hinted = t.lab ? opts.filter(o => labelOf(o[0], o[1]) === t.lab) : opts.filter(o => [...words].some(w => o[1].includes(w) || w.startsWith(o[0])));
       if (hinted.length) opts = hinted;
       const orAll = (f2, o) => { const r = o.filter(f2); return r.length ? r : o; };
       if (pmag) opts = orAll(o => o[0] !== 'mag' || magn(o[1]) === pmag, opts);
@@ -486,6 +520,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     tiles.forEach((t, ti) => {
       const [sc, e] = pick.get(ti) || [null, null];
       if ((e && e.slot === 'sight') || t.cost === 0) return;
+      if (t.byLabel) { pc.set(ti, [[sc, e.slot, e.id]]); return; }  // fixed, but still part of the panel's loadout
       const mine = scored.filter(([, tj, ee]) => tj === ti && ee.slot !== 'sight' && ee.pts === t.cost && (ee.slot === 'accessory') === isAcc(ti)).map(([ss, , ee]) => [ss, ee.slot, ee.id]).sort((a, b) => cmpTuple(b, a));
       const top = mine.length ? mine[0][0] : 0, c = [], seen = new Set();
       if (e) { c.push([sc !== null ? sc : top, e.slot, e.id]); seen.add(e.slot + '|' + e.id); }
@@ -539,7 +574,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     const warns = [], ok = !!chk && !chk.mismatches.length;
     tiles.forEach((t, ti) => {
       const [sc, e] = pick.get(ti) || [null, null];
-      const weak = !e || (t.panelChanged && !ok) || (sc !== null && sc < 0.45 && !(t.panelChanged && ok));
+      const weak = !e || (!t.byLabel && ((t.panelChanged && !ok) || (sc !== null && sc < 0.45 && !(t.panelChanged && ok))));
       if (weak) { pick.delete(ti); t.unclear = true; delete t.panelChanged; }
     });
     const nu = tiles.filter(t => t.unclear).length;
@@ -568,7 +603,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       panelCheck: chk && { mismatches: chk.mismatches, combos: chk.combos, equalAlternatives: chk.equalAlternatives, hiddenExact: chk.hiddenExact },
       hiddenTile: guessed ? { cost: total - seen, slot: hidden[1], id: hidden[2], inferred: true } : null,
       pointsSeen: seen,
-      tiles: tiles.map((t, ti) => { const [s, e] = pick.get(ti) || [null, null]; return { box: t.box, cost: t.cost, label: t.label, slot: e ? e.slot : null, id: e ? e.id : null, score: s, unclear: !!t.unclear, spot: spots[ti], panelChanged: !!t.panelChanged, secondLook: !!t.secondLook, zero: !!t.zero }; }),
+      tiles: tiles.map((t, ti) => { const [s, e] = pick.get(ti) || [null, null]; return { box: t.box, cost: t.cost, label: t.label, slot: e ? e.slot : null, id: e ? e.id : null, score: s, unclear: !!t.unclear, spot: spots[ti], panelChanged: !!t.panelChanged, secondLook: !!t.secondLook, zero: !!t.zero, byLabel: !!t.byLabel }; }),
     };
   }
   // weapon (optional): the visitor's choice when the weapon was misread or not found; the shot is read as that weapon

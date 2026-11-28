@@ -8,8 +8,9 @@ only on first use, so visitors who never import download none of this (about 45 
 - `recognize.js`: tile finding, icon matching, slot assignment and the stat-panel check.
 - `ocr.js`: text reading (PP-OCRv4 detection and recognition), a port of RapidOCR without its angle classifier.
 - `sim-bridge.mjs`: runs the site simulator for the stat-panel check.
-- `import-data.json`: weapons, attachment choices with points, iron-sight costs and names. Built from the site's data
-  by `node scripts/build-screenshot-import-data.mjs`.
+- `import-data.json`: weapons, attachment choices with points, iron-sight costs, names and tile labels (the short name
+  a hovered tile shows). Built from the site's data, and the labels from the research repo's attachment mapping and
+  descriptions, by `node scripts/build-screenshot-import-data.mjs`; the icon script below then adds the optics' labels.
 - `icon-features.json`: the icon library. Built by `python scripts/build-screenshot-import-icons.py` (run the data
   script first). See "Screenshot import data for new weapons and attachments" in `docs/GAME_UPDATE_GUIDE.md`.
 
