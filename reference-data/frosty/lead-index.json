@@ -3187,13 +3187,14 @@
     "L404": {
       "id": "L404",
       "title": "Class-trait activation and missing-operand control preflight",
-      "status": "parked",
-      "date": "2026-09-30",
+      "status": "superseded",
+      "date": "2026-11-29",
       "receipts": [
-        "frosty-2026-09-30-L404-class-trait-control-preflight.json"
+        "frosty-2026-09-30-L404-class-trait-control-preflight.json",
+        "frosty-2026-11-29-L4091-upgrade-checks-in-graphs.json"
       ],
-      "summary": "No end-to-end class-path-perk control was established; missing-operand leads were skipped without qualified same-owner controls.",
-      "reopenWhen": "Provide an exact class/path/perk selection consumer or a named same-owner control for one missing perk.",
+      "summary": "The activation consumer exists: perks and class traits are tested by HasUpgrade? calls in the compiled graphs with a stored slot-to-ability table (L4083), enumerated in L4091.",
+      "reopenWhen": "See L4091.",
       "refs": []
     },
     "L405": {
@@ -8108,6 +8109,18 @@
       "reopenWhen": "The operator accepts the M87A1 pump-pair capture in capture-brief.md, or a pistol, DMR or shotgun clip with a hole pair 150 to 700 ms apart is recorded.",
       "refs": []
     },
+    "L4064": {
+      "id": "L4064",
+      "title": "Standing grip-pod recoil ratio: the 0.80 is a shot-20 reading; source and the shot-15 reading give 0.89",
+      "status": "site-supported",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4092-grip-pod-standing-recoil-source.json"
+      ],
+      "summary": "No stored operand on any of 137 grip-pod pairs acts undeployed beyond the +2 recoil step the site applies; the October clips read 0.895 at shot 15 and 0.80 only at shot 20.",
+      "reopenWhen": "A repeat measurement with a +2 vertical grip as contrast shows the pod below the grip at every checkpoint.",
+      "refs": []
+    },
     "L4065": {
       "id": "L4065",
       "title": "2.1.1.0 loose ends: Stage 8 optic FOV, reload timing and selector graph; roster refresh; patch-notes entry",
@@ -8343,6 +8356,18 @@
       "reopenWhen": "A game update changes the movement resource, or an in-game firing-walk or LMG-sprint comparison disagrees.",
       "refs": []
     },
+    "L4084": {
+      "id": "L4084",
+      "title": "Sibling-outlier census of the site data, reviewed on 2.1.2.5",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4093-sibling-outlier-review.json"
+      ],
+      "summary": "Of 99 flagged groups 59 follow a rule, 34 are documented and 5 items are unexplained stored outliers; no site value differs from the raw files, and the one weak bug candidate is the NSW4 20 Rnd Fast magazine, whose selector is not bound in GS_Devgru.",
+      "reopenWhen": "A game update adds weapons or attachments (re-run the census script), or a stat panel shows the NSW4 20 Rnd Fast handling effect.",
+      "refs": []
+    },
     "L4085": {
       "id": "L4085",
       "title": "REDSEC armor settings, no REDSEC weapon override, and plate models checked against EA's 2.1.1.0 list",
@@ -8353,6 +8378,163 @@
       ],
       "summary": "Stored on 2.1.1.0: BR starting ceramic armor amounts 0 / 80 / 40, Gauntlet soft armor 40 (plus an unexplained kind -1 entry of 242), vest tier initial 1 and max 1, tier size 230 (unit unknown); the armor HUD is one bar. No REDSEC row or asset overrides weapon damage, so multiplayer bullets and their armor curves apply. EA's 23-weapon 2.1.1.0 'one more bullet vs armor' list matches the armor-curve changes for 18 weapons under every plate model and 21 if the 0.84 / 0.91 / 0.67 chest multiplier applies to plates; the two DMRs do not fit. Plate HP per plate, carry-over and replate time are not readable.",
       "reopenWhen": "In-game tests from docs/redsec/REDSEC_ARMOR_DATA.md report results, the unresolved imports become decodable, or a game update changes the REDSEC armor assets.",
+      "refs": []
+    },
+    "L4086": {
+      "id": "L4086",
+      "title": "Neighbouring rows of the consumes-aim switches: no further recoil-compensation rule in the registries or executable names",
+      "status": "exhausted",
+      "date": "2026-11-23",
+      "receipts": [
+        "frosty-2026-11-23-L4086-consumes-aim-registry-scope.json"
+      ],
+      "summary": "GRX_WeaponsAndGadgets has eight rows and only the two consumes-aim rows concern recoil; no registry row or TweakableRefType_GS name adds a cap, scale, aim-state or device switch; the rows are read only by native code (TweakablesConfig keys, shared aiming module), and the animation states declare CompensatedRecoilDelta pitch and yaw.",
+      "reopenWhen": "A registry gains a recoil-compensation row, or a disassembler reading of the code at the two TweakablesConfig keys (.rdata RVA 0x856cc08 / 0x856cc10 on 2.1.2.0) becomes available.",
+      "refs": []
+    },
+    "L4087": {
+      "id": "L4087",
+      "title": "Edge rules of recoil consumption: the Firing Range rule matches the game on AK-205 wall clips",
+      "status": "site-supported",
+      "date": "2026-11-24",
+      "receipts": [
+        "frosty-2026-11-24-L4087-recoil-consumption-wall-clips.json"
+      ],
+      "summary": "On AK-205 wall bursts at 120 fps, a pulled-down burst settles within 9 px of its start against a 45 px uncontrolled climb, a pulled-up burst drops by 42 to 48 px, as an uncontrolled one does (42 to 43 px), and keeps its extra 85 to 94 px, and an over-pulled burst stays low: opposing input is consumed up to the delivered recoil and all other input turns the aim, as sim/live-fire.js counterAim assumes; the sight keeps moving per shot under compensation.",
+      "reopenWhen": "A controller or aim-assist capture is wanted, the code at the two TweakablesConfig keys becomes readable (L4086), or an in-game case contradicts the rule.",
+      "refs": []
+    },
+    "L4088": {
+      "id": "L4088",
+      "title": "Visual firing animation: per-weapon push, kick, roll and settle values and optic multipliers located",
+      "status": "finding",
+      "date": "2026-11-24",
+      "receipts": [
+        "frosty-2026-11-24-L4088-visual-animation-zoom-levels.json",
+        "frosty-2026-11-24-L4088-visual-firing-animation-values.json"
+      ],
+      "summary": "Each weapon blueprint stores a 59-member per-shot animation struct (Class_76a3b0eb / Field_f2d603de; 54 members named through the Glacier_Soldier animation-state binding), and Class_bfd4f199 modifiers scale its push and kick (Tango6T 0.6, SU-230 0.55 since 2.1.1.0, global primary scale 0.88 / 0.6, bipod 0.4, Recoil Buffer 0.725).",
+      "reopenWhen": "The animation graph that consumes these values is read, a selector index is identified, or a visual-recoil number is wanted on the site.",
+      "refs": []
+    },
+    "L4089": {
+      "id": "L4089",
+      "title": "Camera layer: firing and idle springs, with an idle switch time set from the fire rate and visible in the October camera tracks",
+      "status": "finding",
+      "date": "2026-11-24",
+      "receipts": [
+        "frosty-2026-11-24-L4089-camera-layer-idle-switch.json"
+      ],
+      "summary": "The camera idle-spring switch time is the shot interval in 60 Hz frames plus one on 41 of 45 automatic weapons, and the October single-shot camera tracks step down at that time on the AK-205 and TR-7 (frame 12 to 13 of a stored 12), releasing about a quarter of the kick; in automatic fire the release never comes, which is the camera sitting above the holes.",
+      "reopenWhen": "The camera spring equation is identified, or a camera-view number is wanted on the site.",
+      "refs": []
+    },
+    "L4090": {
+      "id": "L4090",
+      "title": "Sweep of 109 closed leads and parked questions for met reopen conditions",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4090-closed-lead-reopen-sweep.json"
+      ],
+      "summary": "Nine reopen conditions are met (six are stale statuses), eight more rows are reachable by newer methods, 70 stand and 22 are out of focus; the substantive gaps are the unscreened 2.1.2.0 weapons and class-trait activation.",
+      "reopenWhen": "After the next game update or a new reading method: re-run the sweep scripts in the run folder.",
+      "refs": []
+    },
+    "L4091": {
+      "id": "L4091",
+      "title": "Perk and trait checks in the compiled graphs: 44 HasUpgrade? calls, 32 ids, and what each gates",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4091-upgrade-checks-in-graphs.json"
+      ],
+      "summary": "Seventeen graph bodies make 44 upgrade checks over 32 ids (23 identified): revive time is 2.2 s with Urgent Aid or Swift Triage and 4.72 s without, Soft Landing scales the fall quantity by 0.85 and removes the landing slowdown, Enhanced Perception gives x1.1 cone, x1.33 range, 0.25 s and +3 s, Resilient halves a post-revive parameter, and Low Profile is checked by no graph.",
+      "reopenWhen": "The thirty caller bodies missing on 2.1.2.5 are captured, the nine unidentified ids gain an owner, or an in-game check contradicts a reading.",
+      "refs": []
+    },
+    "L4092": {
+      "id": "L4092",
+      "title": "Every effect bound by the PTT, QD and Classic grip pods on 48 weapons",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4092-grip-pod-standing-recoil-source.json"
+      ],
+      "summary": "Each pod binds one ungated recoil step (+2, or +3 on nine QD pairs), deployed-gated +8 / -4 recoil, hip step and bloom multipliers, and two WB tags shared with the bipod; PTT and Classic add the moving-ADS spread step and Classic the ADS-time group.",
+      "reopenWhen": "A pod package changes in an update.",
+      "refs": []
+    },
+    "L4094": {
+      "id": "L4094",
+      "title": "Field_440ed7fa is the default-mode shot interval in whole 60 Hz frames, 24 frames on manual-action weapons",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4094-field-440ed7fa-shot-interval-frames.json"
+      ],
+      "summary": "Field_440ed7fa equals ceil(3600 / default-mode rate) frames, or 24 frames where the default fire mode is manual action, on 66 of 67 site weapons (vz. 61 stores 4 against 5); vehicle weapons, launchers and melee store 0, no attachment modifier can reach it, and no other sourced timing fits better than 54 of 67.",
+      "reopenWhen": "A recording tests a semi-automatic click-rate cap (M39 EMR near 4.3 shots per second) or a consumer of the field is identified.",
+      "refs": []
+    },
+    "L4095": {
+      "id": "L4095",
+      "title": "Unread soldier graphs on 2.1.2.5: aim spotting rule, fall slowdown and Soft Landing, fire block, door barge, Swift Triage trigger",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4095-unread-soldier-graphs.json"
+      ],
+      "summary": "Eight unread graphs give exact rules for aim spotting (0.5 s, 100 m at FOV 55, suppression pulls range to 75 m), the post-fall speed penalty that Soft Landing removes, the fire block the Compact Handstop lifts, a 0.7 s door-barge block and the Swift Triage trigger; regeneration timing, breath hold and flinch are in no graph.",
+      "reopenWhen": "The missing soldier graph bodies are captured (TacticalWeaponMovement, OnGround, StanceTransitionLogic, ProneLogic), or the remaining unread graphs are wanted.",
+      "refs": []
+    },
+    "L4096": {
+      "id": "L4096",
+      "title": "NSW4 and the 2.1.2.0 bolt and pump attachments through the roster-wide checks",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4096-nsw4-roster-checks.json"
+      ],
+      "summary": "NSW4 has 0 differing registry rows of 258 and 0 site differences of 138 compared values; the L1, L15, L21, L23, L34, L36, L48, L116 and L120 roster claims hold on 68 weapons; the unoffered L115 5 Rnd Fast Mag stores a x1.13 reload operand and the unoffered DB-12 Dual Shot a fire-object override.",
+      "reopenWhen": "An update adds weapons (re-run the scripts in the run folder), or Dual Shot or the L115 Fast Mag enters an equipment list.",
+      "refs": []
+    },
+    "L4097": {
+      "id": "L4097",
+      "title": "Kill-switch census of weapon options on 2.1.2.5, and the five sway archetypes",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4097-kill-switches-and-sway-archetypes.json"
+      ],
+      "summary": "Of 6,322 weapon option records 37 are stored switched off (Subsonic Frangible on 15 weapons, FML thermal on seven sidearms, BROD 3 Cryo, PP-19 25 Rnd, GRT-CPS burst) and 307 are unlisted; no absolute sway baseline is stored, but 67 of 68 weapons import one of five sway archetype packages whose multipliers follow weapon class.",
+      "reopenWhen": "A game update changes a kill-switch registry (re-run the census), or a sway consumer or unit is found.",
+      "refs": []
+    },
+    "L4098": {
+      "id": "L4098",
+      "title": "Sniper angled grips equal the site, handstop branches without records, and the Dual Shot package",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4098-slim-angled-handstop-dual-shot.json"
+      ],
+      "summary": "The site's Slim Angled, Full Angled and Low-Profile Stubby entries equal the 2.1.2.0 bindings on seven bolt rifles; the Compact Handstop is offered by files and site on the same 14 weapons, with branch-only leftovers on five; Dual Shot stores a unique setting of 2 and halves magazine capacity and reserve count.",
+      "reopenWhen": "A handstop record or Dual Shot enters an equipment list, or the sniper grip packages change.",
+      "refs": []
+    },
+    "L4099": {
+      "id": "L4099",
+      "title": "Soldier graphs, second pass: landing roll, Confirmed Kill, suppression has no graph writer, parachute and ladder gates",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4099-soldier-graphs-second-pass.json"
+      ],
+      "summary": "A landing roll lowers the fall-damage entry by two classes and is refused while zooming; Confirmed Kill sets SkipMandown on a bolt-action headshot kill; no graph writes the suppression level and suppression sway is stored switched off; weapon gating beyond DisallowFire and ProhibitZoom is in no graph.",
+      "reopenWhen": "The reader resolves float and enum channels with the 0x10000 offset, or the remaining traversal and man-down graphs are wanted.",
       "refs": []
     }
   }

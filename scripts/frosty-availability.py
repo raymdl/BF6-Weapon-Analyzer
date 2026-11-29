@@ -10,7 +10,8 @@ A record is offered when (docs/GAME_UPDATE_GUIDE.md, "Availability of new conten
   branch     <W>_Ability branch list Field_d7605aab has a branch whose Field_f86e0433 imports
              the record's unlock (U_PRG_*, record Field_157a7d74 and Field_f6a09c90[].Field_157a7d74)
   killswitch no kill-switch row named like the unlock is stored true (rows in every file under
-             Common/GameSetup/Tweakables/Killswitches); no row means not switched off. The
+             Common/GameSetup/Tweakables/Killswitches, Game/GlacierGranite/GameSetup/Killswitches and
+             Game/GlacierMP/GameSetup/Killswitches); no row means not switched off. The
              unlock file's own Field_32cf19f5 is not read: its meaning is not established (it
              is true on the DRS-IAR Heavy Barrel, which has no row in 2.1.1.0 or 2.1.2.0 and
              was in the in-game menu on 28 Jul 2026, attachment-audit screenshot 14)
@@ -63,7 +64,8 @@ ACCESSORY_FAMILIES = {
     **{f.lower(): 'secondary_optic' for f in ('CantedReflex', 'CantedReflexSlanted', 'OffsetRedDot',
                                               'G43Magnifier', 'Variable2x', 'Variable3x', 'Variable4x')},
 }
-KILLSWITCH_FOLDER = 'common/gamesetup/tweakables/killswitches/'
+KILLSWITCH_FOLDERS = ('common/gamesetup/tweakables/killswitches/', 'game/glaciergranite/gamesetup/killswitches/',
+                      'game/glaciermp/gamesetup/killswitches/')
 NAME = 'Field_0c59fa06'
 
 
@@ -131,7 +133,7 @@ def kill_switch_rows(files):
     """U_PRG name (lower) -> [(registry, stored value)] from every kill-switch registry."""
     rows, registries = defaultdict(list), 0
     for key in sorted(files.routes):
-        if not key.startswith(KILLSWITCH_FOLDER):
+        if not key.startswith(KILLSWITCH_FOLDERS):
             continue
         registries += 1
         for o in files.get(key)['objects']:

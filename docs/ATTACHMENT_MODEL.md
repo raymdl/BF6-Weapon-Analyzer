@@ -360,13 +360,16 @@ unchanged and remains a model assumption.
 
 Mini Scout Tungsten applies the combined -1 and -6 source recoil amount steps
 (-7 total) in ADS and hip. Other sniper Tungsten values are unchanged.
-PSR, SV-98, L115, Mini Scout, Interdictor and ELR-40 Slim Angled
-add -1 to the moving-ADS spread row index. These are per-weapon effects. The
-operator approved these source composition choices. On the six sniper rifles the
-Slim Angled action selects the Full Angled `FastBOLT01_W05` package, which carries
-the dispersion binding. Interdictor and Mini Scout HUD captures and matching Mobility
-panels support the penalty ([captures](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/sniper-slim-angled-moving-ads-2026-09-14.json)).
-M2010 ESR Slim Angled selects `FastBOLT02_W15` and has no penalty.
+The operator approved these source composition choices. Since update 2.1.2.0
+Slim Angled on all seven bolt-action rifles (PSR, SV-98, L115, Mini Scout,
+Interdictor, ELR-40, M2010 ESR) selects `FastBOLT02_W15` (15 points), which
+carries no moving-ADS dispersion binding, so the site applies no moving-ADS
+penalty for it. Full Angled on these rifles selects `FastBOLT01_W05` (5 points)
+and keeps the -1 moving-ADS spread row step. Checked against the 2.1.2.5 files
+on 29 November 2026 ([receipt](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-2026-11-29-L4098-slim-angled-handstop-dual-shot.json)).
+Before 2.1.2.0 the Slim Angled action on six of these rifles (all but the
+M2010 ESR) selected the Full Angled package and carried that penalty
+([September captures](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/sniper-slim-angled-moving-ads-2026-09-14.json)).
 KS18K Slim Angled uses zero moving-ADS penalty. Its similarly named GDM modifier
 belongs to `Field_b30a73ed`, not moving-ADS collection `Field_2ffeb6ac`.
 The [21 September indicator captures](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/ks18k-ads-indicator-2026-09-21.json)
