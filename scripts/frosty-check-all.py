@@ -157,6 +157,19 @@ def stamp(steps, codes, build_doc):
               "allChecksPassed": old.get("allChecksPassed")}
     if len(passed) == len(steps):
         status["allChecksPassed"] = {"build": build, "client": client.get("label", build), "verifiedOn": today}
+        # The page footer repeats this record; validate-data.mjs fails CI when the two differ.
+        page = ROOT / "index.html"
+        d = datetime.date.today()
+        month = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()[d.month - 1]
+        with open(page, encoding="utf-8", newline="") as f:
+            text = f.read()
+        new = re.sub(r'(id="footer-data-status">)[^<]*',
+                     lambda m: f"{m.group(1)}Frosty v{build} (reviewed {d.day:02d} {month} {d.year})",
+                     text, count=1)
+        if new != text:
+            with open(page, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+            print("footer-data-status in index.html updated: update the header date in the same commit")
     status["sections"] = rows
     STATUS.write_text(dump(status), encoding="utf-8", newline="\n")
     print(f"stamped {sum(r.get('verifiedOn') == today and r['checks'] != [] for r in rows)} of {len(rows)} sections "
