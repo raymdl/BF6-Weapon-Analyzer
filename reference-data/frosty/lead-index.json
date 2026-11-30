@@ -8536,6 +8536,318 @@
       "summary": "A landing roll lowers the fall-damage entry by two classes and is refused while zooming; Confirmed Kill sets SkipMandown on a bolt-action headshot kill; no graph writes the suppression level and suppression sway is stored switched off; weapon gating beyond DisallowFire and ProhibitZoom is in no graph.",
       "reopenWhen": "The reader resolves float and enum channels with the 0x10000 offset, or the remaining traversal and man-down graphs are wanted.",
       "refs": []
+    },
+    "L4101": {
+      "id": "L4101",
+      "title": "Controller aim-assist values, stick curves and acceleration presets; sensitivity option defaults; no stored ADS sensitivity formula",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4101-aim-assist-values-and-sensitivity-options.json"
+      ],
+      "summary": "The soldier aim-assist object differs from the no-assist object in eight scalars, two flags and its distance keyframes (range 0 and 150), is one shared object for all 70 weapon bodies with no per-weapon, per-class or per-optic variation, and snap zoom is off in multiplayer by the game's own text; stick curves, acceleration presets and every sensitivity option default are tabulated; the hipfire constants are not stored but equal K x 0.00075 and K x 0.001 with K = 2.3149815, and no ADS formula is stored.",
+      "reopenWhen": "The sensitivity input graph (DiceEx_InputSensitivity_Default, body c0127bf82fd24e6f) is listed and read, an in-game 360-degree distance reading at a zoom level fixes the ADS rule, or the aim-assist field names are recovered.",
+      "refs": []
+    },
+    "L4102": {
+      "id": "L4102",
+      "title": "Census of unnamed weapon fields that vary across the roster: 358 survivors, 15 examined, none named with confidence",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4102-unnamed-varying-weapon-fields.json"
+      ],
+      "summary": "Of 199,087 scalar leaves in the 68 weapons' WB, GS and projectile files, 358 unnamed leaves in 128 families vary across the roster; the 15 most promising give candidate readings only (a handling scale on light weapons, a frame-exact weight ladder, weapon-type ids, a projectile energy class), none an exact function of a site value, and only one family changed in any build since 1.4.3.5.",
+      "reopenWhen": "A consumer or descriptor name is found for one of the candidate fields, or an in-game timing comparison (sprint-exit or ADS-exit to first shot across weapon classes) shows a ladder matching Field_79600a6a or Field_bfc7eccf.",
+      "refs": []
+    },
+    "L4103": {
+      "id": "L4103",
+      "title": "Newly captured soldier graphs: stance input block, jump landing penalty, squad revive, mount limits, Stance Flak and Low Profile triggers, crosshair size",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4103-new-soldier-graphs-stance-jump-mount.json"
+      ],
+      "summary": "Of 193 newly captured soldier, weapon and miscellaneous bodies 85 are gameplay graphs and 34 readings were made: a stance change involving prone blocks input for 0.95 s, a jump landing scales the next jump's air acceleration down to a floor of 0.5 with recovery at 0.5 per second, the squad revive graph has no Active Medic reduction, mounted aim limits are stored, Stance Flak (x0.75 splash) applies prone, mounted or on a bipod, Low Profile applies only prone, and the crosshair radius is tan(spread x k / 2) / tan(FOV / 2); the input filters, breath hold, flinch and tactical weapon movement graphs hold no weapon timing.",
+      "reopenWhen": "The sub-graphs not captured (SimEx_JumpLandingMovementSpeedPenalty, SimEx_FallVelocityBuckets, SimEx_ProneInputMod) are captured, or the consumer of the stance spam channel is found.",
+      "refs": []
+    },
+    "L4104": {
+      "id": "L4104",
+      "title": "Gadget graphs for tools and deployables: defibrillator charge tiers, NVG and gas mask reserves, Perimeter Defense, PLD, signal jammer, EOD bot, Quick Plating",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4104-gadget-graphs-defib-nvg-pld-repair.json"
+      ],
+      "summary": "Of 118 newly captured gadget bodies 61 are gameplay graphs and 19 were read: defibrillator revive health follows six charge tiers from 50 to 100, NVG has a 51 s reserve recharging at 11 per second, the gas mask lasts 40 s in multiplayer with the Fumigator bonus only in the battle-royale branch, Perimeter Defense lives 5 s plus a stored 3.0 with the perk whose text says 5, the signal jammer radius is 21 m, and Quick Plating divides by 1.76 against 2.34 (ratio 0.752, matching the 25% text).",
+      "reopenWhen": "The 42 skimmed or unread gameplay graphs of this slice are wanted (drone and EOD bot owner graphs, MP-APS, TUGS, revive values), or the unresolved perk ids gain owners.",
+      "refs": []
+    },
+    "L4105": {
+      "id": "L4105",
+      "title": "Gadget graphs for launchers, mines, throwables and call-ins: mine arming, Claymore formula, concussion ticks, PTKM-1R perk branch",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4105-gadget-graphs-mines-throwables-callins.json"
+      ],
+      "summary": "Of 148 newly captured gadget bodies 87 are gameplay graphs and 35 were read: the M15 AT mine arms after 2.0 s and the PTKM-1R after 1.5 s, the PTKM-1R perk branch uses a 90 degree half-angle with range x1.5 (not 180), the Claymore formula is complete (50 standing, 100 against a sprinter), the concussion ADS block counts ticks not seconds, the Supply Pouch effect lasts 10.1 s, and the launcher graphs are presentation only.",
+      "reopenWhen": "The unread gadget graphs are wanted (air drop spawn, breaching dart and stun drill, UAV overwatch, proximity vehicle branch), or the live thermobaric graph is identified.",
+      "refs": []
+    },
+    "L4106": {
+      "id": "L4106",
+      "title": "Shared vehicle ability and feature graphs: regeneration delay, repair exhaustion, mobility hit, turret cookoff, flares, smoke, passives",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4106-shared-vehicle-ability-graphs.json"
+      ],
+      "summary": "Of 272 newly captured shared vehicle bodies 90 are gameplay graphs and about 42 were read: tank regeneration waits 12 s (9.5 s with Field Maintenance) and restarts on firing, repeated repair builds an exhaustion value that steps the repair multiplier from 1.4 down to 0.6, half of max health lost within 3 s gives a 5 s mobility hit, a destroyed tank rolls 1 to 19 for turret cookoff, and most ability durations and multipliers are registry rows read natively, not graph logic.",
+      "reopenWhen": "The unread ability graphs (ATDS, AMWKS interception, ammo toggles, missile-logic stubs) are wanted, or a registry consumer for the durations and multipliers is found.",
+      "refs": []
+    },
+    "L4107": {
+      "id": "L4107",
+      "title": "Per-vehicle and vehicle projectile graphs: flare salvos, cluster munitions, Phalanx bursts, HIMARS spotting, MQ-9",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4107-per-vehicle-and-projectile-graphs.json"
+      ],
+      "summary": "Of 237 newly captured bodies 84 are gameplay graphs and 24 were read: helicopter flares are 12 salvos at 400 per minute on the UH-60 (1.8 s) but 3 at 200 per minute on the MH-47 (0.9 s), cluster munitions release 13 bomblets in rings of 1, 4 and 8, the Phalanx fires 3 s bursts with 1 s cooldown, a fired HIMARS stays spotted until it moves 50 m, and missile graphs hold no guidance values.",
+      "reopenWhen": "The LockingController and AutoAA target-finding graphs are read (lock time, cone, flare break, Phalanx targets), or the per-vehicle physics parameters gain names.",
+      "refs": []
+    },
+    "L4108": {
+      "id": "L4108",
+      "title": "Perk checks across all 1,268 graph bodies: 159 call sites, 68 ids, the id hash rule, and a perk-to-effect table",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4108-perk-checks-all-graphs-and-id-rule.json"
+      ],
+      "summary": "The 968 newly captured bodies add 115 HasUpgrade? call sites to the earlier 44, for 68 distinct ids of which 50 resolve by the rule id = DJB-xor hash of the lowercase hyphenated instance GUID (verified on every ability class, 14,895 objects); a perk table sets the game text against the stored logic, with one contradiction (Defense-Focused adds 3 s, the text says 5) and 91 of 102 perk texts tested by no graph.",
+      "reopenWhen": "The 18 unresolved ids gain owners (25 perk folders hold no ability asset in the 2.1.2.5 catalog), or the per-ability graphs of the 13 perks that have one are read.",
+      "refs": []
+    },
+    "L4109": {
+      "id": "L4109",
+      "title": "Gadget graphs, second pass: the live thermobaric graph, proximity sensor vehicle rule, breaching dart drill, payload drone",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4109-gadget-graphs-second-pass-thermobaric.json"
+      ],
+      "summary": "The player's M320 thermobaric projectile references the tunable graph (fire 2.5 s, concussion 1.0 s); the hard-coded 3.0 s graph belongs to a single-player enemy projectile. The proximity sensor spots vehicles only above speed 0.5, the breaching dart drills surfaces thinner than 0.4 m in 2.0 s and stuns 0.5 s later, and 27 further gadget graphs were read with nine bodies confirmed empty.",
+      "reopenWhen": "The call-in target-position graphs, the shared flash sub-graph or the AT charge trigger are wanted, or the Spawn Beacon graphs (outside this slice) are read.",
+      "refs": []
+    },
+    "L4110": {
+      "id": "L4110",
+      "title": "Vehicle graphs, second pass: interception is native, Phalanx target finding is in graphs absent from the catalog, lock-on resistance bindings, range finders",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4110-vehicle-graphs-air-defence-aps.json"
+      ],
+      "summary": "Active protection and missile-warning interception is in no graph or asset (the graphs only keep state and charges), the Phalanx target-finding logic sits in three child graphs that are not in the build catalog, each lock-on resistance passive stores 0.8 in its own file while importing a registry row of 0.6 (IFV, AA) or 0.7 (helicopters), range finders show at least 40 m from a 1,000 m ray, and no graph holds vehicle entry, exit, seat-switch, flip or resupply values.",
+      "reopenWhen": "The Phalanx child graphs or the ammo-toggle logic graph appear in a build catalog, or an in-game lock-time measurement decides between the file 0.8 and the registry 0.6 / 0.7.",
+      "refs": []
+    },
+    "L4111": {
+      "id": "L4111",
+      "title": "The VSSM's zeroed gun-sway values are suppression penalties; Interdictor recoil position offsets; projectile impulse and suppression scalars",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4111-suppression-penalties-recoil-offsets-projectile-scalars.json"
+      ],
+      "summary": "The seven gun-sway values zeroed on the VSSM sit in a struct whose layout fits the engine type GunSwayData.SuppressionPenalties (threshold 0.9 on 67 weapons, 1.0 on the VSSM; angle penalties, exponent offset and relative penalties all zero on the VSSM); the Interdictor's -0.0254 and -0.0762 are position offsets in the RecoilData struct; projectile Field_c30df0ef reads as an impact impulse and Field_832e839f as a per-projectile suppression amount in a five-float suppression struct; the weight ladder Field_79600a6a stays undecided.",
+      "reopenWhen": "Member order inside the suppression, RecoilData and firing-profile structs is matched to the engine type dump, or an in-game comparison shows the VSSM not widening under suppression.",
+      "refs": []
+    },
+    "L4112": {
+      "id": "L4112",
+      "title": "The sensitivity input graphs hold no hipfire conversion and no zoom rule",
+      "status": "exhausted",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4112-sensitivity-input-graphs.json"
+      ],
+      "summary": "DiceEx_InputSensitivity_Default only clamps the stored mouse option to 0 to 0.15 and the joystick option to 0.25 to 4.0; the vehicle graph multiplies by a per-category option and a coefficient (1.0 for pilots and insertion transport, 0.05 otherwise and in freelook); neither holds the 0.001 offset, the factor 2.3149815, a field of view, a magnification or the Uniform aiming options, and no compiled graph reads the zoom sensitivity options.",
+      "reopenWhen": "An in-game 360-degree distance measurement at a zoom level is available (4x-to-hip distance ratio 4.0 means 1 / magnification, 2.0 the square root, 3.2 the tangent rule), or native code is examined.",
+      "refs": []
+    },
+    "L4113": {
+      "id": "L4113",
+      "title": "Soldier and miscellaneous graphs, third pass: mount breakout, Medical Triage cone, Overheat Control vehicle factor, weapon presentation graphs",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4113-soldier-graphs-third-pass.json"
+      ],
+      "summary": "A thin third pass (11 grouped readings, 13 byte-verified constants; the worker's run was cut off and several values were carried over unverified): mount aim-breakout is stored on, the Medical Triage cone is 15 degrees out to 50 m, the Overheat Control vehicle factor 0.9 sits on the vehicle affector, the eight bolt-action and shotgun presentation graphs are byte-identical with no cycle logic, and no graph reads the stance spam channel.",
+      "reopenWhen": "The carried-over values are re-verified by offset (loadout overlay, skip-mandown hold, supply station, mount delays), or the unread items are wanted (Lancet logic, large presentation graphs, supply station sim graph).",
+      "refs": []
+    },
+    "L4114": {
+      "id": "L4114",
+      "title": "Tool gadget graphs, second pass: repair rate table, PLD lock numbers, T-UGS, MP-APS, the kill-switch polarity rule and a function-table correction",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4114-gadget-graphs-repair-pld-tugs-polarity.json"
+      ],
+      "summary": "Thirty-six more tool gadget graphs were read: the vehicle repair affector's 16 entries map to named per-second rows (Repair Tool 40, 60 with Active Repair, and reduced 30 / 45 on a target under Anti-Repair), the PLD locks in 1.2 s over a 750 m ray, the T-UGS covers 15 m with 2.0 s spots, the defibrillator affectors hold exactly six entries so the full-charge index is one past the end, kill switches are read raw with true meaning on, and function a04ff621 allocates a local slot (game time is e2eec2be).",
+      "reopenWhen": "SimEx_Generic_Repair is captured and read (repair tool overheat and the enemy-damage tick), or the T-UGS detection rule and the remaining six graphs are wanted.",
+      "refs": []
+    },
+    "L4115": {
+      "id": "L4115",
+      "title": "Multiplayer class kits: the stored chain from class to weapon trait to operand, kit contents, and no per-class numbers",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4115-multiplayer-class-kits.json"
+      ],
+      "summary": "The 135 class-kit files captured on 29 November store the full chain class spawn context -> Ability_<Class>Trait -> U_Ability_<Class>Trait -> selector key carried by the class's signature weapon files -> operand for Assault, Support and Engineer (Recon lacks only a numeric rechamber operand); every class has Spotting, a revive ability (Support team revive, the others squad revive), its class ability, one class-specific ability and its trait; the kits hold no health, movement or damage numbers, resolve none of the 18 unidentified perk ids and give no UI-to-gameplay join.",
+      "reopenWhen": "The selector consumer is found (run-time activation of a trait when the class holds the ability), or the unresolved kit imports are captured.",
+      "refs": []
+    },
+    "L4116": {
+      "id": "L4116",
+      "title": "Suppression data in full: per-bullet amount for all 95 projectiles and 362 weapon and ammo choices, the penalty set per weapon, and the model as stored",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4116-suppression-per-bullet-and-penalty-table.json"
+      ],
+      "summary": "Every projectile stores a suppression amount by cartridge (buckshot 1 to 2, 4.6 mm 3.5, 5.7 mm 6, pistol calibres 8, intermediate rifle rounds 10, full-power rounds 15, magnums 20, .416 and .375 50) with a 12 m and 100 m distance pair; only shotgun slugs change it among ammo types and no attachment can target it; the receiving penalty applies above level 0.9 with a zoomed minimum of 0.05 on 51 weapons and 0.2 on 16 (DMRs, sniper rifles, shotguns) and nothing on the VSSM; names come from layout and value fits because the engine type list's member order is not layout order.",
+      "reopenWhen": "An in-game comparison confirms the amount (time to full suppression from a 5.56 rifle, a 7.62x51 rifle and a 9 mm PDW at equal rate) or the VSSM's immunity, or a consumer of either struct is found.",
+      "refs": []
+    },
+    "L4117": {
+      "id": "L4117",
+      "title": "Naming fields from the engine type dump: no order rule and no hash function; a few names by type match and elimination",
+      "status": "exhausted",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4117-engine-type-dump-naming-test.json"
+      ],
+      "summary": "The engine type dump cannot name fields systematically: its member order matches no descriptor order (best 21% over 117 positions, chance level), about 40 hash functions and 45 parametrised variants reproduce 0 of 262 known field-hash pairs, and the dump predates many layouts; identifying a type by shared known names and eliminating names already bound to other hashes gives 30 unique names, among them the dispersion fields DecreasePerSecond, EnableUniformDispersion and two uniform-dispersion counts.",
+      "reopenWhen": "The field-hash recipe is found, a newer type dump with this game's layouts or with field types appears, or a new registry or UI name anchors Class_83837863, Class_90422a96 or Class_542ac52c.",
+      "refs": []
+    },
+    "L4118": {
+      "id": "L4118",
+      "title": "Census of every selector key in the weapon files: which class traits, perks and states change a weapon, and the Recon rechamber numbers",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4118-selector-key-census-perks-on-weapons.json"
+      ],
+      "summary": "Across the 68 weapons 441 selector keys occur 10,257 times; beyond attachments, eight are abilities: the four class traits and four training-path perks (Steady Aim is the MountedPlus recoil modifier, Confirmed Kill a flag on snipers, Extra Grenades and Unrelenting Reload act on underbarrel launchers). The Recon trait also selects a per-weapon rechamber override on each of the seven bolt-action rifles (bolt action speed up by 1.09 to 1.14), the numeric operand earlier leads did not find; the other 24 path perks select no weapon modifier.",
+      "reopenWhen": "The owner of the WeaponSwap key or of the 19 unresolved keys appears in a catalog, or a stat-screen check contradicts a trait's on and off numbers.",
+      "refs": []
+    },
+    "L4119": {
+      "id": "L4119",
+      "title": "Stored numbers behind the 102 perk and trait entries, by the data route: 14 match the game text, 33 are vaguer, 4 contradict, 49 have no stored effect read",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4119-perk-data-side-numbers.json"
+      ],
+      "summary": "Following each perk from its ability file to its affectors, tunable rows and graph gives stored numbers for 53 of 102 entries: 14 match the game text, 33 state less than the data holds, and 4 contradict it (Quick Recovery halves the delay and triples the rate against a text of 50% and 50%; Restock Allies text 1.7 s against a stored 1.5 s; Adrenaline Rush text 2 s against a stored 5.0; Defense-Focused text 5 s against 3.0); 49 have no stored effect read, about 36 of them searched only automatically.",
+      "reopenWhen": "The 36 auto-searched perks are read by hand, an ability file absent from the catalog appears, or an in-game check settles one of the four contradictions.",
+      "refs": []
+    },
+    "L4120": {
+      "id": "L4120",
+      "title": "Shotgun uniform-dispersion fields: set true with two counts on the four shotguns only; no displayed site number changes",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4120-shotgun-uniform-dispersion-pattern.json"
+      ],
+      "summary": "The firing-dispersion struct stores a boolean true and two counts on the four site shotguns and nowhere else on the roster (M87A1 and M1014 1.0 degree with counts 3 and 2, KS-18K 0.8 with 3 and 2, DB-12 1.2 with 1 and 2; 16 pellets each); pellet count is not a function of the counts, the one rule that holds is (first count + 1) x second count cells with an equal share of pellets per cell, and under that rule pellets-on-target differs from the site's random sampler by at most 0.03 pellets when positions inside a cell are jittered, so no displayed site number changes.",
+      "reopenWhen": "A wall test at 10 m shows a fixed pellet count inside the inner ring on every shell (M87A1: exactly 4 within 4.4 cm of the shell centre), or a consumer of the counts is found.",
+      "refs": []
+    },
+    "L4121": {
+      "id": "L4121",
+      "title": "Final sweep of all 1,268 graph bodies by content: bleed-out rate gating, revive blocks, melee reach, thermal signature, Lancet lock",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4121-final-sweep-unread-gameplay-graphs.json"
+      ],
+      "summary": "A content-scored master table of all 1,268 bodies finds 240 read and, among multiplayer graphs, 56 gameplay graphs still unread; 24 more were read: the bleed-out rate table is behind a kill switch stored false so the stored defaults give crawling 1.5 and downed 6.7 with a x4 slowdown on a revive request, jumping blocks a revive for 2.0 s, melee reach is 2.5 m plus 0.3 when moving fast, thermal signature scales with speed and stance, and the Lancet locks within 15 or 5.2 degrees by zoom level.",
+      "reopenWhen": "The 56 unread multiplayer gameplay graphs listed in the master table are wanted (player-owner graphs, perk graphs such as Ripple and Active Repair, vehicle templates, weapon presentation graphs).",
+      "refs": []
+    },
+    "L4122": {
+      "id": "L4122",
+      "title": "Perk graphs read, the 49 perks without a stored effect hand-searched, Quick Plating and Overheat Control settled, four text contradictions stand",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4122-perk-graphs-and-unread-perks.json"
+      ],
+      "summary": "Twenty-five perk and ability graphs were read (Active Mortar volleys, Improved Jammer, Overheat Control 0.9 on vehicles and 0.5 on stationaries, Ripple, Mechanized Infantry flak aura, Medical Triage); Quick Plating is settled as 1.76 against 2.34 with the earlier 1.5 only an upper clamp; of the 49 perks with no stored effect, 3 now match their text, 11 are vaguer and 35 have none, 40 having no ability file in the catalog; the four contradictions between game text and stored values all stand, with replacement the most likely composition for Quick Recovery.",
+      "reopenWhen": "A perk ability file absent from the catalog appears in a later build, or an in-game check decides one of the four contradictions.",
+      "refs": []
+    },
+    "L4123": {
+      "id": "L4123",
+      "title": "Remaining gameplay graphs: ping and spot duration tables, thermal brightness rule, NVG display thresholds, tank boost and speed caps",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4123-remaining-gameplay-graphs-pings-thermal.json"
+      ],
+      "summary": "The ping graph reads six-entry duration tables that an earlier lead called unreadable (enemy and revive pings 15 s, objective 600 s, location and danger 15 or 120 s; x0.66 on a Stealth target), the thermal optic gets a smooth brightness of 0.025 to 1 from speed, stance and health with no cut-off, NVG warns below 30% and degrades below 25%, tank templates give boost drain and speed caps per vehicle, psy-gas damage over time is behind a switch stored false, and weapon presentation graphs hold no gameplay number.",
+      "reopenWhen": "The ping table index is traced, the helicopter flight-model graphs or the mortar charge affectors appear in a catalog, or the listing-only graphs are wanted.",
+      "refs": []
+    },
+    "L4125": {
+      "id": "L4125",
+      "title": "Carried ammunition for 319 magazine choices on 2.1.2.5 and the stored resupply payloads; the resupply unit is not stored",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4125-ammo-carried-and-resupply.json"
+      ],
+      "summary": "Carried rounds are capacity x number of magazines with the chambered round inside the stored capacity (M4A1 20 Rnd 210, default 217, 40 Rnd 246) on 318 of 319 site magazine choices; StripperClipSize is -1 for a whole magazine, 99 on bolt-action and pump packages and 5 or 4 on the shotgun speed-loader packages; the Support crate, pouch, Restock Allies and corpse-drop affectors are decoded (crate 1.0 every 5 s, pouch rows 2.0 / 3.0 / 4.0, corpse 0.5) but the unit of those amounts is not stored, so rounds per resupply are not established.",
+      "reopenWhen": "A HUD count on a supply crate gives the rounds added per 5 s tick (20 or 5 rounds, one magazine, or a full refill), which fixes the unit of the resupply amount.",
+      "refs": []
+    },
+    "L4126": {
+      "id": "L4126",
+      "title": "Ten conflicting values re-read from raw: eight reconciled, lock-on resistance decided for IFV and AA, the defibrillator full-charge index undecided",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4126-reconciled-conflicting-values.json"
+      ],
+      "summary": "Re-reading both sides of ten conflicts from raw bytes: the PLD's second ray is 650 (the older 750 came from copies removed after 2.1.1.0), the 0.5 to 2.5 s fake-shot interval belongs to a throwable Decoy that is in no loadout while the Sniper Decoy is 1.5 to 6, the EOD bot repair range is the tunable 3.2, the AT mine's 1.8 and 2.0 are two different values, Quick Plating is 0.752, Overheat Control's 0.9 is in its vehicle affector, Mission Focused is Commanding Presence with a 3.5 s regeneration delay, lock-on resistance is the registry 0.6 for IFV and AA by EA's 40% statement, and the defibrillator's index 6 cannot be decided from stored data.",
+      "reopenWhen": "An in-game revive of a dragged teammate with the defibrillator shows the health restored (deciding index 6), or EA states a lock-on figure for helicopters.",
+      "refs": []
+    },
+    "L4127": {
+      "id": "L4127",
+      "title": "Mode and mutator overrides: no standard multiplayer mode changes a number the weapon site shows",
+      "status": "finding",
+      "date": "2026-11-29",
+      "receipts": [
+        "frosty-2026-11-29-L4127-mode-and-mutator-overrides.json"
+      ],
+      "summary": "The two soldier mode-setting graphs set only death-flow rules (down-state type, squad-wipe bleed-out, auto-request revive, skip-mandown) and no health, damage, headshot, regeneration, spotting, sprint or ammunition value; a census of 5,365 mutator rows in 63 registries finds every per-team damage, health, regeneration and movement multiplier at 1.0 with no mode counterpart, and each mode's own registry overrides only the down-state type, squad-wipe bleed-out and retreater spotting (Strikepoint: crawling down state and auto-request revive).",
+      "reopenWhen": "A live server or playlist is shown to set one of the 69 rows that playlists and Portal can override, or the mode round graphs and the game-mode enum are captured.",
+      "refs": []
     }
   }
 }
