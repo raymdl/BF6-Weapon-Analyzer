@@ -1026,7 +1026,7 @@ stage of the run, not something the operator has to start. (2.1.2.0: a review st
 operator found the DRS-IAR Synthetic Tip removal, the Magwell Flare count and a second L115
 override after the run had reported itself done.)
 
-1. **Who.** One fresh Opus 5.5 worker (brief K) that has seen none of the run's reasoning. It
+1. **Who.** One fresh Fable 5.2 worker (brief K; Opus 5.5 until 7 December 2026) that has seen none of the run's reasoning. It
    gets the checklist, the three change lists with their assignments, `<version>-site-checks.json`,
    the site diff (`git diff <commit before the update>..HEAD` on the Analyzer) and the raw
    indexes. It writes a findings file in the run folder and edits nothing.
@@ -1089,7 +1089,7 @@ and the side task failed). Scripted steps stay scripts; workers assign or check 
 | Stage 7, new content | Availability census of every added attachment, ammunition choice, weapon and gadget | H | Sonnet |
 | Stage 8 | One known-issue list per worker | F | Haiku to match, Sonnet to judge |
 | Stage 9, new weapons | One worker per part (A, B, C): reproduce the roster, then propose | I | Sonnet |
-| Stage 10 | Independent review of the finished update, with two planted errors as controls | K | Opus |
+| Stage 10 | Independent review of the finished update, with two planted errors as controls | K | Fable |
 
 Launch independent workers together; Stages 6 and 8 and the diff triage can start as soon as the changed-route
 list exists.
