@@ -122,8 +122,9 @@ is gone.
 **When no new baseline is needed.** The open build's newest capture already is the
 pre-update baseline when both hold: `guard` passes (the installed client is the one that
 capture was taken on), and no file in the game folder is newer than the capture's
-`asset-catalog.json` apart from the anti-cheat launcher files (`EAAntiCheat*`, `preloader*`),
-which hold no game data. Then skip steps 1 to 4, write the two facts in the checklist, and do
+`asset-catalog.json` apart from the anti-cheat launcher files (`EAAntiCheat*`, `preloader*`)
+and the EA app's `InstallLog.txt` files under `__Installer` (written by a repair; ten on
+4 December 2026), which hold no game data. Then skip steps 1 to 4, write the two facts in the checklist, and do
 steps 6 to 8. Graph bodies, sight files and multiplayer copies each need a folder taken on
 that same client: capture any that is missing. (25 November 2026, before 2.1.2.5: the 2.1.2.0
 files were written 10 November 04:03 to 04:08, the capture finished at 07:41, and only three
