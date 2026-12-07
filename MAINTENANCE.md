@@ -272,8 +272,9 @@ new weapon or optic shows up there until its drawing exists. Afterwards run
 the local site, and update the header date in the same commit.
 
 The in-game screenshots the drawings were checked against are in
-`reference-data/Optics/<class>/` (not committed): `<in-game name>_Iron_Sights.png` for
-iron sights and `<weapon>_<optic name>.png` for optics.
+`reference-data/Optics/` (not committed), stored as WebP: `Iron sights/<in-game name>_Iron_Sights.webp`
+(quality 95) and `Optic screenshots/<weapon>_<optic name>.webp` (lossless; the set of
+7 December 2026, with earlier shots in `older/`).
 
 ## Reload exceptions and provenance
 

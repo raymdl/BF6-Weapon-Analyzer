@@ -92,8 +92,9 @@ this step never blocks the rest of Stage 9, and it runs after the weapon or opti
    node scripts/build-sight-previews.mjs "<optic svg folder>" "<iron-sight svg folder>"
    ```
 
-   The current folders are `builds\2.1.2.0\reports\optic-icons-all-2026-11-17\svg` and
-   `builds\2.1.2.0\reports\iron-sights-all-2026-11-17\svg` in the datamining folder. The
+   The current folders are `builds\2.1.2.5\reports\optic-redraw-2026-12-07\svg` and
+   `builds\2.1.2.5\reports\iron-redraw-2026-12-07\svg` in the datamining folder (the redraw
+   of 7 December 2026, after the reticle rework). The
    script rewrites `assets/sights/` and `data/sight-previews.json`; with unchanged folders
    `git status` stays clean. Expect every new weapon (its iron sights, and a second iron sight if it has one) and every
    new optic. An existing optic added to more weapons needs nothing: an optic has one drawing
@@ -109,20 +110,24 @@ this step never blocks the rest of Stage 9, and it runs after the weapon or opti
    and reticle texture), so `guard` and the one-process rule apply as for any capture.
    - **Iron sights** come from the files alone: outline from the meshes, size from
      MD.Sight.Main and the ADS render FOV (within 5% on all 46 screenshots tested).
-   - **An optic's** housing, lens, reticle image, colour, tint and lens opening come from the
-     files. A red dot's size has a file rule. The reticle size of any other optic is **not
-     in the files**: use the size model (about 12% off) and say "reticle estimated" in the
-     report, as for the PA-SL 2.50x.
+   - **An optic's** housing, lens, reticle image, colour, tint, reticle size, line weight
+     and red-dot size come from the files since the redraw of 7 December 2026 (`rollout2.py`;
+     rules in the research repo's "Optic redraw after the reticle rework" section). Not
+     from the files: the visible lens opening (measured on a screenshot; the mesh opening
+     is up to 18% off) and the lit-centre scale of variables with the lens-block flag.
 4. **Operator screenshots, one list at the end.** Put on [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md),
    one row per sight, combined per weapon:
-   - every new optic that is not a red dot: one aimed screenshot (it sets the reticle size,
-     which no file gives, so it passes Stage 8, "When an in-game check is allowed");
+   - every new optic: one aimed screenshot (it sets the visible lens opening, which the
+     files give only to within 18%, so it passes Stage 8, "When an in-game check is
+     allowed"; it also checks the reticle drawn from the files);
    - a new weapon's iron sights only when the drawing rule fails: the rear sight does not
      land on the sight line (the Z84M and L110 were placed from screenshots), or the variant
      is ambiguous.
 
-   Ask for it aimed down the sight, saved under `reference-data/Optics/<class>/` as
-   `<weapon>_<optic name>.png` or `<in-game name>_Iron_Sights.png`. The existing set was
+   Ask for it aimed down the sight, saved under `reference-data/Optics/Optic screenshots/` as
+   `<weapon>_<optic name>.png` (a variable optic adds its zoom, `_<zoom>x`) or under
+   `reference-data/Optics/Iron sights/` as `<in-game name>_Iron_Sights.png`. Stored shots are
+   converted to WebP: lossless for optics, quality 95 for iron sights. The existing set was
    taken at 2560×1440 with game FOV 103; the same settings keep the measurements comparable. When a screenshot comes back, fit the reticle
    to it, redraw, and remove the row.
 5. **Bring the drawings into the site** ([MAINTENANCE.md](../MAINTENANCE.md#regenerate-sight-drawings)):
