@@ -102,8 +102,10 @@ this step never blocks the rest of Stage 9, and it runs after the weapon or opti
 2. **Move the drawing scripts to the open build, once per build.** They are run-folder
    scripts with the 2.1.2.0 paths written in, and 2.1.2.0 is sealed by then. Copy the script
    folders and their kept inputs into dated folders under the new build's `reports\` and
-   change the build paths. This has not been done on a second build yet: record what had to
-   change in the checklist's "Decisions made during the run".
+   change the build paths. On 2.1.2.5 the scripts are in `optic-redraw-2026-12-07` and
+   `iron-redraw-2026-12-07`; they still read meshes and kept inputs from the sealed 2.1.2.0
+   folders and keep their own caches. Record what had to change in the checklist's
+   "Decisions made during the run".
 3. **Draw** by the recipe in the research repo's
    [sight drawings](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#sight-drawings-2120-17-november-2026)
    section. Each recipe needs FrostyCmd exports of meshes (and for an optic its shader state
@@ -112,17 +114,24 @@ this step never blocks the rest of Stage 9, and it runs after the weapon or opti
      MD.Sight.Main and the ADS render FOV (within 5% on all 46 screenshots tested).
    - **An optic's** housing, lens, reticle image, colour, tint, reticle size, line weight
      and red-dot size come from the files since the redraw of 7 December 2026 (`rollout2.py`;
-     rules in the research repo's "Optic redraw after the reticle rework" section). Not
-     from the files: the visible lens opening (measured on a screenshot; the mesh opening
-     is up to 18% off) and the lit-centre scale of variables with the lens-block flag.
+     rules in the research repo's "Optic redraw after the reticle rework" section). Every
+     optic is drawn as the view from the aiming eye (eye point, housing, glass and window
+     all from the files). Not from the files: the width of the dark ring inside the glass
+     edge on round scopes (measured on a screenshot), the lit-centre scale of variables
+     with the lens-block flag, and a short list of per-optic choices made on screenshots
+     (that section lists them: a mirrored mesh, a hidden mesh piece, which riser, tube
+     shading depth).
 4. **Operator screenshots, one list at the end.** Put on [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md),
    one row per sight, combined per weapon:
-   - every new optic: one aimed screenshot (it sets the visible lens opening, which the
-     files give only to within 18%, so it passes Stage 8, "When an in-game check is
-     allowed"; it also checks the reticle drawn from the files);
+   - every new optic: one aimed screenshot (it sets the dark ring inside the glass edge,
+     which the files do not give, so it passes Stage 8, "When an in-game check is
+     allowed"; it also checks the housing and reticle drawn from the files: lay the drawing
+     over it with `overlay.py` in the optic script folder);
    - a new weapon's iron sights only when the drawing rule fails: the rear sight does not
-     land on the sight line (the Z84M and L110 were placed from screenshots), or the variant
-     is ambiguous.
+     land on the sight line (the Z84M and L110 were placed from screenshots), the rule
+     picks the wrong rear opening (M60 frame window, SGX wing plates), or the variant
+     is ambiguous. `iron_overlay.py` in the iron-sight script folder lays a drawing over
+     its screenshot.
 
    Ask for it aimed down the sight, saved under `reference-data/Optics/Optic screenshots/` as
    `<weapon>_<optic name>.png` (a variable optic adds its zoom, `_<zoom>x`) or under

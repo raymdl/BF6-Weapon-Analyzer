@@ -273,8 +273,13 @@ the local site, and update the header date in the same commit.
 
 The in-game screenshots the drawings were checked against are in
 `reference-data/Optics/` (not committed), stored as WebP: `Iron sights/<in-game name>_Iron_Sights.webp`
-(quality 95) and `Optic screenshots/<weapon>_<optic name>.webp` (lossless; the set of
-7 December 2026, with earlier shots in `older/`).
+(quality 95; a second iron sight is named for the sight, e.g. `UMG40_CQB_Sights.webp`, which
+is lossless) and `Optic screenshots/<weapon>_<optic name>.webp` (lossless; the set of
+7 December 2026, with earlier shots in `older/`). A replaced iron-sight shot goes to
+`Iron sights/older/` with a line in its `README.txt`. The drawing scripts for the current
+build are in the datamining folder under `builds/2.1.2.5/reports/optic-redraw-2026-12-07`
+and `iron-redraw-2026-12-07`; `overlay.py` and `iron_overlay.py` there lay a drawing over
+its screenshot.
 
 ## Reload exceptions and provenance
 
