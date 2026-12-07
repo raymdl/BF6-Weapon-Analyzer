@@ -35,9 +35,11 @@ capture set. Do not apply historical corrections to new images merely because th
 match. The workbook is a separately generated reference, not the canonical data source.
 
 `Weapon Attachments/` is the local sorted screenshot library used by the JSON paths and workbook
-links. Git ignores it because of its size. The completed OCR/correction workflow
-and other intermediate material remain under `/.local-archive/2026-08-12-live-baseline/`. Neither is
-required by a clean clone, CI, deployment, or the live application.
+links. Git ignores it because of its size. It is not required by a clean clone, CI,
+deployment, or the live application. The completed OCR/correction workflow and other
+intermediate material were kept under `/.local-archive/2026-08-12-live-baseline/` until
+7 December 2026, when that local folder was deleted to free space (the files that were
+once tracked are still in Git history).
 
 ## Run the ad-hoc check
 
