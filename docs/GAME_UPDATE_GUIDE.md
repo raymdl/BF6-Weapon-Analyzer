@@ -997,6 +997,21 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
    for availability, the weapon's list includes or excludes the attachment), exits 1 on any
    mismatch or on an applied row without checks, and lists every row not on the site with its
    reason. Write the checks from the result column, not from the site data.
+
+   **Confirm every removal against the raw file.** These checks compare the site with the
+   generators, not with the game, so a generator that stops seeing a record passes all of them.
+   For every value the update removes from the site (a description, a choice, an override, a
+   tooltip link), read the record on the new build and confirm the game no longer stores or
+   links it. A generator that selects records by class drops a record whose class changes
+   (2.1.3.0: the Underslung Mount record went from `Class_ccf7da47` to `Class_7f133c7b`; its
+   descriptor was byte-identical in both builds, the tooltip generator dropped the description
+   on 10 weapons, and all ten checks passed). Fix such a gap in every copy of the generator,
+   the research repo's included.
+
+   **Mark what was not read.** A site value that is computed (Precision panel rows) or
+   inferred from other weapons' rows (2.1.3.0: the Mk 1 Mod 0 headshot and limb multipliers,
+   taken from rows with the same protection index and the same material, never that pair) says
+   so in its checklist row, with the inputs that were read on this build.
 8. **Record** the implementation revision and the check results in the checklist.
 9. **Close the run.** Once the site changes are pushed, run the `bf6-run-cleanup` skill on the
    run folder (it removes uncited copies and large regenerable files and records what it
@@ -1027,13 +1042,22 @@ operator found the DRS-IAR Synthetic Tip removal, the Magwell Flare count and a 
 override after the run had reported itself done.)
 
 1. **Who.** One fresh Fable 5.2 worker (brief K; Opus 5.5 until 7 December 2026) that has seen none of the run's reasoning. It
-   gets the checklist, the three change lists with their assignments, `<version>-site-checks.json`,
-   the site diff (`git diff <commit before the update>..HEAD` on the Analyzer) and the raw
-   indexes. It writes a findings file in the run folder and edits nothing.
+   gets the checklist, the change lists with their assignments, `<version>-site-checks.json`,
+   a copy of the site data, the site diff (`git diff <commit before the update>..HEAD` on the
+   Analyzer) and the raw indexes. It writes a findings file in the run folder and edits
+   nothing. It may hand the assignment rows to its own worker (2.1.3.0: one Sonnet 5.5 worker
+   read every noise and out-of-scope row, 1,626 in all, in about 15 minutes) and confirms that
+   worker's findings itself. Before the hand-off, fill every result cell and run-order row of
+   the checklist; an empty cell comes back as a finding.
 2. **What it checks.**
    - **Applied rows:** for every applied checklist row, read the value again from the new
-     build's raw file and compare it with the site diff. It does not trust the Result column
-     or the site checks, which were written by the run.
+     build's raw file and compare it with the site data copy, every stored copy of the value
+     (hip and ADS, each ammunition type), using the site diff to see what changed. It does not
+     trust the Result column or the site checks, which were written by the run.
+   - **Removals:** for every value the site diff removes, whether the game still stores or
+     links it (Stage 9 step 7).
+   - **Not verifiable:** values that are computed or inferred and not stored in the files are
+     listed as such, with the inputs that were checked, not passed silently.
    - **Rows not applied:** for every "not applied", "held" and "not applicable" row, whether
      the reason holds in the files.
    - **Assignments:** every noise category and out-of-scope class, with a sample of at least
@@ -1076,6 +1100,9 @@ A wrong "nothing found" is the costly failure, and an independent second pass ca
 than a larger model. **One deliverable per worker:** split broad tasks (2.1.2.0: a brief that
 asked for the weapon diff, its classification and an equipment comparison ran over budget,
 and the side task failed). Scripted steps stay scripts; workers assign or check their rows.
+When site integration is handed to a worker, changes to existing weapons and a new weapon are
+separate deliverables (2.1.3.0: one worker given both ran out of budget before adding the
+Mk 1 Mod 0, and a second worker had to add it).
 
 | When | Worker task | Brief | Model |
 |---|---|---|---|
