@@ -11327,8 +11327,8 @@
       },
       "notes": [
         "name and description are the English strings F6899154 and 7AFB17F2 linked from the UIWeaponAbilityMetaData_S5B1 record 8411d70f-1ae6-4917-b5c7-ed71f969df6c (label MRGG-S).",
-        "Damage is a flat 41.5 at every range as stored (PD_65x48mm_Semi_Match curve 0/21/21/75/75 m, registry XYValues equal); looks unintended, unverified in game.",
-        "Not tested in game."
+        "Damage is a flat 41.5 at every range as stored (PD_65x48mm_Semi_Match curve 0/21/21/75/75 m, registry XYValues equal). Community reports of 8 December 2026 say it has no damage falloff in game, like the M250; not measured by us.",
+        "Not tested in game by us."
       ]
     }
   }
