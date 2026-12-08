@@ -849,6 +849,9 @@
           "recoilDurationOverride": 0.066667,
           "recoilDecreaseTimeExponentAdd": -0.5,
           "name": "CQB Suppressor"
+        },
+        "mk1mod0": {
+          "weaponSwayMult": 1.5
         }
       },
       "pts": 30,

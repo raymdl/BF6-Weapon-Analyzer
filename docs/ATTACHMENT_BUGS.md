@@ -599,8 +599,11 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   weapon's "Lightened Suppressor" (`Attachment_MRGGS_MZL_AACSDN6Suppressor`) selects
   `U_WPM_MZL_Suppressor02_W25`, where 53 of the 54 weapons with a Lightened Suppressor of that
   name select `U_WPM_MZL_ImprvdSuppressor02_W30`. It is a different mismatch from the ELR-40 one
-  (the package name differs, not the suppressor class). The effect of the package was not read and
-  nothing was seen in game, so no behaviour is claimed; the site does not mark it.
+  (the package name differs, not the suppressor class). On 2.1.3.0 that selector is the one the
+  weapon's Long Suppressor (Enticer LTi, cost 25) binds, so the stored effect is the Long
+  Suppressor's: the only difference from the site's Lightened Suppressor is weapon sway x1.5
+  (post-integration validation, 8 Dec 2026). The site applies the stored sway on this weapon
+  (`light_supp` per-weapon override) and does not mark it; nothing was seen in game.
 - **Evidence.** 2.1.1.0 stage 9 worker C report, judgement call 4
   (`BF6 Datamining\reports\weapon-analyzer-research\2026-10-13-update-2110-post\stage9\C\REPORT.md`).
 
