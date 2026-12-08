@@ -37,6 +37,10 @@
       {
         "asset": "Common/UI/Static/Metadata/S5/UIWeaponAbilityMetaData_S5B1",
         "sha256": "70462f1c5ca426e6bc7eecac593066987f459c889782137d6ad7500689ecea41"
+      },
+      {
+        "asset": "Common/UI/Static/Metadata/S5/UIWeaponAbilityMetaData_S5B1",
+        "sha256": "2ed3b5bc09de9579e8b6702ca1334f798d2d0fb5a812663b622b3e3b61167584"
       }
     ],
     "generatedFrom": "1.4.2.5",
@@ -1948,6 +1952,33 @@
             "Subsonic",
             "Close Range",
             "Steady Firerate"
+          ]
+        }
+      ]
+    },
+    "mk1mod0": {
+      "style": {
+        "id": "75D3730B",
+        "text": "Hard-Hitting"
+      },
+      "range": {
+        "id": "5852C245",
+        "text": "Long Range"
+      },
+      "firing": {
+        "id": "F86CBDBC",
+        "text": "Semi-Auto"
+      },
+      "records": [
+        {
+          "asset": "Common/UI/Static/Metadata/S5/UIWeaponAbilityMetaData_S5B1",
+          "guid": "8411d70f-1ae6-4917-b5c7-ed71f969df6c",
+          "label": "MRGG-S",
+          "primary": true,
+          "tags": [
+            "Hard-Hitting",
+            "Long Range",
+            "Semi-Auto"
           ]
         }
       ]

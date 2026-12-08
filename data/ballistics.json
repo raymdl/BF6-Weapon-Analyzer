@@ -70,7 +70,8 @@
       "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW.xml": "b41a7ccf35020c387ad28dd76461d80258000faafbd7df3bb7e3e4ded3bf59f6",
       "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Semi.xml": "130e5658e0d76e120245fe0402060abf9fbf2042d4f62a7ced689492beb2af35",
       "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Match.xml": "a36033410772af00caab9aadeb0d97abad7d633acbb32dd5bed9eb9e33d767ae",
-      "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW.xml": "766762a01930c239973faf5843630ea5f94b8f35f201ee669bd52c2e021f833b"
+      "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW.xml": "766762a01930c239973faf5843630ea5f94b8f35f201ee669bd52c2e021f833b",
+      "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match.xml": "d9bf72f7f59836ea265805635144388db7303a8dc6a695e544451190a8768b34"
     }
   },
   "projectiles": {
@@ -418,6 +419,11 @@
       "gravityMps2": -9.81,
       "dragPerMeter": 0.004,
       "guid": "ccab5636-c352-41ca-9c8f-fa529a20cd58"
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match": {
+      "gravityMps2": -9.81,
+      "dragPerMeter": 0.0025,
+      "guid": "fca42c53-94ed-4080-8195-c0ae348870bd"
     }
   },
   "weapons": {
@@ -1121,6 +1127,15 @@
         "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
         "frangible": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
         "supersonic": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine"
+      }
+    },
+    "mk1mod0": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match"
       }
     }
   }

@@ -104168,6 +104168,2214 @@
         }
       ],
       "sourceBuild": "2.1.2.0"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "sight",
+      "mount": "sight",
+      "attachment": "iron",
+      "siteName": "Iron Sights",
+      "sitePoints": 5,
+      "status": "category-linked",
+      "members": [
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_IronSights",
+          "kind": "attachment",
+          "attachmentGuid": "d41160e3-daf3-4c2d-8753-55ec1dd8488e",
+          "category": "iron",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_IronSights",
+            "guid": "5dbdc668-cb08-4bdf-b7a3-393a70b50161"
+          },
+          "rawPointCost": "0x00000005",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "c023a650-6605-49ab-9df5-2b8d5ae6ebd8"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_WeaponModifiers/U_WPM_IronSights",
+              "guid": "ed425017-d1ed-4286-8bd1-90be0263f808",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 5,
+          "label": "Basic Sight",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/mrggs/ad_mrggs_ironsights"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "4b654cff-dbd1-4ea8-9a4d-459219a981ef",
+                "name": "MRGGS - Iron Sights",
+                "descriptionAsset": "common/ui/static/metadata/attachments/mrggs/ad_mrggs_ironsights"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/mrggs/ad_mrggs_ironsights",
+              "id": "5CCBCAEC",
+              "text": "Basic sights with reduced weapon sway."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        }
+      ],
+      "tooltipDescriptionKey": "5CCBCAEC",
+      "tooltipSourceIds": [
+        "5CCBCAEC"
+      ],
+      "tooltipStatus": "source-linked",
+      "sourceBuild": "2.1.3.0"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "sight",
+      "mount": "sight",
+      "attachment": "std_optic",
+      "siteName": "Standard Optic",
+      "sitePoints": 10,
+      "status": "category-linked",
+      "members": [
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ACROP2",
+          "kind": "attachment",
+          "attachmentGuid": "b9d86108-d36c-457a-be38-8ee2fc1322c2",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_ACROP2",
+            "guid": "c7d4e7f2-bdbf-4737-ab52-a9f6e87b117f"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "cd5aff0d-7fcb-41ea-8cb1-4c007a36cb01"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/weapons/_Attachments/Reflex/AcroP2/U_WPM_SCP_AcroP2",
+              "guid": "a7a55fa9-7095-4ea0-98c4-37c598b90f59",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.75x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_dsp_acrop2_riser"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "de29d110-8adf-49da-8c77-e3f41eb441ff",
+                "name": "MRGGS - ACRO P2",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_dsp_acrop2_riser"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_dsp_acrop2_riser",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Bravo3",
+          "kind": "attachment",
+          "attachmentGuid": "0ba550e5-de04-4b67-806f-eefc03f9ff61",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_Bravo3",
+            "guid": "f255b0cf-df75-4739-baed-0ff28c4eb58a"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "b7f7ea20-3e4a-4c60-abe3-7338988550a4"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/Bravo3x/U_WPM_SCP_Bravo3x",
+              "guid": "e9f35b17-8e18-4ae2-afb8-57995f6d813f",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 3.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_bravo3x"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "c6f361a1-6c5e-440e-b0aa-29e914b217be",
+                "name": "MRGGS - Bravo3",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_bravo3x"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_bravo3x",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_COD2M",
+          "kind": "attachment",
+          "attachmentGuid": "3843bb9c-d274-445b-b488-b9038b0f9d46",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_COD2M",
+            "guid": "c0e244a0-b4ee-4135-bbeb-72695bc4aab8"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "a2a482c2-19c5-4bde-a976-d36bca93eade"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/PO4x17/U_WPM_SCP_PO4x17",
+              "guid": "fb310929-7a1c-4ff9-a690-e0ccbfd77e42",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 2.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_po4x17"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "cdc5b47e-cfec-4f69-b73f-746d6ef3798e",
+                "name": "MRGGS - COD2M",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_po4x17"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_po4x17",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_CompM5b",
+          "kind": "attachment",
+          "attachmentGuid": "f35383af-d337-40ce-95f6-f826b87b466b",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_CompM5b",
+            "guid": "b51a5af2-2b4e-4d01-aece-d5ae3aa16a4d"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "35e6772c-253c-4fef-bf9b-672ab2abb070"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_2x00_MagnifierCompatible",
+              "guid": "1ec56070-958d-4aee-ba5e-425a70af6b71",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/weapons/_Attachments/Reflex/CompM5B/U_WPM_SCP_CompM5b",
+              "guid": "42e87768-9444-4fd8-bb69-7f9a351c235a",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 2.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_compm5b"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "313e39bf-c7ec-42c6-b97f-d84317996967",
+                "name": "MRGGS - CompM5b",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_compm5b"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_compm5b",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_EFLXMini",
+          "kind": "attachment",
+          "attachmentGuid": "c49454ec-cda2-4cd1-a52e-3410936af7e2",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_EFLXMini",
+            "guid": "881641df-0483-4e8c-b93e-dd416c2c3e17"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "922f93da-f9fc-49d9-9173-105a1f3144e2"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/weapons/_Attachments/Reflex/EotechELFX/U_WPM_SCP_EotechEFLX",
+              "guid": "c5cf1cb2-998f-4984-ba0e-d348b5507903",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_dsp_eotecheflx_riser"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "1c626bfd-593a-4779-a2c5-16d7841773a4",
+                "name": "MRGGS - EFLX Mini",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_dsp_eotecheflx_riser"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_dsp_eotecheflx_riser",
+              "id": "01FBB778",
+              "text": "Basic optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ELCANLDS",
+          "kind": "attachment",
+          "attachmentGuid": "c958adab-3f77-4dce-8b99-0c7036ee90a0",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_ELCANLDS",
+            "guid": "d6efda76-22af-4e43-909a-6553b2bc526d"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "f3020bc0-ebca-4a00-94c0-3434ce32f063"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/Elcan4x/U_WPM_SCP_Elcan4x",
+              "guid": "a22e3717-ceb2-4b9e-b3f3-5c21adc3637f",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 4.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_elcan4x"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "1284951f-8dcc-4175-916a-3f1dcbe0cba7",
+                "name": "MRGGS - ELCAN LDS",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_elcan4x"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_elcan4x",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_M145MGO",
+          "kind": "attachment",
+          "attachmentGuid": "f997e3d5-1eed-4109-ba49-03b97c66eb90",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_M145MGO",
+            "guid": "9a3f963b-f5cf-41be-9b6f-1446b2dd96df"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "527e38a8-b11a-4126-9c95-faf21e69361f"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/M145MGO/U_WPM_SCP_M145MGO",
+              "guid": "7e71b74a-fd47-4621-a7b1-5121e50b190a",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 3.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_m145mgo"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "cfdbc547-36a8-44d2-9774-5c40655969b3",
+                "name": "MRGGS - M145MGO",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_m145mgo"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_m145mgo",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Mark4M5A2",
+          "kind": "attachment",
+          "attachmentGuid": "19c44bc0-08c0-4f15-84b5-84055c92e5ec",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_Mark4M5A2",
+            "guid": "cdf5dbfc-4efc-4f35-a2a4-45e0a46bc992"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "046e5e13-ce1e-436f-b7d3-7323b2a1e29b"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/SniperOptic/Mark4M5A2/U_WPM_SCP_Mark4M5A2",
+              "guid": "d244711f-d412-4b0d-b1c2-520bf20305b9",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 8.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_mark4m5a2"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "c1eb0d48-0f1b-4f36-912f-5c6d62b2784d",
+                "name": "MRGGS - Mark4M5A2",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_mark4m5a2"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_mark4m5a2",
+              "id": "BAF3C37B",
+              "text": "Magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_MeproM22",
+          "kind": "attachment",
+          "attachmentGuid": "485d2c33-4c51-4ba5-a9b2-064475e3d1e6",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_MeproM22",
+            "guid": "9e0b25dd-9672-49ac-9d35-3da129d30749"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "66e45ba6-2b19-418d-ac47-3cf6bb99eb86"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_1x25_MagnifierCompatible",
+              "guid": "5b23c232-a2b5-4da1-8fcf-25c465398253",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/Mepro22/U_WPM_SCP_Mepro22",
+              "guid": "a186fbf7-b0eb-4e8a-8c03-6693a717c726",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.25x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_mepro22"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "2e38fb3f-4565-4801-8054-01021189122b",
+                "name": "MRGGS - Mepro M22",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_mepro22"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_mepro22",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NFATACR",
+          "kind": "attachment",
+          "attachmentGuid": "b2da77cd-7248-45fb-88e5-ee59b8783b9c",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_NFATACR",
+            "guid": "95cc6b53-d51a-4c06-bf53-8bef83fc8595"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "ebe7c207-35c1-4930-b3e3-b8b597eae43b"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/SniperOptic/NFATACR/U_WPM_SCP_NF_ATACR",
+              "guid": "12fb66aa-5b2f-40bf-9401-973635ab20b0",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 10.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_nightforce7x35"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "a23efc9a-ba74-4002-9dc4-201e87188b40",
+                "name": "MRGGS - NF ATACR",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_nightforce7x35"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_nightforce7x35",
+              "id": "BAF3C37B",
+              "text": "Magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NX8-1",
+          "kind": "attachment",
+          "attachmentGuid": "c3cb2c9d-d9dd-4e58-806f-5ca7da76e78f",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_NX8-1",
+            "guid": "e537e15d-3219-43c8-b7eb-1eeb386f2210"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "fc17e84c-5ae5-4969-b67f-c068e046c005"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/NX81/U_WPM_SCP_NX8-1",
+              "guid": "626c71f1-bffa-479a-abf4-f71478bee06b",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 6.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_nx8_1"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "5c5f10ad-186f-4fb8-ac0d-d5440a7e394f",
+                "name": "MRGGS - NX8-1",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_nx8_1"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_nx8_1",
+              "id": "BAF3C37B",
+              "text": "Magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NX8-4",
+          "kind": "attachment",
+          "attachmentGuid": "9a8c346f-8b42-4a2f-9d91-88b5e5f7cd3d",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_NX8-4",
+            "guid": "1468c868-75f1-44ad-bebd-0efce42da552"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "7f716e68-3d2e-4f69-9e0d-72c89493f54f"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/SniperOptic/NX84/U_WPM_SCP_NX8_4",
+              "guid": "57f83336-57a1-46a2-9791-d7a2272fb65a",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 8.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_nx8_4"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "d457cd94-b6fa-4af9-b7db-ef746fa62e2a",
+                "name": "MRGGS - NX8-4",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_nx8_4"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_nx8_4",
+              "id": "BAF3C37B",
+              "text": "Magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_OPK7",
+          "kind": "attachment",
+          "attachmentGuid": "b09e9a4a-308f-49c6-899b-d2128ee3845e",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_OPK7",
+            "guid": "365016a5-fb7a-4626-a191-eb151bcace0b"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "bcd0271a-f11b-459c-8d98-87e2a0a16657"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_1x00_MagnifierCompatible",
+              "guid": "a85cae68-24f3-469f-92a7-1720ef7a4747",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/OPK7/U_WPM_SCP_OPK7",
+              "guid": "e9ecc947-be17-49cd-b78a-3ffac8027a9c",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_reflex_opk7_tall"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "36489119-edfe-4e14-88b4-7e3a9b44b5d6",
+                "name": "MRGGS - OPK7",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_reflex_opk7_tall"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_reflex_opk7_tall",
+              "id": "01FBB778",
+              "text": "Basic optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_PAC25",
+          "kind": "attachment",
+          "attachmentGuid": "22308ac0-1eea-4295-932c-c285edbf48b4",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_PAC25",
+            "guid": "a6593892-b678-4c80-8fd5-c7e2e51d306e"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "b4405897-3e53-4f2f-bd64-9978b04eb8cf"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/PAC25/U_WPM_SCP_PAC25",
+              "guid": "7fe77b7d-9b26-4c0d-86de-8ec8c2016726",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 2.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_pac25"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "bb34c9ca-8220-43d4-90e0-53200e601b2c",
+                "name": "MRGGS - PAC25",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_pac25"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_pac25",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_PG350",
+          "kind": "attachment",
+          "attachmentGuid": "4b732f46-79f1-4fd1-ac17-e1447b6657c1",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_PG350",
+            "guid": "d76d946c-f748-4f0e-b6d9-4432a61deaa7"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "adbd4ae2-888e-4c44-a619-0028f1239b7a"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Holo/PG350/U_WPM_SCP_PG350",
+              "guid": "16ae3ab6-2a53-4060-a0f8-502e4d6bdf6f",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_1x50_MagnifierCompatible",
+              "guid": "df048f47-ae85-436b-aa34-066830b4c86d",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_pg350"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "687a6284-8719-4989-9fd2-58c092470777",
+                "name": "MRGGS - PG350",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_pg350"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_pg350",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_QMK171A",
+          "kind": "attachment",
+          "attachmentGuid": "51858e44-3c4d-4a12-904f-a67e8287ada5",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_QMK171A",
+            "guid": "de916b1c-a538-4427-8d47-cf7ccbe9ee05"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "d8fbe545-e65f-419f-a2dc-abff72c2a408"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/QMK171A/U_WPM_SCP_QMK171A",
+              "guid": "41435e2a-8255-4aba-a4c0-477d0506d98f",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 3.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_qmk171a"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "5537d480-2f16-4fb5-9949-fc296552006b",
+                "name": "MRGGS - QMK171A",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_qmk171a"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_qmk171a",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_RMR",
+          "kind": "attachment",
+          "attachmentGuid": "0654c5ee-7b9f-4be5-9454-22b88e71d0d5",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_RMR",
+            "guid": "e798b6f0-1eab-4ea1-afe6-314f93b648cf"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "e4d71f6d-3064-4679-b2b3-d3219b41634f"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/RMR/U_WPM_SCP_RMR",
+              "guid": "20f72809-b7ce-4bff-98dc-25bf614f3059",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_rmr_riser"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "6d514f33-f8fa-46b5-95cd-596b23ace62d",
+                "name": "MRGGS - RMR",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_rmr_riser"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_rmr_riser",
+              "id": "01FBB778",
+              "text": "Basic optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Romeo4T",
+          "kind": "attachment",
+          "attachmentGuid": "531bd2ae-51dd-4f11-8c95-f6b05e1a8139",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_Romeo4T",
+            "guid": "392750d2-81ff-41ce-8cf2-b3cb9cf9a886"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "315d65b9-5965-4c19-a2ae-d31c27ceb7ed"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_2x00_MagnifierCompatible",
+              "guid": "1ec56070-958d-4aee-ba5e-425a70af6b71",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/Romeo4T/U_WPM_SCP_Romeo4t",
+              "guid": "47b2243c-3c30-442f-8556-9dd483793655",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 2.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_shared_scp_romeo4t"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "8ab46933-041e-45b4-86c4-cfe90c404a52",
+                "name": "MRGGS - Romeo4T",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_romeo4t"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_romeo4t",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_RomeoX",
+          "kind": "attachment",
+          "attachmentGuid": "23596379-a637-4f32-8e6c-242ca2857c8a",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_RomeoX",
+            "guid": "252f578c-0b79-4cf3-986e-e32affafaccc"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "c61f5712-4d15-4cfc-acaf-d07d587e29c2"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/RomeoX/U_WPM_SCP_RomeoX",
+              "guid": "1103e853-0d81-4e4f-a7bd-6d40e53a9033",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_romeox_riser"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "7debcf8a-e18a-4919-a139-328bbd65f091",
+                "name": "MRGGS - RomeoX",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_romeox_riser"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_romeox_riser",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_SBPMII",
+          "kind": "attachment",
+          "attachmentGuid": "e2a5d206-530e-410b-a86d-82de6d9cc712",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_SBPMII",
+            "guid": "08915dc8-c870-4eda-bb45-3b4a0c9ca089"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "04639b3f-2150-47c0-b056-af9ac5c31668"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/SniperOptic/SBPMII/U_WPM_SCP_SBPMII",
+              "guid": "e2c25355-a944-4763-9598-d3ab5523dfce",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 6.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_sb525x56"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "7a243e67-f699-48f8-b955-2b1457a62873",
+                "name": "MRGGS - SB PMII",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_sb525x56"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_sb525x56",
+              "id": "BAF3C37B",
+              "text": "Magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ShieldCQS",
+          "kind": "attachment",
+          "attachmentGuid": "3e7983ef-a4d4-4705-aca5-df46514d8f62",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_ShieldCQS",
+            "guid": "a29cae71-e9b9-4ff9-8ff4-cd140cf75f13"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "90e57850-254b-4c75-879e-f0320557ec58"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/CQS/U_WPM_SCP_ShieldCQS",
+              "guid": "9739dfdd-613b-488e-be2d-9957186bab82",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.25x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_dsp_cqs_riser"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "8cee4a46-3d8e-45db-b518-748310638b30",
+                "name": "MRGGS - Shield CQS",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_dsp_cqs_riser"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_dsp_cqs_riser",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Spitfire",
+          "kind": "attachment",
+          "attachmentGuid": "a4873bf9-0dfe-4d97-989e-3efb1478f9ff",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_Spitfire",
+            "guid": "f054cffb-4dca-4e41-9db9-0f42578d2b86"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "44b6fc3c-351a-4653-aa5b-f444f13449ec"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/Spitfire5x/U_WPM_SCP_Spitfire5x",
+              "guid": "e6008d17-ad02-45c2-b9da-e166834b7c8f",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 5.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_spitfire5x"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "68337af0-3ccb-4481-ae84-8cb22be65a32",
+                "name": "MRGGS - Spitfire",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_spitfire5x"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_spitfire5x",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_SteinerT536",
+          "kind": "attachment",
+          "attachmentGuid": "9cdf256c-853a-4990-8585-ed8526db02ee",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_SteinerT536",
+            "guid": "b1e93a6d-13ad-4fd7-bc19-33c94f8b5cc7"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "f84e86d3-211f-49de-95c6-18e2d0dba2e1"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/SteinerT536/U_WPM_SCP_SteinerT536",
+              "guid": "4e7217f3-c6c6-4a22-a363-9344a309f120",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 5.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_steinert536"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "09176f49-2e0f-409d-91e5-ef7b400a083c",
+                "name": "MRGGS - Steiner T536",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_steinert536"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_steinert536",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconMRO",
+          "kind": "attachment",
+          "attachmentGuid": "23510639-f72f-4b0e-a0b0-44b54d7039ab",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_TrijiconMRO",
+            "guid": "a461b7f3-a553-4600-b2e4-f83def98c533"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "9d37f7d7-9887-43a1-8f22-e5bd14d5d67e"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_1x75_MagnifierCompatible",
+              "guid": "17092ec3-67c2-4f62-8549-80f45793e3fd",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/TrijiconMRO/U_WPM_SCP_MRO",
+              "guid": "0c271f66-aebe-408b-8e07-4b1240ae072a",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.75x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_reflex_mro_tall"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "3e888289-c708-4dbb-9c9c-b35ecf08b2ee",
+                "name": "MRGGS - Trijicon MRO",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_reflex_mro_tall"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_reflex_mro_tall",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconRCO",
+          "kind": "attachment",
+          "attachmentGuid": "83a96b13-24b9-4e94-8911-9ccc39194407",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_TrijiconRCO",
+            "guid": "dea06298-1bac-450e-911f-14513236b5c0"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "ed9807f3-0d5e-4a0d-b6dc-8c15afaaacfb"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/TrijiconM150/U_WPM_SCP_TrijiconM150",
+              "guid": "c2e1e941-3649-41c9-9554-e0f899947366",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 4.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_trijiconm150"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "cec6a6e4-0125-48c4-98f0-3850dd958699",
+                "name": "MRGGS - Trijicon RCO",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_trijiconm150"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_trijiconm150",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconSDO",
+          "kind": "attachment",
+          "attachmentGuid": "6d56fa4a-23cf-49a2-a21d-2833a9ca0029",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_TrijiconSDO",
+            "guid": "a37b5fb8-235a-4c31-a7d7-995180a91ea2"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "f6b55ea1-0049-40ed-9083-1b0c28af2dba"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/TrijiconSDO/U_WPM_SCP_TrijiconSDO",
+              "guid": "245a48b5-fd9e-4711-b990-3a1688e50a55",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Scope 3.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_trijiconsdo"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "ec0dceae-45f4-4266-9f2b-9409b8f429f7",
+                "name": "MRGGS - Trijicon SDO",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_trijiconsdo"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_trijiconsdo",
+              "id": "423A4775",
+              "text": "Moderately magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconSRO",
+          "kind": "attachment",
+          "attachmentGuid": "31b46712-a109-41bc-a8c1-8506e479e06c",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_TrijiconSRO",
+            "guid": "004131e7-ed0a-4a25-9376-ab8b5dd81a95"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "63e60a22-4712-4176-8895-4c1b1ffb2bf9"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/TrijiconSRO/U_WPM_SCP_TrijiconSRO",
+              "guid": "c675b4bd-f924-4414-811b-ffd3d99400aa",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.25x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_reflex_trijiconsro_riser"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "6de4d8a1-d4d5-4ff9-b5c4-39d7da99c089",
+                "name": "MRGGS - Trijicon SRO",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_reflex_trijiconsro_riser"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_reflex_trijiconsro_riser",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_VZOR3",
+          "kind": "attachment",
+          "attachmentGuid": "adf1fa1f-3b06-4c06-b8e4-1dfab6050b9c",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_VZOR3",
+            "guid": "2ed62408-5441-43dd-bc8e-09c29bd7f20c"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "f13d4273-f30d-414e-a8ca-d931909c75f4"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Holo/VZOR3/Unlocks/U_WPM_SCP_VZOR3",
+              "guid": "02376e8b-268d-4283-a410-dea4aaeab895",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_1x75_MagnifierCompatible",
+              "guid": "17092ec3-67c2-4f62-8549-80f45793e3fd",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.75x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_vzor3_tall"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "94b55ed3-70ce-4120-875b-80cbfb28db65",
+                "name": "MRGGS - VZOR3",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_vzor3_tall"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_vzor3_tall",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_XPS3",
+          "kind": "attachment",
+          "attachmentGuid": "8f625f0d-9f90-408c-8729-4e7aca55057e",
+          "category": "std_optic",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_XPS3",
+            "guid": "27d7f29d-1b2d-41d3-b0b2-fc95b27da94f"
+          },
+          "rawPointCost": "0x0000000a",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "5d84bd8a-24ce-4938-881c-81cafe740c44"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Magnifier/U_WPM_SCP_1x50_MagnifierCompatible",
+              "guid": "df048f47-ae85-436b-aa34-066830b4c86d",
+              "bound": true
+            },
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Reflex/EotechXPS3/U_WPM_SCP_EotechXPS3",
+              "guid": "88cfb761-448e-48f7-8ab4-35a4147babee",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 10,
+          "label": "Sight 1.50x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_eotechxps3"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "c9834d6c-6dbf-45b1-abd6-6a441f567ebb",
+                "name": "MRGGS - XPS3",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_eotechxps3"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_eotechxps3",
+              "id": "C2927A2F",
+              "text": "Slightly magnified optic with a clear sight picture."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        }
+      ],
+      "sourceBuild": "2.1.3.0"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "sight",
+      "mount": "sight",
+      "attachment": "var_low",
+      "siteName": "Variable Low",
+      "sitePoints": 20,
+      "status": "category-linked",
+      "members": [
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_1P86",
+          "kind": "attachment",
+          "attachmentGuid": "c04dc43a-1627-44ef-9d0c-fe8e734e2d7f",
+          "category": "var_low",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_1P86",
+            "guid": "19c22d6e-693c-477d-958e-e1bafbb7c809"
+          },
+          "rawPointCost": "0x00000014",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "9881bbfb-a6af-403f-b89d-a4318cb6848b"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/1P86/U_WPM_SCP_1P86",
+              "guid": "a33cb2b8-e360-4549-ab27-0488180fd8f0",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 20,
+          "label": "Variable 1.5-4.5x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_shared_scp_1p86"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "a7851d35-d854-4725-b564-31a1d4eecd86",
+                "name": "MRGGS - 1P86",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_1p86"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_1p86",
+              "id": "3285458A",
+              "text": "Provides a clear sight picture with 1.5x and 4.5x magnification levels, which can be manually cycled through."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ELCANDR",
+          "kind": "attachment",
+          "attachmentGuid": "2ee9c61e-c33d-4f25-8295-84db4938cb78",
+          "category": "var_low",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_ELCANDR",
+            "guid": "ec3eb10b-4820-448e-bafd-1c5985115412"
+          },
+          "rawPointCost": "0x00000014",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "ed3217a5-7d0c-47fe-a06a-39843fa1178b"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/ElcanDR/U_WPM_SCP_ElcanDR",
+              "guid": "f66c9ab7-bb18-4d2d-8133-6d90b19f0e84",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 20,
+          "label": "Variable 1-4x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_shared_scp_elcandr"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "2f422f75-0bc9-4d20-abbd-1cba5629b9de",
+                "name": "MRGGS - ELCAN DR",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_elcandr"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_elcandr",
+              "id": "30301CE9",
+              "text": "Provides a clear sight picture with 1x and 4x magnification levels, which can be manually cycled through."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        }
+      ],
+      "sourceBuild": "2.1.3.0"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "sight",
+      "mount": "sight",
+      "attachment": "var_high",
+      "siteName": "Variable High",
+      "sitePoints": 25,
+      "status": "category-linked",
+      "members": [
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_1P885",
+          "kind": "attachment",
+          "attachmentGuid": "af5f21aa-3695-4ecb-9519-8e8b95f28e25",
+          "category": "var_high",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_1P885",
+            "guid": "9043495a-80f3-44cb-bb33-e85c2ecc8981"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "ecbcc2d0-dabb-482b-910c-58dae6c1504a"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/SniperOptic/1P885/U_WPM_SCP_1P885",
+              "guid": "6b2866e9-ba27-4087-b40f-e1f72345cc7e",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Variable 3-10x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_1p88"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "c985be4d-8f6c-49bc-a22f-dbb6c4cc890b",
+                "name": "MRGGS - 1P885",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_1p88"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_1p88",
+              "id": "A353A7BC",
+              "text": "Precision optic with magnification levels between 3x and 10x, which can be manually cycled through. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_M7Xi",
+          "kind": "attachment",
+          "attachmentGuid": "27384c14-6b7f-49c7-99a7-f212c22b4ce9",
+          "category": "var_high",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_M7Xi",
+            "guid": "5bc6edce-5fc8-44e3-bb07-a515444dbe94"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "0977a7d1-4512-48ba-a164-c0cda18c8e69"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/SniperOptic/SteinerM7xi/U_WPM_SCP_m7xi20x50",
+              "guid": "b45f8837-3ecf-401b-a1bf-ad701fd5568c",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Variable 2-8x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_dpf_m7xi20x50"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "4fa042e8-9257-41a7-a08b-b62f38c19672",
+                "name": "MRGGS - M7Xi",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_dpf_m7xi20x50"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_dpf_m7xi20x50",
+              "id": "A5A8D05D",
+              "text": "Precision optic with magnification levels between 2x and 8x, which can be manually cycled through. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Tango6T",
+          "kind": "attachment",
+          "attachmentGuid": "f211c914-a8ae-42d2-a14b-00785e98bb48",
+          "category": "var_high",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_Tango6T",
+            "guid": "e06b3d09-6157-4dc3-bb55-29b7b6d563e5"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "6c7858d8-2323-403c-8a4e-e08e9d48affa"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/Tango6T/U_WPM_SCP_Tango6T",
+              "guid": "d9ec647d-6762-412b-9bf6-0267ec189923",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Variable 1-6x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_shared_scp_tango6t"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "ceb7475b-247f-4d88-9e64-933758cd3556",
+                "name": "MRGGS - Tango6T",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_tango6t"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_shared_scp_tango6t",
+              "id": "2B85CBA7",
+              "text": "Provides a clear sight picture with magnification levels between 1x and 6x, which can be manually cycled through. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconVCOG",
+          "kind": "attachment",
+          "attachmentGuid": "e5ba8be3-cfea-4994-bc15-bca3944c7383",
+          "category": "var_high",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_TrijiconVCOG",
+            "guid": "d7fa1a85-7810-4a64-b813-842ade44410e"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "6e40a7df-a727-4ffc-a8bc-27bd735ffcad"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/MidZoom/TrijiconVCOG/U_WPM_SCP_TrijiconSCO",
+              "guid": "5ff7894f-c05f-4695-ad1e-e6aac670501e",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Variable 1-6x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_vcog"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "7f40597c-b19b-4da5-9ba3-478fc03425db",
+                "name": "MRGGS - Trijicon VCOG",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_vcog"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_vcog",
+              "id": "2930A306",
+              "text": "Provides a clear sight picture with magnification levels between 1x and 6x, which can be manually cycled through. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_VortexM157",
+          "kind": "attachment",
+          "attachmentGuid": "bb020d49-0b98-49a7-98bb-63651e35b7c4",
+          "category": "var_high",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_VortexM157",
+            "guid": "a62ce961-f6c4-47fd-9cda-a759dc717d30"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "f5b0e1bb-18f2-42e0-a0fe-1ead70dcd104"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/SniperOptic/VortexM157/U_WPM_SCP_M157",
+              "guid": "0bfe307e-5c03-471b-8244-9a0df48552ee",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Variable 1-5x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_vortexm157"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "527a5003-6c63-4718-beb0-95434dd6da85",
+                "name": "MRGGS - VortexM157",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_vortexm157"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_vortexm157",
+              "id": "26DB7A65",
+              "text": "Provides a clear sight picture with magnification levels between 1x and 5x, which can be manually cycled through. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        }
+      ],
+      "sourceBuild": "2.1.3.0"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "sight",
+      "mount": "sight",
+      "attachment": "thermal",
+      "siteName": "Thermal",
+      "sitePoints": 25,
+      "status": "category-linked",
+      "members": [
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ANPAS35",
+          "kind": "attachment",
+          "attachmentGuid": "6d9355a0-8657-49c3-ae8a-db9c78b4be2a",
+          "category": "thermal",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_ANPAS35",
+            "guid": "9d8e0eb9-1ea8-4c83-a719-ecc58b779c75"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "608fdc78-b27a-4e87-98c5-471f4a0013d8"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/weapons/_Attachments/Thermal/ANPAS35/U_WPM_SCP_ANPAS35_Base",
+              "guid": "8755f011-6d67-4fa9-8a5c-0125344f9ff7",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Thermal 3.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_anpas35_nopad"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "cd859119-364c-45db-aad5-3e923b37b6d6",
+                "name": "MRGGS - ANPAS35",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_anpas35_nopad"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_anpas35_nopad",
+              "id": "49DBE3B1",
+              "text": "Moderately magnified optic with thermal mode that detects heat signatures. Smoke volumes can disrupt thermal detection. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_HISSHD",
+          "kind": "attachment",
+          "attachmentGuid": "65ca1304-8f7e-469e-942f-cff9a7169f3d",
+          "category": "thermal",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_HISSHD",
+            "guid": "f03c7c59-1456-4bd7-be0e-112cfed2a31e"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "8a8183f9-7d34-4584-80c6-4c28d8e7f1e2"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Thermal/HISSHD/U_WPM_SCP_HISSHD",
+              "guid": "c2bc18e2-04e3-4cb6-ae79-d641d4cdb7e5",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Thermal 6.00x",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/mrggs/ad_hisshd_mrggs"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "37e393b2-5a90-4764-abc1-0393c993e3c1",
+                "name": "MRGGS - HISSHD",
+                "descriptionAsset": "common/ui/static/metadata/attachments/mrggs/ad_hisshd_mrggs"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/mrggs/ad_hisshd_mrggs",
+              "id": "361DB892",
+              "text": "Magnified optic with thermal mode that detects heat signatures. Smoke volumes can disrupt thermal detection. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        },
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconREAPIR",
+          "kind": "attachment",
+          "attachmentGuid": "0f20f900-8860-4a59-8016-875745e567ed",
+          "category": "thermal",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_TrijiconREAPIR",
+            "guid": "db8b96c7-e4e0-4450-acfe-131b58b5db5a"
+          },
+          "rawPointCost": "0x00000019",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "59467787-6c12-44b6-83b3-3c733535f823"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/weapons/_Attachments/Thermal/TrijiconREAP/U_WPM_SCP_TrijiconREAP",
+              "guid": "9dd7c50c-784c-4f26-b3b5-54414fc762ca",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 25,
+          "label": "Thermal 1.50x ",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_trijiconreap"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "5cc52266-7b4c-4582-a4b0-8018daf38f53",
+                "name": "MRGGS - Trijicon REAPIR",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_trijiconreap"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_trijiconreap",
+              "id": "5D9A0ED0",
+              "text": "Slightly magnified optic with thermal mode that detects heat signatures. Smoke volumes can disrupt thermal detection. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        }
+      ],
+      "sourceBuild": "2.1.3.0"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "sight",
+      "mount": "sight",
+      "attachment": "therm_hyb",
+      "siteName": "Thermal Hybrid",
+      "sitePoints": 35,
+      "status": "category-linked",
+      "members": [
+        {
+          "weapon": "mk1mod0",
+          "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_HolosunDRSTH",
+          "kind": "attachment",
+          "attachmentGuid": "699e29b5-fd64-4083-a2c5-bb1851459542",
+          "category": "therm_hyb",
+          "progression": {
+            "asset": "Common/Hardware/Weapons/DMR/MRGGS/U_PRG_MRGGS_SCP_HolosunDRSTH",
+            "guid": "e1a622b6-b972-498e-8e72-caa1eca158cd"
+          },
+          "rawPointCost": "0x00000023",
+          "abilityBranches": [
+            {
+              "asset": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+              "guid": "85bf99f2-1730-41d6-9607-af22a8b98194"
+            }
+          ],
+          "selectors": [
+            {
+              "asset": "Common/Hardware/Weapons/_Attachments/Thermal/HolosunDRS/U_WPM_SCP_HolosunDRSTH",
+              "guid": "b0f57204-d6fc-4367-a102-d922803c8811",
+              "bound": true
+            }
+          ],
+          "sourcePointCost": 35,
+          "label": "Thermal Hybrid",
+          "classification": "English UI label and site point category",
+          "uiLink": {
+            "method": "aam-without-slot",
+            "assets": [
+              "common/ui/static/metadata/attachments/shared/ad_holosundrsth"
+            ],
+            "aamRecords": [
+              {
+                "aamAsset": "Common/Hardware/Weapons/DMR/MRGGS/AAM_MRGGS",
+                "recordGuid": "bd09c6f6-c269-4299-8db5-4acd5d07bae4",
+                "name": "MRGGS - Holosun DRS TH",
+                "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_holosundrsth"
+              }
+            ]
+          },
+          "descriptions": [
+            {
+              "asset": "common/ui/static/metadata/attachments/shared/ad_holosundrsth",
+              "id": "EB6AA50F",
+              "text": "Basic optic overlaid with a thermal mode that detects heat signatures, which can be manually cycled through. Smoke volumes can disrupt thermal detection. Slows aim down sights (ADS) movement speed."
+            }
+          ],
+          "status": "category-member",
+          "sourceBuild": "2.1.3.0"
+        }
+      ],
+      "sourceBuild": "2.1.3.0"
     }
   ],
   "unresolvedSources": [],
@@ -110803,5 +113011,6 @@
   },
   "descriptorSha256": "0bc8441eb4970fe760ba29688ff397656df8fcf01348506d4117910add03c3a9",
   "additions": "Rows for mk24, elr40, z84m and rspr were added on 2026-10-13 from raw 2.1.1.0 EBX files (no XML export); see reports/weapon-analyzer-research/2026-10-13-update-2110-post/stage9/C in the datamining folder. They carry sourceBuild 2.1.1.0. Their tooltip fields and iron-sight tooltips are not included (ironSightTooltips still counts the original 63).",
-  "update2120": "2.1.2.0 (10 Nov 2026): members added for PA-SL 2.50x (SCP_PAC25) on 62 weapons, DVO LPVO on the carbines whose equipment list gained Tango6T, and the M44 optics (VCOG, REAPIR, ANPAS35, NX8-4); coverage counts describe the earlier read. Categories for the new NSW4 (Devgru) were added from the raw 2.1.2.0 Attachment records (S9/C reader cache)."
+  "update2120": "2.1.2.0 (10 Nov 2026): members added for PA-SL 2.50x (SCP_PAC25) on 62 weapons, DVO LPVO on the carbines whose equipment list gained Tango6T, and the M44 optics (VCOG, REAPIR, ANPAS35, NX8-4); coverage counts describe the earlier read. Categories for the new NSW4 (Devgru) were added from the raw 2.1.2.0 Attachment records (S9/C reader cache).",
+  "update2130": "2.1.3.0 (8 Dec 2026): categories for the new Mk 1 Mod 0 (MRGGS) added from the raw 2.1.3.0 Attachment records (frosty-attachment-tooltips.py --optic-mapping-json, worker M); the switched-off FML 1.00x (SCP_FML19) member is left out."
 }

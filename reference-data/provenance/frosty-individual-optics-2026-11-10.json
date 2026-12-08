@@ -8,8 +8,8 @@
     "iron": "No iron-sight part overrides the aim; every checked weapon uses Aim_1x50 (1.50x). The report covers the 64 pre-2.1.1.0 blueprints; MK-24, ELR-40, Z-84M and RSPR were not checked and are assumed to match."
   },
   "sources": {
-    "optic-mapping.json": "36f64c6c9dc3214ed4188654428f62c77c44b00e667a52b12086ca2531e0f288",
-    "frosty-attachment-compatibility.json": "424beca4ba33d5c36fde2fe86d035ea6209b554e602565b8ad7cc804998ada63",
+    "optic-mapping.json": "7c6c12f57b60b11c53256082d483846ccf2b7d50889b20047cae3da92e5be313",
+    "compatibility.json": "646d297fbd7d7a3e10213fb306fc726c8d18cbdf02321981a18d2c6c667070ea",
     "frosty-optic-render-fov-2026-09-16.json": "f980222aca1bb9d3788efbadf1f35389bb3bc521842fb4dee5f1b4d46bf902a9",
     "frosty-optic-names-2026-11-10.json": "db84db68515c96bd180d954e6e65a5ee644e7bb2c420299142f400eb723e3af6",
     "frosty-optic-names-2026-12-08.json": "082b692c5cde1ce350b36e71d453b3b48b764adb3416d1def17814e8b4459154"
@@ -7009,6 +7009,208 @@
         "joinMethod": "aam-record-name"
       }
     ],
+    "mk1mod0": [
+      {
+        "id": "dvo_lpvo",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Tango6T.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "mc_co_lpvo",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconVCOG.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "mini_flex_1_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_EFLXMini.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "ngfc_lpvo",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_VortexM157.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "osa_7_1_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_OPK7.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "r_mr_1_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_RMR.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "su_230_lpvo",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ELCANDR.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "th_rds_1_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_HolosunDRSTH.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "2pro_1_25x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_MeproM22.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "cq_rds_1_25x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ShieldCQS.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "ro_s_1_25x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconSRO.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "1p86_lpvo",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_1P86.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "1p87_1_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_PG350.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "grim_1_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconREAPIR.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "rox_1_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_RomeoX.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "su_123_1_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_XPS3.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "3vzr_1_75x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_VZOR3.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "a_p2_1_75x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ACROP2.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "ro_m_1_75x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconMRO.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "cco_2_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_CompM5b.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "r4t_2_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Romeo4T.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "sm_rifle_variable",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_M7Xi.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "bf_2m_2_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_COD2M.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "pa_sl_2_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_PAC25.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "1p88_variable",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_1P885.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "baker_3_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Bravo3.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "pas_35_3_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ANPAS35.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "qmk_3_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_QMK171A.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "mgo_3_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_M145MGO.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "sdo_3_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconSDO.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "pvq_31_4_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconRCO.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "lds_4_50x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_ELCANLDS.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "sf_g2_5_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Spitfire.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "st_prism_5_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_SteinerT536.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "s_vps_6_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NX8-1.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "ssds_6_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_SBPMII.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "ts_hd_6_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_HISSHD.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "lert_8_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Mark4M5A2.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "nfx_8_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NX8-4.xml",
+        "joinMethod": "aam-record-name"
+      },
+      {
+        "id": "r_vps_10_00x",
+        "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NFATACR.xml",
+        "joinMethod": "aam-record-name"
+      }
+    ],
     "mk24": [
       {
         "id": "dvo_lpvo",
@@ -13377,6 +13579,64 @@
       "nfx_8_00x",
       "r_vps_10_00x"
     ],
+    "mk1mod0/canted_irons": [
+      "mini_flex_1_00x",
+      "osa_7_1_00x",
+      "r_mr_1_00x",
+      "2pro_1_25x",
+      "cq_rds_1_25x",
+      "ro_s_1_25x",
+      "1p87_1_50x",
+      "grim_1_50x",
+      "rox_1_50x",
+      "su_123_1_50x",
+      "3vzr_1_75x",
+      "a_p2_1_75x",
+      "ro_m_1_75x",
+      "cco_2_00x",
+      "r4t_2_00x",
+      "bf_2m_2_50x",
+      "pa_sl_2_50x",
+      "baker_3_00x",
+      "pas_35_3_00x",
+      "qmk_3_00x",
+      "mgo_3_50x",
+      "sdo_3_50x",
+      "pvq_31_4_00x",
+      "lds_4_50x",
+      "sf_g2_5_00x",
+      "st_prism_5_00x",
+      "s_vps_6_00x",
+      "lert_8_00x",
+      "r_vps_10_00x"
+    ],
+    "mk1mod0/secondary_optic": [
+      "osa_7_1_00x",
+      "2pro_1_25x",
+      "1p87_1_50x",
+      "grim_1_50x",
+      "su_123_1_50x",
+      "3vzr_1_75x",
+      "ro_m_1_75x",
+      "cco_2_00x",
+      "r4t_2_00x",
+      "bf_2m_2_50x",
+      "pa_sl_2_50x",
+      "baker_3_00x",
+      "pas_35_3_00x",
+      "qmk_3_00x",
+      "mgo_3_50x",
+      "sdo_3_50x",
+      "pvq_31_4_00x",
+      "lds_4_50x",
+      "sf_g2_5_00x",
+      "st_prism_5_00x",
+      "s_vps_6_00x",
+      "ssds_6_00x",
+      "lert_8_00x",
+      "nfx_8_00x",
+      "r_vps_10_00x"
+    ],
     "mk24/canted_irons": [
       "mini_flex_1_00x",
       "osa_7_1_00x",
@@ -14794,8 +15054,8 @@
   },
   "counts": {
     "optics": 41,
-    "weapons": 68,
-    "weaponOptics": 2097
+    "weapons": 69,
+    "weaponOptics": 2137
   },
   "notOffered": [
     {
@@ -15179,6 +15439,12 @@
     {
       "weapon": "nsw4",
       "source": "Common/Hardware/Weapons/Carbine/DEVGRU/Attachment_Devgru_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "mk1mod0",
+      "source": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_FML19.xml",
       "label": "Thermal 1.00x ",
       "inGameName": null
     }

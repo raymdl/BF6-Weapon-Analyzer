@@ -353,7 +353,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--identities', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-weapon-identities-2026-11-10.json',
+                        default=ROOT / 'reference-data/provenance/frosty-weapon-identities-2026-12-08.json',
                         help='Reviewed identity rows: site weapon id -> internal name')
     parser.add_argument('--mapping', type=Path,
                         default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',

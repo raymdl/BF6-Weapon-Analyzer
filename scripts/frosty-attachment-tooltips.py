@@ -115,7 +115,7 @@ def source_graph(export, include_optics=False, identities=None):
 
 
 IDENTITY_MAPPING = REPO / "reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json"
-WEAPON_MAPPING = REPO / "reference-data/provenance/frosty-handling-mapping-2026-11-10.json"
+WEAPON_MAPPING = REPO / "reference-data/provenance/frosty-handling-mapping-2026-12-08.json"
 FOLLOWUP = REPO / "reference-data/provenance/frosty-attachment-identity-followup-2026-12-08.json"
 DESCRIPTOR_FOLDERS = ("Common/UI/Static/Metadata/Attachments", "Common/Hardware/Weapons")
 

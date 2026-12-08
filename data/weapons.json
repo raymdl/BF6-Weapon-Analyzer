@@ -11157,5 +11157,179 @@
         "Not tested in game."
       ]
     }
+  },
+  {
+    "id": "mk1mod0",
+    "name": "Mk 1 Mod 0",
+    "description": "Sniper companion to the Mk 24, the Mk 1 Mod 0 excels at long range lethality thanks to its 6.5x48mm chambering.",
+    "cls": "DMR",
+    "cal": "6.5×48mm",
+    "rpm": 257.142,
+    "mag": 11,
+    "tacRld": 2.55,
+    "emptyRld": 3.466,
+    "bulletVel": 590,
+    "recoilV": 2.708937326026026,
+    "recoilDir": -27,
+    "recoilVar": 15,
+    "recoilIncAds": 0,
+    "fireMode": "semi",
+    "availableFireModes": [
+      "single"
+    ],
+    "fireModes": {
+      "single": {
+        "mechanism": "semi",
+        "rpm": 257.1419982910156,
+        "hipNoBloomOnSwitch": false
+      }
+    },
+    "spreadDyn": {
+      "ads": {
+        "inc": 0,
+        "idleTime": 0.4,
+        "idleCoef": 0,
+        "idleExp": 1,
+        "idleOffset": 6.5,
+        "firingCoef": 0,
+        "firingExp": 0.25,
+        "firingOffset": 6.6,
+        "notFiringCoef": 0,
+        "notFiringExp": 0.25,
+        "notFiringOffset": 6.6,
+        "firstShotMul": 1,
+        "distExp": 0.5
+      },
+      "hip": {
+        "inc": 0.504,
+        "idleTime": 0.6,
+        "idleCoef": 0,
+        "idleExp": 0.25,
+        "idleOffset": 25,
+        "firingCoef": 0.142857,
+        "firingExp": 2.5,
+        "firingOffset": 1.388571,
+        "notFiringCoef": 0,
+        "notFiringExp": 0.25,
+        "notFiringOffset": 12.96,
+        "firstShotMul": 1,
+        "distExp": 0.5
+      }
+    },
+    "recoil": {
+      "ads": {
+        "dir": -27,
+        "amount": 2.25,
+        "amountMult": 0.94,
+        "amountExp": -3,
+        "dirVar": 15,
+        "dirVarMult": 0.920121,
+        "dirVarExp": 0,
+        "decNorm": 1,
+        "decExp": 1,
+        "decTimeExp": 0.75,
+        "decOffset": 0.06,
+        "duration": 0.025,
+        "decFactor": 16,
+        "shootingDecScale": 1
+      },
+      "hip": {
+        "dir": -27,
+        "amount": 2.25,
+        "amountMult": 0.94,
+        "amountExp": -2,
+        "dirVar": 15,
+        "dirVarMult": 0.920121,
+        "dirVarExp": 0,
+        "decNorm": 1,
+        "decExp": 1,
+        "decTimeExp": 0.75,
+        "decOffset": 0.06,
+        "duration": 0.025,
+        "decFactor": 16,
+        "shootingDecScale": 1
+      }
+    },
+    "spread": {
+      "adsStand": [
+        0.05,
+        9
+      ],
+      "adsMove": [
+        0.32,
+        10
+      ],
+      "hipStand": [
+        3.352,
+        9
+      ],
+      "hipMove": [
+        4.19,
+        10
+      ]
+    },
+    "dmg": [
+      {
+        "r": 0,
+        "d": 41.5,
+        "source": "Frosty"
+      },
+      {
+        "r": 21,
+        "d": 41.5,
+        "source": "Frosty"
+      },
+      {
+        "r": 21,
+        "d": 41.5,
+        "source": "Frosty"
+      },
+      {
+        "r": 75,
+        "d": 41.5,
+        "source": "Frosty"
+      },
+      {
+        "r": 75,
+        "d": 41.5,
+        "source": "Frosty"
+      }
+    ],
+    "damageStatus": "verified",
+    "damageSource": "Frosty PD_65x48mm_Semi_Match tweakable damage curve referenced by MRGGS_WB, build 2.1.3.0.",
+    "reloadSpeed": 1,
+    "provenance": {
+      "schemaVersion": 1,
+      "status": "sourced",
+      "frosty": {
+        "sourceBuild": "2.1.3.0",
+        "buildEvidence": "raw EBX capture of the installed 2.1.3.0 client (builds/2.1.3.0)",
+        "fields": [
+          "cls",
+          "cal",
+          "rpm",
+          "mag",
+          "tacRld",
+          "emptyRld",
+          "reloadSpeed",
+          "bulletVel",
+          "recoilV",
+          "recoilDir",
+          "recoilVar",
+          "recoilIncAds",
+          "recoil",
+          "spread",
+          "spreadDyn",
+          "dmg"
+        ],
+        "note": "All listed base fields were read from the 2.1.3.0 raw MRGGS_WB, GS_MRGGS and PD_65x48mm_Semi_Match files; 144 of 149 scalar leaves also have a GRX_Weapons registry row and every one equals the file value. rpm is RateOfFireForSingleFire. tacRld and emptyRld are ReloadInfoArray[0] and [1] ReloadTimeBulletsLeft at ReloadSpeed 1. Moving ADS and hipfire minima use the array selectors (ZDA_Moving_Weapons index 3, HDA_Weapons index 2). cal is formatted from the bullet asset name.",
+        "sourcingEvidence": "reports/weapon-analyzer-research/2026-12-08-update-2130/I/A/proposed.json#evidence/mk1mod0"
+      },
+      "notes": [
+        "name and description are the English strings F6899154 and 7AFB17F2 linked from the UIWeaponAbilityMetaData_S5B1 record 8411d70f-1ae6-4917-b5c7-ed71f969df6c (label MRGG-S).",
+        "Damage is a flat 41.5 at every range as stored (PD_65x48mm_Semi_Match curve 0/21/21/75/75 m, registry XYValues equal); looks unintended, unverified in game.",
+        "Not tested in game."
+      ]
+    }
   }
 ]

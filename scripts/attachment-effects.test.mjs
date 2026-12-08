@@ -689,12 +689,13 @@ test('Mounted stance deploys the bipod or grip pod with the per-weapon source pa
   assert.ok(bipod.spread.hipStand[0] < bare.spread.hipStand[0], 'two hip spread steps');
   const pod = applyDeployedState(build(m277, { grip: 'qd_grip_pod' }));
   assert.ok(Math.abs(pod.recoilV - bipod.recoilV) < 2e-3, 'grip pod +2 undeployed +8 deployed equals the bipod +10');
-  // Bug 25: the Mk 24 binds the recoil package only.
-  const mk24 = weapon('mk24');
-  const mk24Deployed = applyDeployedState(build(mk24, { grip: 'bipod' }));
-  assert.equal(mk24Deployed.recoilIncAds, build(mk24, { grip: 'bipod' }).recoilIncAds);
-  assert.deepEqual(mk24Deployed.spread.hipStand, build(mk24, { grip: 'bipod' }).spread.hipStand);
-  assert.ok(mk24Deployed.recoilV < build(mk24, { grip: 'bipod' }).recoilV);
+  // Bug 25: a per-weapon block binding the recoil package only (the Mk 1 Mod 0 bipod, 2.1.3.0;
+  // the Mk 24 until 2.1.2.5).
+  const mk1 = weapon('mk1mod0');
+  const mk1Deployed = applyDeployedState(build(mk1, { grip: 'bipod' }));
+  assert.equal(mk1Deployed.recoilIncAds, build(mk1, { grip: 'bipod' }).recoilIncAds);
+  assert.deepEqual(mk1Deployed.spread.hipStand, build(mk1, { grip: 'bipod' }).spread.hipStand);
+  assert.ok(mk1Deployed.recoilV < build(mk1, { grip: 'bipod' }).recoilV);
   // Bolt-actions: +30, and the PSR grip pods bind the same bolt package.
   const psr = weapon('psr');
   const psrBipod = applyDeployedState(build(psr, { grip: 'bipod_sr' }));

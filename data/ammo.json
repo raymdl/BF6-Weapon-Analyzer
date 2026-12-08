@@ -1610,6 +1610,15 @@
           "subsonicVelocityMps": 611.328125
         }
       }
+    },
+    "mk1mod0": {
+      "def": "standard",
+      "ammo": {
+        "standard": 5,
+        "penetration": 5,
+        "lightweight": 10,
+        "frangible": 15
+      }
     }
   }
 }

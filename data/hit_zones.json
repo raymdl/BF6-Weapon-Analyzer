@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": {
     "generatedFrom": "1.4.3.0",
-    "generatedNote": "The 63 launch weapons were generated from the 1.4.3.0 trace named in evidence; Mk 24, ELR-40, Z84M and RSPR were read from 2.1.1.0 raw files, and the Synthetic Tip entries from 2.1.2.0 raw files. The rest of the file was not re-read on 2.1.2.0. The 13 October 2026 comparison found every weapon's protection index unchanged and no material-grid cell changed outside the vehicle, explosive and armour rows listed in the 2.1.1.0 checklist. No generator check covers this file (it needs the material grids). Verified-through status: data/provenance/data-status.json.",
+    "generatedNote": "The 63 launch weapons were generated from the 1.4.3.0 trace named in evidence; Mk 24, ELR-40, Z84M and RSPR were read from 2.1.1.0 raw files, and the Synthetic Tip entries from 2.1.2.0 raw files. The rest of the file was not re-read on 2.1.2.0. The 13 October 2026 comparison found every weapon's protection index unchanged and no material-grid cell changed outside the vehicle, explosive and armour rows listed in the 2.1.1.0 checklist. No generator check covers this file (it needs the material grids). Verified-through status: data/provenance/data-status.json. Mk 1 Mod 0 (8 December 2026): protection index 3 and projectile material 498 read from the raw 2.1.3.0 files; headshot 1.75 and limb 0.91 are the site's existing grid-derived rows for material 498 x protection index 3 (SVDM Hollow Point), not re-read: no material grid changed in 2.1.3.0.",
     "generatedBy": "scripts/frosty-hit-zones.py",
     "evidence": "reference-data/provenance/frosty-hit-zones-2026-09-15.json"
   },
@@ -1996,6 +1996,30 @@
         "supersonic": {
           "headshot": 1.57,
           "limb": 0.84
+        }
+      }
+    },
+    "mk1mod0": {
+      "protectionIndex": 3,
+      "projectileMaterial": 498,
+      "headshot": 1.75,
+      "limb": 0.91,
+      "ammo": {
+        "standard": {
+          "headshot": 1.75,
+          "limb": 0.91
+        },
+        "penetration": {
+          "headshot": 1.75,
+          "limb": 0.91
+        },
+        "lightweight": {
+          "headshot": 1.75,
+          "limb": 0.91
+        },
+        "frangible": {
+          "headshot": 1.75,
+          "limb": 0.91
         }
       }
     }

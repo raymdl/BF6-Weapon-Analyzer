@@ -4,9 +4,9 @@
   "semantics": "requiresAny lists permitted selected attachments; validated against PP-19 30/53-round UI evidence",
   "scope": "Only reviewed site identities; unavailable secondary sights remain in evidence. No native enum semantics inferred.",
   "identitySources": {
-    "frosty-point-cost-mapping-2026-11-10.json": "606d0774155ab68db605d8eda779b5f89adf13aa4091f52322be29a3ccba77eb",
-    "frosty-handling-mapping-2026-11-10.json": "6515f09e6319a0f9f369c9c86931db86171a460ed15150e4e91cf77ed0d90e66",
-    "frosty-individual-optics-2026-11-10.json": "dcfb5c383cf4d286ed3196a397ffc2a798aa5e659921d080f3afa3ff7f134e67"
+    "frosty-point-cost-mapping-2026-12-08.json": "669a1a572b7c8b53a23eda70789736bbea350efd8805c4908c2f4be020085ee4",
+    "frosty-handling-mapping-2026-12-08.json": "3a9ae0b028a11cbaa842362e876444c933f2323d6068727a62893ea8a42a7897",
+    "frosty-individual-optics-2026-11-10.json": "8ec30780c891e58e038cdaca9136fe794db4bdc7834f6df3f7e4af83e515dd8c"
   },
   "sourceFiles": {
     "Common/Hardware/Weapons/AssaultRifle/HK433/Attachment_HK433_BTM_FAB_TFS.xml": "ba25b48930d8308104428864ebac122815a79c5f593762c965efc90f34fafe28",
@@ -1684,6 +1684,37 @@
     "Common/Hardware/Weapons/Carbine/DEVGRU/Attachment_Devgru_RGT_ModuleMk3.xml": "2d4d297db98eea6c51487e797400fc0d6366a6e0cb6c87a10b0be252bead54f4",
     "Common/Hardware/Weapons/Carbine/DEVGRU/Attachment_Devgru_RGT_TLMissionLight.xml": "6fb042bfac1b1fe0e66e8679d008f443b67098eff45a3b39ac83584579219315",
     "Common/Hardware/Weapons/Carbine/DEVGRU/Attachment_Devgru_RGT_SF300.xml": "7e8448c6802cffb5712b71604e54e1a13b20b58f377117ae80af9b2ff5c10c33",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_Troy.xml": "1dc4dd365cbbcb0faa7f16e20f691620edb283c6a1e9953c63f7c60f2c2022a7",
+    "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml": "545ca1a667909d23d19b616e7fe9948bc70b392123b960167f3babd857599f67",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_FABTFS.xml": "fe9e6433c3e0c32489f4c7be3d9ff56bf28d35719f326faefe5b92f93a22c008",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_ZenitcoRK1.xml": "97800024f9c935b047d60de682d06ddc781923ce0549d01274fa0df678499a39",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_TangoDownVertical.xml": "ec46c128b64e15f92a0ccbe00a3cd257f1a512e59fea767e50865517c813ae07",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_6Ch64Vertical.xml": "b930d2c946b7d5106dba7e87a1b0797af0ecd41eb2ea1b5063466da1e06a6dd5",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_KACVerticalGrip.xml": "59afd4ed663ff10113cc0e24f590db07dffe14b6207b3ca972c83eeeb62288df",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_LWRCIVFG.xml": "45d5d25d70ad2ab1675fead6664d6bbcb146833c356ab5c3f3626c9e4f506baa",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_TangoStubby.xml": "786a29c46d00aa660e3f0949a79b17ba4bc6e5df42624c2c4e2959558a628bb7",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MSBSA2Grip.xml": "dd53fd05a97e48ab456331cb412a9a780b1c249cef09774e099f480a06229f85",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulMVG.xml": "6564c473f4ce36563f8817596109f33127d767c03e3a2df695dbe62b4e53c753",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_BCMStubby.xml": "f94a6037336e140009b2f52f95acf4ce0009afe8ef17a63288f29f2695c0833f",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_HFGA.xml": "6b5d4d06628ddd0b273c7f6e14c709121e5084dd80cb3ae889cedfaa2016f802",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulAFG.xml": "10a986111f03d3e2767fde2279109b77b38a1064d4a54b00eb787188ac6fb0e2",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulAFG2.xml": "23c72d0bbc2cee4f7a5f2758e3f7e20df9ceacfd047c2c3f1ff19613d9442541",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_LT706QDHarrisBipod.xml": "ca6d4e20d677a5e15e3d3aeb48a7940686a037bcdd6bf18f0d83c46818a8cfc2",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_QBZGrippod.xml": "7cabe9bf0aed9e02d4d1e666bf9489feaf753a4be72f20cb2badc60da193126c",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_BTGrippodQD.xml": "0ac095d7c887158b3e53b8ebc8714d1997a456617aaa1ed0ae9182acceb28442",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_GPS2.xml": "a4039ab53c8b95626fb62bdb6cf941d9e1710f7603e0c14e153ea8da0e21a847",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_ACEModule.xml": "432c59bec6e896cd41b5f6d57b5891caeb8f3c5ce094f2a6d8e2bc48401ed1af",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_DDVertical.xml": "e61361826bdf2dca1318b2e1a9ad2b7373b065f886cf1bf627dfcda3eaade7ee",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_Perst4.xml": "7595660ca520a0099284354e2d3d83b8d379fa7479ca0d69646c3dc9c22c8266",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_LA23PEQ.xml": "434921ad5cfe926816ed07c63743dc4ca34da3ec44df217d3b6498d13d03e488",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_ANPEQ16B.xml": "12b884f987a1d80918f6779b38597856f199fe310e12cf84c8b051e070adaf2d",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_DBALA3.xml": "8e033632ce4919efc5c0ab57f15d1c7049eedd74ff4794bdd18ccb0704b045f1",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_MeproSting.xml": "b6c909e646293ae75da2d505234235fa0d4ec8a2c157f09bb11eeb15713ce8e6",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_RaidXe.xml": "21061da3b89f4c41feb887cdc56cd172b4e4ced52feba7318efc37fac00be8b8",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_ModuleMk3.xml": "c4fb1ad6d0b7354d2abebbd18e9f8c1b25a12f6b63a56ff5eea14e4f3bdbc9c8",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_TLMissionLight.xml": "1baeb8616a3faba86cf5fad02354fb26a94d5a1ba782a1f5d4c6f9f0a96b9e7d",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_SF300.xml": "ac1c132e40d3c75f89539f77472ad9964b14f5967d455af5c9ecf500c2a43626",
+    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_FNElity.xml": "bec0cebd2e8218b790915d4ae88a9c72a357ed0eb08e58becc1e8650289a5cb3",
     "Common/Hardware/Weapons/AssaultRifle/6P67/Equipment_6P67.xml": "4fe77a98d87ab258faf9d36fc52b82a0befa838e557647350a15ab740b2232d7",
     "Common/Hardware/Weapons/AssaultRifle/6P67/Attachment_6P67_AMO_FMJ.xml": "83c156f0c2cc058600e82741d04fc3497d97084d67f06dab45c1fe4f89b3fb20",
     "Common/Hardware/Weapons/AssaultRifle/6P67/Attachment_6P67_AMO_Frangible.xml": "7aceb6cba7871299a981ccd98f119aa6c0fea487c34e30d009462dbebc64af2f",
@@ -4134,34 +4165,10 @@
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BRL_ExtendedBarrel.xml": "bacebc6d93611e8fcebb2aff0442350bb7be40e3d5abe176ffe2b75205a95878",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BRL_LightBarrel.xml": "ff3aae9600f71a1d327fda4640292eac17d387c1a8e0370ff8a18e822ddd2e71",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BRL_LightExtendedBarrel.xml": "3d060e12e4b16fb8dbb75a5269fb5faf12d281bcf8f948f83de1a6524288754d",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_6Ch64Vertical.xml": "b930d2c946b7d5106dba7e87a1b0797af0ecd41eb2ea1b5063466da1e06a6dd5",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_ACEModule.xml": "432c59bec6e896cd41b5f6d57b5891caeb8f3c5ce094f2a6d8e2bc48401ed1af",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_BCMStubby.xml": "f94a6037336e140009b2f52f95acf4ce0009afe8ef17a63288f29f2695c0833f",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_BTGrippodQD.xml": "0ac095d7c887158b3e53b8ebc8714d1997a456617aaa1ed0ae9182acceb28442",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_DDVertical.xml": "e61361826bdf2dca1318b2e1a9ad2b7373b065f886cf1bf627dfcda3eaade7ee",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_FABTFS.xml": "fe9e6433c3e0c32489f4c7be3d9ff56bf28d35719f326faefe5b92f93a22c008",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_GPS2.xml": "a4039ab53c8b95626fb62bdb6cf941d9e1710f7603e0c14e153ea8da0e21a847",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_HFGA.xml": "6b5d4d06628ddd0b273c7f6e14c709121e5084dd80cb3ae889cedfaa2016f802",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_KACVerticalGrip.xml": "59afd4ed663ff10113cc0e24f590db07dffe14b6207b3ca972c83eeeb62288df",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_LT706QDHarrisBipod.xml": "ca6d4e20d677a5e15e3d3aeb48a7940686a037bcdd6bf18f0d83c46818a8cfc2",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_LWRCIVFG.xml": "45d5d25d70ad2ab1675fead6664d6bbcb146833c356ab5c3f3626c9e4f506baa",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulAFG.xml": "10a986111f03d3e2767fde2279109b77b38a1064d4a54b00eb787188ac6fb0e2",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulAFG2.xml": "23c72d0bbc2cee4f7a5f2758e3f7e20df9ceacfd047c2c3f1ff19613d9442541",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulMVG.xml": "6564c473f4ce36563f8817596109f33127d767c03e3a2df695dbe62b4e53c753",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MSBSA2Grip.xml": "dd53fd05a97e48ab456331cb412a9a780b1c249cef09774e099f480a06229f85",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_QBZGrippod.xml": "7cabe9bf0aed9e02d4d1e666bf9489feaf753a4be72f20cb2badc60da193126c",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_TangoDownVertical.xml": "ec46c128b64e15f92a0ccbe00a3cd257f1a512e59fea767e50865517c813ae07",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_TangoStubby.xml": "786a29c46d00aa660e3f0949a79b17ba4bc6e5df42624c2c4e2959558a628bb7",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_Troy.xml": "1dc4dd365cbbcb0faa7f16e20f691620edb283c6a1e9953c63f7c60f2c2022a7",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_ZenitcoRK1.xml": "97800024f9c935b047d60de682d06ddc781923ce0549d01274fa0df678499a39",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_ERG_FlaredMagwell.xml": "264d6cb45babce4a487f018465448c12acc9a39305a971161062b84ace99329d",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_ERG_ImprovedMagCatch.xml": "060579559f5fc1248af52cd97b6ccafc1f5795b1c14c61aa5c6d7a0cd29a428c",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_ERG_RailCover.xml": "8506f7ee3c379570c614578f67a38aa68f3a97acb9774e8f6530c2f904ed2e73",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_ERG_RecoilBuffer.xml": "9f14f5c846597403c91446ce10e328a07ed90ee13951741ba4cc4117b2db434a",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_FNElity.xml": "bec0cebd2e8218b790915d4ae88a9c72a357ed0eb08e58becc1e8650289a5cb3",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_ModuleMk3.xml": "c4fb1ad6d0b7354d2abebbd18e9f8c1b25a12f6b63a56ff5eea14e4f3bdbc9c8",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_SF300.xml": "ac1c132e40d3c75f89539f77472ad9964b14f5967d455af5c9ecf500c2a43626",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_TLMissionLight.xml": "1baeb8616a3faba86cf5fad02354fb26a94d5a1ba782a1f5d4c6f9f0a96b9e7d",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_MAG_Extended1.xml": "3596917f3b9a7252f84a3277fd746b24476266daef5477da788c3a29f0d6ced5",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_MAG_Extended2.xml": "95db0d092122a9a9cc8faae2eefa8a4060e08a8e361ac4e6c2e5070d8d5f2c67",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_MAG_Fast.xml": "dfba20031c5ca33b3e7460646b48f595935a47f112b65fd5dadd6964c21616f0",
@@ -4230,12 +4237,6 @@
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_VortexM157.xml": "0bb5514a4228449541edb2b8f354ba72d448f81efbb796d65bb7df2d5ff739e2",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_VZOR3.xml": "113b999af092ed588d5f15018b14964b7aa6309e2dceaaf0763b36fb9e296e4c",
     "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_XPS3.xml": "c50ada4789526d4c3d7fd3ee54e232f2904516cbbd1ee6fbc3cf4f479cae3961",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_ANPEQ16B.xml": "12b884f987a1d80918f6779b38597856f199fe310e12cf84c8b051e070adaf2d",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_DBALA3.xml": "8e033632ce4919efc5c0ab57f15d1c7049eedd74ff4794bdd18ccb0704b045f1",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_LA23PEQ.xml": "434921ad5cfe926816ed07c63743dc4ca34da3ec44df217d3b6498d13d03e488",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_MeproSting.xml": "b6c909e646293ae75da2d505234235fa0d4ec8a2c157f09bb11eeb15713ce8e6",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_Perst4.xml": "7595660ca520a0099284354e2d3d83b8d379fa7479ca0d69646c3dc9c22c8266",
-    "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_RaidXe.xml": "21061da3b89f4c41feb887cdc56cd172b4e4ced52feba7318efc37fac00be8b8",
     "Common/Hardware/Weapons/DMR/MSBSGROTCPS/Equipment_MSBSGROTCPS.xml": "0d5f0f2d8adc66ec375d69edbba03b6b8f1027afa58e383c78fc51d00d3724cb",
     "Common/Hardware/Weapons/DMR/MSBSGROTCPS/Attachment_MSBSGROTCPS_AMO_BallisticTip.xml": "7d9b999e527473c304873fb59b8ea00719c5723aec6aad4d089ccd3b67026f4c",
     "Common/Hardware/Weapons/DMR/MSBSGROTCPS/Attachment_MSBSGROTCPS_AMO_FMJ.xml": "12fa0bc785cc45f66047e8da4651b8ae627c3fd461e7ea89dd0cc7134895ba65",
@@ -20881,6 +20882,276 @@
       "abilityXml": "Common/Hardware/Weapons/Carbine/DEVGRU/Devgru_Ability.xml",
       "branchGuid": "fd62c9f8-96bf-4d0e-af1f-378702c6ca0d",
       "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_RightRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "slim_handstop",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_Troy.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "7cfa4c65-136b-4615-a9a5-125b7547cfb1",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "fold_vert",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_FABTFS.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "93325c28-9949-4de1-99b7-8871ab5ba0a1",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "alloy_vert",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_ZenitcoRK1.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "c836208f-0e31-4876-91f1-2fd7d15d4323",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "ribbed_vert",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_TangoDownVertical.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "3dcfbac9-caf2-4889-869c-85107f49fd79",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "6h64_vert",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_6Ch64Vertical.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "cb421f58-288c-4ef5-adfe-fba426446d52",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "classic_vert",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_KACVerticalGrip.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "d2dcd19b-14b3-4777-a7b5-a04f75455478",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "fold_stubby",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_LWRCIVFG.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "7dc2696b-3d78-4b24-ac32-71ea7515c86b",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "ribbed_stubby",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_TangoStubby.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "d9e69fc4-77f9-49b0-a9e1-1042515ad2a6",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "canted_stubby",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MSBSA2Grip.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "54902d2c-3966-48f1-a708-52445c6c908e",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "stipp_stubby",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulMVG.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "81508064-06f4-41a6-87e9-f370ea884b25",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "lp_stubby",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_BCMStubby.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "23b406c0-a67c-4226-bcb8-a3be33991984",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "adj_angled",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_HFGA.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "2cf38cd5-e70f-45b2-be5c-066c720aa466",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "slim_angled",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulAFG.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "ac4b87af-1a54-4395-b50a-111f2bd38408",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "full_angled",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_MagpulAFG2.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "e802bb81-34a5-4ab7-89b9-8b6fdf8c0ddc",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "bipod",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_LT706QDHarrisBipod.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "38324f08-c87b-4289-8481-ef20171e47ac",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "ptt_grip_pod",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_QBZGrippod.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "cadf7367-993b-4e84-aa28-312184180ca5",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "qd_grip_pod",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_BTGrippodQD.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "291f4733-f6a0-4b81-940e-d9115b71c221",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "classic_grip_pod",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_GPS2.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "3b2d46f8-59e4-479e-9c36-9a1c24748fa9",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "actuated_module",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_ACEModule.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "65904723-a35c-43ca-acb2-0bf6dcfc9536",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "grip",
+      "attachment": "rubberized_vert",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_BTM_DDVertical.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "c75398ba-6d54-4cdd-b316-cacda7c6f232",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_BottomRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "laser",
+      "attachment": "5mw_red",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_Perst4.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "5c38804d-21f1-45a3-aa11-0e27ea17d635",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_TopRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "laser",
+      "attachment": "5mw_green",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_LA23PEQ.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "00aed6d5-5211-493d-ada1-5b4ce00f8b49",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_TopRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "laser",
+      "attachment": "50mw_violet",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_ANPEQ16B.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "6a68c743-b30c-4023-ae74-c33efdfca56c",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_TopRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "laser",
+      "attachment": "50mw_green",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_DBALA3.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "fdc015b4-373d-4292-8a17-0545c5772d7e",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_TopRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "laser",
+      "attachment": "50mw_blue",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_MeproSting.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "3a5ab6ec-2e36-4351-afec-f0dc1966d3e9",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_TopRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "laser",
+      "attachment": "120mw_blue",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_TOP_RaidXe.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "75ebe797-e40c-4148-b343-a0068139d3c5",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_TopRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "light",
+      "attachment": "ads_taclight",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_ModuleMk3.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "eb5a3455-849d-4457-877e-5090e6f25c8f",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_LeftRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "light",
+      "attachment": "flashlight",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_TLMissionLight.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "52e87f18-8d58-4cab-9671-13879aac89c1",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_LeftRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "light",
+      "attachment": "hip_taclight",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_SF300.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "5b68753f-965c-4d7b-ab9e-78aa30ff20c6",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_LeftRail.xml"
+    },
+    {
+      "weapon": "mk1mod0",
+      "slot": "light",
+      "attachment": "range_finder",
+      "sourceAttachment": "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_LFT_FNElity.xml",
+      "abilityXml": "Common/Hardware/Weapons/DMR/MRGGS/MRGGS_Ability.xml",
+      "branchGuid": "f7ef7f2f-23ca-4fac-b4ae-d5cb583f4fc4",
+      "physicalSlot": "Common/Hardware/Weapons/_SlotCategories/SC_LeftRail.xml"
     }
   ],
   "dependencies": [
@@ -35847,8 +36118,14 @@
           "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_TrijiconSRO.xml"
         ]
       ],
-      "siteChoices": [],
-      "status": "not offered or no reviewed identity"
+      "siteChoices": [
+        {
+          "weapon": "mk1mod0",
+          "slot": "accessory",
+          "attachment": "canted_irons"
+        }
+      ],
+      "status": "generated"
     },
     {
       "equipmentXml": "Common/Hardware/Weapons/DMR/MRGGS/Equipment_MRGGS.xml",
@@ -35942,8 +36219,14 @@
           "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_PAC25.xml"
         ]
       ],
-      "siteChoices": [],
-      "status": "not offered or no reviewed identity"
+      "siteChoices": [
+        {
+          "weapon": "mk1mod0",
+          "slot": "accessory",
+          "attachment": "secondary_optic"
+        }
+      ],
+      "status": "generated"
     },
     {
       "equipmentXml": "Common/Hardware/Weapons/DMR/MRGGS/Equipment_MRGGS.xml",
@@ -35977,8 +36260,14 @@
           "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_QMK171A.xml"
         ]
       ],
-      "siteChoices": [],
-      "status": "not offered or no reviewed identity"
+      "siteChoices": [
+        {
+          "weapon": "mk1mod0",
+          "slot": "accessory",
+          "attachment": "secondary_optic"
+        }
+      ],
+      "status": "generated"
     },
     {
       "equipmentXml": "Common/Hardware/Weapons/DMR/MRGGS/Equipment_MRGGS.xml",
@@ -36008,8 +36297,14 @@
           "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NFATACR.xml"
         ]
       ],
-      "siteChoices": [],
-      "status": "not offered or no reviewed identity"
+      "siteChoices": [
+        {
+          "weapon": "mk1mod0",
+          "slot": "accessory",
+          "attachment": "secondary_optic"
+        }
+      ],
+      "status": "generated"
     },
     {
       "equipmentXml": "Common/Hardware/Weapons/DMR/MRGGS/Equipment_MRGGS.xml",
@@ -36039,8 +36334,14 @@
           "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NFATACR.xml"
         ]
       ],
-      "siteChoices": [],
-      "status": "not offered or no reviewed identity"
+      "siteChoices": [
+        {
+          "weapon": "mk1mod0",
+          "slot": "accessory",
+          "attachment": "secondary_optic"
+        }
+      ],
+      "status": "generated"
     },
     {
       "equipmentXml": "Common/Hardware/Weapons/DMR/MRGGS/Equipment_MRGGS.xml",
@@ -36070,8 +36371,14 @@
           "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_NFATACR.xml"
         ]
       ],
-      "siteChoices": [],
-      "status": "not offered or no reviewed identity"
+      "siteChoices": [
+        {
+          "weapon": "mk1mod0",
+          "slot": "accessory",
+          "attachment": "secondary_optic"
+        }
+      ],
+      "status": "generated"
     },
     {
       "equipmentXml": "Common/Hardware/Weapons/DMR/MRGGS/Equipment_MRGGS.xml",
@@ -36113,8 +36420,14 @@
           "Common/Hardware/Weapons/DMR/MRGGS/Attachment_MRGGS_SCP_Romeo4T.xml"
         ]
       ],
-      "siteChoices": [],
-      "status": "not offered or no reviewed identity"
+      "siteChoices": [
+        {
+          "weapon": "mk1mod0",
+          "slot": "accessory",
+          "attachment": "secondary_optic"
+        }
+      ],
+      "status": "generated"
     },
     {
       "equipmentXml": "Common/Hardware/Weapons/DMR/MRGGS/Equipment_MRGGS.xml",
@@ -49394,10 +49707,10 @@
   ],
   "unresolvedSlots": [],
   "counts": {
-    "slotChoices": 1605,
+    "slotChoices": 1635,
     "dependencyEntries": 388,
-    "generatedRules": 162,
-    "weaponsWithDependencies": 61
+    "generatedRules": 164,
+    "weaponsWithDependencies": 62
   },
   "sourceForm": "raw"
 }

@@ -75,7 +75,8 @@
     "elr40": 0.94,
     "z84m": 0.9492,
     "rspr": 0.94,
-    "nsw4": 0.9375
+    "nsw4": 0.9375,
+    "mk1mod0": 0.94
   },
   "HIP_SPREAD_TABLE": [
     {
@@ -309,7 +310,8 @@
     "elr40": 2,
     "z84m": 1,
     "rspr": 4,
-    "nsw4": 4
+    "nsw4": 4,
+    "mk1mod0": 2
   },
   "HIP_SPREAD_BASE_INDEX_OVERRIDES": {},
   "COLLATERAL_MULT_OVERRIDE": {
@@ -808,6 +810,12 @@
       "hollow_pt": 0.666667,
       "frangible": 0.666667,
       "supersonic": 0.750001
+    },
+    "mk1mod0": {
+      "standard": 0.750001,
+      "penetration": 1.0,
+      "lightweight": 0.750001,
+      "frangible": 0.666667
     }
   },
   "MOVING_ACC_TIERS": [

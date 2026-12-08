@@ -23,7 +23,7 @@ def main():
     parser.add_argument('--root', type=Path)
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--barrel-mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-barrel-ads-2026-11-10.json',
+                        default=ROOT / 'reference-data/provenance/frosty-barrel-ads-2026-12-08.json',
                         help='Reviewed barrel identity rows; its "identities" rows add weapons to --identities')
     parser.add_argument('--identities', type=Path,
                         default=ROOT / 'reference-data/provenance/frosty-weapon-identities.json',
