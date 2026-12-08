@@ -139,12 +139,6 @@ export function createWeaponAttributeModel({ balance, catalogs, attributes }) {
       precision = { panel: null, method: 'missing-input' };
     } else if (table) {
       const k = keys(weapon, build, table, recoilBuild, recoilMult);
-      // PP19 Flash Comp has no smoothing binding in GS_PP19.
-      if (weapon.id === 'pp19' && atts.muzzle === 'flash_comp') {
-        const unsmoothed = applyAttachments(weapon, { ...atts, muzzle: 'none' });
-        k.duration = unsmoothed.recoil.ads.duration;
-        k.decrease = unsmoothed.recoil.ads.decFactor * (unsmoothed._adsRecoilDecayMult ?? 1);
-      }
       precision = lookup(table, k);
     }
     const rounded = value => Number.isFinite(value) ? Math.round(value) : null;
