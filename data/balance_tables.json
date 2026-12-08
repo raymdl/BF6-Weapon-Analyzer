@@ -557,9 +557,9 @@
     },
     "m45a1": {
       "standard": 0.571429,
-      "penetration": 0.833334,
-      "frangible": 0.571429,
-      "hollow_pt": 0.571429
+      "penetration": 0.750001,
+      "frangible": 0.500001,
+      "hollow_pt": 0.500001
     },
     "m4a1": {
       "standard": 0.750001,

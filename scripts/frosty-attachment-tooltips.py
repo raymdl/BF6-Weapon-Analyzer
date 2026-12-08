@@ -114,9 +114,9 @@ def source_graph(export, include_optics=False, identities=None):
     return {row.get("sourceKey") or row["attachmentXml"]: row for row in rows}, hashes, issues
 
 
-IDENTITY_MAPPING = REPO / "reference-data/provenance/frosty-point-cost-mapping-2026-11-10.json"
+IDENTITY_MAPPING = REPO / "reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json"
 WEAPON_MAPPING = REPO / "reference-data/provenance/frosty-handling-mapping-2026-11-10.json"
-FOLLOWUP = REPO / "reference-data/provenance/frosty-attachment-identity-followup-2026-11-10.json"
+FOLLOWUP = REPO / "reference-data/provenance/frosty-attachment-identity-followup-2026-12-08.json"
 DESCRIPTOR_FOLDERS = ("Common/UI/Static/Metadata/Attachments", "Common/Hardware/Weapons")
 
 
@@ -586,14 +586,22 @@ def optic_category(label):
             "Variable 2-8x": "var_high", "Variable 3-10x": "var_high"}.get(label)
 
 
-def optic_categories(choices, graph, indexes, descriptors, identities=None):
+def optic_categories(choices, graph, indexes, descriptors, identities=None, reviews=()):
     identities = identities or weapon_identities()
+    # opticLinkReviews of the identity follow-up: one AAM descriptor chosen where the full-name
+    # link finds several (2.1.3.0: a renamed leftover record shares the M39 EMR NX8-4 name).
+    reviewed = {r["source"]: r for r in reviews}
     site_ids = {r["internalId"].lower(): r["siteId"] for r in identities}
     rows = [r for r in graph.values() if (r.get("category") or {}).get("asset", "").endswith("_Sight")]
     links, peers, token_assets = {}, defaultdict(set), defaultdict(set)
     for row in rows:
         name = source_name(row)
         link = weapon_ui(name, "sight", indexes, {normalized(without_slot(name)): {"sight"}})
+        review = reviewed.get(row["attachmentXml"])
+        if review:
+            if not link or set(link["assets"]) != set(review["candidateAssets"]):
+                raise ValueError(f"Reviewed optic UI candidates changed: {row['attachmentXml']}")
+            link = {**link, "method": "reviewed-aam-record", "assets": [review["descriptionAsset"]], "review": review}
         if not link and normalized(name.split("_SCP_", 1)[-1]) == "ironsights":
             weapon = row["weapon"].lower()
             asset = f"common/ui/static/metadata/attachments/{weapon}/ad_{weapon}_sight"
@@ -833,12 +841,12 @@ row not applied.""",
     graph, graph_hashes, graph_issues = source_graph(export, include_optics=bool(args.optic_mapping_json), identities=identities)
     graph_hashes[extra_asset + ".xml"] = descriptors[extra_asset.lower()]["xmlSha256"]
     indexes = ui_indexes(aam_root, descriptors, load_aam)
+    followup = read_json(args.followup)
     if args.optic_mapping_json:
-        optics = optic_categories(choices, graph, indexes, descriptors, identities)
+        optics = optic_categories(choices, graph, indexes, descriptors, identities, followup.get("opticLinkReviews", []))
         optics.update({"graphSourceHashes": graph_hashes, "aamHashes": indexes[-1],
                        "descriptorSha256": descriptor_sha})
         print(json.dumps(optics["coverage"]))
-    followup = read_json(args.followup)
     ui_reviews = followup.get("uiLinkReviews", [])
     for review in ui_reviews:
         if not screenshot_matches(review):

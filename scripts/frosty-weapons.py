@@ -649,7 +649,7 @@ def main():
                         default=ROOT / 'reference-data/provenance/frosty-weapon-identities-2026-11-10.json',
                         help='Reviewed identity rows: site weapon id -> internal name, UI record')
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-11-10.json',
+                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
                         help='Reviewed attachment identity rows (ergonomics record -> site id, for gated fire modes)')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-weapons.json',
                         help='Reviewed deviations; rows with generator "frosty-weapons" are read')

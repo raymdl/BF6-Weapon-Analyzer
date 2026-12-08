@@ -27,6 +27,11 @@ ACCESSORY_FAMILIES = {
     **{f: 'secondary_optic' for f in ('CantedReflex', 'CantedReflexSlanted', 'OffsetRedDot',
                                       'G43Magnifier', 'Variable2x', 'Variable3x', 'Variable4x')},
 }
+# Optic Accessory families the game holds but does not offer (kill switch on), so they have no
+# site choice. frosty-availability.py fails if a record of an unknown family is ever offered.
+NOT_OFFERED_FAMILIES = {
+    'CantedFML19': '"Canted Thermal", kill switch on since 2.1.3.0 (KST_CH2_S1_Weapons)',
+}
 EXTERNAL = re.compile(r'\[Ebx\] (.+) \[([0-9a-f-]{36})\]', re.I)
 
 
@@ -242,6 +247,9 @@ def main():
         if not family:
             continue
         if family[1] not in ACCESSORY_FAMILIES:
+            if family[1] in NOT_OFFERED_FAMILIES:
+                row['status'] = f'not offered: {NOT_OFFERED_FAMILIES[family[1]]}'
+                continue
             raise ValueError(f'Unknown Optic Accessory family: {row["sourceAttachment"]}')
         accessory = ACCESSORY_FAMILIES[family[1]]
         pts = int(read(row['sourceAttachment'])[0].findtext('Field_6ee865a5'), 16)

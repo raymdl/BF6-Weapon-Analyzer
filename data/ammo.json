@@ -1462,7 +1462,7 @@
         "hollow_pt": 15,
         "subsonic": 10,
         "subsonic_hp": 30,
-        "synthetic": 20
+        "synthetic": 25
       },
       "velocityTreatments": {
         "subsonic": {
@@ -1600,7 +1600,7 @@
         "standard": 5,
         "penetration": 5,
         "lightweight": 10,
-        "hollow_pt": 15,
+        "hollow_pt": 20,
         "frangible": 15,
         "supersonic": 15
       },

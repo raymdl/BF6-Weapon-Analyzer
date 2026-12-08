@@ -1,0 +1,341 @@
+{
+  "record": {
+    "v": 1,
+    "kind": "mapping",
+    "date": "2026-12-08",
+    "build": "2.1.3.0",
+    "binding": "research",
+    "supersedes": [
+      "frosty-attachment-identity-followup-2026-11-10.json"
+    ]
+  },
+  "correction": {
+    "supersedes": "frosty-attachment-identity-followup-2026-11-10.json",
+    "changed": "opticLinkReviews added (one row: M39 EMR NX8-4); every other value is the 10 November content unchanged",
+    "reason": "2.1.3.0 renamed the AAM_M39EMR record 'M39EMR - SCP - M27IAR - NX8-4' (guid 095628a1, descriptor ad_nx8_1) to 'M39EMR - SCP - NX8-4', so the full-name link of Attachment_M39EMR_SCP_NX8-4 now finds two descriptors with different labels and the optic is left unresolved"
+  },
+  "scope": "Additional source identities for current site choices; no live availability claim.",
+  "rows": [
+    {
+      "weapon": "sv98",
+      "slot": "muzzle",
+      "attachment": "light_supp",
+      "attachmentXml": "Common/Hardware/Weapons/BoltAction/SV98M/Attachment_SV98M_MZL_SV98MSuppressor.xml",
+      "attachmentGuid": "b37491b8-b194-4f80-ae7a-41be9e693444",
+      "progression": {
+        "asset": "Common/Hardware/Weapons/BoltAction/SV98M/U_PRG_SV98M_MZL_SV98MSuppressor",
+        "guid": "adca99b5-4594-4af1-9621-7b58b43b532e"
+      },
+      "selectors": [
+        {
+          "asset": "Common/Hardware/Weapons/_WeaponModifiers/_Muzzle/Suppressor/U_WPM_MZL_ImprvdSuppressor02_W30",
+          "guid": "bb26754b-fb9d-467b-96ac-ecd132bc3f95"
+        }
+      ],
+      "reason": "The root-listed ability branch selects ImprvdSuppressor02 at 30 points, the reviewed Lightened Suppressor identity."
+    },
+    {
+      "weapon": "interdictor",
+      "slot": "muzzle",
+      "attachment": "light_supp",
+      "attachmentXml": "Common/Hardware/Weapons/BoltAction/DesertTechHTI/Attachment_DesertTechHTI_MZL_M50BigBoreSuppressor.xml",
+      "attachmentGuid": "5d64b7cd-9d15-4fd0-929b-b14c68ae5cc5",
+      "progression": {
+        "asset": "Common/Hardware/Weapons/BoltAction/DesertTechHTI/U_PRG_DesertTechHTI_MZL_M50BigBoreSuppressor",
+        "guid": "88ce59ef-fba7-4f4d-9544-06ab92b5ddb5"
+      },
+      "selectors": [
+        {
+          "asset": "Common/Hardware/Weapons/_WeaponModifiers/_Muzzle/Suppressor/U_WPM_MZL_ImprvdSuppressor02_W30",
+          "guid": "bb26754b-fb9d-467b-96ac-ecd132bc3f95"
+        }
+      ],
+      "reason": "The root-listed ability branch selects ImprvdSuppressor02 at 30 points, the reviewed Lightened Suppressor identity."
+    },
+    {
+      "weapon": "p18",
+      "slot": "muzzle",
+      "attachment": "sp_brake",
+      "attachmentXml": "Common/Hardware/Weapons/Secondary/M18/Attachment_M18_MZL_RSMicroTactical.xml",
+      "attachmentGuid": "f070ea4d-b889-4ecc-8056-3a2a24568d4d",
+      "progression": {
+        "asset": "Common/Hardware/Weapons/Secondary/M18/U_PRG_M18_MZL_RSMicroTactical",
+        "guid": "a19537ff-6446-4495-98f4-b1b565e3365c"
+      },
+      "selectors": [
+        {
+          "asset": "Common/Hardware/Weapons/_WeaponModifiers/_Muzzle/MuzzleBrake/U_WPM_MZL_Brake2_W10",
+          "guid": "67a15160-099a-409f-ba6f-f35045d5c54a"
+        }
+      ],
+      "reason": "Saved screenshot shows Single-Port Brake at 10 points with Improved brake description; the sole Frosty brake selects Brake2_W10. Keep the in-game name rather than infer it from the selector suffix.",
+      "screenshot": {
+        "path": "reference-data/attachment-audit/Weapon Attachments/Sidearm/P18/03_P18_Muzzle_Single-Port_Brake.png",
+        "sha256": "83c3da7321835fbe86de301d9532f71d2ed3e18b1388aac3ea6f2d9a894dfa5b",
+        "observedName": "Single-Port Brake",
+        "observedPointCost": 10,
+        "observedDescription": "Improved brake that reduces recoil. Soldiers firing will be spotted, marking their position in-world and on the minimap."
+      },
+      "auditDiscrepancy": {
+        "attachmentCost": 5,
+        "attachmentDescription": "Incorrect generic Simple brake description; screenshot is authoritative."
+      }
+    },
+    {
+      "weapon": "es57",
+      "slot": "muzzle",
+      "attachment": "sp_brake",
+      "attachmentXml": "Common/Hardware/Weapons/Secondary/FiveSeven/Attachment_FiveSeven_MZL_RSMicroTactical.xml",
+      "attachmentGuid": "33ca9e6d-2b49-40c8-b113-4db3f8713494",
+      "progression": {
+        "asset": "Common/Hardware/Weapons/Secondary/FiveSeven/U_PRG_FiveSeven_MZL_RSMicroTactical",
+        "guid": "321d3a12-d186-4bc9-b4ff-66bacbd4d60e"
+      },
+      "selectors": [
+        {
+          "asset": "Common/Hardware/Weapons/_WeaponModifiers/_Muzzle/MuzzleBrake/U_WPM_MZL_Brake2_W10",
+          "guid": "67a15160-099a-409f-ba6f-f35045d5c54a"
+        }
+      ],
+      "reason": "Saved screenshot shows Single-Port Brake at 10 points with Improved brake description; the sole Frosty brake selects Brake2_W10. Keep the in-game name rather than infer it from the selector suffix.",
+      "screenshot": {
+        "path": "reference-data/attachment-audit/Weapon Attachments/Sidearm/ES 5.7/04_ES 5.7_Muzzle_Single-Port_Brake.png",
+        "sha256": "226ba070e847ac41c5ae6226f4e4caf95b147a1349ce88b51657e9927370ad47",
+        "observedName": "Single-Port Brake",
+        "observedPointCost": 10,
+        "observedDescription": "Improved brake that reduces recoil. Soldiers firing will be spotted, marking their position in-world and on the minimap."
+      },
+      "auditDiscrepancy": {
+        "attachmentCost": 5,
+        "attachmentDescription": "Incorrect generic Simple brake description; screenshot is authoritative."
+      }
+    },
+    {
+      "weapon": "m45a1",
+      "slot": "muzzle",
+      "attachment": "sp_brake",
+      "attachmentXml": "Common/Hardware/Weapons/Secondary/M45A1/Attachment_M45A1_MZL_RSMicroTactical.xml",
+      "attachmentGuid": "8f69ce36-e096-41b3-9457-72a1a9a88831",
+      "progression": {
+        "asset": "Common/Hardware/Weapons/Secondary/M45A1/U_PRG_M45A1_MZL_RSMicroTactical",
+        "guid": "14e5d402-2530-4cb1-bf4c-a8288e937a17"
+      },
+      "selectors": [
+        {
+          "asset": "Common/Hardware/Weapons/_WeaponModifiers/_Muzzle/MuzzleBrake/U_WPM_MZL_Brake2_W10",
+          "guid": "67a15160-099a-409f-ba6f-f35045d5c54a"
+        }
+      ],
+      "reason": "Saved screenshot shows Single-Port Brake at 10 points with Improved brake description; the sole Frosty brake selects Brake2_W10. Keep the in-game name rather than infer it from the selector suffix.",
+      "screenshot": {
+        "path": "reference-data/attachment-audit/Weapon Attachments/Sidearm/M45A1/02_M45A1_Muzzle_Single-Port_Brake.png",
+        "sha256": "d648e3f30f44cab075f99890ea4e427434aa38dcc0372f7a55dee54b714a22d5",
+        "observedName": "Single-Port Brake",
+        "observedPointCost": 10,
+        "observedDescription": "Improved brake that reduces recoil. Soldiers firing will be spotted, marking their position in-world and on the minimap."
+      },
+      "auditDiscrepancy": {
+        "attachmentCost": 5,
+        "attachmentDescription": "Incorrect generic Simple brake description; screenshot is authoritative."
+      }
+    },
+    {
+      "weapon": "ggh22",
+      "slot": "muzzle",
+      "attachment": "sp_brake",
+      "attachmentXml": "Common/Hardware/Weapons/Secondary/G22/Attachment_G22_MZL_RSMicroTactical.xml",
+      "attachmentGuid": "94058dd9-4541-4018-9035-ced97466cf4b",
+      "progression": {
+        "asset": "Common/Hardware/Weapons/Secondary/G22/U_PRG_G22_MZL_RSMicroTactical",
+        "guid": "c81e8a75-1f7c-43e0-b279-c7a91238770d"
+      },
+      "selectors": [
+        {
+          "asset": "Common/Hardware/Weapons/_WeaponModifiers/_Muzzle/MuzzleBrake/U_WPM_MZL_Brake2_W10",
+          "guid": "67a15160-099a-409f-ba6f-f35045d5c54a"
+        }
+      ],
+      "reason": "Saved screenshot shows Single-Port Brake at 10 points with Improved brake description; the sole Frosty brake selects Brake2_W10. Keep the in-game name rather than infer it from the selector suffix.",
+      "screenshot": {
+        "path": "reference-data/attachment-audit/Weapon Attachments/Sidearm/GGH-22/04_GGH-22_Muzzle_Single-Port_Brake.png",
+        "sha256": "de8cf5270728650328b582d450e30f1d621db57a96c1fdd70877dd5ad4ff1519",
+        "observedName": "Single-Port Brake",
+        "observedPointCost": 10,
+        "observedDescription": "Improved brake that reduces recoil. Soldiers firing will be spotted, marking their position in-world and on the minimap."
+      },
+      "auditDiscrepancy": {
+        "attachmentCost": 5,
+        "attachmentDescription": "Incorrect generic Simple brake description; screenshot is authoritative."
+      }
+    },
+    {
+      "weapon": "vz61",
+      "slot": "muzzle",
+      "attachment": "sp_brake",
+      "attachmentXml": "Common/Hardware/Weapons/Secondary/Skorpion/Attachment_Skorpion_MZL_RSMicroTactical.xml",
+      "attachmentGuid": "67ec3a65-6226-44ea-8622-7533e483b24e",
+      "progression": {
+        "asset": "Common/Hardware/Weapons/Secondary/Skorpion/U_PRG_Skorpion_MZL_RSMicroTactical",
+        "guid": "b36bcfc4-f0ec-4618-9671-3666e5f407d2"
+      },
+      "selectors": [
+        {
+          "asset": "Common/Hardware/Weapons/_WeaponModifiers/_Muzzle/MuzzleBrake/U_WPM_MZL_Brake2_W10",
+          "guid": "67a15160-099a-409f-ba6f-f35045d5c54a"
+        }
+      ],
+      "reason": "Saved screenshot shows Single-Port Brake at 10 points with Improved brake description; the sole Frosty brake selects Brake2_W10. Keep the in-game name rather than infer it from the selector suffix.",
+      "screenshot": {
+        "path": "reference-data/attachment-audit/Weapon Attachments/Sidearm/VZ. 61/02_VZ. 61_Muzzle_Single-Port_Brake.png",
+        "sha256": "4f244f27f364117ca96b6e3d03fb6cbad7c6b3dfa5919cb2ef1114777c49004c",
+        "observedName": "Single-Port Brake",
+        "observedPointCost": 10,
+        "observedDescription": "Improved brake that reduces recoil. Soldiers firing will be spotted, marking their position in-world and on the minimap."
+      },
+      "auditDiscrepancy": {
+        "attachmentCost": 5,
+        "attachmentDescription": "Incorrect generic Simple brake description; screenshot is authoritative."
+      }
+    }
+  ],
+  "sourceHashes": {
+    "Common/Hardware/Weapons/BoltAction/SV98M/Attachment_SV98M_MZL_SV98MSuppressor.xml": "b86a435f9c86f8b76173e4194499ed30e81c571e4c5b670093ca0f65b76a4b42",
+    "Common/Hardware/Weapons/BoltAction/SV98M/SV98M_Ability.xml": "a71349e6bc27963b977fca03426af063c07e90935afc904a25bd7d31f73086b7",
+    "Common/Hardware/Weapons/BoltAction/DesertTechHTI/Attachment_DesertTechHTI_MZL_M50BigBoreSuppressor.xml": "317e9454c102a8a8d73460fc2de9e15aec51c2e6b6f91b88e4e7af3043078355",
+    "Common/Hardware/Weapons/BoltAction/DesertTechHTI/DesertTechHTI_Ability.xml": "3670f0b945fb1b97563e2cc4cc7e5a8f14e3db97985870ac55aaafe26bffcf1b",
+    "Common/Hardware/Weapons/Secondary/M18/Attachment_M18_MZL_RSMicroTactical.xml": "f4f5859520e576facfbde9ccfb370a1392eb3a3fa1d9a45206f22f0fa02be66c",
+    "Common/Hardware/Weapons/Secondary/M18/M18_Ability.xml": "6d2c1c438e2aef89243243fbc01fb71eaf43880cdbc3650a8920b4846247a00c",
+    "Common/Hardware/Weapons/Secondary/FiveSeven/Attachment_FiveSeven_MZL_RSMicroTactical.xml": "d0b2489dceb6784d9d0266c914d76c7670ae13294bb6c30067577552a3061c7c",
+    "Common/Hardware/Weapons/Secondary/FiveSeven/FiveSeven_Ability.xml": "e5f1e2ed8f95d9560c5b2198b26cafae5ae301047644a9fbb8aa6d9204514bcf",
+    "Common/Hardware/Weapons/Secondary/M45A1/Attachment_M45A1_MZL_RSMicroTactical.xml": "e8b5db14cd4677190697c74d8211692cb45fa1cfd40b5b807ce9876fce49323f",
+    "Common/Hardware/Weapons/Secondary/M45A1/M45A1_Ability.xml": "98444d811d41d4d543c3bf954a5bf3f4db9dfe27c607eccdf0f82d0cf7b6d68f",
+    "Common/Hardware/Weapons/Secondary/G22/Attachment_G22_MZL_RSMicroTactical.xml": "70b4d285137483d247fec7e30d4ecdd901f5a5b3e56ef86433c343b2db011532",
+    "Common/Hardware/Weapons/Secondary/G22/G22_Ability.xml": "487612294655e50f0f006fbdf5b99ba92e8d9630daab1897f66f6343d616e237",
+    "Common/Hardware/Weapons/Secondary/Skorpion/Attachment_Skorpion_MZL_RSMicroTactical.xml": "e126e6167aac91f64fa55d9ebfdb6311a7485a7d38b605ea1abafbe7f624d286",
+    "Common/Hardware/Weapons/Secondary/Skorpion/Skorpion_Ability.xml": "03465c3649e2aa5dd052c95a17c13c6f6045e0d1c54b104ba0a8acf69f2a9c5d"
+  },
+  "uiLinkReviews": [
+    {
+      "source": "Common/Hardware/Weapons/SMG/MPX/Attachment_MPX_BTM_KAC_Vertical_Grip.xml",
+      "slot": "grip",
+      "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_kabroomstick",
+      "candidateAssets": [
+        "common/ui/static/metadata/attachments/shared/ad_ak126h64",
+        "common/ui/static/metadata/attachments/shared/ad_kabroomstick"
+      ],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/SMG/SGX/32_SGX_Grip_Classic_Vertical.png",
+      "screenshotSha256": "aad2428d949c0f5f4e90e573f0c010fad7b1e457c5872956571acaf15c771250",
+      "observedDescription": "Greatly reduces recoil at the cost of movement speed and accuracy while aiming down sights (ADS).",
+      "reason": "Direct visual review of SGX Classic Vertical panel selects this exact text from the two conflicting AAM candidates."
+    },
+    {
+      "source": "Common/Hardware/Weapons/Carbine/M4A1/Attachment_M4A1_RGT_SF300.xml",
+      "slot": "light",
+      "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_sf300_leftrail",
+      "candidateAssets": [
+        "common/ui/static/metadata/attachments/shared/ad_sf300",
+        "common/ui/static/metadata/attachments/shared/ad_sf300_leftrail"
+      ],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/Carbine/M4A1/20_M4A1_Light_Taclight_-_Hipfire.png",
+      "screenshotSha256": "4a50289c3c6e580d67a7c434b363a505a8c1f7f90dfecb531c6bcf7080d7e237",
+      "observedDescription": "Automatically turns on in hip-fire and off in aim down sights (ADS.) Provides minor improvement to hip-fire recovery and can blind enemy soldiers. Effects only active when light is turned on.",
+      "reason": "Direct visual review selects the automatic hip-fire description from the conflicting SF300 UI records."
+    },
+    {
+      "source": "Common/Hardware/Weapons/SMG/APC10/Attachment_APC10_BTM_FABFS.xml",
+      "slot": "grip",
+      "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_tfs",
+      "candidateAssets": [],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/SMG/SCW-10/27_SCW-10_Grip_Folding_Vertical.png",
+      "screenshotSha256": "40ae77e4671ba349733af3094494238f64b128be52ccbb28bb63cdd455d11952",
+      "observedDescription": "Slightly reduces recoil at the cost of aim down sights (ADS) accuracy while moving.",
+      "reason": "Direct visual review confirms the exact description for the reviewed source-linked site option."
+    },
+    {
+      "source": "Common/Hardware/Weapons/SMG/APDW/Attachment_APDW_ARAAFG_PDW.xml",
+      "slot": "grip",
+      "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_apdw_grip",
+      "candidateAssets": [],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/SMG/SL9/42_SL9_Grip_FACTORY_ANGLED.png",
+      "screenshotSha256": "082c7102b7c2b38c5b7b068f1d31c34a28c43ce0570bbb01ab9caba6990599f1",
+      "observedDescription": "Marginally reduces recoil and enables a slightly faster transition to aim down sights (ADS).",
+      "reason": "Direct visual review confirms the exact description for the reviewed source-linked site option."
+    },
+    {
+      "source": "Common/Hardware/Weapons/Carbine/M4A1/Attachment_M4A1_BRL_Fluted.xml",
+      "slot": "barrel",
+      "descriptionAsset": "common/ui/static/metadata/attachments/m4a1/ad_m4a1_brl_light",
+      "candidateAssets": [],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/Carbine/M4A1/16_M4A1_Barrel_Light.png",
+      "screenshotSha256": "bb4598c362545f7f3c0026e1cd88989adbb5abccc87ac16434ffcfc227aae04e",
+      "observedDescription": "Lightened barrel that improves aim down sights (ADS) accuracy while moving and enables a fast transition to ADS.",
+      "reason": "Reviewed same-weapon hardware/descriptor alias and saved attachment panel."
+    },
+    {
+      "source": "Common/Hardware/Weapons/BoltAction/SV98M/Attachment_SV98M_MZL_SV98ThreadProtector.xml",
+      "slot": "muzzle",
+      "descriptionAsset": "common/ui/static/metadata/attachments/sv98m/ad_sv98m_muzzle",
+      "candidateAssets": [],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/Sniper Rifle/SV-98/04_SV-98_Muzzle_Thread_Protector.png",
+      "screenshotSha256": "3fc1e77475f59c503e9556d843be2cfd66fdcbf12a7b418f9453463032ea027e",
+      "observedDescription": "Muzzle thread protector that reduces recoil but increases weapon sway. Soldiers firing will be spotted, marking their position in-world and on the minimap.",
+      "reason": "Reviewed same-weapon hardware/descriptor alias and saved attachment panel."
+    },
+    {
+      "source": "Common/Hardware/Weapons/DMR/VSSM/Attachment_VSSM_BRL_VSSMASM.xml",
+      "slot": "barrel",
+      "descriptionAsset": "common/ui/static/metadata/attachments/vssm/ad_vssm_brl_asm",
+      "candidateAssets": [],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/DMR/VSSM/Old/02_VSSM_Barrel_Suppressed_200MM_ASM.png",
+      "screenshotSha256": "d2c0601dedb641c042aea0d2a1a156e2e1129997c5ce8e8e39a567a391561f24",
+      "observedDescription": "Standard barrel which fully hides in-world spotting and slightly reduces the range where a soldier is spotted on the minimap while firing.",
+      "reason": "Reviewed same-weapon hardware/descriptor alias and saved attachment panel.",
+      "sourceDescription": "Alternate barrel which fully hides in-world spotting and slightly reduces the range where a soldier is spotted on the minimap while firing.",
+      "descriptionMismatch": "Current Frosty UI text differs from the saved panel. Preserve both; use current source text. The hardware identity is the same named ASM barrel or Benelli M4 compensator."
+    },
+    {
+      "source": "Common/Hardware/Weapons/Shotgun/M1014/Attachment_M1014_MZL_BenelliComp.xml",
+      "slot": "muzzle",
+      "descriptionAsset": "common/ui/static/metadata/attachments/m1014/ad_benellim4comp",
+      "candidateAssets": [
+        "common/ui/static/metadata/attachments/m1014/ad_benellim4comp"
+      ],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/Shotgun/M1014/02_M1014_Muzzle_Compensator.png",
+      "screenshotSha256": "4072dde64c915e70ac18d867f96e8977a080b46820de2a5e4497637861c22ef9",
+      "observedDescription": "Reduces recoil buildup and improves recoil recovery.",
+      "reason": "Reviewed same-weapon hardware/descriptor alias and saved attachment panel.",
+      "sourceDescription": "Reduces recoil buildup and improves recoil recovery. Soldiers firing will be spotted, marking their position in-world and on the minimap.",
+      "descriptionMismatch": "Current Frosty UI text differs from the saved panel. Preserve both; use current source text. The hardware identity is the same named ASM barrel or Benelli M4 compensator."
+    },
+    {
+      "source": "Common/Hardware/Weapons/SMG/RSAR999/Attachment_RSAR999_MAG_Extended2.xml",
+      "slot": "mag",
+      "descriptionAsset": "common/ui/static/metadata/attachments/rsar999/ad_rsar999_mag_028extended1",
+      "candidateAssets": [],
+      "screenshot": "reference-data/attachment-audit/Weapon Attachments/Description Review 2026-10-13/rspr_28_rnd.png",
+      "screenshotSha256": "d6f1e4eb657590b9f4c10f1c9e32fc5b8f20e23c2380f503778da17155f9afc9",
+      "observedDescription": "Extended magazine with increased capacity at the cost of movement speed while aiming down sights (ADS).",
+      "reason": "Operator's panel capture (2026-10-13, client 2.1.1.0): '28RND MAGAZINE' with this text. The AAM record is named 'RSAR999 - Extended 1' while the hardware attachment is MAG_Extended2, so no name rule links them; the descriptor label is '28 RND'."
+    }
+  ],
+  "panelLinkageInvestigation": {
+    "scope": "Fifteen user-named game panels traced through existing AAM records to original descriptor pointers. The user approved applying the observed panel text as per-choice tooltips. Equal text in other records remains comparison evidence only. Original Frosty pointers and missing English string IDs are not replaced or recovered.",
+    "rows": [],
+    "applyAsTooltips": true
+  },
+  "opticLinkReviews": [
+    {
+      "source": "Common/Hardware/Weapons/DMR/M39EMR/Attachment_M39EMR_SCP_NX8-4.xml",
+      "weapon": "m39emr",
+      "siteChoice": "nfx_8_00x",
+      "candidateAssets": [
+        "common/ui/static/metadata/attachments/shared/ad_nx8_1",
+        "common/ui/static/metadata/attachments/shared/ad_nx8_4"
+      ],
+      "descriptionAsset": "common/ui/static/metadata/attachments/shared/ad_nx8_4",
+      "aamRecordGuid": "66d5f333-0eef-45a5-9a7b-c1878ae1be9b",
+      "evidence": "AAM_M39EMR record 66d5f333 is named 'M39EMR - SCP - NX8-4' and points at ad_nx8_4 (label 'Scope 8.00x') in both 2.1.2.5 and 2.1.3.0. Record 095628a1 (pointer ad_nx8_1) was named 'M39EMR - SCP - M27IAR - NX8-4' in 2.1.2.5 (raw string table of builds/2.1.2.5 mp-copies-2026-11-26 AAM_M39EMR.ebx) and 'M39EMR - SCP - NX8-4' in 2.1.3.0 (mp-copies-2026-12-08b): a rename of a leftover record, not a new optic. The attachment still selects only the bound U_WPM_SCP_NX8_4 and stays offered (availability check). Run 2026-12-08-update-2130 S9.",
+      "reason": "Keep the reviewed 2.1.2.5 link: the original record of this attachment, not the renamed leftover."
+    }
+  ]
+}

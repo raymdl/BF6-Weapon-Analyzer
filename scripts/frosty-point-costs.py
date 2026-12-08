@@ -107,7 +107,7 @@ def main():
     parser.add_argument('--root', type=Path, help='XML export root (or use --raw)')
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-11-10.json',
+                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
                         help='Reviewed point-cost identity rows')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides.json',
                         help='Reviewed deviations; rows with generator "frosty-point-costs" are read')

@@ -53,16 +53,7 @@
       }
     }
   },
-  "screenshotExceptions": {
-    "pp19": {
-      "20_fast": {
-        "observedReloadMs": 2467,
-        "displayName": "20Rnd Fast Mag",
-        "observedOn": "2026-07-20",
-        "reason": "Known in-game bug, not a modelling decision: the 20Rnd Fast Mag reads the base reload with no reload arrow. Reported to EA at https://forums.ea.com/idea/battlefield-6-bug-reports-en/incorrect-stats-for-pp-19s-20-round-fast-magazine/13472218 - do not use this card as evidence when deriving Fast-magazine rules."
-      }
-    }
-  },
+  "screenshotExceptions": {},
   "composedLoadoutEvidence": {
     "pp19": {
       "53_rnd+mag_catch": {
@@ -80,7 +71,7 @@
   "counts": {
     "animationOverrideRecords": 5,
     "animationOverrideEntries": 8,
-    "screenshotExceptionEntries": 1,
+    "screenshotExceptionEntries": 0,
     "composedLoadoutEvidenceEntries": 1
   }
 }

@@ -414,7 +414,7 @@
     },
     {
       "id": "st_prism_5_00x",
-      "name": "ST Prisim 5.00x",
+      "name": "ST Prism 5.00x",
       "category": "std_optic",
       "pts": 10,
       "magnification": 5.0,
@@ -734,13 +734,6 @@
       "adsRecoilDecayMult": 1.2,
       "hipRecoilDecayMult": 1.2,
       "recoilDurationOverride": 0.05,
-      "weaponOverrides": {
-        "pp19": {
-          "adsRecoilDecayMult": 1,
-          "hipRecoilDecayMult": 1,
-          "recoilDurationOverride": null
-        }
-      },
       "pts": 20,
       "worldSpotMult": 0,
       "minimapSpotMult": 1
@@ -5083,8 +5076,6 @@
           "deployTimeTierShift": -1
         },
         "mk24": {
-          "hipRecoilTierMod": 2,
-          "adsRecoilTierMod": 2,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -5133,8 +5124,6 @@
           "deployTimeTierShift": -1
         },
         "z84m": {
-          "hipRecoilTierMod": 2,
-          "adsRecoilTierMod": 2,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -5616,8 +5605,6 @@
           "deployTimeTierShift": -1
         },
         "mk24": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -5690,8 +5677,6 @@
           "deployTimeTierShift": -1
         },
         "z84m": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -6806,8 +6791,6 @@
           "deployTimeTierShift": 0
         },
         "mk24": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -6894,8 +6877,6 @@
           }
         },
         "z84m": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -22181,7 +22162,6 @@
         "mars_f_lpvo",
         "mc_co_lpvo",
         "mini_flex_1_00x",
-        "ngfc_lpvo",
         "osa_7_1_00x",
         "r_mr_1_00x",
         "su_230_lpvo",
@@ -24080,6 +24060,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -24089,6 +24073,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -24133,6 +24121,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -24570,6 +24562,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -24579,6 +24575,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -24623,6 +24623,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -25060,6 +25064,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -25069,6 +25077,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -25113,6 +25125,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -25558,6 +25574,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -25567,6 +25587,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -25614,6 +25638,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "pa_sl_2_50x"
+            },
+            {
+              "slot": "sight",
               "attachment": "1p88_variable"
             },
             {
@@ -25623,6 +25651,14 @@
             {
               "slot": "sight",
               "attachment": "pas_35_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "qmk_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "mgo_3_50x"
             },
             {
               "slot": "sight",
@@ -26029,6 +26065,14 @@
             },
             {
               "slot": "sight",
+              "attachment": "su_230_lpvo"
+            },
+            {
+              "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -26038,6 +26082,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -26085,6 +26133,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "pa_sl_2_50x"
+            },
+            {
+              "slot": "sight",
               "attachment": "1p88_variable"
             },
             {
@@ -26094,6 +26146,14 @@
             {
               "slot": "sight",
               "attachment": "pas_35_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "qmk_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "mgo_3_50x"
             },
             {
               "slot": "sight",
@@ -26248,10 +26308,6 @@
             {
               "slot": "sight",
               "attachment": "s_vps_6_00x"
-            },
-            {
-              "slot": "sight",
-              "attachment": "ssds_6_00x"
             },
             {
               "slot": "sight",
@@ -26512,6 +26568,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -26521,6 +26581,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -26565,6 +26629,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -29825,6 +29893,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -29882,6 +29954,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -32432,20 +32508,12 @@
           "pts": 5,
           "mag": 20,
           "adsTimeTierShift": 0,
-          "sprintRecoveryTierShift": 0,
+          "sprintRecoveryTierShift": -2,
           "adsMoveSpeedTierShift": -3,
-          "reloadSpeedTier": 0,
-          "suspectedGameBug": {
-            "field": "reloadSpeedTier",
-            "expectedWhenFixed": 1,
-            "expectedReloadSeconds": 2.183,
-            "observedReloadSeconds": 2.467,
-            "observedOn": "2026-07-20",
-            "note": "Named/described as a fast magazine but does not receive the 1.13 reload multiplier in game."
-          },
+          "reloadSpeedTier": 1,
           "movingAdsSpreadTierMod": 1,
           "weaponSwayMult": 0.6666667,
-          "deployTimeTierShift": 0
+          "deployTimeTierShift": -2
         },
         "53_rnd": {
           "name": "53 Rnd",
@@ -32883,9 +32951,9 @@
           "mag": 60,
           "adsTimeTierShift": 0,
           "adsMoveSpeedTierShift": 0,
-          "sprintRecoveryTierShift": -1,
+          "sprintRecoveryTierShift": 0,
           "reloadSpeedTier": 0,
-          "deployTimeTierShift": -1,
+          "deployTimeTierShift": 0,
           "movingAdsSpreadTierMod": 1
         },
         "100_rnd": {
@@ -33279,7 +33347,7 @@
         },
         "8_rnd": {
           "name": "8 Rnd",
-          "pts": 35,
+          "pts": 40,
           "mag": 8,
           "adsTimeTierShift": 0,
           "sprintRecoveryTierShift": 1,
@@ -36084,9 +36152,9 @@
             "headshot": 1.34,
             "limb": 0.84,
             "collateralMult": {
-              "standard": 1.0,
+              "standard": 0.750001,
               "penetration": 1.0,
-              "frangible": 1.0
+              "frangible": 0.666667
             }
           }
         },
@@ -36296,51 +36364,6 @@
   },
   "GAME_BUGS": [
     {
-      "ref": "2",
-      "slot": "ammo",
-      "attachments": [
-        "hollow_pt",
-        "frangible",
-        "penetration"
-      ],
-      "weapons": [
-        "m45a1"
-      ],
-      "metrics": [
-        "Collateral Mult"
-      ],
-      "note": "Also gets FMJ's penetration bonus, so collateral damage is higher."
-    },
-    {
-      "ref": "4",
-      "slot": "mag",
-      "attachments": [
-        "20_fast"
-      ],
-      "weapons": [
-        "pp19"
-      ],
-      "metrics": [
-        "Tac Reload"
-      ],
-      "note": "The promised faster reload isn't applied."
-    },
-    {
-      "ref": "6",
-      "slot": "muzzle",
-      "attachments": [
-        "flash_comp"
-      ],
-      "weapons": [
-        "pp19"
-      ],
-      "metrics": [
-        "Recoil Recovery",
-        "Recoil Duration"
-      ],
-      "note": "The promised recoil smoothing and recovery aren't applied."
-    },
-    {
       "ref": "13",
       "slot": "ammo",
       "attachments": [
@@ -36370,44 +36393,12 @@
       "note": "The promised sway reduction isn't applied."
     },
     {
-      "ref": "20",
-      "slot": "mag",
-      "attachments": [
-        "1_rnd"
-      ],
-      "weapons": [
-        "elr40"
-      ],
-      "metrics": [
-        "Collateral Mult"
-      ],
-      "note": "The stat panel shows x0.00 past the end of its table; damage through a target is the full x1.00, as fired."
-    },
-    {
-      "ref": "21",
-      "slot": "grip",
-      "attachments": [
-        "adj_angled",
-        "full_angled"
-      ],
-      "weapons": [
-        "mk24",
-        "z84m"
-      ],
-      "metrics": [
-        "ADS Recoil/Shot"
-      ],
-      "note": "Reduces recoil by one step more than on other weapons."
-    },
-    {
       "ref": "21",
       "slot": "grip",
       "attachments": [
         "qd_grip_pod"
       ],
       "weapons": [
-        "mk24",
-        "z84m",
         "ef88",
         "m16a4",
         "nsw4",
@@ -36419,45 +36410,6 @@
         "ADS Recoil/Shot"
       ],
       "note": "Reduces recoil by one step more than on other weapons."
-    },
-    {
-      "ref": "25",
-      "slot": "grip",
-      "attachments": [
-        "bipod"
-      ],
-      "weapons": [
-        "mk24",
-        "ef88",
-        "z84m",
-        "vssm"
-      ],
-      "metrics": [
-        "Spread Inc/Shot",
-        "Hipfire Spread"
-      ],
-      "note": "The mounted spread benefits aren't applied; only the recoil reduction is."
-    },
-    {
-      "ref": "25",
-      "slot": "grip",
-      "attachments": [
-        "ptt_grip_pod",
-        "qd_grip_pod",
-        "classic_grip_pod"
-      ],
-      "weapons": [
-        "mk24",
-        "ef88",
-        "z84m",
-        "vssm",
-        "brod3",
-        "nsw4"
-      ],
-      "metrics": [
-        "Spread Inc/Shot"
-      ],
-      "note": "The mounted ADS spread benefit isn't applied; recoil and hipfire spread are."
     },
     {
       "ref": "27",

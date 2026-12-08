@@ -303,7 +303,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-11-10.json',
+                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
                         help='Reviewed identity rows: site (weapon, slot, id) -> Attachment_* records')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-availability.json',
                         help='Reviewed deviations; rows with generator "frosty-availability" are read')

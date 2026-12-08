@@ -8,10 +8,11 @@
     "iron": "No iron-sight part overrides the aim; every checked weapon uses Aim_1x50 (1.50x). The report covers the 64 pre-2.1.1.0 blueprints; MK-24, ELR-40, Z-84M and RSPR were not checked and are assumed to match."
   },
   "sources": {
-    "optic-mapping.json": "374e6714a859527e49659e0650d58213bc7388bafad055c5f54696e9a3d9a67c",
-    "compatibility.json": "d0b0e1bd74a557b25c8f16327df742c6e38ee137238f7a01849004fd9f29fea1",
+    "optic-mapping.json": "36f64c6c9dc3214ed4188654428f62c77c44b00e667a52b12086ca2531e0f288",
+    "frosty-attachment-compatibility.json": "424beca4ba33d5c36fde2fe86d035ea6209b554e602565b8ad7cc804998ada63",
     "frosty-optic-render-fov-2026-09-16.json": "f980222aca1bb9d3788efbadf1f35389bb3bc521842fb4dee5f1b4d46bf902a9",
-    "frosty-optic-names-2026-11-10.json": "db84db68515c96bd180d954e6e65a5ee644e7bb2c420299142f400eb723e3af6"
+    "frosty-optic-names-2026-11-10.json": "db84db68515c96bd180d954e6e65a5ee644e7bb2c420299142f400eb723e3af6",
+    "frosty-optic-names-2026-12-08.json": "082b692c5cde1ce350b36e71d453b3b48b764adb3416d1def17814e8b4459154"
   },
   "ironSightsChecked": [
     "185KSK",
@@ -644,7 +645,7 @@
       "frostyRecordNames": [
         "Steiner T536"
       ],
-      "displayName": "ST Prisim 5.00x"
+      "displayName": "ST Prism 5.00x"
     },
     {
       "id": "s_vps_6_00x",
@@ -1248,7 +1249,7 @@
       {
         "id": "ngfc_lpvo",
         "source": "Common/Hardware/Weapons/Carbine/BREN3/Attachment_BREN3_SCP_VortexM157.xml",
-        "joinMethod": "aam-record-name"
+        "joinMethod": "attachment-file-token"
       },
       {
         "id": "osa_7_1_00x",
@@ -8358,11 +8359,6 @@
         "joinMethod": "aam-record-name"
       },
       {
-        "id": "ngfc_lpvo",
-        "source": "Common/Hardware/Weapons/MG/RPK74M/Attachment_RPK74M_SCP_VortexM157.xml",
-        "joinMethod": "aam-record-name"
-      },
-      {
         "id": "osa_7_1_00x",
         "source": "Common/Hardware/Weapons/MG/RPK74M/Attachment_RPK74M_SCP_OPK7.xml",
         "joinMethod": "aam-record-name"
@@ -11782,6 +11778,7 @@
       "mini_flex_1_00x",
       "osa_7_1_00x",
       "r_mr_1_00x",
+      "th_rds_1_00x",
       "2pro_1_25x",
       "cq_rds_1_25x",
       "ro_s_1_25x",
@@ -11797,6 +11794,7 @@
       "r4t_2_00x",
       "sm_rifle_variable",
       "bf_2m_2_50x",
+      "pa_sl_2_50x",
       "1p88_variable",
       "baker_3_00x",
       "pas_35_3_00x",
@@ -11989,9 +11987,12 @@
       "mini_flex_1_00x",
       "osa_7_1_00x",
       "r_mr_1_00x",
+      "su_230_lpvo",
+      "th_rds_1_00x",
       "2pro_1_25x",
       "cq_rds_1_25x",
       "ro_s_1_25x",
+      "1p86_lpvo",
       "1p87_1_50x",
       "grim_1_50x",
       "rox_1_50x",
@@ -12003,9 +12004,12 @@
       "r4t_2_00x",
       "sm_rifle_variable",
       "bf_2m_2_50x",
+      "pa_sl_2_50x",
       "1p88_variable",
       "baker_3_00x",
       "pas_35_3_00x",
+      "qmk_3_00x",
+      "mgo_3_50x",
       "sdo_3_50x",
       "pvq_31_4_00x",
       "lds_4_50x",
@@ -12045,7 +12049,6 @@
       "sf_g2_5_00x",
       "st_prism_5_00x",
       "s_vps_6_00x",
-      "ssds_6_00x",
       "lert_8_00x",
       "nfx_8_00x",
       "r_vps_10_00x"
@@ -12334,9 +12337,11 @@
       "osa_7_1_00x",
       "r_mr_1_00x",
       "su_230_lpvo",
+      "th_rds_1_00x",
       "2pro_1_25x",
       "cq_rds_1_25x",
       "ro_s_1_25x",
+      "1p86_lpvo",
       "1p87_1_50x",
       "grim_1_50x",
       "rox_1_50x",
@@ -12348,6 +12353,7 @@
       "r4t_2_00x",
       "sm_rifle_variable",
       "bf_2m_2_50x",
+      "pa_sl_2_50x",
       "1p88_variable",
       "baker_3_00x",
       "pas_35_3_00x",
@@ -12729,9 +12735,11 @@
       "osa_7_1_00x",
       "r_mr_1_00x",
       "su_230_lpvo",
+      "th_rds_1_00x",
       "2pro_1_25x",
       "cq_rds_1_25x",
       "ro_s_1_25x",
+      "1p86_lpvo",
       "1p87_1_50x",
       "grim_1_50x",
       "rox_1_50x",
@@ -12743,6 +12751,7 @@
       "r4t_2_00x",
       "sm_rifle_variable",
       "bf_2m_2_50x",
+      "pa_sl_2_50x",
       "1p88_variable",
       "baker_3_00x",
       "pas_35_3_00x",
@@ -13276,9 +13285,11 @@
       "osa_7_1_00x",
       "r_mr_1_00x",
       "su_230_lpvo",
+      "th_rds_1_00x",
       "2pro_1_25x",
       "cq_rds_1_25x",
       "ro_s_1_25x",
+      "1p86_lpvo",
       "1p87_1_50x",
       "grim_1_50x",
       "rox_1_50x",
@@ -13290,9 +13301,12 @@
       "r4t_2_00x",
       "sm_rifle_variable",
       "bf_2m_2_50x",
+      "pa_sl_2_50x",
       "1p88_variable",
       "baker_3_00x",
       "pas_35_3_00x",
+      "qmk_3_00x",
+      "mgo_3_50x",
       "sdo_3_50x",
       "pvq_31_4_00x",
       "lds_4_50x",
@@ -13566,9 +13580,11 @@
       "osa_7_1_00x",
       "r_mr_1_00x",
       "su_230_lpvo",
+      "th_rds_1_00x",
       "2pro_1_25x",
       "cq_rds_1_25x",
       "ro_s_1_25x",
+      "1p86_lpvo",
       "1p87_1_50x",
       "grim_1_50x",
       "rox_1_50x",
@@ -13580,6 +13596,7 @@
       "r4t_2_00x",
       "sm_rifle_variable",
       "bf_2m_2_50x",
+      "pa_sl_2_50x",
       "1p88_variable",
       "baker_3_00x",
       "pas_35_3_00x",
@@ -14259,9 +14276,11 @@
       "osa_7_1_00x",
       "r_mr_1_00x",
       "su_230_lpvo",
+      "th_rds_1_00x",
       "2pro_1_25x",
       "cq_rds_1_25x",
       "ro_s_1_25x",
+      "1p86_lpvo",
       "1p87_1_50x",
       "grim_1_50x",
       "rox_1_50x",
@@ -14273,6 +14292,7 @@
       "r4t_2_00x",
       "sm_rifle_variable",
       "bf_2m_2_50x",
+      "pa_sl_2_50x",
       "1p88_variable",
       "baker_3_00x",
       "pas_35_3_00x",
@@ -14775,9 +14795,111 @@
   "counts": {
     "optics": 41,
     "weapons": 68,
-    "weaponOptics": 2098
+    "weaponOptics": 2097
   },
   "notOffered": [
+    {
+      "weapon": "m433",
+      "source": "Common/Hardware/Weapons/AssaultRifle/HK433/Attachment_HK433_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "b36a4",
+      "source": "Common/Hardware/Weapons/AssaultRifle/G36/Attachment_G36_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "sor556",
+      "source": "Common/Hardware/Weapons/AssaultRifle/SCARL/Attachment_SCARL_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "ak4d",
+      "source": "Common/Hardware/Weapons/AssaultRifle/G3A4/Attachment_G3A4_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "tr7",
+      "source": "Common/Hardware/Weapons/AssaultRifle/TAVOR7/Attachment_Tavor7_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "kord6p67",
+      "source": "Common/Hardware/Weapons/AssaultRifle/6P67/Attachment_6P67_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "nvo228e",
+      "source": "Common/Hardware/Weapons/AssaultRifle/ACE32/Attachment_ACE32_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "l85a3",
+      "source": "Common/Hardware/Weapons/AssaultRifle/L85A3/Attachment_L85A3_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "vcr2",
+      "source": "Common/Hardware/Weapons/AssaultRifle/VHS2/Attachment_VHS2_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m16a4",
+      "source": "Common/Hardware/Weapons/AssaultRifle/M16A3/Attachment_M16A3_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m4a1",
+      "source": "Common/Hardware/Weapons/Carbine/M4A1/Attachment_M4A1_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m277",
+      "source": "Common/Hardware/Weapons/Carbine/XM7/Attachment_XM7_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "ak205",
+      "source": "Common/Hardware/Weapons/Carbine/AK205/Attachment_AK205_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m417a2",
+      "source": "Common/Hardware/Weapons/Carbine/HK417A2/Attachment_HK417A2_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "grtbc",
+      "source": "Common/Hardware/Weapons/Carbine/MSBSGROTB/Attachment_MSBSGROTB_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "qbz192",
+      "source": "Common/Hardware/Weapons/Carbine/QBZ192/Attachment_QBZ192_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "sg553r",
+      "source": "Common/Hardware/Weapons/Carbine/SIG553R/Attachment_SIG553R_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
     {
       "weapon": "sor300sc",
       "source": "Common/Hardware/Weapons/Carbine/SCARSC/Attachment_SCARSC_SCP_MarchFFPShorty.xml",
@@ -14791,8 +14913,272 @@
       "inGameName": "MC-CO LPVO"
     },
     {
+      "weapon": "sor300sc",
+      "source": "Common/Hardware/Weapons/Carbine/SCARSC/Attachment_SCARSC_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "sgx",
+      "source": "Common/Hardware/Weapons/SMG/MPX/Attachment_MPX_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "pw5a3",
+      "source": "Common/Hardware/Weapons/SMG/MP5MLI/Attachment_MP5MLI_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "pw7a2",
+      "source": "Common/Hardware/Weapons/SMG/MP7A2/Attachment_MP7A2_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "umg40",
+      "source": "Common/Hardware/Weapons/SMG/UMP40/Attachment_UMP40_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "usg90",
+      "source": "Common/Hardware/Weapons/SMG/P90/Attachment_P90_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "kv9",
+      "source": "Common/Hardware/Weapons/SMG/Vector/Attachment_Vector_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "scw10",
+      "source": "Common/Hardware/Weapons/SMG/APC10/Attachment_APC10_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "sl9",
+      "source": "Common/Hardware/Weapons/SMG/APDW/Attachment_APDW_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "cz3a1",
+      "source": "Common/Hardware/Weapons/SMG/ScorpionEvo3/Attachment_ScorpionEvo3_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "pp19",
+      "source": "Common/Hardware/Weapons/SMG/PP19/Attachment_PP19_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "l110",
+      "source": "Common/Hardware/Weapons/MG/Minimi/Attachment_Minimi_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "drsiar",
+      "source": "Common/Hardware/Weapons/MG/M27IAR/Attachment_M27IAR_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m60",
+      "source": "Common/Hardware/Weapons/MG/M60E6/Attachment_M60E6_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "rpkm",
+      "source": "Common/Hardware/Weapons/MG/RPKM/Attachment_RPKM_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m123k",
+      "source": "Common/Hardware/Weapons/MG/MG4K/Attachment_MG4K_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m250",
+      "source": "Common/Hardware/Weapons/MG/M250/Attachment_M250_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "kts100",
+      "source": "Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m240l",
+      "source": "Common/Hardware/Weapons/MG/M240L/Attachment_M240L_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m121a2",
+      "source": "Common/Hardware/Weapons/MG/MG5/Attachment_MG5_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "rpk74m",
+      "source": "Common/Hardware/Weapons/MG/RPK74M/Attachment_RPK74M_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m39emr",
+      "source": "Common/Hardware/Weapons/DMR/M39EMR/Attachment_M39EMR_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "lmr27",
+      "source": "Common/Hardware/Weapons/DMR/ARADMR/Attachment_ARADMR_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "svk86",
+      "source": "Common/Hardware/Weapons/DMR/SVCh/Attachment_SVCh_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "svdm",
+      "source": "Common/Hardware/Weapons/DMR/SVDM/Attachment_SVDM_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "grtcps",
+      "source": "Common/Hardware/Weapons/DMR/MSBSGROTCPS/Attachment_MSBSGROTCPS_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m2010esr",
+      "source": "Common/Hardware/Weapons/BoltAction/M2010ESR/Attachment_M2010ESR_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "sv98",
+      "source": "Common/Hardware/Weapons/BoltAction/SV98M/Attachment_SV98M_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "psr",
+      "source": "Common/Hardware/Weapons/BoltAction/MRAD/Attachment_MRAD_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "miniscout",
+      "source": "Common/Hardware/Weapons/BoltAction/MiniFix/Attachment_MiniFix_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "l115",
+      "source": "Common/Hardware/Weapons/BoltAction/L115A3/Attachment_L115A3_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "interdictor",
+      "source": "Common/Hardware/Weapons/BoltAction/DesertTechHTI/Attachment_DesertTechHTI_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m87a1",
+      "source": "Common/Hardware/Weapons/Shotgun/590A1/Attachment_590A1_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "m1014",
+      "source": "Common/Hardware/Weapons/Shotgun/M1014/Attachment_M1014_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "ks18k",
+      "source": "Common/Hardware/Weapons/Shotgun/185KSK/Attachment_185KSK_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "db12",
+      "source": "Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
       "weapon": "m44",
       "source": "Common/Hardware/Weapons/Secondary/RagingHunter/Attachment_RagingHunter_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "brod3",
+      "source": "Common/Hardware/Weapons/Carbine/BREN3/Attachment_BREN3_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "ef88",
+      "source": "Common/Hardware/Weapons/AssaultRifle/EF88/Attachment_EF88_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "vssm",
+      "source": "Common/Hardware/Weapons/DMR/VSSM/Attachment_VSSM_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "mk24",
+      "source": "Common/Hardware/Weapons/AssaultRifle/MRGGA/Attachment_MRGGA_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "elr40",
+      "source": "Common/Hardware/Weapons/BoltAction/CDX40/Attachment_CDX40_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "z84m",
+      "source": "Common/Hardware/Weapons/MG/PKM/Attachment_PKM_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "rspr",
+      "source": "Common/Hardware/Weapons/SMG/RSAR999/Attachment_RSAR999_SCP_FML19.xml",
+      "label": "Thermal 1.00x ",
+      "inGameName": null
+    },
+    {
+      "weapon": "nsw4",
+      "source": "Common/Hardware/Weapons/Carbine/DEVGRU/Attachment_Devgru_SCP_FML19.xml",
       "label": "Thermal 1.00x ",
       "inGameName": null
     }

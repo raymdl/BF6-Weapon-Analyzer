@@ -356,7 +356,7 @@ def main():
                         default=ROOT / 'reference-data/provenance/frosty-weapon-identities-2026-11-10.json',
                         help='Reviewed identity rows: site weapon id -> internal name')
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-11-10.json',
+                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
                         help='Reviewed attachment identity rows (slot "ammo": weapon + id -> Attachment_*_AMO_* record)')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-ammo.json',
                         help='Reviewed deviations; rows with generator "frosty-ammo" are read')

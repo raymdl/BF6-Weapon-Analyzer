@@ -1,0 +1,26 @@
+{
+  "scope": "In-game names of optics added after the optic render-FOV report of 2026-09-16, in its opticNames shape, for scripts/frosty-individual-optics.py. A row may also restate an earlier optic whose shown name changed (displayName). Names and labels only; no render FOV or zoom was read.",
+  "recordedDate": "2026-12-08",
+  "build": "2.1.3.0",
+  "opticNames": [
+    {
+      "inGameName": "ST Prism 5.00x",
+      "displayName": "ST Prism 5.00x",
+      "nameIds": [
+        "0x1b975e23"
+      ],
+      "frostyRecordNames": [
+        "Steiner T536"
+      ],
+      "labels": [
+        "Scope 5.00x"
+      ],
+      "descriptions": [
+        "Moderately magnified optic with a clear sight picture."
+      ],
+      "evidence": "2.1.3.0 fs_us_loc string 1B975E23 now reads 'ST Prism 5.00x' (2.1.2.5: 'ST Prisim 5.00x'; same id; patch note W4, run 2026-12-08-update-2130 T-strings). Restates the 2026-11-10 row with the corrected shown name; the site id st_prism_5_00x is unchanged."
+    }
+  ],
+  "ironSights": [],
+  "ironSightVariants": []
+}

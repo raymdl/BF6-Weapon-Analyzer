@@ -1,11 +1,4 @@
 {
   "schemaVersion": 1,
-  "overrides": [
-    {"overrideId": "AV-0005", "generator": "frosty-availability", "weapon": "vssm", "slot": "ergo", "id": "Attachment_VSSM_ERG_None",
-     "sitePath": "data/attachments.json WEAPON_ERGO.vssm.avail", "siteValue": "not listed", "sourceValue": "offered",
-     "kind": "identity",
-     "reason": "0-point 'None' ergonomics record added to Equipment_VSSM in 2.1.2.0; its branch selects only the art package U_ATT_VSSM_Stock and no U_WPM modifier, so it is read as the empty ergonomics choice the site holds as 'none' (not listed in avail). The checklist records its meaning as not established.",
-     "evidence": "BF6 Frosty Research docs/updates/2.1.2.0-checklist.md proposed rows ('a new 0-point None ergonomics record on the VSSM'); J-equip G20; IGC-avail scan_all.json packages",
-     "since": "2.1.2.0"}
-  ]
+  "overrides": []
 }

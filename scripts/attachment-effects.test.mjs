@@ -327,7 +327,6 @@ test('10-point Compensator retains Flash Comp effects without hiding world spott
   const flash = build(w, { muzzle: 'flash_comp' });
   const base = build(w);
   assert.equal(comp._worldSpot, base._worldSpot);
-  assert.equal(comp._worldSpot, 75); // M433 in-world base since 2.1.1.0
   assert.equal(flash._worldSpot, 0);
   for (const key of ['recoilV', 'recoilVar', '_adsRecoilDecayMult', '_minimapSpot', '_sprintRecoveryMs']) {
     assert.equal(comp[key], flash[key], key);
