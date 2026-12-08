@@ -31,6 +31,11 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    files so the integration can be re-run.
 5. **Site defaults:** basic barrel, standard ammunition, regular magazine, nothing else,
    whatever the in-game default is.
+   **Class-keyed site rules.** A new weapon can be built on another class's template. Compare
+   it with its class-mates on every site rule that is keyed on weapon class and list each
+   exception in the proposal (2.1.3.0: the Mk 1 Mod 0 is a DMR built on the Mk 24's template
+   with one fixed 75 m zero, while the site's zero selector offers the cycle to every DMR).
+   Known class-keyed rules: the zero selector (`isZeroableWeapon()` in `ui/app.js`).
 6. **Rows per weapon:** `reference-data/provenance/frosty-draw-time-*.json` and
    `frosty-optic-category-mapping-*.json` (two tests read them),
    `data/provenance/live-baseline.json`, and the weapon and ammunition counts in `README.md`
@@ -174,7 +179,15 @@ mapping file (step 1) are final.
    the 2.1.2.0 paths):
    - `--atlases`: the attachment icon atlases (pages, `sprites.json`, `ad-refs.json`; the
      2.1.2.0 set is `reports\attachment-icon-atlases-2026-11-20` in the datamining folder),
-     captured again when the update adds attachments or the comparison shows a changed atlas;
+     captured again when the update adds attachments or the comparison shows a changed atlas.
+     This is part of the unattended run, not a held item (2.1.3.0 held it and left 63 choices
+     without an icon). The capture needs no screenshots: copy the `scripts` folder of the
+     latest atlas set into a new dated folder under the open build's `reports\`, change the
+     build and multiplayer-copies paths, list the page routes from the catalog, then run
+     `export_textures.py` (one guarded FrostyCmd run), `mp_textures.py`, `decode_all.py` and
+     `decode_ad.py`. The 2.1.3.0 set is `builds\2.1.3.0\reports\attachment-icon-atlases-2026-12-08`
+     (137 pages). `decode_ad.py` must also read `capture\collection-fresh-cache` (2.1.3.0:
+     descriptors moved to `Shared` were only there, and 99 choices lost their icon without it);
    - `--capture`: the build's capture folder, for the optics' AAM records;
    - `--mapping`: the new `frosty-site-attachment-mapping-<date>.json` (step 1, research repo);
      the data script reads the latest one itself, with the latest

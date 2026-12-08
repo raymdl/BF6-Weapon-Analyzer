@@ -388,7 +388,11 @@ Then:
 2. **Follow-up route file.** After any follow-up capture, write `capture\raw-routes-<date>.txt`
    holding `raw-routes.txt` plus every route captured since, and name it in the `BUILD.json`
    notes as the list for the next update. Files under `capture\` never change, so do not edit
-   `raw-routes.txt`.
+   `raw-routes.txt`. The list also holds interface files players report on, so a later
+   report can be diffed and not just sized: since 8 December 2026 the scoreboard, kill feed
+   and HUD option files (59 routes, `reports\ui-baseline-2026-12-08` on 2.1.3.0). The graph-body
+   capture adds `d6bcc5f3fff8a519` (the scope shader manager, which applies the custom reticle
+   colour) and `4cdf62b795a2b085` (`SimEx_RootLayerLogic`) to its IDs file.
 3. **Strings and catalog files.** Export strings. Write the text catalog files:
 
    ```bash
@@ -421,6 +425,11 @@ Then:
    `AD_SF300_RightRail`), and the capture's catalog can name the campaign one for that GUID.
    `frosty-check-all.py` reads `reports\mp-*\asset-catalog.json` before the capture's
    catalogs, so imports resolve to the multiplayer asset.
+   **Any script that reads the capture reads all of it:** `capture\collection\raw`, then
+   `capture\collection-fresh-cache\raw`, then every `reports\mp-copies-*\raw`, later folders
+   winning, as `frosty-check-all.py` does. Run-folder scripts are the ones that miss a folder
+   (2.1.3.0: the icon atlas script skipped the rebuilt-cache folder, where descriptors moved to
+   `Shared` were, and 99 choices lost their icon).
 6. **Sight files** of the new build (Stage 0, step 3), with the previous build's
    `mesh-list.txt`. A listed mesh the new build no longer has is printed as "not dumped":
    that is a renamed or removed sight model, not a failure.
@@ -436,12 +445,9 @@ real problem); missing descriptors captured; next-update route file named; `veri
 |---|---|---|
 | Recomputed raw SHA-256 (Stage 1 comparison) | The extracted bytes differ | The strongest content signal; use this one |
 | Catalog `sha1` diff | Frosty's recorded asset hash moved | **Not sufficient**: in 1.4.3.0, 142 assets kept their record SHA-1 with changed raw bytes |
-| FrostyEditor patch summary (optional) | Which records the patch touched | Includes records whose content is identical |
 
 Also compare catalogs for additions and removals, and treat a stable GUID with a changed path
-as a **rename candidate**, never as proof of identical content. Where two signals are taken,
-cross-check them: agreement (in 1.4.3.0 the patch summary's net count matched the catalog's
-exactly) is what licenses trusting either.
+as a **rename candidate**, never as proof of identical content.
 
 ### Scale the run to what changed
 
@@ -538,9 +544,8 @@ decoder bug: fix it before using the output. Decoder changes are never delegated
    (`Field_0679f638`), cosmetic list growth (`/Art/Skins/`, `_Textures/Decals/`, `_Charms/`),
    and in the semantic diff list-index shifts and layout fields new or dropped at their
    default.
-4. **Keep a control group:** assets that changed in the catalog or patch summary but whose
-   content is identical confirm the pipeline invents
-   no differences.
+4. **Keep a control group:** assets that changed in the catalog but whose content is identical
+   confirm the pipeline invents no differences.
 5. **A compiled-expression re-bake is not noise.** When `Field_aa4fa860.$resourceRef` (with
    `Field_0c18a620` / `Field_c7ffe639`) changes on a `Class_25c12137` object, the graph body
    was rebuilt: "changed, read the listing". A source can be unchanged apart from these fields
@@ -580,16 +585,8 @@ run or not.
   rows with a fallback row (Precision), list each weapon whose fallback differs from its
   class; the Interdictor's 0.5 against 100 is the known case (entry 22). The site shows 100
   for the Interdictor from its keyed row, which differs from its 1.4.3.0 source; nothing in `sim/` names it. On every new build check
-  its Precision table in the raw files. Only when its keyed or fallback row changed, put
-  the Interdictor's Precision panel reading on [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md)
-  (record the answer per Stage 8, "Recording in-game confirmations"); an unchanged table
-  needs no reading. When a reading comes back:
-  - **Panel shows 100:** set entry 22 to "Matches game: 100" with the build; no site change.
-  - **Tables refreshed from the new build:** the keyed row has been 100 since 2.1.1.0, so
-    remove the differing-row note in [SOURCES.md](data-flow/SOURCES.md) ("Weapon Attributes
-    inputs").
-  - **Keyed or fallback row changed:** take the new rows with the refresh, confirm the panel
-    in game, and record both in entry 22.
+  its Precision table in the raw files; what to do with the result is in bug entry 22
+  ([ATTACHMENT_BUGS.md](ATTACHMENT_BUGS.md)).
 - **Multi-package selection.** `python scripts/frosty-multi-package-scan.py` with the
   [raw mode](../MAINTENANCE.md#raw-mode) arguments (`--root <xml root>` for an XML tree). One
   action normally selects one shared `U_WPM_*` package; several can mean an incomplete
@@ -725,6 +722,13 @@ the same check is not a second route; different routes are, for example, record,
 kill switch against the equipment list; the file against the registry row; a decoded value
 against a raw byte search.
 
+**A weapon file holds campaign packages too.** Before counting a value from a `_WB` file as a
+multiplayer value, check the package it sits in. A package whose unlock list holds a
+single-player owner selector (Player `7672760d`, Enemy `6d45cd64`, Squad `e67ab0f5`; full ids
+in the research repo's `docs/frosty/TOOLS.md`) is campaign content and does not act in
+multiplayer (2.1.3.0: the SVK-8.6 "scope glint" was the campaign enemy sniper's). A census
+over weapon files leaves those hits out and says how many there were.
+
 **A registry row overrides the file.** Read both. In 2.1.1.0 the anti-air velocity, lifetime,
 drag, magazine and reload changes moved only the registry rows; a reader of the file alone
 reports "no change". Exceptions: a registry row no file is bound to (the `PB_C4` rows), where
@@ -769,7 +773,10 @@ ammunition choice, weapon and gadget as live, switched off or future release:
 
 Check every equipment-list "added" row against this census (an added row alone does not prove
 the item live) and every patch-note removal against the "removed" rows before calling it not
-done. An item with all five that the roadmap dates later is a future release. Limits:
+done. An item with all five that the roadmap dates later is a future release. A switched-off
+item goes in the final report under "In the files but switched off" and in
+`OPEN_QUESTIONS.md` with what the site would need: a server-side switch can release it with
+no client update. Limits:
 
 - **Ammunition:** the first four conditions are necessary, not sufficient; the equipment
   list decides. Nine older ammunition records meet the four and are in no list, and none is
@@ -848,6 +855,23 @@ attachments). Re-read them from the new raw files, or record them as out of scop
 checklist and the report.
 
 Report the outcome as three lists: resolved, still present, needs in-game recheck.
+
+**What else changed.** Run, from the research repo:
+
+```bash
+python scripts/frosty-update-extras.py --old "<datamining>/builds/<old>" --new "<datamining>/builds/<new>" --out "<datamining>/builds/<new>/reports/update-extras-<date>.md"
+```
+
+It needs no Frosty. It lists the player-facing files outside weapons whose catalog hash
+changed, by folder group, every such file that shrank (a file that shrank lost something;
+2.1.3.0: the kill feed entry cell, 258 bytes, when the bot marker stopped showing), and the
+attachment menu records that share one key set with different in-game names (2.1.3.0: the
+M39 EMR S-VPS 6.00x and NFX 8.00x). It also lists kill-switch rows added, removed or flipped, which
+covers the non-weapon rows the availability census does not read. The final report gets a "What else changed" section from
+it: the shrunken interface and soldier files a player would notice, each with what the files
+can and cannot say. Where the old build holds a copy of a shrunken file, diff it; where it
+does not, capture the new copy and add its folder to the next-update route list (Stage 2,
+step 2), so the next update has a baseline.
 
 ### Vehicle classes for the KDM bot
 
@@ -1006,7 +1030,10 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
    (2.1.3.0: the Underslung Mount record went from `Class_ccf7da47` to `Class_7f133c7b`; its
    descriptor was byte-identical in both builds, the tooltip generator dropped the description
    on 10 weapons, and all ten checks passed). Fix such a gap in every copy of the generator,
-   the research repo's included.
+   the research repo's included, and in the update readers, which share the blind spot and
+   so cannot catch it. Since 8 December 2026 the tooltip generators (`AAM_RECORD_CLASSES`) and
+   update reader C stop on a labelled record of a class they do not know; give any new reader
+   of a record list the same stop.
 
    **Mark what was not read.** A site value that is computed (Precision panel rows) or
    inferred from other weapons' rows (2.1.3.0: the Mk 1 Mod 0 headshot and limb multipliers,
@@ -1075,7 +1102,11 @@ override after the run had reported itself done.)
    the worker is given; a review that reports neither is rerun.
 4. **After it.** The main session fixes each finding or records why it stands, reruns the
    Stage 9 step 7 checks if the site changed, and records the findings count and the fixes in
-   the run-order row.
+   the run-order row. **A fix to a generator or reader is not done until everything it wrote
+   is regenerated**: its dated mapping and provenance files, and whatever reads those (2.1.3.0:
+   the tooltip generator was fixed after the review, but
+   `frosty-site-attachment-mapping-2026-12-08.json` had been written before the fix, and the
+   screenshot importer, which reads it, lost the icon link of 10 choices).
 
 **Gate:** both controls found; every finding fixed or answered in the checklist.
 
@@ -1100,16 +1131,15 @@ A wrong "nothing found" is the costly failure, and an independent second pass ca
 than a larger model. **One deliverable per worker:** split broad tasks (2.1.2.0: a brief that
 asked for the weapon diff, its classification and an equipment comparison ran over budget,
 and the side task failed). Scripted steps stay scripts; workers assign or check their rows.
-When site integration is handed to a worker, changes to existing weapons and a new weapon are
-separate deliverables (2.1.3.0: one worker given both ran out of budget before adding the
-Mk 1 Mod 0, and a second worker had to add it).
+The main session integrates the site (Stage 9) by running the generators that write; workers
+do the new-weapon parts A, B and C as proposals only. Changes to existing weapons and a new
+weapon are separate steps and commits (2.1.3.0: one worker given both ran out of budget
+before adding the Mk 1 Mod 0).
 
 | When | Worker task | Brief | Model |
 |---|---|---|---|
 | The day before, once the notes are out | Locate the fields the notes point at in the files already held, and the same field on other items | B | Sonnet |
 | While the Stage 1 capture runs | Turn the notes into the watchlist: one line per item with the asset home it points at | A | Haiku |
-| Stage 3 | Cross-check catalog hash and raw hash (and a patch summary if taken); list disagreements | C | Haiku |
-| Stage 7 | Diff triage in batches of about 40 changed files | D | Sonnet |
 | Stage 6 | One consistency scan per worker, with the previous build as control | E | Sonnet |
 | Stage 7 | Assign every row of one change list to a checklist row, noise or out of scope (one worker per list) | J | Opus, or two Sonnet compared |
 | Stage 7, watchlist pass | For each note line, find the rows that carry it and compare EA's values with the stored ones | G | Sonnet |
@@ -1118,7 +1148,7 @@ Mk 1 Mod 0, and a second worker had to add it).
 | Stage 9, new weapons | One worker per part (A, B, C): reproduce the roster, then propose | I | Sonnet |
 | Stage 10 | Independent review of the finished update, with two planted errors as controls | K | Fable |
 
-Launch independent workers together; Stages 6 and 8 and the diff triage can start as soon as the changed-route
+Launch independent workers together; Stages 6 and 8 can start as soon as the changed-route
 list exists.
 
 **Not delegated:** any Frosty run, the Stage 1 decision, `seal`, `record`, `BUILD.json`,
@@ -1144,7 +1174,30 @@ bullet speed, the Buffer change, the DRS-IAR Synthetic Tip).
 ## Recording what you learn
 
 Every reusable fact goes into the shared pages in the session it is found. Do not create a
-new document per investigation:
+new document per investigation.
+
+**Lessons do not go into this guide on update day.** No edits to this guide, the skill or
+the worker briefs during a run or on the day of one; a script fix needed to finish the run
+is allowed and recorded in the checklist. A lesson is written in the report's "After the
+run" section and reviewed later in a batch. When it is adopted it becomes, in this order: a
+check in a script that fails the run, with a control on a saved build pair; a line in
+reference material; a line here only when neither is possible
+([plan of 8 December 2026](working/UPDATE_PROCESS_PLAN_2026-12-08.md)).
+
+**The follow-up after a run is bounded:** the "what else changed" output read in full, each
+new weapon put through the roster-wide checks, and the patch day's community threads checked
+against the change lists (a report is a lead and never supplies a value). Anything more is
+research the operator asks for.
+
+Where things are recorded:
+
+- **The update's own report, `docs/updates/<version>-report.md` (research repo).** The run
+  writes it as its final report. Anything done after the run closes goes in an "After the
+  run" section at its end, added by the session that does the work: follow-up findings with
+  their lead links, corrections to the report, each lesson with the guide rule it became,
+  and what waits on the operator (in-game looks and decisions). The run's own sections are
+  not rewritten; a correction is stated in the new section. This is the one place to read an
+  update's results, issues and lessons together (first used for 2.1.3.0).
 
 - **[`docs/frosty/`](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/README.md)**: new field meanings in the
   [field map](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/FIELD_MAP.md), asset links in the [data graph](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/DATA_GRAPH.md),

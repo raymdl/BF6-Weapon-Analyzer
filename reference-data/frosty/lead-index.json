@@ -8848,6 +8848,90 @@
       "summary": "The two soldier mode-setting graphs set only death-flow rules (down-state type, squad-wipe bleed-out, auto-request revive, skip-mandown) and no health, damage, headshot, regeneration, spotting, sprint or ammunition value; a census of 5,365 mutator rows in 63 registries finds every per-team damage, health, regeneration and movement multiplier at 1.0 with no mode counterpart, and each mode's own registry overrides only the down-state type, squad-wipe bleed-out and retreater spotting (Strikepoint: crawling down state and auto-request revive).",
       "reopenWhen": "A live server or playlist is shown to set one of the 69 rows that playlists and Portal can override, or the mode round graphs and the game-mode enum are captured.",
       "refs": []
+    },
+    "L4128": {
+      "id": "L4128",
+      "title": "Mk 1 Mod 0 through the roster-wide checks on 2.1.3.0",
+      "status": "finding",
+      "date": "2026-12-08",
+      "receipts": [
+        "frosty-2026-12-08-L4128-mk1mod0-roster-checks.json"
+      ],
+      "summary": "The Mk 1 Mod 0 weapon file is the Mk 24 template with 56 of 1,414 scalar leaves changed: single 75 m zero with no adjustable bracket (the only DMR; the site's zero selector treats every DMR as zeroable), suppression-receive value 0.05 where the other DMRs store 0.2, the assault-rifle dispersion block, shot-interval field 0.067 s against 60/257 = 0.233 s, sway archetype 3, flat 41.5 health curve and flat 26.05 armor curve, Hollow Point and Match ammunition branches stored but not offered.",
+      "reopenWhen": "A game update changes MRGGS_WB or GS_MRGGS, or an in-game look shows the Mk 1 Mod 0 offering a zeroing choice (the files give none).",
+      "refs": []
+    },
+    "L4129": {
+      "id": "L4129",
+      "title": "Scope glint: lens-flare data, AG Coating and the modifier priority",
+      "status": "finding",
+      "date": "2026-12-08",
+      "receipts": [
+        "frosty-2026-12-08-L4129-scope-glint-lens-flare.json"
+      ],
+      "summary": "Scope glint is per weapon, not per scope: only the seven bolt-action rifles carry a default lens-flare file. The SVK-8.6 file names one only inside a package gated by the single-player enemy unlock (it travels with PD_SP_Enemy_.338LapuaMagnum_Semi), so it is the campaign enemy sniper's glint, not a multiplayer one. The five plain sniper flare files are identical; AG Coating swaps in a file whose sprites are about half the size in each dimension; the Interdictor's own default is already its AG file, so AG Coating changes nothing on it; iron sights select an empty file, and 2.1.3.0 raised that modifier from priority -1 to 10 so it outranks the ELR-40 Single Shot magazine's flare (1) and AG Coating (-1, ELR-40 2).",
+      "reopenWhen": "A game update changes a WeaponLensFlareData file or a Class_acc96a6e priority, or an in-game look contradicts higher-priority-wins (ELR-40 with iron sights and the Single Shot magazine should show no glint on 2.1.3.0).",
+      "refs": []
+    },
+    "L4130": {
+      "id": "L4130",
+      "title": "2.1.3.0 follow-ups: record keys, shared unlocks, supply crate, reticle colour, interface files",
+      "status": "finding",
+      "date": "2026-12-08",
+      "receipts": [
+        "frosty-2026-12-08-L4130-update-follow-ups.json"
+      ],
+      "summary": "After the update run: AAM record keys are per-record identity keys found in no other file and not GUID or name hashes (one M39 EMR leftover record shares the NFX 8.00x keys under an S-VPS descriptor); two packages can answer to one unlock and the weapon file decides (KTS100 60-round magazine has no reload effect); the Fire Support supply crate now applies Affector_AutoreplenishPlus where the ordinary crate applies Affector_SupplyBase; the custom reticle colour is set by one compiled graph on the Sight and SecondarySight slots with no Mk 1 Mod 0 difference; scoreboard and kill feed files changed while the bot marker fields and images remain.",
+      "reopenWhen": "An in-game look confirms or refutes the Mk 1 Mod 0 reticle colour report or the M39 EMR scope names, or the AAM key consumer is found.",
+      "refs": []
+    },
+    "L4131": {
+      "id": "L4131",
+      "title": "Thermal optics: stored picture settings compared",
+      "status": "finding",
+      "date": "2026-12-08",
+      "receipts": [
+        "frosty-2026-12-08-L4131-thermal-optic-settings.json"
+      ],
+      "summary": "Each thermal optic has a visual-environment file whose components list the setting names they override. The TH-RDS thermal view is the outlier (temperature floor 45 against -50, its own colour map, technique 0 against 1); the 1.00x Thermal and the 2.50x share their thermal values; 2.1.3.0 changed only the 1.00x Thermal's punch-hole offset (5 to -2 mm). Field-to-name pairing is inferred from which files override which names, not decoded.",
+      "reopenWhen": "A game update changes a VE_*_Thermal file, or the setting names are decoded directly.",
+      "refs": []
+    },
+    "L4132": {
+      "id": "L4132",
+      "title": "Kill-switch tables 2.1.2.5 to 2.1.3.0: the 1.00x Thermal ships switched off on every weapon",
+      "status": "finding",
+      "date": "2026-12-08",
+      "receipts": [
+        "frosty-2026-12-08-L4132-kill-switch-diff-fml19.json"
+      ],
+      "summary": "8,935 kill-switch rows on 2.1.3.0 against 8,797: 139 added, 1 removed, 2 flipped. 124 of the additions are the FML19 scope (Thermal 1.00x; 63 new rows, 70 weapons with the seven sidearm rows 2.1.2.5 already had) and its canted version (61 weapons), all stored true (switched off) in KST_CH2_S1_Weapons while the equipment lists already import them at 25 points each. No existing weapon option changed state, so the 45 other switched-off weapon rows stand. The site correctly omits the optic.",
+      "reopenWhen": "The 1.00x Thermal appears in game (a server-side switch can release it without a client update), or a later build stores these rows false.",
+      "refs": []
+    },
+    "L4133": {
+      "id": "L4133",
+      "title": "Switchblade launcher (Loitering Munition): new multiplayer gadget stored switched off",
+      "status": "finding",
+      "date": "2026-12-08",
+      "receipts": [
+        "frosty-2026-12-08-L4133-switchblade-launcher.json"
+      ],
+      "summary": "2.1.3.0 adds a multiplayer Switchblade launcher beside the existing single-player one: a placed launcher firing a player-steered drone (TV-missile configuration), blast damage 70 with blast radius 4 and shockwave radius 8.5, max speed 28, time to live 15 s, ability recharge 30 s, a vehicle mobility-damage effect. Its weapon file carries a game-mode filter naming only the five Granite (REDSEC) modes and it imports the loot-gadget asset; both its kill-switch rows are stored true (switched off). New UI text: Loitering Munition.",
+      "reopenWhen": "The gadget appears in game, or a build stores its KST_Glacier rows false.",
+      "refs": []
+    },
+    "L4134": {
+      "id": "L4134",
+      "title": "Visual-environment components name their own fields: override mask plus name list",
+      "status": "finding",
+      "date": "2026-12-08",
+      "receipts": [
+        "frosty-2026-12-08-L4134-visual-environment-field-names.json"
+      ],
+      "summary": "Every visual-environment component stores a plain-text list of the settings it overrides (Field_0bd67ec6) and a bit mask (Field_66a77748) whose bit i is the i-th field after the header. Matching name presence to bit presence across instances names fields exactly: 6 of 6 on the scope component (Distortion, Attenuation, IsRound, AimingTransition, BackgroundBlur, PunchHoleOffsetMm), 4 of 6 on the thermal colour component, 14 on depth of field, 4 on exposure. The pattern exists only in visual-environment components (none of the other weapon classes carries it). Attenuation is not the measured shadow-ring ratio of the sight drawings.",
+      "reopenWhen": "A wider capture of visual-environment files (soldier, suppression, night vision) is wanted: the same method will name their fields.",
+      "refs": []
     }
   }
 }

@@ -247,6 +247,9 @@ def reviewed_identities(audit_file="frosty-attachment-full-pass-2026-09-06.json"
     return sources, reviews
 
 
+AAM_RECORD_CLASSES = ("Class_ccf7da47", "Class_7f133c7b")
+
+
 def ui_indexes(aam_root, descriptors, load):
     names, rails, assets_by_name = defaultdict(set), defaultdict(set), defaultdict(set)
     records, hashes = defaultdict(list), {}
@@ -258,7 +261,14 @@ def ui_indexes(aam_root, descriptors, load):
         aam_asset = root.findtext("Class_d46324bc/Field_0c59fa06")
         hashes[aam_asset] = digest
         # Class_7f133c7b: the Underslung Mount records since 2.1.3.0 (same GUIDs and fields).
-        for record in [*root.findall("Class_ccf7da47"), *root.findall("Class_7f133c7b")]:
+        # A record is any object with a label and a descriptor pointer. One of an unknown class stops
+        # the run: reading only known classes dropped the Underslung Mount description in 2.1.3.0.
+        unknown = sorted({child.tag for child in root if child.tag not in AAM_RECORD_CLASSES
+                          and child.find("Field_55aded8d") is not None and child.find("Field_85b318a1") is not None})
+        if unknown:
+            raise ValueError(f"{aam_asset}: attachment records of unknown class {unknown}; add the class to "
+                             "AAM_RECORD_CLASSES after checking its fields")
+        for record in [r for cls in AAM_RECORD_CLASSES for r in root.findall(cls)]:
             name = record.findtext("Field_55aded8d") or ""
             pointer = record.findtext("Field_85b318a1") or ""
             if not pointer.startswith("[Ebx] "):

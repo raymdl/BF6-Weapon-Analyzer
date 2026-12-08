@@ -89,6 +89,14 @@
         "value": 10
       }
     ],
+    "data/attachments.json:/ACCESSORIES/[id=ag_coating]/scopeGlint": [
+      {
+        "receipt": "frosty-2026-12-08-L4129-scope-glint-lens-flare.json",
+        "date": "2026-12-08",
+        "relation": "supports",
+        "value": "reduced"
+      }
+    ],
     "data/attachments.json:/BARRELS/1/adsTimeTierModByWeapon/l115": [
       {
         "receipt": "frosty-2026-09-29-L121-ads-time-modifier-targets.json",
@@ -5250,6 +5258,14 @@
         "date": "2026-09-29",
         "relation": "supports",
         "value": 2.334
+      }
+    ],
+    "data/weapons.json:/[id=mk1mod0]/cls": [
+      {
+        "receipt": "frosty-2026-12-08-L4128-mk1mod0-roster-checks.json",
+        "date": "2026-12-08",
+        "relation": "context",
+        "value": "DMR"
       }
     ],
     "data/weapons.json:/[id=mk24]/emptyRld": [

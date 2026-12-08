@@ -369,6 +369,16 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   change weapon behaviour.
 - **Site.** Shows 100, the 2.1.1.0 keyed row value and the value every other bolt-action rifle shows (operator decision, 22 October 2026). The site table in `data/weapon_attributes.json` is from 1.4.3.0, where the keyed row was 1; that one row holds the 2.1.1.0 value of 100 (23 October 2026). The fallback row stays 0.5.
 
+- **On every new build** (moved here from the update guide's Stage 6, 8 December 2026): read the
+  Interdictor's Precision table in the raw files. An unchanged table needs no in-game reading.
+  Only when its keyed or fallback row changed, put the Precision panel reading on
+  [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md). When a reading comes back:
+  - **Panel shows 100:** set this entry to "Matches game: 100" with the build; no site change.
+  - **Tables refreshed from the new build:** the keyed row has been 100 since 2.1.1.0, so remove
+    the differing-row note in [SOURCES.md](data-flow/SOURCES.md) ("Weapon Attributes inputs").
+  - **Keyed or fallback row changed:** take the new rows with the refresh, confirm the panel in
+    game, and record both here.
+
 ### 23. Scopes that remove the Optic Accessory slot (M16A4, Mk 24, SGX, M87A1, UMG-40)
 
 - **Status.** Suspected game error, partly resolved in 2.1.3.0. The Interdictor MGO 3.50x pair is
