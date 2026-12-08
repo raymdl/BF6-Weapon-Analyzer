@@ -257,7 +257,8 @@ def ui_indexes(aam_root, descriptors, load):
         root, digest = load(path)
         aam_asset = root.findtext("Class_d46324bc/Field_0c59fa06")
         hashes[aam_asset] = digest
-        for record in root.findall("Class_ccf7da47"):
+        # Class_7f133c7b: the Underslung Mount records since 2.1.3.0 (same GUIDs and fields).
+        for record in [*root.findall("Class_ccf7da47"), *root.findall("Class_7f133c7b")]:
             name = record.findtext("Field_55aded8d") or ""
             pointer = record.findtext("Field_85b318a1") or ""
             if not pointer.startswith("[Ebx] "):
