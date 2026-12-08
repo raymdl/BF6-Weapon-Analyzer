@@ -43,9 +43,9 @@ fallbacks.
 As of 25 October 2026 all 134 base aim-state durations (67 weapons × ADS/hip) are 25 ms. Ordinary
 Smooth selections use 50 ms and a 1.2 recovery factor; 19 mapped Bolt-type pairs
 use 66.667 ms and 1.728, plus their recovery-time exponent adjustment. Ergonomic
-duration addition is applied after the muzzle override. The PP-19 Flash Comp has
-a `weaponOverrides` entry that removes the smoothing, because `GS_PP19` has no
-binding for it ([bug 6](../ATTACHMENT_BUGS.md#6-pp-19-flash-comp)). Source durations and factors
+duration addition is applied after the muzzle override. The PP-19 Flash Comp
+had a `weaponOverrides` entry that removed the smoothing until 2.1.3.0, when `GS_PP19`
+bound it ([bug 6](../ATTACHMENT_BUGS_RESOLVED.md#6-pp-19-flash-comp)). Source durations and factors
 are documented in the [duration audit](../../reference-data/provenance/frosty-recoil-duration-audit-2026-09-11.json).
 
 `genRecoilPts` seeds `mulberry32` from weapon hash and seed, samples direction

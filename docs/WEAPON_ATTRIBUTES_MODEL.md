@@ -44,8 +44,9 @@ Precision lookups return unavailable; they are not interpolated. The selected
 loadout uses its resolved recoil inputs. The research checkers' burst-hover
 exception is not generalized to equipped builds without evidence.
 
-L115 Standard Suppressor Hipfire and PP19 Flash Comp Precision corrections stay
-inside this score model. They do not change the simulator's physical stat cards.
+The L115 Standard Suppressor Hipfire correction stays inside this score model
+(the PP19 Flash Comp Precision correction was removed in 2.1.3.0, when `GS_PP19`
+bound the smoothing). They do not change the simulator's physical stat cards.
 The native Hipfire gate remains inferred, and the sampled matches do not prove
 every possible attachment combination.
 
@@ -293,8 +294,9 @@ not a general rule for arbitrary full loadouts with burst enabled; those need
 their own validation. VSSM Folding Stock is a separate conversion and is not in
 that burst exception set.
 
-PP-19 Flash Comp has no source smoothing binding. The Precision checker keeps
-the unsmoothed duration/decrease keys for that selection. Preview-specific
+PP-19 Flash Comp had no source smoothing binding until 2.1.3.0, when `GS_PP19`
+bound `GRM_SmoothRecoil_P10`; the Precision checker now uses the smoothed keys
+like any other muzzle. Preview-specific
 handling must not silently remove valid modifiers from the firing simulator.
 
 Both VSSM barrels have integrated suppression: **200 mm Factory, 30 points**, and

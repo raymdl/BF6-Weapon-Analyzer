@@ -4,6 +4,65 @@ This file records how each entry in the [game bug list](ATTACHMENT_BUGS.md) was 
 The newest build is first, with one section per build.
 Resolved entries are in [ATTACHMENT_BUGS_RESOLVED.md](ATTACHMENT_BUGS_RESOLVED.md).
 
+## 2.1.3.0 recheck, 8 December 2026
+
+Update 2.1.3.0 (Season 5: Frozen Aces) is a new build with a large weapon change: the Mk 1 Mod 0
+(new on the site), the new FML 1.00x and Canted Thermal optics, point-cost changes and many attachment fixes.
+Raw SHA-256 tells little this time: the FML19 content touched 62 gun-sway files, 71 `Equipment_*` files and
+about 70 `AAM_`, `PKG_` and `MD_` files, so nearly every weapon file changed. Each verdict therefore
+rests on the decoded values of both builds, each decoded with its own `SharedTypeDescriptors`
+(`frosty-bug-rules.py` on both builds, plus field-by-field reads of the cited files). Control: the script
+on 2.1.2.5 reproduces the listed weapons of entries 2, 4, 6, 17, 20, 21 and 25 (pass). Entry 33 was found by three
+routes (the strings diff, the description-versus-effect scan and the tooltip check). Run folder:
+`reports\weapon-analyzer-research\2026-12-08-update-2130` (`F-judge`, `S6-desc-effect`, `S6-reldefault`,
+`I\C`, `J-sem`, `N-notes`). Patch-note line numbers are those of the run's watchlist.
+
+| Entry | 2.1.3.0 result |
+|---|---|
+| 2 | **Resolved for the M45A1** (note L36). `M45A1_Ability` no longer selects `U_WPM_AMO_FMJ_W05` beside Frangible, Hollow Point and Tungsten Core. Both parts of the entry are now resolved. |
+| 4 | **Resolved** (not in the notes). The PP-19 20 Rnd fast magazine now selects `U_WPM_MAG_020Cpt2_PP19_W05`, which holds the reload x1.13 and draw and sprint effects. |
+| 6 | **Resolved** (note L34). `GS_PP19` now binds `GRM_SmoothRecoil_P10` under the Flash Compensator selector. |
+| 10 | Stands. Evidence identical in both builds. |
+| 11 | Stands for the RPK-74M and L115 (still render FOV 55). The Mk 1 Mod 0 had the same fault on 2.1.2.5 and now uses riser parts (FOV 40). |
+| 13 | Stands (Mini Scout Tungsten Core still binds both recoil packages). |
+| 14 | Stands: the eight weapons still bind the burst modifiers to `BurstFireActive`; their gun-sway files changed for other reasons. Firing effect still open. |
+| 15 | Stands: `ReloadTime` 3.284 s still stored on both weapons. |
+| 16 | Stands: the BROD 3 and NSW4 iron-sight selectors still list no sway effect. |
+| 17 | **Resolved** (note L22). `Field_9918e670` 75 -> 54 on the M433, SGX, L110 and P18; minimap 150 unchanged. No registry override found. |
+| 18 | Stands: Mk 24 Hollow Point still costs 5. |
+| 20 | **Resolved for the ELR-40** (not in the notes). The Single Shot magazine lost its +3 penetration step; the largest row is now 9. Side effect: Single Shot with Standard is row 7, not the clamped row 10, so its collateral may no longer be x1.00. |
+| 21 | **Partly resolved** (note L20). Mk 24 and Z84M fixed (Adjustable Angled P20 -> P10, Full Angled P30 -> P20, QD Grip Pod P30 -> P20). QD Grip Pod still P30 (3 steps) on the EF88, M16A4, NSW4, BROD 3, RPK-74M and VSSM. |
+| 22 | Stands: Interdictor fallback row 0.5 and keyed row 100, identical in both builds. |
+| 23 | **Partly resolved** (not in the notes). Interdictor MGO 3.50x now listed under the live Anti-Glare coating. Five pairs (Mk 24 MGO, Mk 24 QMK, M16A4 QMK, M87A1 1p87, UMG-40 LDS) are listed only under the new Canted Thermal accessory, which is switched off (kill switch on), so they stand until it goes live. SGX PA-SL is on no list. The script's "gone" for the five counts a dormant listing. The M16A4's six optics and SGX PA-SL were hits on 2.1.2.5 too. |
+| 25 | **Resolved for the Mk 24, EF88, VSSM, Z84M, BROD 3 and NSW4** (note L29). The bipod selector now also binds the ADS increase and `GDM_Array_HipDispersion_BTM_P20`; the grip pod selectors gain the ADS increase. **New instance:** the Mk 1 Mod 0 bipod binds `GRM_BipodDeployed_BTM_P50` only (the five other DMRs also bind the hip array); same on both builds. Entry 25 now covers the Mk 1 Mod 0. |
+| 26 | Stands: `GBM_NoIncrease_Semi_P00` still unbound on the EF88, BROD 3, Mk 24 and NSW4; the SGX weapon file still lacks the semi-auto import. |
+| 27 | Stands for the ELR-40. **Candidate, unverified:** the Mk 1 Mod 0 "Lightened Suppressor" selects `U_WPM_MZL_Suppressor02_W25`, where 53 of 54 weapons with that name select `ImprvdSuppressor02_W30` (both builds). |
+| 28 | Stands: Burst Training still reverses the cycle on all six weapons. |
+| 29 | Stands: the M433 Match Trigger selector still resolves to no effect. |
+| 30 | Stands: no PP-19 sight selector carries the magnifier key. The PP-19 optic accessories now also list Canted Thermal (switched off). |
+| 31 | **Resolved** (note L27). The 8 Rnd tile icon now points to `Magazine_IconAtlas` index 69. |
+| 32 | **Resolved** (not in the notes). `Attachment_VSSM_ERG_None` is removed from the catalog and `Equipment_VSSM`. Orphan records remain. |
+| 33 | **New** (description error). The 15 Rnd Compact magazine (`AD_Shared_MAG_015Cpt1_762N`) on the Mk 24, TR-7 and M277 now carries the Extended magazine text (`B785F9D9`, was `A845352B`) while its stored effects are compact-magazine effects with no ADS-movement penalty. |
+| SL9 iron sights | Stands: the `APDW_WB` FOV list is identical in both builds. |
+
+**Considered and not entered.** Mk 1 Mod 0 10 Rnd Magazine: text "Standard magazine that improves
+weapon draw speed"; stored values against the weapon's default magazine are draw -1, sprint -1, ADS move -1
+and capacity -10. The draw claim holds (the stored draw is faster than the default's); the relative-to-default
+scan flags only the unstated ADS-movement and capacity differences, which is the accepted pattern of a
+description that leaves out a consistent effect, so it is not an entry. The Mk 1 Mod 0 15 Rnd Magazine
+("Extended magazine that slows movement speed while aiming down sights", capacity -5 only) also fails the scan;
+it was not traced further and is not entered.
+
+**Needs in-game recheck: none by the rule** (every resolved or partly resolved entry changed a stored value
+that agrees with its text or note; entries 14b and 28 stay executable-only). Low-cost looks suggested: the
+M433 spot range panel (54 m expected); the ELR-40 Single Shot panel and collateral through two targets; the
+PP-19 20 Rnd fast reload arrow; the VSSM Ergo row; the Interdictor MGO Anti-Glare slot; entry 23's five
+pairs when Canted Thermal goes live.
+
+**Offer check.** `frosty-bug-rules.py` offer checks give sights 1 and every other count 0 on 2.1.3.0. The one
+hit is the RPK-74M NGFC LPVO, which is removed from the game (record, kill switch and equipment entry), so
+the site drops that choice. Canted Thermal and FML 1.00x are switched off and not flagged.
+
 ## 2.1.2.5 recheck, 26 November 2026
 
 Update 2.1.2.5 is a new build (type layouts differ), but only four watched routes changed by raw

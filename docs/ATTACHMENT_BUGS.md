@@ -48,29 +48,23 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 
 | # | Attachment | Weapons | Type | Error | Site status |
 |---|---|---|---|---|---|
-| 2 | Hollow Point, Frangible, Tungsten Core | M45A1 | Game error | The game adds the FMJ +1 penetration step to these three ammo types. Collateral damage multiplier is too high: Hollow Point and Frangible keep the Standard value; M45A1 Tungsten Core is one step higher. The descriptions do not state a penetration change. | Matches game: extra collateral step. The M121 A2 part was resolved in 2.1.2.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#2-m121-a2-special-ammo-resolved-part)) |
-| 4 | 20 Rnd fast | PP-19 | Game error | The description states faster reloads. The game does not apply the reload speed bonus (×1.13). | Matches game: no reload speed change |
-| 6 | Flash Comp | PP-19 | Game error | The description states less recoil buildup and better recoil recovery (recoil smoothing). The game does not apply it: `GS_PP19` has no smoothing binding for the Flash Comp package (source trace and operator report). | Matches game: no recoil smoothing (corrected 23 September) |
 | 10 | 50 Rnd | KTS100 MK8 | Description error | The description states improved handling. Compared with the default 60 Rnd magazine, only reload speed and sway improve; ADS time, weapon draw speed and ADS movement speed do not change. | Matches game: reload 2.876 s, ADS and draw unchanged (sway from source data) |
 | 11 | R-MR 1.00x, ROX 1.50x, Mini Flex 1.00x, A-P2 1.75x, RO-S 1.25x, CQ RDS 1.25x | RPK-74M (confirmed), L115 (source only) | Visual error | The optic looks smaller and further away, and the arm looks stretched. Both weapons use the base optic parts, which keep the default render FOV 55; other long guns use riser parts at 40 (CQ RDS 44). | Not modelled |
 | 13 | Tungsten Core | Mini Scout, with sniper comparisons | Game error | Mini Scout stacks one and six recoil penalty steps (seven in all); the other six bolt-action rifles use six. Six steps as the intended sniper rule is a hypothesis. | Mini Scout matches game: −7. The L115 and Interdictor part was resolved in 2.1.2.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#13-l115-and-interdictor-tungsten-core-resolved-part)) |
 | 14 | Burst Mode, Burst Training | GRT-BC, SL9, KORD 6P67, SG 553R, PW5A3, KV9, CZ3A1, UMG-40 | Game error | The menu does not show the burst recoil modifiers on any of the eight weapons: they are bound to the `BurstFireActive` runtime token, not the attachment selector the menu evaluates. Whether the modifiers apply during firing is an open question; GRT-BC firing tests are inconclusive. | Matches game: Weapon Attributes follow the menu; firing simulation keeps source modifiers (firing not confirmed) |
 | 15 | None (base weapon, default magazine) | SOR-300SC, GRT-CPS | Source data inconsistency | The empty-reload entry stores `ReloadTime` 3.284 s, but `ReloadTimeBulletsLeft` and the reload phase list end at 3.2 s and 3.034 s. Timed captures show the game uses 3.2 s and 3.034 s. Sym's data also lists 3.284. | Matches game: empty reload 3.2 s / 3.034 s (corrected 23 September) |
 | 16 | Iron Sights | BROD 3, NSW4 | Game error | The description states reduced weapon sway. The BROD 3 and NSW4 iron sights do not import the iron-sight sway package (weapon and camera sway ×0.667) that the other weapons use. | Matches game on the BROD 3 (25 September capture) and source data on the NSW4: no iron-sight sway on either (marked †) |
-| 17 | None (base weapon) | M433, SGX, L110, P18 | Game error | The in-world (3D) spot-on-fire range is 75 m on these four weapons; most other weapons use 54 m. Not in the patch notes; four unrelated weapons. 75 m was the launch default before Season 2 reduced it to 54 m, so this looks like an unintended reversion. | Matches game: 75 m in-world, 150 m minimap |
 | 18 | Hollow Point | Mk 24 | Suspected game error | Costs 5 points, the same as Standard; every other weapon's Hollow Point costs 15 or 20. | Matches game: cost 5, headshot 1.80 with Hollow Point |
-| 20 | Single Shot magazine | ELR-40 | Game error | The stat panel shows Collateral Multiplier x0.00 when the summed penetration row passes the end of the table (row 10). Firing-range tests on the M121 A2 and on the ELR-40 Single Shot show full x1.00 damage to the second target. | ELR-40 matches game: x1.00; the panel shows x0.00. The M121 A2 part was resolved in 2.1.2.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#20-m121-a2-tungsten-core-collateral-panel-resolved-part)) |
-| 21 | Adjustable Angled, Full Angled; QD Grip Pod | Angled grips: Mk 24, Z84M. QD Grip Pod: Mk 24, Z84M, EF88, M16A4, NSW4, BROD 3, RPK-74M, VSSM | Game error | These grips reduce recoil by one step more than the same grip on other weapons. Adjustable Angled gives 2 steps instead of 1 and Full Angled 3 instead of 2, on the Mk 24 and Z84M only. The QD Grip Pod gives 3 steps instead of 2 on the eight weapons listed. Descriptions and costs are the same as elsewhere. | Matches game: the stronger steps |
+| 21 | QD Grip Pod | EF88, M16A4, NSW4, BROD 3, RPK-74M, VSSM | Game error | The QD Grip Pod reduces recoil by 3 steps instead of 2 on the six weapons listed. Descriptions and costs are the same as elsewhere. The Mk 24 and Z84M grips (Adjustable Angled, Full Angled, QD Grip Pod) were fixed in 2.1.3.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#21-mk-24-and-z84m-grips-resolved-part)). | Matches game: the stronger QD Grip Pod step on the six weapons |
 | 22 | Weapon Precision stat (no attachment) | Interdictor | Game display error | Precision reads 1; other bolt-action rifles read 100. The Interdictor's fallback table row is 0.5 where theirs is 100. Its keyed row reads 100, so the panel appears to use the fallback row. | Does not match game: shows 100 |
-| 23 | MGO 3.50x; QMK 3.00x; PA-SL 2.50x; 1p87 1.50x; LDS 4.50x | MGO 3.50x: Interdictor, Mk 24. QMK 3.00x: M16A4, Mk 24. PA-SL 2.50x: SGX. 1p87 1.50x: M87A1. LDS 4.50x: UMG-40 | Suspected game error | Equipping one of these scopes on the weapons listed for it removes the whole Optic Accessory slot. Other scopes of the same magnification, where the weapon has one, keep it. No accessory list on the weapon names the scope. | Matches game (operator, 13 October and 19 November): with these scopes the site offers no Optic Accessory |
-| 25 | Bipod, deployed; PTT, QD and Classic Grip Pods, deployed | Bipod: Mk 24, EF88, VSSM, Z84M. Grip pods: Mk 24, EF88, VSSM, Z84M, BROD 3, NSW4 | Game error | Deploying does not stop per-shot spread growth. With the bipod deployed, the Mk 24, EF88 and VSSM (Folding Stock) spread indicators grow per shot exactly as undeployed (to 43, 42 and 52 px over 20 auto shots), and the operator confirmed the same on the Z84M in game, while the M277, VCR-2 and M121 A2 hold 14 to 18 px deployed against 38 to 51 px standing. Under the bipod selector, every other bipod-capable automatic weapon binds a hip-dispersion array and an ADS per-shot-increase package as well as the recoil package; the Mk 24, EF88, VSSM and Z84M bind the recoil package only. Under the grip pod selectors, the six weapons listed bind the recoil package and the hip step but not the ADS per-shot-increase package (from the source files; the recordings are of the bipod). | Matches game: the Mounted stance deploys the recoil package only on the four bipod weapons, and the bipod (four weapons) and grip pods (six weapons) are marked † with the missing spread benefits |
+| 23 | QMK 3.00x; MGO 3.50x; PA-SL 2.50x; 1p87 1.50x; LDS 4.50x | QMK 3.00x: M16A4, Mk 24. MGO 3.50x: Mk 24. PA-SL 2.50x: SGX. 1p87 1.50x: M87A1. LDS 4.50x: UMG-40 | Suspected game error | Equipping one of these scopes on the weapons listed for it removes the whole Optic Accessory slot. Other scopes of the same magnification, where the weapon has one, keep it. In 2.1.3.0 the Interdictor MGO 3.50x pair was resolved ([resolved](ATTACHMENT_BUGS_RESOLVED.md#23-interdictor-mgo-350x-resolved-part)). On the Mk 24, M16A4 QMK, M87A1 and UMG-40 pairs the scope is now named only by the new Canted Thermal accessory, which is switched off in the game (kill switch on), so the slot stays empty until that accessory goes live. On the SGX no accessory list names the PA-SL. | Matches game (operator, 13 October and 19 November; files re-read 8 December 2026): with these scopes the site offers no Optic Accessory |
+| 25 | Bipod, deployed | Mk 1 Mod 0 | Suspected game error | Under the bipod selector the Mk 1 Mod 0 binds the recoil package only; the five other DMRs (LMR27, M39 EMR, GRT-CPS, SVK-8.6, SVDM) also bind the hip-dispersion array. Source files only; not recorded in game. The Mk 24, EF88, VSSM, Z84M, BROD 3 and NSW4 bindings were restored in 2.1.3.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#25-deployed-bipod-and-grip-pods-resolved-part)). | Pending site update: the Mk 1 Mod 0 bipod is marked † for Hipfire Spread; the Mk 1 Mod 0 grip pods were not compared |
 | 26 | None (semi-auto fire mode) | EF88, BROD 3, Mk 24, NSW4, SGX | Game error | In semi-auto these five weapons still bloom per shot. Every other weapon that offers auto and single binds `GBM_NoIncrease_Semi_P00`, which zeroes the per-shot increase in semi. The EF88, BROD 3, Mk 24 and NSW4 do not bind it. The SGX binds it, but its weapon file no longer imports the semi-auto condition the binding is keyed on. | Matches game on all five (SGX verified by the operator 19 November, no capture; Mk 24 and NSW4 recorded 19 November; EF88 and BROD 3 recorded 17 October and verified again by the operator in the firing range): `hipNoBloomOnSwitch` false for the five, true for the rest |
-| 27 | CQB Suppressor | ELR-40 | Game error | The ELR-40 suppressor shows the CQB Suppressor name and description in game, but its source binds the Lightened Suppressor selector (`U_WPM_MZL_ImprvdSuppressor02_W30`, the SV-98 precedent; the sniper CQB Suppressor uses `ImprvdSuppressor01`) with the bolt-action recoil package, and its raw values carry no hipfire penalty. The CQB Suppressor incorrectly receives the Lightened Suppressor recoil benefits. | Matches game: the CQB Suppressor receives the Lightened Suppressor recoil benefits |
+| 27 | CQB Suppressor; candidate: Lightened Suppressor | ELR-40; candidate (unverified): Mk 1 Mod 0 | Game error | The ELR-40 suppressor shows the CQB Suppressor name and description in game, but its source binds the Lightened Suppressor selector (`U_WPM_MZL_ImprvdSuppressor02_W30`, the SV-98 precedent; the sniper CQB Suppressor uses `ImprvdSuppressor01`) with the bolt-action recoil package, and its raw values carry no hipfire penalty. The CQB Suppressor incorrectly receives the Lightened Suppressor recoil benefits. Candidate, unverified: the Mk 1 Mod 0 "Lightened Suppressor" selects `U_WPM_MZL_Suppressor02_W25`, where 53 of the 54 weapons with that name select `ImprvdSuppressor02_W30`. | Matches game: the CQB Suppressor receives the Lightened Suppressor recoil benefits (ELR-40). Mk 1 Mod 0 candidate: not applied |
 | 28 | Burst Training | KORD 6P67, SG 553R, PW5A3, UMG-40, KV9, CZ3A1 | Suspected game error | Equipping Burst Training reverses the fire-mode cycle: Auto → Burst → Single becomes Single → Burst → Auto. All six use the same base order and attachment modifier, which sets Burst as primary and Auto, Single as alternates. Intended cycle order is not confirmed. | Not modelled: in-game fire-mode cycle order |
 | 29 | Match Trigger | M433 | Game error | The Match Trigger does nothing on the M433. Its weapon file points to a shared package whose effect list is empty, where every other weapon holds a working local chain. Slow-fire recordings show no recoil or recovery change on the M433 and a clear one on the NSW4 and B36A4. | Matches game: the M433 override drops the semi-auto effects |
 | 30 | G43 Magnifier (Optic Accessory) | PP-19 | Game error | The magnifier is meant to double the sight's magnification (4.00x on a 2.00x sight). On the PP-19 it gives 3.00x on every sight, because none of its eight magnifier-capable sights carries the key that selects the per-sight zoom, so the magnifier falls back to its default. | Not modelled: the site shows no magnifier zoom on any weapon |
-| 31 | 8 Rnd magazine (8 Shell Tube) | M1014 | Visual error | The attachment tile shows no icon. Its UI record names no icon in the magazine icon atlas, where the M1014's other three magazines each name one. | Not modelled: the site shows no attachment icons |
-| 32 | Second "Full Auto" Ergo tile (0 points) | VSSM | Menu error | 2.1.2.0 added a second, 0-point "Full Auto" tile to the Ergo row. It is the VSSM's default stock record, with the Full Auto name, icon and description, and it has no effect: it duplicates the existing None slot. | Not offered: the site's None Ergo choice gives the same stats |
+| 33 | 15 Rnd magazine (Compact, `AD_Shared_MAG_015Cpt1_762N`) | Mk 24, TR-7, M277 | Description error | New text in 2.1.3.0: "Extended magazine with increased capacity at the cost of movement speed while aiming down sights (ADS)." The stored effects are those of a compact magazine against the weapon's default magazine (capacity -5, ADS time -1, sway x0.667, reload x1.13) with no ADS-movement penalty. | Matches source data: the site applies the stored effects; showing the game's text with a mismatch mark is pending the 2.1.3.0 site update |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -83,79 +77,6 @@ recoil. See
 [Multi-package scan candidates](ATTACHMENT_BUGS_METHOD.md#multi-package-scan-candidates).
 
 ## Game errors and suspected errors
-
-### 2. M45A1 special ammo keeps the FMJ package
-
-- **Partly resolved.** The M121 A2 part was resolved in 2.1.2.0; see [resolved entries](ATTACHMENT_BUGS_RESOLVED.md#2-m121-a2-special-ammo-resolved-part). The M45A1 part is still in the game.
-
-- **In-game text.** Hollow Point: "Ammunition with slightly improved headshot
-  damage." Frangible: "Ammunition that delays health regeneration on impact with the
-  target." Tungsten Core: "Ammunition that trades recoil for improved penetration,
-  resulting in greater damage to soldiers behind the initial target."
-- **Bug.** On `M45A1` (and on `MG5`, the M121 A2, until 2.1.2.0), Frangible, Hollow Point
-  and Tungsten each select their own ammo package plus `U_WPM_AMO_FMJ_W05` (`_Ammo/Ball/`,
-  `WME_Penetration_P05`, +1 penetration step). The control weapons L110 and GGH-22,
-  and every other LMG and sidearm, select only the ammo's own package. Hollow Point
-  and Frangible therefore keep Standard collateral instead of the lower value.
-- **Site and game panels.** `scripts/frosty-collateral.py` includes the extra step.
-  The attachment audit screenshots (26 July 2026, before 2.1.1.0) agree:
-
-  | Ammo | M121 A2 panel / site | L110 panel / site | M45A1 panel / site | GGH-22 panel / site |
-  |---|---|---|---|---|
-  | Standard | 0.75 / 0.750001 | 0.75 / 0.750001 | 0.57 / 0.571429 | 0.57 / 0.571429 |
-  | Hollow Point | **0.75** / 0.750001 | 0.67 / 0.666667 | **0.57** / 0.571429 | 0.50 / 0.500001 |
-  | Frangible | **0.75** / 0.750001 | 0.67 / 0.666667 | **0.57** / 0.571429 | 0.50 / 0.500001 |
-  | Penetration (Tungsten) | 1.00 / 1 | 1.00 / 1 | **0.83** / 0.833334 | 0.75 / 0.750001 |
-
-  M121 A2 Tungsten reaches index 10, which clamps to 9 (1.00). M45A1 Tungsten shows
-  0.83 (site 0.833334), against 0.75 on GGH-22. The M45A1 Tungsten value is read
-  from the screenshot.
-- **Evidence.** Audit screenshots `LMG/M121 A2/47-50_*_Ammo_*.png`,
-  `Sidearm/M45A1/19-22_*_Ammo_*.png`, `LMG/L110/47-50_*`, `Sidearm/GGH-22/20-25_*`.
-- **Status.** Game error, confirmed by panels. Likely a leftover selector, on two weapons
-  until 2.1.2.0 and on the M45A1 since; the descriptions do not mention penetration.
-
-### 4. PP-19 20 Rnd fast magazine has no reload bonus
-
-- **In-game text.** "Compact magazine with mag pull for faster reloads. Improves
-  handling at the cost of capacity."
-- **Bug.** The panel shows the base reload with no reload arrow (observed 2.467 s;
-  2.183 s expected with the 1.13 multiplier).
-- **Status.** Known in-game bug
-  ([bug report](https://forums.ea.com/idea/battlefield-6-bug-reports-en/incorrect-stats-for-pp-19s-20-round-fast-magazine/13472218)).
-  Recorded as `suspectedGameBug` in `data/attachments.json` and as a screenshot
-  exception in `data/reload-exceptions.json`.
-- **Cause (file trace, 19 November 2026, 2.1.2.0).** The magazine the game offers selects
-  `U_WPM_MAG_020Cpt3_PP19_W05`, whose package has no reload effect. A second package,
-  `WPM_MAG_020Cpt2_PP19_W05`, is imported by `PP19_WB` and holds `ReloadSpeedRegular_P10`
-  (x1.13) plus one step of draw and sprint-recovery speed, but no PP-19 attachment selects
-  it. The 20 Rnd fast packages on other weapons (5.56, PW7A2, Scorpion) carry the reload
-  effect. The site matches what the game applies: no reload, draw or sprint bonus.
-
-### 6. PP-19 Flash Comp
-
-- **In-game text.** "Limits the intensity of muzzle flashes and fully hides in-world
-  spotting while firing. Reduces recoil buildup and improves recoil recovery."
-- **Error.** The game does not apply the recoil smoothing (recoil buildup and recoil
-  recovery) that the description states. Operator report: the PP-19 Flash Comp does
-  not have the Recoil Smoothing attribute.
-- **Source trace.** `Attachment_PP19_MZL_VityazFlashComp` (cost 20) selects the shared
-  package `U_WPM_MZL_FlashCompensator_W15` (`f7996b55-…`). Its WB modifier
-  `WPM_MZL_FlashCompensator_W15` has only `WME_SpotRange_3D_P10` and
-  `WME_MuzzleVFX_03_P00`; the smoothing comes from a GS binding to
-  `GRM_SmoothRecoil_P10`. 41 ability files select this package and 41 GS files bind
-  it, but `GS_PP19` has no binding for `f7996b55`. PP-19 is the only weapon that
-  selects the package without the binding. `GS_PP19` does bind smoothing to
-  `U_WPM_MZL_Brake3_W20` (Compensated Brake). (`GS_ScorpionEvo3` binds the package,
-  but `ScorpionEvo3_Ability` does not select it.)
-- **In-game panels.** They cannot show smoothing: on PW5A3, PW7A2 and SCW-10, Flash
-  Comp and Flash Hider show the same Control and recoil. PP-19 shows Control 54 with
-  None, Flash Hider and Flash Comp.
-- **Site.** Since 23 September, a PP-19 `weaponOverrides` entry on `flash_comp` removes
-  the smoothing: recovery multipliers 1 and `recoilDurationOverride: null`, which the
-  simulator treats as no override. The choice is marked as bugged.
-- **Status.** Game error, confirmed by source trace (a byte search of `GS_PP19` with a
-  `GS_UMP40` control repeats it) and operator report. The site matches the game.
 
 ### 13. Sniper Tungsten Core recoil penalties are inconsistent
 
@@ -352,32 +273,6 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
 - **Evidence.** [L62 reverse coverage](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-2026-09-25-L62-reverse-coverage-handling.json),
   [Frosty sway notes](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#reverse-coverage-of-handling-velocity-and-sway-l62-25-september-2026).
 
-### 17. M433, SGX, L110 and P18 have a longer in-world spot-on-fire range
-
-- **Status.** Game error.
-
-- **What changed (2.1.1.0, 13 October 2026).** The in-world (3D) spot-on-fire base in the
-  weapon file went from 54 to 75 on four weapons: `HK433_WB` (M433), `MPX_WB` (SGX),
-  `Minimi_WB` (L110) and `M18_WB` (P18). Field: `Class_542ac52c`
-  `Field_5ebda408/Field_9918e670`. The minimap (2D) base beside it,
-  `Field_5ebda408/Field_31022dc5`, stays 150.
-- **Other weapons.** The same field is 54 on 57 other weapons of 2.1.1.0 (value census of the
-  held `_WB` files). The four weapons are of four different classes (assault rifle, SMG,
-  LMG, sidearm), and the patch notes do not mention the change.
-- **In-game evidence.** The operator confirmed 75 m on the in-game weapon panels of all
-  four weapons on 13 October 2026. The P18 panel in an operator screenshot of
-  14 October 2026 also shows 75 m.
-- **Game error.** No class or calibre rule separates these four from the rest.
-  Operator note (13 October 2026): 75 m was the default in-world range in the launch
-  version of the game and was reduced to 54 m in Season 2, so these four weapons look
-  like an unintended reversion to the launch value. The launch and Season 2 values are
-  from the operator, not re-read from files here. The same update also changed
-  `ProjSimEx_SniperDecoyGameplay` `Field_87611ff9` from 150 to 75.
-- **Site.** The site uses 75 m as the in-world base for these four weapons and 54 m for
-  the others, except the NSW4, M45A1 and vz. 61, which store 27 m in-world and 64.29 m on the
-  minimap (2.1.2.0 files). The operator reads those three as having a built-in subsonic effect,
-  so they are not part of this entry; attachment and ammunition factors multiply it as before.
-
 ### 18. Mk 24 Hollow Point costs 5 points
 
 - **In-game text.** Hollow Point: "Ammunition with slightly improved headshot damage."
@@ -403,80 +298,30 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   This is a hypothesis.
 - **Site.** The site uses cost 5 and the multipliers 1.57 and 1.80, as the game shows.
 
-### 20. Collateral multiplier panel shows x0.00 past the top of the table
+### 21. QD Grip Pod reduces recoil by one extra step (six weapons)
 
-- **Partly resolved.** The M121 A2 part was resolved in 2.1.2.0; see [resolved entries](ATTACHMENT_BUGS_RESOLVED.md#20-m121-a2-tungsten-core-collateral-panel-resolved-part). The ELR-40 Single Shot part is still in the game.
-
-- **Status.** Game error.
-
-- **In-game panel.** M121 A2 with Tungsten Core, and ELR-40 with the Single Shot magazine and
-  Standard ammunition, both show Collateral Multiplier x0.00 (operator screenshots, 13 October
-  2026).
-- **Frosty data (2.1.1.0).** The collateral table has ten rows, 0 to 9 (x0.00 to x1.00). The
-  M121 A2 is base row 6, plus Tungsten Core 3, plus the extra Standard step 1 (entry 2; resolved for the M121 A2 in 2.1.2.0): row 10.
-  The ELR-40 is base row 6, plus Standard 1, plus the Single Shot magazine 3: row 10. These are
-  the only two combinations in the files that pass row 9 (Single Shot with Penetration reaches
-  row 12).
-- **Firing-range test (operator, 13 October 2026).** M121 A2, one target at 10 m and one behind
-  it at 50 m, headshot on the near target (49 damage both times). Damage to the far target:
-  16 with Standard, 26 with Tungsten Core. Body damage at 50 m is 26.05, so 26 is the full
-  x1.00. The 16 fits Standard's x0.75 on a limb or abdomen hit (26.05 x 0.84 x 0.75 = 16.4);
-  the zone hit on the far target was not recorded.
-- **Firing-range tests, ELR-40 (operator, 23 October 2026).** First pair, with the near
-  target on the moving rail: 7 Rnd 140 and 105 (80 x 1.75 headshot, then 80 x 0.75 x 1.75
-  through it), confirming the base rifle's x0.75 collateral and 1.75 headshot; Single Shot
-  108 on the near target and nothing behind, but the near target had moved between that
-  shot and the side-view photo of the alignment, so the missing second hit proved nothing.
-  The 108 and a later 90 are chest hits at about 35 m and inside 24 m on the bullet's curve
-  ([entry 24](ATTACHMENT_BUGS_RESOLVED.md#24-elr-40-single-shot-sweet-spot-is-wider-than-its-description),
-  resolved); a 7 Rnd chest hit read 80. Second session, recorded
-  (`reference-data/Recordings/10232026/ELR Collateral/`), aimed down the lane at the fixed
-  targets: 7 Rnd 54, 40 and 30 on three targets in line (80 x 0.67 limb, then x0.75 per
-  target); Single Shot 101 and 91 on two targets in line, and on another shot a lone 91 on
-  the second target with the first missed. The second target takes 91 whether or not the
-  first stands in front of it, so the bullet passes through at x1.00, as the M121 A2 does.
-  Lone Single Shot readings of 108 and 120 on the lane also sit on the bullet's curve (entry 24, resolved).
-  Third session, recorded in the same folder (`ELR_*_Stomach_*.mp4`), aimed at the stomach of
-  the fixed targets, because chest aims sometimes passed over the heads of the targets behind.
-  Limb or abdomen multiplier: 0.84 for the Single Shot bullet, 0.67 for the base bullet; the
-  base rifle's collateral is x0.75 with Standard and x1.00 with Penetration ammunition. 7 Rnd
-  with Standard: 54, 40 and 30 on three targets in line (80, the base bullet's damage at every
-  range under 120 m, x 0.67 on the first target, then x0.75 per target behind it); with
-  Penetration: 54 and 54 on two targets in line (the same abdomen hit, x1.00 through the first
-  target); a lone 80 with each on another shot. Both match the site. Single Shot: 97, 101 and
-  91 on three targets in line with Standard and, identically, with Penetration, and 97 and 101
-  on another Penetration shot. Each is an abdomen hit at increasing range with no loss per
-  target: 97 is 115 x 0.84 (a target at about 39 m, on the rise from 90 at 24 m to 120 at
-  42 m), 101 is 120 x 0.84 (42 to 68 m) and 91 is 108 x 0.84 (about 75 m, on the fall from 120
-  to 100 at 80 m). The multiplier through each target is x1.00; with x0.75 the third target
-  would read about 51, not 91. This confirms the conclusion with three targets rather than two,
-  for both ammunitions.
-- **Conclusion.** Damage holds at the last row (x1.00) when the row number passes the end of
-  the table; only the panel shows zero. Confirmed by firing on both weapons, the Single Shot
-  through three targets in line with Standard and with Penetration ammunition.
-- **Site.** x1.00 for both, as the damage tests show; the site does not copy the panel's
-  x0.00. The ELR-40 Single Shot stood at x0.00 for part of 23 October 2026 on the first,
-  misaligned shot.
-
-### 21. Grips that reduce recoil by one extra step (Mk 24, Z84M; QD Grip Pod on eight weapons)
-
-- **Status.** Game error.
+- **Status.** Game error, partly resolved in 2.1.3.0. The patch notes (line L20) say the
+  Adjustable Angled, Full Angled and QD Grip Pod no longer give more recoil reduction than
+  intended on the Mk 24 and Z84M. That part is in the
+  [resolved entries](ATTACHMENT_BUGS_RESOLVED.md#21-mk-24-and-z84m-grips-resolved-part). The QD Grip Pod
+  on the six other weapons is still in the game (files, 8 December 2026).
 
 - **Which grips on which weapons.**
 
   | Grip (cost) | Normal recoil steps | Steps here | Weapons affected |
   |---|---:|---:|---|
-  | Adjustable Angled (15) | 1 | 2 | Mk 24, Z84M |
-  | Full Angled (25) | 2 | 3 | Mk 24, Z84M |
-  | QD Grip Pod (30) | 2 | 3 | Mk 24, Z84M, EF88, M16A4, NSW4, BROD 3, RPK-74M, VSSM |
+  | QD Grip Pod (30) | 2 | 3 | EF88, M16A4, NSW4, BROD 3, RPK-74M, VSSM |
 
-  Every other grip on these weapons, and all grips on every other weapon (the B36A4 is the
-  comparison weapon below), give the normal steps. The scripted rule on 2.1.2.0 (19 November
+  Before 2.1.3.0 the Adjustable Angled (2 steps instead of 1) and Full Angled (3 instead of 2)
+  were also affected on the Mk 24 and Z84M, and the QD Grip Pod on the Mk 24 and Z84M too
+  (eight weapons). Every other grip on these weapons, and all grips on every other weapon (the
+  B36A4 is the comparison weapon below), give the normal steps. The scripted rule on 2.1.2.0 (19 November
   2026; Frosty research `frosty-2026-11-19-bug-rules-2.1.2.0.json`) returns exactly these 12
   weapon and grip pairs on site weapons: 27 of 36 gun-sway files bind the QD Grip Pod to two
   steps, 24 of 27 bind Adjustable Angled to one, and 38 of 41 bind Full Angled to two. The
   Mk 24 and Z84M were new in 2.1.1.0 and the NSW4 in 2.1.2.0; the BROD 3, RPK-74M and VSSM
-  QD Grip Pod bindings predate 2.1.1.0.
+  QD Grip Pod bindings predate 2.1.1.0. On 2.1.3.0 the same rule returns six pairs, the QD Grip Pod
+  on the six weapons in the table (decoded files of both builds, F-judge, 8 December 2026).
 - **Frosty data (2.1.1.0).** `GS_MRGGA` and `GS_PKM` bind Adjustable Angled to
   `GRM_Recoil_BTM_P20` (two steps; other weapons bind `GRM_Recoil_BTM_P10`, one step), and
   Full Angled and QD Grip Pod to `GRM_Recoil_BTM_P30` (three steps; other weapons bind
@@ -485,7 +330,7 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   Grip Pod gives three steps on the EF88 and M16A4 too, and on the BROD 3, RPK-74M and VSSM
   ([attachment model](ATTACHMENT_MODEL.md)); on the B36A4 and the other weapons it gives two
   steps, the same as PTT Grip Pod.
-- **In-game evidence.** Control by grip. Mk 24 and Z84M readings are from operator
+- **In-game evidence (before the 2.1.3.0 fix).** Control by grip. Mk 24 and Z84M readings are from operator
   screenshots (14 October 2026); comparison-weapon readings are from the earlier
   [attachment audit](../reference-data/attachment-audit/attachment-screenshot-review.json):
 
@@ -497,12 +342,12 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   | EF88 | 41 | – | – | 47 | 47 | 50 |
   | M16A4 | 41 | 44 | 44 | 47 | 47 | 49 |
 
-  On Mk 24 and Z84M, Adjustable Angled matches the two-step PTT Grip Pod, and
-  Full Angled matches the three-step QD Grip Pod.
-- **Game error.** The grips' descriptions and costs are the same as on other weapons. Only the
-  two Season 5 weapons have the stronger angled grips, and only eight weapons the stronger QD
-  Grip Pod.
-- **Site.** The site applies the stronger steps on every weapon and grip in the table above, as the game does.
+  Until 2.1.3.0, on Mk 24 and Z84M, Adjustable Angled matched the two-step PTT Grip Pod, and
+  Full Angled matched the three-step QD Grip Pod.
+- **Game error.** The grips' descriptions and costs are the same as on other weapons. Only six
+  weapons have the stronger QD Grip Pod.
+- **Site.** The site applies the stronger QD Grip Pod step on the six weapons in the table above, as
+  the game does. The Mk 24 and Z84M take the normal steps from the 2.1.3.0 site update.
 
 ### 22. Interdictor Precision shows 1
 
@@ -524,22 +369,25 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   change weapon behaviour.
 - **Site.** Shows 100, the 2.1.1.0 keyed row value and the value every other bolt-action rifle shows (operator decision, 22 October 2026). The site table in `data/weapon_attributes.json` is from 1.4.3.0, where the keyed row was 1; that one row holds the 2.1.1.0 value of 100 (23 October 2026). The fallback row stays 0.5.
 
-### 23. Scopes that remove the Optic Accessory slot (Interdictor, M16A4, Mk 24, SGX, M87A1, UMG-40)
+### 23. Scopes that remove the Optic Accessory slot (M16A4, Mk 24, SGX, M87A1, UMG-40)
 
-- **Status.** Suspected game error.
+- **Status.** Suspected game error, partly resolved in 2.1.3.0. The Interdictor MGO 3.50x pair is
+  resolved ([resolved entries](ATTACHMENT_BUGS_RESOLVED.md#23-interdictor-mgo-350x-resolved-part)).
+  Six pairs stand: the Mk 24 MGO 3.50x and QMK 3.00x, the M16A4 QMK 3.00x, the M87A1 1p87 and the
+  UMG-40 LDS are named only by the new Canted Thermal accessory (switched off in the game, kill
+  switch on), and the SGX PA-SL is on no list. The five pairs may resolve when Canted Thermal goes live.
 
 - **Which scopes on which weapons.** With the scope equipped, the weapon shows no Optic
   Accessory slot (operator in game, 13 October and 19 November 2026):
 
   | Scope | Weapon | Accessory lists naming it | Nearest-magnification scope that keeps the slot |
   |---|---|---|---|
-  | MGO 3.50x | Interdictor | none since 2.1.1.0 | SDO 3.50x |
-  | MGO 3.50x | Mk 24 | never (weapon added in 2.1.1.0) | SDO 3.50x |
-  | QMK 3.00x | M16A4 | none since 2.1.1.0 | Baker 3.00x |
-  | QMK 3.00x | Mk 24 | never (weapon added in 2.1.1.0) | SDO 3.50x |
+  | MGO 3.50x | Mk 24 | never before 2.1.3.0 (weapon added in 2.1.1.0); now only Canted Thermal (switched off) | SDO 3.50x |
+  | QMK 3.00x | M16A4 | none 2.1.1.0 to 2.1.2.5; now only Canted Thermal (switched off) | Baker 3.00x |
+  | QMK 3.00x | Mk 24 | never before 2.1.3.0; now only Canted Thermal (switched off) | SDO 3.50x |
   | PA-SL 2.50x | SGX | none (scope added in 2.1.2.0; every other weapon lists it) | - |
-  | 1p87 1.50x | M87A1 | none since at least 1.4.3.5 | GRIM 1.50x, SU-123 1.50x |
-  | LDS 4.50x | UMG-40 | none since at least 1.4.3.5 | PVQ-31 4.00x |
+  | 1p87 1.50x | M87A1 | none since at least 1.4.3.5; now only Canted Thermal (switched off) | GRIM 1.50x, SU-123 1.50x |
+  | LDS 4.50x | UMG-40 | none since at least 1.4.3.5; now only Canted Thermal (switched off) | PVQ-31 4.00x |
 
 - **In-game (operator, 13 October 2026, client 2.1.1.0).** With the MGO 3.50x equipped on the
   Interdictor, the Optic Accessory slot is not shown at all; with the SDO 3.50x it offers
@@ -611,6 +459,15 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   1.4.3.5, which reads as a choice for this weapon rather than an omission.
   The operator reads it as intended: the M16A4's optic accessories are canted irons and reflex
   sights, so a second reflex on top of a small red dot would add nothing.
+- **2.1.3.0 (8 December 2026).** Optic-accessory lists (`Equipment_*`, `Field_f4142987`) in
+  both builds, decoded. Interdictor MGO 3.50x: empty on 2.1.2.5, now listed under the Anti-Glare coating
+  (`Attachment_DesertTechHTI_SCA_AGCoating`, 10 points, live). The Mk 24 MGO and QMK, M16A4 QMK, M87A1 1p87 and
+  UMG-40 LDS were empty and are now listed only under Canted Thermal
+  (`Attachment_*_SCA_CantedFML19`, 25 points, new in 2.1.3.0). That accessory's branch kill switch
+  (`KST_CH2_S1_Weapons`) is on, so it is not live at release: the five pairs stand until it goes
+  live, and the script's "gone" for them counts a dormant listing. The SGX gained Canted Thermal but
+  PA-SL is on no list. The M16A4's six optics and the SGX PA-SL were hits on 2.1.2.5 too, so they are not
+  new. Not in the patch notes.
 - **Why it looks like an error.** The change is not in the patch notes, undoes on two weapons
   what the previous patch added on most, and leaves a 10-point scope that silently removes a
   whole slot. The scopes' descriptions are the same as those of the scopes that keep the slot.
@@ -618,100 +475,26 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   the individual optics the files list
   ([individual optics](../reference-data/provenance/frosty-individual-optics-2026-10-21.json)).
   The site lists for all six weapons were compared with the 2.1.2.0 files and are identical.
-  All seven scope and weapon pairs in the table therefore remove the slot, as in game.
+  The six remaining scope and weapon pairs in the table therefore remove the slot, as in game. The
+  Interdictor MGO 3.50x keeps the Anti-Glare slot from the 2.1.3.0 site update.
 
-### 25. Deployed bipod and grip pods do not stop per-shot spread growth (Mk 24, EF88, VSSM, Z84M; grip pods also on BROD 3 and NSW4)
+### 25. Mk 1 Mod 0 deployed bipod does not bind the hip-dispersion array
 
-- **Status.** Game error.
-
-- **Which attachments on which weapons.** On other automatic weapons, deploying binds the
-  packages in the second column; on the weapons listed it binds only those in the third:
-
-  | Attachment | Bound when deployed elsewhere | Bound here | Weapons affected |
-  |---|---|---|---|
-  | Bipod | recoil package, hip-dispersion array, ADS per-shot increase | recoil package only | Mk 24, EF88, VSSM, Z84M |
-  | PTT, QD and Classic Grip Pods | recoil package, hip step, ADS per-shot increase | recoil package and hip step | Mk 24, EF88, VSSM, Z84M, BROD 3, NSW4 |
-
-  The bipod part is confirmed by recordings (Mk 24, EF88, VSSM) and an operator check
-  (Z84M). The grip pod part is from the source files only.
-
-- **In-game (operator recordings, 17 October 2026, client 2.1.1.0).**
-  `reference-data/Recordings/10172026/Spread Indicators/<weapon>_Bipod_Mounted_vs_Unmounted.mp4`
-  for the Mk 24, M277, EF88, VCR-2, M121 A2 and VSSM (with the Folding Stock, so full
-  auto): a magazine of full-auto shots with the bipod deployed on the firing-range ledge, a
-  reload, then the same standing. The ADS spread indicator (the two ticks beside the red
-  dot) was measured frame by frame at 120 fps
-  ([Mk 24 and M277](../reference-data/provenance/spread-indicator-measurement-2026-10-17.md),
-  [EF88, VCR-2 and M121 A2](../reference-data/provenance/spread-indicator-measurement-2026-10-17-ef88-vcr2-m121a2.md),
-  [VSSM](../reference-data/provenance/spread-indicator-measurement-2026-10-17-vssm.md),
-  [annotated example](../reference-data/provenance/spread-indicator-measurement-2026-10-17-example.png)):
-
-  | Segment | Idle | Peak by shot 5 | Peak by shot 10 | Peak by shot 20 |
-  |---|---:|---:|---:|---:|
-  | M277 deployed | 13 px | 12 px | 16 px | 16 px |
-  | M277 standing | 13 px | 34 px | 45 px | 48 px |
-  | VCR-2 deployed | 14 px | 11 px | 17 px | 17 px |
-  | VCR-2 standing | 13 px | 24 px | 36 px | 51 px |
-  | M121 A2 deployed | 12 px | 12 px | 14 px | 14 px |
-  | M121 A2 standing | 14 px | 28 px | 37 px | 38 px |
-  | Mk 24 deployed | 12 px | 34 px | 40 px | 43 px |
-  | Mk 24 standing | 15 px | 31 px | 41 px | 44 px |
-  | EF88 deployed | 12 px | 26 px | 33 px | 42 px |
-  | EF88 standing | 14 px | 23 px | 37 px | 41 px |
-  | VSSM deployed | 14 px | 38 px | 52 px | 52 px |
-  | VSSM standing | 14 px | 37 px | 47 px | 54 px |
-
-  Deployed, the M277, VCR-2 and M121 A2 hold a near-constant indicator; the Mk 24, EF88
-  and VSSM grow like their standing runs. Deployed and standing segments were identified
-  from the camera height and the weapon resting on the ledge, not from data; the M121 A2
-  split is the least certain visually but its two segments differ clearly in the numbers.
-- **Frosty data (2.1.1.0 raw).** The deployed bipod is selector
-  `a5578cf4-546c-44ef-9a79-b84021406c17`, the GUID of the shared part
-  `U_WPM_BTM_Bipod01_W10` that every bipod-capable blueprint lists. Each gun-sway file
-  binds modifiers under that selector
-  ([five-weapon chain diff](../reference-data/provenance/bipod-chain-diff-2026-10-17.md),
-  [all 69 gun-sway files](../reference-data/provenance/bipod-selector-bindings-2026-10-17.md)):
-
-  | Weapon | Bound under the bipod selector |
-  |---|---|
-  | M277 | `GRM_BipodDeployed_BTM_P50`, `GDM_Array_HipDispersion_BTM_P20`, `GBM_Increase_ADS_35_BTM_Bipod` |
-  | VCR-2 | the same, with `GBM_Increase_ADS_40_BTM_Bipod` |
-  | M121 A2 | the same, with `GBM_Increase_ADS_30_BTM_Bipod` |
-  | Mk 24 | `GRM_BipodDeployed_BTM_P50` only |
-  | EF88 | `GRM_BipodDeployed_BTM_P50` only |
-
-  Across all 39 weapons that offer the bipod in the menu, 23 automatic weapons bind all
-  three (the `GBM_Increase_ADS_xx_BTM_Bipod` variant runs from 30 to 50 by weapon), the
-  seven bolt-actions and five DMRs bind the recoil package and the hip-dispersion array,
-  and four bind the recoil package alone: `MRGGA` (Mk 24), `EF88`, `PKM` (Z84M) and
-  `VSSM`. The bipod attachment and progression files, the blueprint part lists, the
-  mounted parts and the condition objects do not separate the failing weapons from the
-  working ones; the first candidate, the `WPM_BipodActive` part missing from the Mk 24
-  blueprint, is also missing from the VCR-2 and M121 A2 blueprints, which work.
-- **Interpretation.** `GBM_Increase_ADS_xx_BTM_Bipod` is the deployed-state replacement
-  for the ADS per-shot increase (a reduced value, which fits the M277's slight residual
-  growth from 12 to 16 px), and the hip-dispersion array is its hip counterpart. The
-  Mk 24, EF88 and VSSM bind neither, so deploying changes only recoil; all three are
-  confirmed by recording, and the VSSM's Folding Stock ADS increase (0.409°) grows
-  deployed exactly as standing. The pattern is a missing binding, not a tuning choice:
-  the two Season 5 weapons that offer a bipod (Mk 24, Z84M) are both affected, and the
-  Z84M is the only belt LMG without the three bindings.
-- **Z84M (operator in-game check, 22 October 2026, client 2.1.1.0 hotfix 2026-10-22).**
-  Deploying the bipod does not stop per-shot spread growth, as the files predicted. No
-  recording was measured.
-- **Site.** The Mounted stance deploys the bipod with the recoil package only on these
-  four weapons (their `deployed` blocks carry no `adsSpreadK` or hip step), so the
-  simulation keeps full bloom deployed, as recorded. `GAME_BUGS` (ref 25) marks the
-  bipod † for Spread Inc/Shot and Hipfire Spread, and the three grip pods † for Spread
-  Inc/Shot (their hip step is bound), with the note in the attachment menu and panel.
-  The grip pod mark also covers the BROD 3, whose grip pods lack the same ADS bloom
-  binding in the wiring survey; it offers no bipod, so it has no recording comparison.
-  The NSW4 was added to the mark on 19 November 2026: in the 2.1.2.0 files its three grip pods
-  bind the hip step and the recoil package without the ADS bloom binding, like the BROD 3, and it
-  offers no bipod either.
-- **What would close it.** A patch that adds the two bindings under the bipod selector in the
-  four gun-sway files, and the ADS per-shot-increase binding under the grip pod selectors of
-  the six weapons.
+- **Status.** Suspected game error. The original entry (Mk 24, EF88, VSSM, Z84M bipod; the same four plus
+  BROD 3 and NSW4 grip pods) was resolved in 2.1.3.0; see the
+  [resolved entries](ATTACHMENT_BUGS_RESOLVED.md#25-deployed-bipod-and-grip-pods-resolved-part), which keep the
+  recordings, the weapon table and the bipod-selector analysis.
+- **Mk 1 Mod 0 (new on the site in 2.1.3.0; same on 2.1.2.5).** Under the deployed-bipod selector
+  `U_WPM_BTM_Bipod01_W10`, `Attachment_MRGGS_BTM_LT706QDHarrisBipod` binds `GRM_BipodDeployed_BTM_P50`
+  only. The five other DMRs (LMR27, M39 EMR, GRT-CPS, SVK-8.6, SVDM) also bind
+  `GDM_Array_HipDispersion_BTM_P20` under it, and the VSSM, EF88, Mk 24 and Z84M now bind it too.
+  The DMRs bind no ADS per-shot-increase package, so only the hip-dispersion array is missing here.
+- **Evidence.** Source files only (`GS_MRGGS`, decoded from both builds; F-judge, 8 December 2026). No
+  recording or in-game check. The Mk 1 Mod 0 grip pod bindings were not compared with the other DMRs.
+- **Site.** Pending the 2.1.3.0 site update: the Mk 1 Mod 0 bipod is to be marked † for Hipfire Spread
+  only, and its deployed block takes no hip step, as the game files bind none.
+- **What would close it.** A patch that adds `GDM_Array_HipDispersion_BTM_P20` under the Mk 1 Mod 0 bipod
+  selector.
 
 ### 26. EF88, BROD 3, Mk 24, NSW4 and SGX keep per-shot spread growth in semi-auto
 
@@ -774,7 +557,7 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   binding to the four gun-sway files, or restores the `CMU_SemiAuto` import in `MPX_WB`
   (SGX).
 
-### 27. ELR-40 CQB Suppressor is bound to the Lightened Suppressor selector
+### 27. ELR-40 CQB Suppressor is bound to the Lightened Suppressor selector (candidate on the Mk 1 Mod 0)
 
 - **In-game text.** The ELR-40 suppressor is named CQB Suppressor and carries the CQB
   description: hides in-world spotting and reduces the minimap spotting range, with no
@@ -812,6 +595,12 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   binding, the panel and the recordings together. The Long Suppressor clip (the same
   package in the data; unlock at Mastery 34) remains the confirming test for the recoil
   package when it is available.
+- **Candidate, unverified: Mk 1 Mod 0 (new on the site in 2.1.3.0, both builds).** The
+  weapon's "Lightened Suppressor" (`Attachment_MRGGS_MZL_AACSDN6Suppressor`) selects
+  `U_WPM_MZL_Suppressor02_W25`, where 53 of the 54 weapons with a Lightened Suppressor of that
+  name select `U_WPM_MZL_ImprvdSuppressor02_W30`. It is a different mismatch from the ELR-40 one
+  (the package name differs, not the suppressor class). The effect of the package was not read and
+  nothing was seen in game, so no behaviour is claimed; the site does not mark it.
 - **Evidence.** 2.1.1.0 stage 9 worker C report, judgement call 4
   (`BF6 Datamining\reports\weapon-analyzer-research\2026-10-13-update-2110-post\stage9\C\REPORT.md`).
 
@@ -920,30 +709,21 @@ the panel and comes from source data.
 |---|---|---|---|---|
 | KTS100 MK8 | 50 Rnd (default 60 Rnd) | "Wide magazine for improved handling at the cost of capacity." | Reload +1, sway ×0.667; ADS, draw and ADS movement unchanged | "improved handling" (only reload and sway improve) |
 
-## Menu errors
+### 33. 15 Rnd Compact magazine on the Mk 24, TR-7 and M277 has the Extended magazine text
 
-### 32. VSSM Ergo row has a second "Full Auto" tile
-
-- **In-game (2.1.2.0).** The VSSM Ergo row shows the empty None tile, Mag Catch (5 points) and two
-  "Full Auto" tiles with the same icon, at 40 and 0 points. The 0-point one is titled "Folding Stock" with
-  the text "Allows the weapon to be used aggressively, increasing overall rate of fire but reducing
-  controllability." With it equipped the panel shows ROF 450, the bare weapon's single-fire rate
-  (operator screenshot, 20 November 2026).
-- **Frosty (2.1.2.0).** The tile is `Attachment_VSSM_ERG_None` (0 points). The record, its UI record
-  `AD_VSSM_ERG_None` and its `AAM_VSSM` entry ("VSSM - None") are new in 2.1.2.0; in 2.1.1.0
-  `Equipment_VSSM` listed Full Auto only. Its unlock `U_PRG_VSSM_ERG_None` is the weapon's default Ergo
-  unlock and attaches only the stock mesh `U_ATT_VSSM_Stock`. It has no modifier package, so the weapon stays single
-  fire at 449.999 RPM. The UI record reuses the Full Auto name (`737CF0F0`), description (`D4A9BAC0`) and
-  tile icon (`MagazineWell_IconAtlas` 19), and the AAM entry has the Full Auto title "Folding Stock". The
-  40-point Full Auto (`U_WPM_ERG_FullAutoReplaceVSSM_W50`) adds auto fire at 800 RPM and sets single fire
-  to 400 RPM.
-- **Error.** The tile should not be in the menu. The empty None tile, which every weapon has, already
-  gives the bare weapon, so this record duplicates it, and its copied name and description wrongly
-  promise a higher rate of fire. Equipping it gives the same stats as no Ergo. Source: Frosty receipt
-  [frosty-2026-11-20-vssm-erg-none-full-auto-label.json](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-2026-11-20-vssm-erg-none-full-auto-label.json).
-- **Site.** Not offered: the site's None Ergo choice already gives the same result, so a second entry
-  would duplicate it. The screenshot importer should read a 0-point "Full Auto" VSSM Ergo tile as None.
-- **Recheck** after a game update that changes the VSSM Ergo records.
+- **In-game text (2.1.3.0).** "Extended magazine with increased capacity at the cost of movement
+  speed while aiming down sights (ADS)." (string `B785F9D9`). Until 2.1.2.5 the same tile read
+  "Compact magazine for improved handling at the cost of capacity." (`A845352B`).
+- **Incorrect part.** "increased capacity" and "at the cost of movement speed while aiming down
+  sights". The magazine is the Compact one (`AD_Shared_MAG_015Cpt1_762N`, 7.62 mm 15 Rnd). Against
+  the weapon's default magazine its stored effects are capacity -5, ADS time -1, sway x0.667 and reload
+  x1.13 (the same values as on 2.1.2.5), with no ADS-movement penalty.
+- **Found by three routes.** The strings diff (the description id of `AD_Shared_MAG_015Cpt1_762N` changed
+  from `A845352B` to `B785F9D9`), the description-versus-effect scan (flagged on the three weapons), and the
+  tooltip check of the stat table. The change is not in the patch notes.
+- **Site.** The site applies the stored effects. The game's new text is shown on the three weapons'
+  15 Rnd choice with a `descriptionMismatch` note (pending site update).
+- **Recheck** after a game update that changes this record or the three weapons' 15 Rnd magazine.
 
 ## Visual errors
 
@@ -1016,37 +796,6 @@ listed as an error. The site labels it "Iron Sights" and gives it a 1.50× magni
 sets the Soldier Target zoom. The M4A1, PW7A2, M16A4 and UMG-40 have two iron sights, listed under
 their in-game names (Flip-Up Irons, Carry Handle Irons, Aperture Sight, CQB Sights) with the same
 zoom and sway reduction.
-
-### 31. M1014 8 Rnd magazine has no tile icon
-
-- **In-game.** The magazine list shows the 8 Rnd tile (in-game name "8 Shell Tube", 35 points)
-  with no icon, locked or unlocked. Locked, it shows only the padlock, where a locked
-  attachment normally still shows its icon (operator screenshot, 20 November 2026). Unlocked,
-  the tile is blank apart from its cost and name, next to the 6 Rnd, 4 Rnd and 4 Fast tiles
-  with their icons (screenshot from a player with it unlocked, 20 November 2026).
-- **Frosty (2.1.2.0).** Each attachment's UI description record (`AD_*`) holds two icon
-  references: a layered-icon sprite (`Field_f0aecf83`) and the slot tile icon
-  (`Field_651ab360`, an index into the slot's icon atlas). The M1014 magazine records:
-
-  | Magazine | UI record | Tile icon (`Field_651ab360`) | Layered icon (`Field_f0aecf83`) |
-  |---|---|---|---|
-  | 4 Rnd | `ad_m1014_mag_005cpt1` | `Magazine_IconAtlas` 67 | `M1014_LayeredIconAtlas` 4 |
-  | 4 Fast | `ad_m1014_mag_005cpt2` | `Magazine_IconAtlas` 67 | `M1014_LayeredIconAtlas` 4 |
-  | 6 Rnd | `ad_m1014_mag_007regular` | `Magazine_IconAtlas` 68 | `M1014_LayeredIconAtlas` 5 |
-  | 8 Rnd | `ad_m1014_mag_009ext1` | **no atlas, index 0** | `M1014_LayeredIconAtlas` 6 |
-
-  The attachment is linked normally: the M1014 attachment record `M1014 - Extended 1` in
-  `AAM_M1014` imports `ad_m1014_mag_009ext1`. Only the tile icon reference is empty. It is
-  the only site choice on any weapon with no tile icon (checked 20 November 2026 by
-  `scripts/build-screenshot-import-icons.py` over all 68 weapons). Source: the attachment
-  icon atlas export `builds\2.1.2.0\reports\attachment-icon-atlases-2026-11-20\ad-refs.json`
-  (datamining folder).
-- **Probable fix.** Point the record's tile icon at a magazine atlas sprite, as the other
-  three M1014 magazines do.
-- **Site.** Not modelled: the site shows no attachment icons. The screenshot importer reads
-  the 8 Rnd by its point cost, which no other M1014 magazine shares, and the stat panel
-  confirms it.
-- **Recheck** after a game update that changes the M1014 magazines or the magazine atlas.
 
 ## Source data inconsistencies
 

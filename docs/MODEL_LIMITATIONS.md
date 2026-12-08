@@ -94,8 +94,8 @@ The modeled M4A1 15-round recoil-only height reduction is 10.0%, compared with a
 See [validation and unused-field review](archive/RECOIL_MODEL_VALIDATION_2026-09-11.md).
 The [per-attachment table](RECOIL_SPREAD_MODEL.md#duration-and-smooth-attachment-selection)
 defines the Bolt exceptions. They have no separate recording validation. PP-19
-Flash Comp retains the ordinary Smooth estimate because its captured description
-supports the effect but the retained selector trace does not resolve its modifier.
+Flash Comp applies the ordinary Smooth values; since 2.1.3.0 `GS_PP19` binds
+`GRM_SmoothRecoil_P10` for it.
 VSSM Folding Stock now applies source decay factor `76` and time exponent `1.24`
 in both ADS and hip fire, alongside its hip effects and 800 RPM automatic mode.
 These source values run through the same recovery law as every weapon, so they share
@@ -201,6 +201,5 @@ The four-score runtime matches 812 values from 203 current panels. This is a
 sampled menu check, not proof of every combination or gameplay behavior.
 Precision returns unavailable for missing or ambiguous table rows. The Hipfire
 conditional factor and some native arithmetic remain inferred. The score-only
-L115 suppressor and PP19 Flash Comp exceptions do not correct their physical
-simulator cards. See the [current model](WEAPON_ATTRIBUTES_MODEL.md) and
+L115 suppressor exception does not correct its physical simulator card. See the [current model](WEAPON_ATTRIBUTES_MODEL.md) and
 [open native questions](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/OPEN_QUESTIONS.md#weapon-attributes-follow-up).
