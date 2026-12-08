@@ -46,3 +46,24 @@ The inspected posts do not establish the native scalar modifier operators and st
 The saved-page coverage gap is now closed. For later native work, retain the named type/function anchors and the projectile-selection candidate. They require readable current-build code or controlled measurements before promotion into site behavior. The Portal timing and facing-vector calibration remains a separate viable measurement lead. The added pages do not justify a site mechanics change.
 
 No site data or simulation behavior changed during this review.
+
+## Addendum: pages 31 and 32, read 7 December 2026
+
+Read live in the operator's browser on 7 December 2026 (forum time stamps in GMT). No copy was saved, so the archive still holds only the September snapshots and nothing here can be re-checked against a local file. Offsets and signatures were not recorded.
+
+**Page 31** was partly full at the September review. It now holds posts 601 to 620 (26 August to 27 October 2026). Posts 601 to 607 are the ones reviewed above. Posts 608 to 620 are new:
+
+- Hardware-ban discussion (609 to 615): a member lists the identifiers they changed and reports a new ban from EA's anticheat within about a day.
+- Updated memory locations for soldier position, health, visibility and the view matrix (614, 616, 617; 16 September to 13 October).
+- A statement that EA's anticheat takes screenshots (618, 619).
+- Requests for offsets after the October update (620).
+
+**Page 32** holds posts 621 to 629 (5 to 23 November 2026):
+
+- Memory-access questions with no method given (621 to 623).
+- ErectBAN, 8 November (624): a `ClientConnection::updateMoves` listing with the suggestion that blocking it might hold a player's position on the server. The author says they do not have BF6 installed; untested, and unrelated to weapons.
+- nognopper, 10 November (625): about 70 component names of `ClientBFSoldierEntity` with their positions.
+- A request for recoil tables (626, 12 November) with no reply.
+- Requests for new offsets (627 to 629).
+
+**Consequence:** no new information on recoil, spread, sway, ballistics, reload or fire-rate timing. The component list shows that the running game keeps readable names for its code components, and confirms these exist on the soldier: `ClientSoldierWeaponsComponent`, `ClientAimEntity`, `ClientSoldierBreathControlComponent`, `ClientSoldierSuppressionComponent`, `ClientCharacterAimAssistNodeComponent`, `ClientDiceGameplayExpressionFeatureComponent`, `ClientAffectorComponent`. It says nothing about how any of them behaves. No site data or simulation behavior changed.
