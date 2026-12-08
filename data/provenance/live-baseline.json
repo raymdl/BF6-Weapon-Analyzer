@@ -4,8 +4,8 @@
   "adoptedAsBaseline": "2026-08-12",
   "weaponCount": 69,
   "lastVerified": {
-    "gameBuild": "2.1.2.5",
-    "hotfixesCheckedThrough": "2026-11-26",
+    "gameBuild": "2.1.3.0",
+    "hotfixesCheckedThrough": "2026-12-08",
     "scope": "Every value the site uses. Each game update and hotfix since 1.4.2.5 had a raw before/after comparison; values reported unchanged keep their earlier provenance.",
     "labelMeaning": "A build named on a single value (sourceBuild, 'first read in' in damageSource, a build in an evidence file name) is the build that value was first read from, not the last build it was checked against. This record gives the last build checked by the update comparison.",
     "perFileStatus": "data/provenance/data-status.json holds the per-section labels: generatedFrom and verifiedThrough, stamped by scripts/frosty-check-all.py --stamp. A section no generator check covers keeps verifiedThrough null there even when this comparison found it unchanged.",
@@ -42,6 +42,14 @@
       "reviewedDate": "2026-11-10",
       "evidence": "https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/updates/2.1.2.0-checklist.md",
       "authority": "Raw before/after comparison of the 67 site weapons against 2.1.1.0, plus the site generators re-run in raw mode. Applied: Frangible, Underslung Mount, sniper iron sight, M417 A2 and Mk 24 magazine costs; KTS100 MK8, KV9, SCW-10 and SG 553R magazine handling and reloads; GRT-BC ADS tier and barrels; KTS100 MK8 deploy index; Mini Scout and SCW-10 damage curves; Match Grade drag; M121 A2 special ammunition; L115 and Interdictor Tungsten Core recoil; L115 Standard Suppressor, RSPR Single-Port Brake, SV-98 muzzles, M44 Gunslinger, Magwell Flare, TH-RDS, sniper Slim Angled; M1014 and M87A1 muzzle dependencies; L115 QD Grip Pod moving-ADS step (found by the post-integration validation). Retained values keep their earlier provenance."
+    },
+    {
+      "id": "frosty-update-2.1.3.0",
+      "sourceVersion": "2.1.3.0",
+      "buildEvidence": "bf6.exe SHA-256 9454cf3c185fb696a7c3260b9a439a439a8fabddaf4bdcdfc32474852c677815; Frosty archive Head 1114766",
+      "reviewedDate": "2026-12-08",
+      "evidence": "https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/updates/2.1.3.0-checklist.md",
+      "authority": "Raw before/after comparison against 2.1.2.5, plus the site generators re-run in raw mode. Applied: Mk 1 Mod 0 added; GGH-22 Synthetic Tip, M1014 8-Shell Tube and NSW4 Hollow Point costs; KTS100 MK8 60 Fast and PP-19 20 Fast handling; SVDM and M39 EMR recoil and Precision rows; RPK-74M NGFC LPVO removed; AG Coating and Interdictor Canted Irons prerequisites; fixed-bug emulations removed (M45A1 ammunition collateral, PP-19 Flash Comp, spot-on-fire range, ELR-40 Single Shot collateral, Mk 24 and Z84M grips, bipod and grip-pod mounted states); ST Prism and other text changes. Retained values keep their earlier provenance."
     },
     {
       "id": "ea-update-notes",
