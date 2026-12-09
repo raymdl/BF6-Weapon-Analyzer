@@ -140,14 +140,13 @@ Other displacement exponents use small numerical steps. Recovery continues after
 delivery with the same clock age. Overlapping impulses retain their full input.
 The selected recoil group must supply explicit recovery parameters; missing
 values are reported and the dependent simulation is unavailable. `_adsRecoilDecayMult` or
-`_hipRecoilDecayMult` scales the factor for the selected aim state. Since 14 October 2026 the factor
-also carries one empirical constant, `RECOIL_RECOVERY_SCALE`, first 0.8 and since 19 November 2026 0.865
-together with `RECOIL_RECOVERY_OFFSET` = 0, which the simulator uses in place of the stored `decOffset`
-(0.06): bullet-hole captures on four recovery profiles (AK-205, LMR27, TR-7, M433; leads L4040 to L4049)
+`_hipRecoilDecayMult` scales the factor for the selected aim state. The factor
+also carries one empirical constant, `RECOIL_RECOVERY_SCALE` = 0.865, together with
+`RECOIL_RECOVERY_OFFSET` = 0, which the simulator uses in place of the stored `decOffset` (0.06): bullet-hole captures on four recovery profiles (AK-205, LMR27, TR-7, M433; leads L4040 to L4049)
 put the game's recovery below the stored factor, with the law's shape and reset-on-shot clock otherwise
-confirmed, and fit best with no offset. The equation above therefore runs with `decOffset` 0. The paragraphs
-from "Applied 14 October 2026" below carry the evidence and the open residuals; figures quoted there as
-"x0.8" describe the law as it was applied until 19 November.
+confirmed, and fit best with no offset. The equation above therefore runs with `decOffset` 0. The dated paragraphs
+below carry the evidence and the open residuals. Captures from 14 October to 17 October 2026 are compared with the
+law at a 0.8 scale and the stored offset, the setting those fits used; the 19 November evaluation compares both settings.
 
 Smooth recoil uses the selected source duration as an override and the selected
 source recovery operand as a multiplier in both aim states. The duration
@@ -222,56 +221,45 @@ Lightened differences match the x1.2 operand. The reading rests on the 1x field 
 x0.8, an effective scale of 0.85 to 0.9 on the slow recovery profile (factor 13.7, exponent 0.56),
 so the constant transfers across profiles within one band's error.
 
-**Applied 14 October 2026.** The simulator multiplies every weapon's recovery factor by a single
-constant, `RECOIL_RECOVERY_SCALE = 0.8` in `sim/core.js`, inside the recoil path generator. The
-stored `decFactor` operands are unchanged (they remain the source values), the law's shape is
-unchanged, and the Control attribute bar is not scaled because it matches the in-game stat screen.
-The constant is a measured correction on an unverified law, not a decoded operand: it is pinned by
-two AK-205 bands and three burst lengths and by one LMR27 band, and a second clean LMR27 band at
-180 to 200 ms, or a third recovery profile, would decide whether 0.8 is exactly common.
+**What the constant is.** The simulator multiplies every weapon's recovery factor by `RECOIL_RECOVERY_SCALE` in
+`sim/core.js`, inside the recoil path generator and the live-fire simulation. The stored `decFactor` operands are
+unchanged (they remain the source values), the law's shape is unchanged, and the Control attribute bar is not scaled
+because it matches the in-game stat screen. The constant is a measured correction on an unverified law, not a decoded
+operand.
 
 **Tail re-analysis (15 October 2026, L4042).** A template fit that separates overlapping marks down to
 6 px measured every 14 October band. The 0.8 to 0.9 scale holds on both profiles where the law is
 far from zero, but the AK-205 Standard keeps 0.10 degrees at 292 ms and 0.08 at 333 ms where this law
 is at zero (it reaches zero through the offset term), and the LMR27 Lightened at 350 ms (0.191) recovers
 no faster than the Standard. No variant of the factor, time exponent, offset, recoil power or dead
-time fits the tail (chi-square 207 at best for 26 observations). The site keeps the x0.8 law; the
-tail is open and is the target of the 15 October captures.
+time fits the tail (chi-square 207 at best for 26 observations). The tail is open.
 
 **15 October captures (L4043).** TR-7 pairs and bursts and an LMR27 replicate: the 0.8 scale holds on the
 TR-7's profile (factor 104, exponent 1.459) at 267 ms and in 5 and 10-round bursts; the LMR27 numbers
-repeat to 0.001 degrees with the Lightened tail anomaly intact; every band from 480 ms on is at the
-estimator floor, so nothing permanent remains; and the 15-round TR-7 bursts reach 11.2 degrees against 8.7
-under this law, which saturates where the game keeps climbing. Over 45 observations on three weapons the
-stored law scores 1232, the applied x0.8 477, the best variant of the family 433. The site keeps x0.8.
+repeat to 0.001 degrees with the Lightened tail anomaly intact; every band from 480 ms on is at the estimator floor, so nothing permanent remains. The burst extents are the
+direct 1x measurements of L4046 below.
 
 **16 October shape study (L4044).** Two-term, rate-capped and time-capped recoveries were fitted to the same
-observations (with the unusable TR-7 200 ms band now excluded, which lowers every score by about 40): applied
-x0.8 476.7, best offset variant 432.5, recovery-rate cap 8 deg/s 347.5, best combination 329.8. None reproduces the
-290 to 350 ms tail, the equal Lightened and Standard LMR27 tail bands and the 15-round TR-7 extent together,
-and the 15-round close-ups show the climb accelerating through the burst where every recovery law
-saturates. Nothing changed on the site.
+observations (the TR-7 200 ms band is unusable and excluded). None reproduces the 290 to 350 ms tail or the equal
+Lightened and Standard LMR27 tail bands, and with the L4046 burst extents a recovery-rate cap does not improve the fit.
 
 **16 October camera track (L4045).** Registering the world around the scope frame by frame in the 15-round TR-7
 videos gives the camera pitch at 120 fps; the plateau before each kick is the pre-shot aim. It follows this law with
 the 0.8 scale to within 0.4 degrees through all 15 shots on both suppressors (8.51 against 8.32 degrees at shot 15
-Standard, 7.61 against 7.62 Lightened; the unscaled law gives 7.40), so the convex-climb reading from the close-up
-marks is withdrawn. What the law misses is elsewhere: the top impacts land 1.0 to 1.5 degrees above the aim (the
-model's spread gives 0.35), and the recovery after the last shot descends at a near-constant 28 to 31 degrees per
-second from 6 degrees down where the law runs at 37 falling to 10. Nothing changed on the site.
+Standard, 7.61 against 7.62 Lightened; the unscaled law gives 7.40). What the law misses: the recovery after the last shot descends at a near-constant 28 to 31 degrees per
+second from 6 degrees down where the law runs at 37 falling to 10.
 
-**16 October re-measurement (L4046).** The TR-7 burst extents measured directly on the 1x screenshots are
+**16 October burst extents (L4046).** The TR-7 burst extents measured directly on the 1x screenshots are
 8.62 / 7.59 degrees at 15 rounds, 6.38 / 6.04 at 10 and 3.58 / 2.97 at 5 (Standard / Lightened), against
-8.67 / 8.03, 6.47 / 6.13 and 3.37 / 3.28 under this law with the 0.8 scale: the 15 October close-up values (11.2 / 9.6
-at 15 rounds) had counted the panel frame and the weapon as marks, and the "impacts above the aim" of the camera
-track was the dust cloud. Every TR-7 burst observation now sits on the law; refitted over 45 observations the
-applied law scores 329.7 and a recovery-rate cap no longer improves it. Nothing changed on the site.
+8.67 / 8.03, 6.47 / 6.13 and 3.37 / 3.28 under this law with the 0.8 scale. Close-up frames are not usable for extents: the panel frame, the weapon and the dust
+cloud read as marks. Every TR-7 burst observation sits on the law; over 45 observations the law at x0.8 scores 329.7 and a
+recovery-rate cap does not improve it.
 
 **16 October M433 capture (L4047).** The 72 / 1.2 profile (fifteen weapons): Standard pairs 0.279 / 0.101 / 0.056 degrees at
 200 / 267 / 333 ms against 0.284 / 0.115 / 0.013 under this law with the 0.8 scale (stored 0.224 / 0.062 / -0.001); no
 tail at 333 ms. Bursts measured at 1x: 5 / 10 / 15 rounds 2.55 / 4.05 / 5.66 Standard against 2.23 / 4.31 / 5.72 at x0.8, and
 2.29 / 3.85 / 4.71 Lightened against 2.17 / 4.08 / 5.31 (stored 2.06 / 3.74 / 4.73). The spread indicator, shown for the
-first time, never appears during semi-auto pairs and opens from the first automatic shot. Nothing changed on the site.
+first time, never appears during semi-auto pairs and opens from the first automatic shot.
 
 **Spread law against the M433 indicator (L4050).** The spread indicator read on every frame of the 12 M433 burst clips (52
 automatic bursts of 5, 10 and 15 rounds, 120 fps) follows `simulateSpread` as implemented: between shots the spread falls at
@@ -280,7 +268,7 @@ firing recovery 2.7 + 1.2 x delta^2.5; after the last shot it falls at 7.13 agai
 shot interval after the shot, as the post-burst split above computes it; and the peak after each shot is within 0.045 degrees
 of the law at all 15 shots. The indicator draws the spread radius at the optic's magnification (179 px per degree at 5.04x,
 fixed by the 0.32 moving and 0.05 standing minima), so its units are degrees of spread. The indicator ramps over two to three
-frames after a shot rather than stepping. Nothing changed on the site.
+frames after a shot rather than stepping.
 
 **16 October camera track of the pair videos (L4048).** 356 of 377 single-shot pairs (AK-205, LMR27, TR-7, both suppressors)
 tracked at 120 fps. The recovery clock is reset by every shot: the return after shot 2 equals the return after shot 1 plus
@@ -290,17 +278,15 @@ stretched by 1.35 to 1.40 on the AK-205 and TR-7 (above the law by 0.12 and 0.25
 408 to 458 ms where the law reaches zero at 289 to 374) and by 1.05 to 1.10 on the LMR27, descending at a near-constant rate
 (1.3 to 1.8 degrees per second on the AK-205, 3.2 to 3.9 on the TR-7); a slow pool holding 10% of the kick does not fit. At
 shot 2 the camera sits above the hole separations by 0.07 to 0.36 degrees at 167 to 300 ms, growing with the kick, and equals
-them at 333 to 350 ms on the AK-205 and the LMR27 Lightened, so the bullets do not follow the camera in full. Nothing changed
-on the site; no change is proposed.
+them at 333 to 350 ms on the AK-205 and the LMR27 Lightened, so the bullets do not follow the camera in full.
 
 **17 October stretched-time fit (L4049).** Recovery laws whose time term stops accelerating (a hard or smooth cap on t, a
 lower exponent with a compensating factor, a descent that holds its early rate) were fitted to the 56 hole observations with
 the factor scale refitted each time. A hard cap at 0.2 s scores 294.9 against 359.2 for this law at x0.8 (two-pool 241.8) but
 is worse on the AK-205; the smooth cap, the lower exponent and the held rate are worse than x0.8 (367.9, 341.3, 698.9). None
 removes the camera's time stretch at its hole-fitted scale, and the scale the camera itself wants (0.45 on the AK-205 and
-TR-7, 0.7 on the LMR27) is excluded by the holes (5959.4). The x0.8 scale, the stored time exponent and offset stand; nothing
-changed on the site. A fit with RecoilDecreaseOffset 0 and scale 0.87 is better on every weapon (270.6) but changes a source
-operand and is recorded as an open question, not proposed.
+TR-7, 0.7 on the LMR27) is excluded by the holes (5959.4). A fit with RecoilDecreaseOffset 0 and scale 0.87 is better on every weapon (270.6); it is the setting evaluated and applied on
+19 November (below).
 
 **19 November offset evaluation.** The offset question was run on its own with the L4049 scoring and the same 56 observations
 (control: stored 1099.5, applied x0.8 359.2). With the factor scale refitted at each value, the score falls steadily as the offset falls
@@ -308,13 +294,13 @@ from the stored 0.06 to 0: 358.9, 328.2 (0.045), 299.8 (0.03), 286.0 (0.02), 276
 (299.5 to 208.9), mostly the AK-205 and TR-7 from 290 to 350 ms; burst extents do not change (59.4 to 61.7). With the scale fitted on three
 weapons and scored on the fourth, offset 0 gives 95.9 / 57.2 / 147.5 / 25.8 (AK-205 / LMR27 / TR-7 / M433) against 119.5 / 56.5 / 180.3 / 28.9 at
 the stored offset. Both laws still miss the 290 to 350 ms bands by half or more (AK-205 Standard at 292 ms: 0.101 observed, 0.021 applied,
-0.061 offset 0). On the site the change would lower the mean aim before shot 15 by 3.2 to 6.0% on the four weapons. Offset 0 contradicts the
+0.061 offset 0). On the site the change lowers the mean aim before shot 15 by 3.2 to 6.0% on the four weapons. Offset 0 contradicts the
 stored 0.06 and has no source mechanism, and a best value at the boundary can mean a missing term.
 
 **Applied 19 November 2026 (operator decision).** `RECOIL_RECOVERY_SCALE` is 0.865 and `RECOIL_RECOVERY_OFFSET` is 0 in `sim/core.js`, used by
 the recoil path generator and the live-fire simulation. The stored `decOffset` values are unchanged. The site generator reproduces the research
 simulator at these constants to three decimals (mean aim before shot 15: AK-205 2.237, LMR27 2.277, TR-7 8.046, M433 5.230 degrees; under the
-earlier x0.8 law 2.340, 2.423, 8.320, 5.404). A single M433 shot now keeps 0.107 degrees at 300 ms and 0.048 at 350 ms (0.064 and 0.001 before).
+earlier x0.8 law 2.340, 2.423, 8.320, 5.404). A single M433 shot keeps 0.107 degrees at 300 ms and 0.048 at 350 ms (0.064 and 0.001 before).
 Bolt-actions and the two shotguns with `decExp` 0.6 are untested under either setting.
 
 ### Duration and Smooth attachment selection
@@ -400,8 +386,8 @@ do not introduce an idle-state machine or first-shot multiplier.
 `distExp` controls impact sampling as described below.
 
 Source structure supports this recovery form. In every supported weapon, firing
-offset equals the firing coefficient times 9.72 (hip) or 2.25 (ADS, 44 weapons;
-the other 23 use a linear 6.6 offset). All 24 light, barrel and bipod spread
+offset equals the firing coefficient times 9.72 (hip) or 2.25 (ADS, 45 weapons;
+the other 24 use a linear 6.6 offset). All 24 light, barrel and bipod spread
 modifiers multiply increase and all offsets by one factor k and the coefficient by
 exactly k^−1.5. With exponent 2.5, that keeps `coefficient × delta^exponent + offset`
 unchanged in form when spread above the minimum is scaled by k, so the equation
@@ -486,7 +472,7 @@ Selection treats the light as active. Native
 switching and the modifier operation order have not been decoded. See the
 [source/selection trace](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-light-implementation-2026-09-13.json).
 
-This replaces the old +15% firing-offset estimate. Evaluate the lower flat recovery offset together with the reduced per-shot
+Evaluate the lower flat recovery offset together with the reduced per-shot
 spread and increased nonlinear recovery coefficient. The attachment panel shows both hip
 spread per shot and the flat firing recovery value.
 
@@ -601,7 +587,7 @@ implementation; they do not independently validate its physical accuracy.
 The recoil recovery law's form, its reset-on-shot clock and the fitted factor scale and offset (0.865 and 0 since 19 November 2026) are supported by
 bullet-hole and camera captures on four recovery profiles (L4040 to L4049, above); the spread law's
 increase, firing and not-firing recovery were checked against the in-game spread indicator (L4050).
-Still unresolved: the native arithmetic behind the 0.8, the 100 ms tail on the AK-205 and TR-7, the
+Still unresolved: the native arithmetic behind the 0.865, the 100 ms tail on the AK-205 and TR-7, the
 missing Lightened Suppressor advantage in the LMR27 tail, the camera layer that sits above the
 bullets after each kick, fitted attachment recovery parameters, conflicting modifier
 activation/composition evidence, and target sampling approximations.

@@ -25,7 +25,8 @@ gradual falloff with steps. Sniper sweet spots can increase damage with distance
 shotgun curves can contain short linear transitions.
 
 Every base curve is the Frosty projectile curve named in `damageSource`: 62 from
-1.4.2.5, the Interdictor from 1.4.3.0 and the Mk 24, ELR-40, Z84M and RSPR from 2.1.1.0
+1.4.2.5, the Interdictor from 1.4.3.0 and the Mk 24, ELR-40, Z84M and RSPR from 2.1.1.0,
+the NSW4 from 2.1.2.0 and the Mk 1 Mod 0 from 2.1.3.0
 ([review](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-damage-curve-review-2026-09-13.json)).
 Only sniper rifles and shotguns ramp. All other curves are stepped, and
 `scripts/damage.test.mjs` requires every sampled range to land on a tier value.

@@ -52,7 +52,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 11 | R-MR 1.00x, ROX 1.50x, Mini Flex 1.00x, A-P2 1.75x, RO-S 1.25x, CQ RDS 1.25x | RPK-74M (confirmed), L115 (source only) | Visual error | The optic looks smaller and further away, and the arm looks stretched. Both weapons use the base optic parts, which keep the default render FOV 55; other long guns use riser parts at 40 (CQ RDS 44). | Not modelled |
 | 13 | Tungsten Core | Mini Scout, with sniper comparisons | Game error | Mini Scout stacks one and six recoil penalty steps (seven in all); the other six bolt-action rifles use six. Six steps as the intended sniper rule is a hypothesis. | Mini Scout matches game: −7. The L115 and Interdictor part was resolved in 2.1.2.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#13-l115-and-interdictor-tungsten-core-resolved-part)) |
 | 14 | Burst Mode, Burst Training | GRT-BC, SL9, KORD 6P67, SG 553R, PW5A3, KV9, CZ3A1, UMG-40 | Game error | The menu does not show the burst recoil modifiers on any of the eight weapons: they are bound to the `BurstFireActive` runtime token, not the attachment selector the menu evaluates. Whether the modifiers apply during firing is an open question; GRT-BC firing tests are inconclusive. | Matches game: Weapon Attributes follow the menu; firing simulation keeps source modifiers (firing not confirmed) |
-| 15 | None (base weapon, default magazine) | SOR-300SC, GRT-CPS | Source data inconsistency | The empty-reload entry stores `ReloadTime` 3.284 s, but `ReloadTimeBulletsLeft` and the reload phase list end at 3.2 s and 3.034 s. Timed captures show the game uses 3.2 s and 3.034 s. Sym's data also lists 3.284. | Matches game: empty reload 3.2 s / 3.034 s (corrected 23 September) |
+| 15 | None (base weapon, default magazine) | SOR-300SC, GRT-CPS | Source data inconsistency | The empty-reload entry stores `ReloadTime` 3.284 s, but `ReloadTimeBulletsLeft` and the reload phase list end at 3.2 s and 3.034 s. Timed captures show the game uses 3.2 s and 3.034 s. Sym's data also lists 3.284. | Matches game: empty reload 3.2 s / 3.034 s |
 | 16 | Iron Sights | BROD 3, NSW4 | Game error | The description states reduced weapon sway. The BROD 3 and NSW4 iron sights do not import the iron-sight sway package (weapon and camera sway ×0.667) that the other weapons use. | Matches game on the BROD 3 (25 September capture) and source data on the NSW4: no iron-sight sway on either (marked †) |
 | 18 | Hollow Point | Mk 24 | Suspected game error | Costs 5 points, the same as Standard; every other weapon's Hollow Point costs 15 or 20. | Matches game: cost 5, headshot 1.80 with Hollow Point |
 | 21 | QD Grip Pod | EF88, M16A4, NSW4, BROD 3, RPK-74M, VSSM | Game error | The QD Grip Pod reduces recoil by 3 steps instead of 2 on the six weapons listed. Descriptions and costs are the same as elsewhere. The Mk 24 and Z84M grips (Adjustable Angled, Full Angled, QD Grip Pod) were fixed in 2.1.3.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#21-mk-24-and-z84m-grips-resolved-part)). | Matches game: the stronger QD Grip Pod step on the six weapons |
@@ -60,13 +60,13 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 23 | QMK 3.00x; MGO 3.50x; PA-SL 2.50x; 1p87 1.50x; LDS 4.50x | QMK 3.00x: M16A4, Mk 24. MGO 3.50x: Mk 24. PA-SL 2.50x: SGX. 1p87 1.50x: M87A1. LDS 4.50x: UMG-40 | Suspected game error | Equipping one of these scopes on the weapons listed for it removes the whole Optic Accessory slot. Other scopes of the same magnification, where the weapon has one, keep it. In 2.1.3.0 the Interdictor MGO 3.50x pair was resolved ([resolved](ATTACHMENT_BUGS_RESOLVED.md#23-interdictor-mgo-350x-resolved-part)). On the Mk 24, M16A4 QMK, M87A1 and UMG-40 pairs the scope is now named only by the new Canted Thermal accessory, which is switched off in the game (kill switch on), so the slot stays empty until that accessory goes live. On the SGX no accessory list names the PA-SL. | Matches game (operator, 13 October and 19 November; files re-read 8 December 2026): with these scopes the site offers no Optic Accessory |
 | 25 | Bipod, deployed | Mk 1 Mod 0 | Suspected game error | Under the bipod selector the Mk 1 Mod 0 binds the recoil package only; the five other DMRs (LMR27, M39 EMR, GRT-CPS, SVK-8.6, SVDM) also bind the hip-dispersion array. Source files only; not recorded in game. The Mk 24, EF88, VSSM, Z84M, BROD 3 and NSW4 bindings were restored in 2.1.3.0 ([resolved](ATTACHMENT_BUGS_RESOLVED.md#25-deployed-bipod-and-grip-pods-resolved-part)). | Pending site update: the Mk 1 Mod 0 bipod is marked † for Hipfire Spread; the Mk 1 Mod 0 grip pods were not compared |
 | 26 | None (semi-auto fire mode) | EF88, BROD 3, Mk 24, NSW4, SGX | Game error | In semi-auto these five weapons still bloom per shot. Every other weapon that offers auto and single binds `GBM_NoIncrease_Semi_P00`, which zeroes the per-shot increase in semi. The EF88, BROD 3, Mk 24 and NSW4 do not bind it. The SGX binds it, but its weapon file no longer imports the semi-auto condition the binding is keyed on. | Matches game on all five (SGX verified by the operator 19 November, no capture; Mk 24 and NSW4 recorded 19 November; EF88 and BROD 3 recorded 17 October and verified again by the operator in the firing range): `hipNoBloomOnSwitch` false for the five, true for the rest |
-| 27 | CQB Suppressor; candidate: Lightened Suppressor | ELR-40; candidate (unverified): Mk 1 Mod 0 | Game error | The ELR-40 suppressor shows the CQB Suppressor name and description in game, but its source binds the Lightened Suppressor selector (`U_WPM_MZL_ImprvdSuppressor02_W30`, the SV-98 precedent; the sniper CQB Suppressor uses `ImprvdSuppressor01`) with the bolt-action recoil package, and its raw values carry no hipfire penalty. The CQB Suppressor incorrectly receives the Lightened Suppressor recoil benefits. Candidate, unverified: the Mk 1 Mod 0 "Lightened Suppressor" selects `U_WPM_MZL_Suppressor02_W25`, where 53 of the 54 weapons with that name select `ImprvdSuppressor02_W30`. | Matches game: the CQB Suppressor receives the Lightened Suppressor recoil benefits (ELR-40). Mk 1 Mod 0 candidate: not applied |
+| 27 | CQB Suppressor; candidate: Lightened Suppressor | ELR-40; candidate (unverified): Mk 1 Mod 0 | Game error | The ELR-40 suppressor shows the CQB Suppressor name and description in game, but its source binds the Lightened Suppressor selector (`U_WPM_MZL_ImprvdSuppressor02_W30`, the SV-98 precedent; the sniper CQB Suppressor uses `ImprvdSuppressor01`) with the bolt-action recoil package, and its raw values carry no hipfire penalty. The CQB Suppressor incorrectly receives the Lightened Suppressor recoil benefits. Candidate, unverified: the Mk 1 Mod 0 "Lightened Suppressor" selects `U_WPM_MZL_Suppressor02_W25`, where 53 of the 54 weapons with that name select `ImprvdSuppressor02_W30`. | Matches game: the CQB Suppressor receives the Lightened Suppressor recoil benefits (ELR-40). Mk 1 Mod 0: the stored weapon sway x1.5 is applied, not marked |
 | 28 | Burst Training | KORD 6P67, SG 553R, PW5A3, UMG-40, KV9, CZ3A1 | Suspected game error | Equipping Burst Training reverses the fire-mode cycle: Auto → Burst → Single becomes Single → Burst → Auto. All six use the same base order and attachment modifier, which sets Burst as primary and Auto, Single as alternates. Intended cycle order is not confirmed. | Not modelled: in-game fire-mode cycle order |
 | 29 | Match Trigger | M433 | Game error | The Match Trigger does nothing on the M433. Its weapon file points to a shared package whose effect list is empty, where every other weapon holds a working local chain. Slow-fire recordings show no recoil or recovery change on the M433 and a clear one on the NSW4 and B36A4. | Matches game: the M433 override drops the semi-auto effects |
 | 30 | G43 Magnifier (Optic Accessory) | PP-19 | Game error | The magnifier is meant to double the sight's magnification (4.00x on a 2.00x sight). On the PP-19 it gives 3.00x on every sight, because none of its eight magnifier-capable sights carries the key that selects the per-sight zoom, so the magnifier falls back to its default. | Not modelled: the site shows no magnifier zoom on any weapon |
 | 33 | 15 Rnd magazine (Compact, `AD_Shared_MAG_015Cpt1_762N`) | Mk 24, TR-7, M277 | Description error | New text in 2.1.3.0: "Extended magazine with increased capacity at the cost of movement speed while aiming down sights (ADS)." The stored effects are those of a compact magazine against the weapon's default magazine (capacity -5, ADS time -1, sway x0.667, reload x1.13) with no ADS-movement penalty. | Matches source data: the site applies the stored effects; showing the game's text with a mismatch mark is pending the 2.1.3.0 site update |
 | 34 | None (zeroing, no attachment) | Mk 1 Mod 0 | Suspected game error | Zeroing is fixed at 75 m and cannot be changed. The six other DMRs and the seven bolt-action rifles offer 100 to 500 m. The Mk 1 Mod 0 stores the carbines' single-distance zeroing list instead of the DMR bracket. | Matches game (clan report, 8 December 2026): locked to a 75 m zero in the Soldier Target view (`fixedZero`) |
-| 35 | Magnified optics (LPVOs, PVQ-31 4.00x and others) | Several weapons, among them the Mk 1 Mod 0 (PVQ-31 4.00x) and the DRS-IAR (LPVOs) | Visual error | When aiming, the soldier's thumb covers a large part of the scope view. It affects several guns and optics and has been in the game since at least late 2025. Partly traced on 2.1.3.0: an aiming-only thumb pose that the game gives 17 weapons with the Low-Profile Stubby, Ribbed Stubby or Adjustable Angled explains the M2010 ESR; the Mk 1 Mod 0 and DRS-IAR are not in that table. | Not modelled |
+| 35 | Grips (seen with the Adjustable Angled and the PVQ-31 4.00x) | Mk 1 Mod 0; other weapons by operator report | Visual error | When aiming, the soldier's thumb covers a large part of the scope view. It depends on the soldier skin: on 2.1.3.0 the Support skin Seized Horizon shows it and the Assault skin Fall Ranger does not, same gun and optic. In the files the two skins have the same thumb shape, skeleton and first-person setup. One hand-material setting (name unknown) is off on Seized Horizon and on for Fall Ranger. EA fixed a similar scope obstruction on the Last Hand skin in 2.1.3.0 by changing that skin's first-person meshes. Cause not established. | Not modelled |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -167,9 +167,8 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
 #### 14b. Do burst recoil modifiers apply during firing? (open, GRT-BC tests)
 
 - **Status.** Open question, recorded 21 September 2026. The GRT-BC firing tests
-  are inconclusive. The earlier best guess that the variation modifier was inactive
-  was too strong: the measurements did not isolate variation from the weapon's
-  mean recoil direction. No other burst weapon has firing tests.
+  are inconclusive: the measurements did not isolate variation from the weapon's
+  mean recoil direction, so they do not show whether the variation modifier is active. No other burst weapon has firing tests.
 - **Source expectation.** Burst Mode gives +3 variation steps and +1 amount
   step on GRT-BC. Linear Comp gives +3 variation steps and −1 amount step. If both
   packages apply and stack, the model predicts these ADS values:
@@ -329,7 +328,7 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   Full Angled and QD Grip Pod to `GRM_Recoil_BTM_P30` (three steps; other weapons bind
   `GRM_Recoil_BTM_P20`, two steps).
 - **Comparison.** No other weapon has the stronger binding for the two angled grips. The QD
-  Grip Pod gives three steps on the EF88 and M16A4 too, and on the BROD 3, RPK-74M and VSSM
+  Grip Pod gives three steps on the EF88, M16A4 and NSW4 too, and on the BROD 3, RPK-74M and VSSM
   ([attachment model](ATTACHMENT_MODEL.md)); on the B36A4 and the other weapons it gives two
   steps, the same as PTT Grip Pod.
 - **In-game evidence (before the 2.1.3.0 fix).** Control by grip. Mk 24 and Z84M readings are from operator
@@ -720,6 +719,12 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   DMRs and the seven bolt-action rifles store the 100 to 500 bracket. The Mk 24, which the Mk 1 Mod 0
   is built on, stores a single 100. Zeroing lists of all weapons: Frosty Research
   `docs/frosty/WEAPONS.md` (L4072 and the Mk 1 Mod 0 section).
+- **Suspected cause.** The missing bracket is probably a leftover of the Mk 24 conversion: all
+  five zeroing fields keep the single-distance shape, and the same file keeps two other
+  assault-rifle leftovers (the spread-recovery block and a 61-round ammo cap). The 75 itself is
+  unexplained. It is not the Mk 24's 100, and on the other 68 weapons the list follows the class
+  without exception (75 on the 10 carbines), so either a carbine-length zero was chosen for this
+  gun or the block was filled from a carbine's values.
 - **Evidence.** Reported in game by a member of the operator's clan, 8 December 2026: zeroing stays
   at 75 m. No recording.
 - **Site.** The Soldier Target view uses a 75 m zero for the Mk 1 Mod 0 (`fixedZero` in
@@ -828,43 +833,65 @@ sets the Soldier Target zoom. The M4A1, PW7A2, M16A4 and UMG-40 have two iron si
 their in-game names (Flip-Up Irons, Carry Handle Irons, Aperture Sight, CQB Sights) with the same
 zoom and sway reduction.
 
-### 35. Thumb covers the scope view on several guns and optics
+### 35. Thumb covers the scope view with some soldier skins
 
 - **In-game.** Aiming down a magnified optic, the soldier's gloved thumb fills a large part of the
-  scope view. The operator reports it on several guns and optics; the screenshot of 9 December 2026
-  shows the Mk 1 Mod 0 with the PVQ-31 4.00x.
-- **Community report.** An r/Battlefield6 post from about a year earlier shows the same thumb with an
-  LPVO on the M27-IAR (the site's DRS-IAR), so the bug is long-standing. The poster suspects the
-  Ribbed Stubby and Low-Profile Stubby grips, which make the soldier C-clamp the handguard when no
-  laser is fitted, and says it does not happen every time; the post also reports the barrel turning
-  invisible in the scope view. The grip link is the poster's guess, not confirmed.
-- **Second community report.** An EA forum post on the M2010 ESR compares grips and left-rail items:
-  the Low-Profile Stubby with an empty left rail is worst, the rangefinder on the left rail removes
-  the thumb, and the optic makes no difference. The operator's B36A4 with no grip shows no thumb
-  (optic screenshots of 7 December 2026).
-- **Cause, traced on 2.1.3.0 (research lead L4135).** While aiming, the game lays one thumb pose,
-  authored on the M433 (`P_1P_HK433_Stand_Idle_ADS_LeftThumb_01`), over the left thumb only. A
-  table (`Wep.ADS.LeftThumb.CDB`) picks it by weapon, grip and sight type; every other combination
-  gets no thumb pose. It lists 17 weapons, with any optic:
-  - Low-Profile Stubby, Ribbed Stubby and Adjustable Angled: AK-205, M433, NVO-228E, M39 EMR, M1014,
-    AK4D, SVDM, QBZ-192, PW5A3.
-  - Low-Profile and Ribbed Stubby: UMG-40, SG 553R, PP-19.
-  - Low-Profile Stubby only: 18.5KS-K and M2010 ESR. Ribbed Stubby only: SCW-10, PW7A2.
-  - Also the Compact Handstop on the PW5A3, and no grip on the M433, QBZ-192 and L85A3. Iron sights
-    are exempt on those last three only.
+  scope view. The operator reports it on several guns and optics; the match screenshot of
+  9 December 2026 (2.1.3.0) shows the Mk 1 Mod 0 with the Adjustable Angled and the PVQ-31 4.00x.
+- **Skin-dependent (operator, firing range, 9 December 2026, 2.1.3.0).** Mk 1 Mod 0, same
+  magnified optic, standing with a level aim:
+  - **Seized Horizon** (Support; Task Force Vector, Atlas; black gloves, bare forearms): the thumb
+    sits in the lower part of the scope view.
+  - **Fall Ranger** (Assault; tan gloves, sleeves): no thumb in the view. Also none on the M2010 ESR
+    with a stubby grip and an empty left rail, with iron sights or a scope.
 
-  The M2010 ESR row matches the forum post exactly: the Low-Profile Stubby, any optic. The B36A4 has
-  no row. One pose made on one gun and reused across 17 guns of different shapes fits a thumb that
-  lands in the view on some of them; the pose's bone data could not be read to measure it.
-- **Rail items.** Every left-rail and top-rail item (right-rail and top-rail on the DRS-IAR) sets a
-  "rail occupied" flag (`Wep.OccupyRail.Bool`); an empty slot leaves it off. No game data file reads
-  the flag, so the rule behind "the rangefinder removes the thumb" runs in game code. This fits the
-  Reddit poster's note that the thumb goes when a laser is fitted. A left-rail or top-rail item is
-  therefore a likely workaround, shown only on the M2010 ESR so far. Two M2010 rangefinder skins
-  (WSL0016, WSE0068) do not set the flag.
-- **Not explained.** The Mk 1 Mod 0 and the DRS-IAR have no row in the thumb table. On them the
-  thumb comes from their own hand-pose sets and the shared grip pose (Adjustable Angled uses the
-  angled-grip pose, the stubbies the vertical-grip pose), which could not be read.
+  Class and skin changed together and were not separated; the operator doubts the class plays a
+  part. The match screenshot shows the same Seized Horizon glove (same shape and
+  stitching); it looks tan under the map's lighting.
+- **Cause.** Not established. The soldier-skin files were traced on 2.1.3.0 (research lead L4135):
+  - **Thumb shape.** Same on every skin. Seized Horizon is Atlas outfit Set_007 and Fall Ranger is
+    HIVE outfit Set_005. Both use the shared first-person skeleton with no per-skin bone scale or
+    offset. On all 14 first-person arm meshes of the two characters the thumb tip moves with one
+    bone and is the same size within about 2 mm. Seized Horizon's thumb is 0.7 mm (median) bulkier
+    than Fall Ranger's, which is inside the spread of the other outfits.
+  - **Outfit setup.** Same on every skin. The character files give every outfit the same
+    first-person parts, with no hand pose, hand offset or first-person value, and the arm mesh
+    files have the same settings. No vertex near the left hand is stray or stretched on any
+    outfit.
+  - **Hand material.** One setting differs, name and effect unknown. It is off on Seized Horizon's
+    hand material and on for Fall Ranger's. It is on for 418 of 451 first-person hand materials
+    and off for 33. On Atlas it is off for Seized Horizon and Trusted Reserve, and on for Standard
+    Issue and Viral Agent. It is the only per-skin difference found that matches the two
+    observations; whether it decides the bug is not shown. Its name could not be found (a search
+    of 2.76 billion candidate names), and no game data file refers to it.
+  - **EA's Last Hand fix.** The 2.1.3.0 notes say scopes of 2.50x or higher no longer obstruct the
+    view with the Last Hand skin. In that update only Last Hand's two first-person mesh files
+    (arms and body) and its character file changed; no animation, texture or outfit file. So EA
+    fixed that skin-specific obstruction in the skin's own first-person mesh data. The old files
+    were not kept, so what changed inside them is not known.
+  - **Where the trail stops.** The aiming pose is compressed and was not decoded, and the code
+    that draws the scope view and uses the setting cannot be read. So the files do not show
+    where the thumb ends up when aiming on either skin.
+  - **Check that tests the setting.** Same class, Mk 1 Mod 0 with the PVQ-31 4.00x: Atlas skins
+    Trusted Reserve (setting off) against Standard Issue or Viral Agent (setting on). If only
+    Trusted Reserve shows the thumb, the setting predicts the bug. If only Seized Horizon shows
+    it, the cause is that skin's own first-person mesh, as with Last Hand.
+- **Thumb pose table (research lead L4135).** While aiming, the game lays one thumb pose
+  (`P_1P_HK433_Stand_Idle_ADS_LeftThumb_01`) over the left thumb only, picked by a table
+  (`Wep.ADS.LeftThumb.CDB`) on weapon, grip and sight type. It lists 17 weapons, mostly with the
+  Low-Profile Stubby, Ribbed Stubby or Adjustable Angled; the Mk 1 Mod 0 and the DRS-IAR are not
+  among them. The table does not predict the bug: with Fall Ranger the firing range shows no thumb both with a
+  row (M2010 ESR) and without one (Mk 1 Mod 0). Whether the pose causes, fixes or is unrelated to the
+  bug is not established; the pose's bone data could not be read. The full row list is in the
+  research note.
+- **Old community reports.** An EA forum post on the M2010 ESR with the Low-Profile Stubby, an EA
+  forum post on the MP5's iron sight and an r/Battlefield6 post on the M27-IAR (the site's DRS-IAR)
+  with an LPVO show the same thumb; the Reddit poster says it does not happen every time. They are
+  old and do not reflect the current build (operator, 9 December 2026).
+- **Rail items.** Every left-rail and top-rail item sets a "rail occupied" flag
+  (`Wep.OccupyRail.Bool`); an empty slot leaves it off. No game data file reads the flag, so any
+  effect of a rail item on the thumb runs in game code. The old posts say a laser or rangefinder
+  removed the thumb; not checked on the current build.
 - **Optics ruled out.** Under `U_WPM_SCP_Elcan4x`, `MRGGS_WB` links `WPM_SCP_ELCAN`, render FOV
   `Field_7768ebf2` 32, as do all 64 weapons that offer the sight; the entry 11 render FOV rule finds
   nothing on the Mk 1 Mod 0.
@@ -899,8 +926,7 @@ is a verified conflict between stored values and in-game behavior.
   The game uses `ReloadTimeBulletsLeft`. The extra fire interval appears on all
   four weapons and most likely reflects the auto-reload waiting for the next
   permitted shot.
-- **Site.** `emptyRld` corrected from 3.284 to 3.2 (SOR-300SC) and 3.034 (GRT-CPS)
-  on 23 September. Both `ReloadSpeed` values are 1. The site's reload values
+- **Site.** `emptyRld` is 3.2 (SOR-300SC) and 3.034 (GRT-CPS). Both `ReloadSpeed` values are 1. The site's reload values
   follow `ReloadTimeBulletsLeft / ReloadSpeed` for each entry; see
   [reload values](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/WEAPONS.md#reload-values-and-empty-reload-capture-23-september-2026).
 - **Other sources.** Sym's `bf6.json` (1.4.2.0) also lists 3.284 for both weapons;

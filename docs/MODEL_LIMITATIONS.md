@@ -10,8 +10,8 @@ in the simulator.
 
 The live dataset combines versions and evidence types. `damageStatus: verified`
 means accepted by this project; every base damage curve names its Frosty
-projectile curve: 62 from 1.4.2.5, the Interdictor from 1.4.3.0 and the four Season 5
-weapons from 2.1.1.0. No weapon is estimated or uses donor values, but
+projectile curve: 62 from 1.4.2.5, the Interdictor from 1.4.3.0, the four Season 5
+weapons from 2.1.1.0, the NSW4 from 2.1.2.0 and the Mk 1 Mod 0 from 2.1.3.0. No weapon is estimated or uses donor values, but
 attachment assumptions and field-level uncertainty remain. Historical notes
 can describe earlier states, including fire-mode limitations
 that the current resolver has since addressed.
@@ -76,9 +76,8 @@ simulator reads each weapon record rather than imposing that value globally.
 The source provides these operands;
 recordings support the qualitative effect, not the exact native arithmetic.
 Recovery uses a continuous reset-on-shot clock with at most 1 ms delivery steps.
-The old 1.1 was an early visual estimate and is no longer used.
-Since 14 October 2026 the simulator scales every recovery factor (`RECOIL_RECOVERY_SCALE` in `sim/core.js`: 0.8 at first; since
-19 November 2026 0.865 with the recovery offset set to 0 in place of the stored 0.06), fitted to AK-205 impact pairs and bursts (L4040)
+The simulator scales every recovery factor by `RECOIL_RECOVERY_SCALE` 0.865 in `sim/core.js` and uses a recovery offset of 0
+in place of the stored 0.06 (applied 19 November 2026), fitted to AK-205 impact pairs and bursts (L4040)
 and confirmed on the LMR27, TR-7 and M433 (L4041 to L4049): four recovery profiles, 56 bullet-hole
 observations, and camera tracks of the pair and burst videos. The stored factors are the source
 operands; the scale and the zero offset are empirical corrections on the modeled law, and the Control attribute bar is
@@ -123,7 +122,7 @@ standing HUD screenshots. The moving minimum follows that source row; an
 independent projectile-angle calibration remains unavailable. The ordinary
 suppressed barrel's GS +1 binding differs from its WB animation/FOV route. Both
 VSSM barrels have zero WB ADS adjustment, matching the site's 250 ms default.
-The earlier 200 ms proposal read the GS route alone; the two routes are not added.
+The GS route alone would give 200 ms; the two routes are not added.
 The reason for their disagreement and native timing remain open. The source arrays are retained in [stat ladders](STAT_LADDERS.md).
 
 **Attachment identity and activation.** A name match, selector candidate or nearby

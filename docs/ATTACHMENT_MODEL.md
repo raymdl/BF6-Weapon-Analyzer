@@ -127,8 +127,7 @@ across all 137 supported selections: increase ×0.666667, firing coefficient
 combined slot participates once. Current Frosty slot assignments do not permit
 a separate light alongside a combo laser on any offered weapon. The model treats selected
 lights as active; native switching and operation order remain unverified. The
-idle offset operand is retained but unused. This replaces the old assumed +15%
-recovery boost and activates the combo lights' hipfire effect.
+idle offset operand is retained but unused. The combo lights' hipfire effect is active.
 
 ## Source review of Linear Comp and burst attachments
 
@@ -141,9 +140,8 @@ the nested fire-mode selector into that weapon's GS bindings.
 
 Linear Comp has amount -1 and variation +3 in ADS and hip. Ordinary Burst Training
 and SL9 Burst Mode have net amount 0 and variation +3 in both aims. GRT-BC Burst
-Training has net amount +1 and variation +3. These source-backed fields replace
-the old whole-record assumption flags; the newly applied hip effects do not
-change the established ADS effects or burst cadence.
+Training has net amount +1 and variation +3. These fields are source-backed;
+the hip effects do not change the established ADS effects or burst cadence.
 
 [Field evidence](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-assumption-review.json)
 records operation, source status, simulation support, XML path, GUID, field path,
@@ -162,7 +160,7 @@ M60 has 50- and 100-round options in the reviewed export, not a 75-round box.
 L110 and M123K 200 Rnd apply no moving-ADS spread shift. Matched mid-strafe
 screenshots show the same HUD bracket width for 100/200 rounds (13-14 px without
 a grip; 17 px with Ribbed Vertical). Neither weapon has a linked magazine spread
-operand. The previous estimated -1 step is removed; with no other spread modifiers,
+operand, so no spread step applies; with no other spread modifiers,
 both boxes retain 0.32 degrees.
 
 Their descriptions still state reduced accuracy while moving in ADS. This may be

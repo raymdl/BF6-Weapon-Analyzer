@@ -34,7 +34,7 @@ Precision extraction, plus the traced shotgun and Mobility inputs. Its
 `provenance` field names the source files under `reference-data/provenance/`.
 The tables hold all 69 weapons. `generatedFrom` (1.4.3.0) is the build the tables were produced from (the last build checked is in
 `data/provenance/data-status.json`); the 63 launch tables were extracted at 1.4.3.0, the four
-Season 5 tables were added with 2.1.1.0, the NSW4 table with 2.1.2.0, and the tables were not re-derived
+Season 5 tables were added with 2.1.1.0, the NSW4 table with 2.1.2.0, the Mk 1 Mod 0 table with 2.1.3.0, and the tables were not re-derived
 at 2.1.1.0 because the update comparison found their inputs unchanged. One row differs: the Interdictor keyed row holds its 2.1.1.0 value of 100
 ([bug entry 22](ATTACHMENT_BUGS.md)).
 
@@ -265,8 +265,8 @@ Important source distinctions:
   animation input; substituting transition loses four points.
 - L115 QD Grip Pod had no moving-ADS penalty binding through 2.1.1.0 (Light + Violet
   gave Mobility 54; adding QD Grip Pod gave 58). 2.1.2.0 adds
-  `GDM_Array_ADSMoveDispersion_BTM_M10`, so the L115 now takes the same −1 as the
-  other bolt-action snipers and the zero override is removed.
+  `GDM_Array_ADSMoveDispersion_BTM_M10`, so from 2.1.2.0 the L115 takes the same −1 as the
+  other bolt-action snipers.
 - KS Slim Angled's dispersion modifier is in a different GS collection from
   moving-ADS modifiers. The research checker excludes the presumed moving-ADS
   penalty. With 4 Rnd Fast + Violet, Mobility is 74 then 80 when Slim Angled is
@@ -360,8 +360,7 @@ inputs at the time of each run; later source changes require a fresh comparison.
 
 Twelve controlled captures support no Slim Angled moving-ADS penalty. No grip and
 Slim Angled match within one pixel, while Folding Stubby widens the moving indicator.
-Production now uses `movingAdsSpreadTierMod: 0` for `ks18k` Slim Angled, superseding
-earlier statements that this production correction was pending. The alternate Frosty
+Production uses `movingAdsSpreadTierMod: 0` for `ks18k` Slim Angled. The alternate Frosty
 field remains unidentified; this is indicator evidence, not a pellet-distribution test.
 Evidence: `reference-data/provenance/ks18k-ads-indicator-2026-09-21.json`.
 
@@ -421,10 +420,9 @@ ADS Time as related context. The score uses a separate ADS animation input.
 Recoil duration, full
 recoil recovery and sprint-fire permission are not separate Overview cards.
 
-### Equipped burst panel correction
+### Equipped burst panel rule
 
-Equipped/hover captures corrected an earlier GRT-BC prediction of 36 and resolved
-five SL9 lookup gaps. For GRT-BC and SL9, Precision and Control use
+For GRT-BC and SL9, Precision and Control use
 recoil inputs resolved without the burst selector, while retaining selected RPM
 and other attachments. Results match GRT-BC 26/37 and SL9 78/55; Compensated Brake
 hover gives 27/40 and 80/59. The simulator keeps its source burst recoil modifiers.

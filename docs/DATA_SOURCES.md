@@ -3,7 +3,7 @@
 ## September 13 source integration
 
 The current model uses explicit projectile and hit-zone selections for 69 weapons
-and 360 ammo choices. Collateral values come from the named ten-row source table
+and 366 ammo choices. Collateral values come from the named ten-row source table
 with the operator-confirmed final index clamp. Regeneration uses 5 s plus the
 source ammo delay; sway compares supported amount factors against the default
 loadout; spotting multiplies source factors against the existing 54/150 m bases.
@@ -11,8 +11,8 @@ The spotting bases and native composition remain model assumptions.
 
 Source spread exponents now drive `radius = spread * U ** exponent`: usually 0.5,
 with 0.67 for moving ADS on Interdictor. Controller recoil uses 0.95 (2.1.1.0; 0.8836 before) in the
-existing platform amount model. The decoded light fields replace the former
-15% hip-recovery estimate for all 137 supported light/combination selections.
+existing platform amount model. The decoded light fields supply all 137
+supported light/combination selections.
 Selected lights are modeled as active; idle recovery is not simulated.
 
 Reproduction uses [projectile extraction](../scripts/frosty-ballistics.py),
@@ -125,7 +125,7 @@ from this release; older field-level import notes remain historical provenance.
 The baseline's `damageStatus: verified` records project acceptance. Frosty is the
 authoritative damage source: every `damageSource` names the Frosty projectile curve
 that supplies `dmg`: 62 from 1.4.2.5, the Interdictor from 1.4.3.0, and the Mk 24,
-ELR-40, Z84M and RSPR from 2.1.1.0. The 59 curves formerly labelled Sym were compared with Frosty and
+ELR-40, Z84M and RSPR from 2.1.1.0, the NSW4 from 2.1.2.0 and the Mk 1 Mod 0 from 2.1.3.0. The 59 curves formerly labelled Sym were compared with Frosty and
 kept their values; the M45A1 keeps an in-game-confirmed step at 75 m
 ([damage curve review](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-damage-curve-review-2026-09-13.json)).
 Weapon display names use the in-game spelling from Frosty localization
