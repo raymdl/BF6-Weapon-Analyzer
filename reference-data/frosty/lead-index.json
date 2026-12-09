@@ -8932,6 +8932,18 @@
       "summary": "Every visual-environment component stores a plain-text list of the settings it overrides (Field_0bd67ec6) and a bit mask (Field_66a77748) whose bit i is the i-th field after the header. Matching name presence to bit presence across instances names fields exactly: 6 of 6 on the scope component (Distortion, Attenuation, IsRound, AimingTransition, BackgroundBlur, PunchHoleOffsetMm), 4 of 6 on the thermal colour component, 14 on depth of field, 4 on exposure. The pattern exists only in visual-environment components (none of the other weapon classes carries it). Attenuation is not the measured shadow-ring ratio of the sight drawings.",
       "reopenWhen": "A wider capture of visual-environment files (soldier, suppression, night vision) is wanted: the same method will name their fields.",
       "refs": []
+    },
+    "L4135": {
+      "id": "L4135",
+      "title": "Thumb in the scope view: the ADS left-thumb pose table and the rail flag",
+      "status": "finding",
+      "date": "2026-12-09",
+      "receipts": [
+        "frosty-2026-12-09-L4135-thumb-in-scope-view.json"
+      ],
+      "summary": "In ADS the game lays one thumb pose, authored on the M433 (P_1P_HK433_Stand_Idle_ADS_LeftThumb_01), over the left thumb only (LeftThumb.BML), picked by Wep.ADS.LeftThumb.CDB on sight type x weapon x grip: 18 rows on 17 weapons, nearly all with the Low-Profile Stubby, Ribbed Stubby or Adjustable Angled, any optic, with iron sights exempt only on the M433, QBZ-192 and L85A3. Every other weapon and grip gets no thumb pose. The M2010 ESR row (Low-Profile Stubby only) matches the community report that this grip is the worst and the optic does not matter. Every left-rail and top-rail item sets Wep.OccupyRail.Bool, but no game data file reads it, so the rule that drops the thumb when a rail item is fitted (rangefinder on the M2010) runs in game code. The Mk 1 Mod 0 (MRGG_S) and DRS-IAR (M27) are not in the table, so their thumb comes from their own hand-pose sets and the shared grip-family pose, whose bone data was not read.",
+      "reopenWhen": "A game update changes Wep.ADS.LeftThumb.CDB or its pose clip, an animation-pose reader makes HPoses_* / P_1P_* bone data readable (thumb height per weapon), or an in-game check on a listed weapon contradicts the table (for example the thumb showing on the M2010 ESR with a grip other than the Low-Profile Stubby while the left rail is empty).",
+      "refs": []
     }
   }
 }

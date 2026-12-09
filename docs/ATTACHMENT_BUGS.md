@@ -66,6 +66,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 30 | G43 Magnifier (Optic Accessory) | PP-19 | Game error | The magnifier is meant to double the sight's magnification (4.00x on a 2.00x sight). On the PP-19 it gives 3.00x on every sight, because none of its eight magnifier-capable sights carries the key that selects the per-sight zoom, so the magnifier falls back to its default. | Not modelled: the site shows no magnifier zoom on any weapon |
 | 33 | 15 Rnd magazine (Compact, `AD_Shared_MAG_015Cpt1_762N`) | Mk 24, TR-7, M277 | Description error | New text in 2.1.3.0: "Extended magazine with increased capacity at the cost of movement speed while aiming down sights (ADS)." The stored effects are those of a compact magazine against the weapon's default magazine (capacity -5, ADS time -1, sway x0.667, reload x1.13) with no ADS-movement penalty. | Matches source data: the site applies the stored effects; showing the game's text with a mismatch mark is pending the 2.1.3.0 site update |
 | 34 | None (zeroing, no attachment) | Mk 1 Mod 0 | Suspected game error | Zeroing is fixed at 75 m and cannot be changed. The six other DMRs and the seven bolt-action rifles offer 100 to 500 m. The Mk 1 Mod 0 stores the carbines' single-distance zeroing list instead of the DMR bracket. | Matches game (clan report, 8 December 2026): locked to a 75 m zero in the Soldier Target view (`fixedZero`) |
+| 35 | Magnified optics (LPVOs, PVQ-31 4.00x and others) | Several weapons, among them the Mk 1 Mod 0 (PVQ-31 4.00x) and the DRS-IAR (LPVOs) | Visual error | When aiming, the soldier's thumb covers a large part of the scope view. It affects several guns and optics and has been in the game since at least late 2025. Partly traced on 2.1.3.0: an aiming-only thumb pose that the game gives 17 weapons with the Low-Profile Stubby, Ribbed Stubby or Adjustable Angled explains the M2010 ESR; the Mk 1 Mod 0 and DRS-IAR are not in that table. | Not modelled |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -826,6 +827,48 @@ listed as an error. The site labels it "Iron Sights" and gives it a 1.50× magni
 sets the Soldier Target zoom. The M4A1, PW7A2, M16A4 and UMG-40 have two iron sights, listed under
 their in-game names (Flip-Up Irons, Carry Handle Irons, Aperture Sight, CQB Sights) with the same
 zoom and sway reduction.
+
+### 35. Thumb covers the scope view on several guns and optics
+
+- **In-game.** Aiming down a magnified optic, the soldier's gloved thumb fills a large part of the
+  scope view. The operator reports it on several guns and optics; the screenshot of 9 December 2026
+  shows the Mk 1 Mod 0 with the PVQ-31 4.00x.
+- **Community report.** An r/Battlefield6 post from about a year earlier shows the same thumb with an
+  LPVO on the M27-IAR (the site's DRS-IAR), so the bug is long-standing. The poster suspects the
+  Ribbed Stubby and Low-Profile Stubby grips, which make the soldier C-clamp the handguard when no
+  laser is fitted, and says it does not happen every time; the post also reports the barrel turning
+  invisible in the scope view. The grip link is the poster's guess, not confirmed.
+- **Second community report.** An EA forum post on the M2010 ESR compares grips and left-rail items:
+  the Low-Profile Stubby with an empty left rail is worst, the rangefinder on the left rail removes
+  the thumb, and the optic makes no difference. The operator's B36A4 with no grip shows no thumb
+  (optic screenshots of 7 December 2026).
+- **Cause, traced on 2.1.3.0 (research lead L4135).** While aiming, the game lays one thumb pose,
+  authored on the M433 (`P_1P_HK433_Stand_Idle_ADS_LeftThumb_01`), over the left thumb only. A
+  table (`Wep.ADS.LeftThumb.CDB`) picks it by weapon, grip and sight type; every other combination
+  gets no thumb pose. It lists 17 weapons, with any optic:
+  - Low-Profile Stubby, Ribbed Stubby and Adjustable Angled: AK-205, M433, NVO-228E, M39 EMR, M1014,
+    AK4D, SVDM, QBZ-192, PW5A3.
+  - Low-Profile and Ribbed Stubby: UMG-40, SG 553R, PP-19.
+  - Low-Profile Stubby only: 18.5KS-K and M2010 ESR. Ribbed Stubby only: SCW-10, PW7A2.
+  - Also the Compact Handstop on the PW5A3, and no grip on the M433, QBZ-192 and L85A3. Iron sights
+    are exempt on those last three only.
+
+  The M2010 ESR row matches the forum post exactly: the Low-Profile Stubby, any optic. The B36A4 has
+  no row. One pose made on one gun and reused across 17 guns of different shapes fits a thumb that
+  lands in the view on some of them; the pose's bone data could not be read to measure it.
+- **Rail items.** Every left-rail and top-rail item (right-rail and top-rail on the DRS-IAR) sets a
+  "rail occupied" flag (`Wep.OccupyRail.Bool`); an empty slot leaves it off. No game data file reads
+  the flag, so the rule behind "the rangefinder removes the thumb" runs in game code. This fits the
+  Reddit poster's note that the thumb goes when a laser is fitted. A left-rail or top-rail item is
+  therefore a likely workaround, shown only on the M2010 ESR so far. Two M2010 rangefinder skins
+  (WSL0016, WSE0068) do not set the flag.
+- **Not explained.** The Mk 1 Mod 0 and the DRS-IAR have no row in the thumb table. On them the
+  thumb comes from their own hand-pose sets and the shared grip pose (Adjustable Angled uses the
+  angled-grip pose, the stubbies the vertical-grip pose), which could not be read.
+- **Optics ruled out.** Under `U_WPM_SCP_Elcan4x`, `MRGGS_WB` links `WPM_SCP_ELCAN`, render FOV
+  `Field_7768ebf2` 32, as do all 64 weapons that offer the sight; the entry 11 render FOV rule finds
+  nothing on the Mk 1 Mod 0.
+- **Site.** Not modelled.
 
 ## Source data inconsistencies
 
