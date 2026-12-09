@@ -1,0 +1,4669 @@
+{
+  "source": "The names the game shows for each weapon's attachments: the weapon's AAM_* attachment records in the game files, resolved through the build's English string table (fs_us_loc), text as stored there. The site shows its own shorter names (data/attachments.json, data/ammo.json; barrels and ammo by type).",
+  "note": "byWeapon[weaponId][slot][attachmentId] uses the site's ids. Sights are not listed: the individual optics in data/attachments.json SIGHTS already carry their in-game names, and the generic sight categories have none. unnamed lists choices whose weapon has no single in-game name record for them.",
+  "named": 3453,
+  "unnamed": [
+    "m4a1|grip|bipod",
+    "m4a1|ergo|mag_flare",
+    "sv98|grip|bipod_sr"
+  ],
+  "byWeapon": {
+    "m433": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16.5\" Rifle",
+        "short": "14.5\" Standard",
+        "extended": "18.9\" Prototype",
+        "light": "16.5\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger"
+      }
+    },
+    "b36a4": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "480mm Factory",
+        "short": "391mm CQB",
+        "extended": "510mm Fluted",
+        "heavy": "480mm MG",
+        "heavy_ext": "510mm DMR",
+        "light": "480mm Fluted",
+        "cryo": "480mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "sor556": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16\" US",
+        "short": "14.5\" Factory",
+        "extended": "18\" US-LB",
+        "heavy": "IAR Heavy",
+        "heavy_ext": "18\" Custom",
+        "cryo": "16\" Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "ak4d": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "450mm Factory",
+        "short": "409mm US",
+        "extended": "600mm Fluted",
+        "heavy": "600mm Cut",
+        "heavy_ext": "600mm DMR",
+        "cryo": "450mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "15_rnd": "15rnd Magazine",
+        "15_fast": "15rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine"
+      },
+      "ergo": {
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "tr7": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "17\" Factory",
+        "short": "17\" Cut",
+        "extended": "20\" Long",
+        "light": "17\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "10_fast": "10rnd Fast Mag",
+        "15_rnd": "15rnd Magazine",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "25_rnd": "25rnd Magazine",
+        "25_fast": "25rnd Fast Mag",
+        "30_rnd": "30rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger"
+      }
+    },
+    "kord6p67": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor"
+      },
+      "barrel": {
+        "basic": "415mm Factory",
+        "heavy": "415mm Prototype",
+        "light": "415mm Fluted",
+        "cryo": "415mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag"
+      },
+      "ergo": {
+        "match_trigger": "Match Trigger",
+        "burst_training": "Burst Training"
+      }
+    },
+    "nvo228e": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "409mm Factory",
+        "short": "409mm Cut",
+        "extended": "458mm Custom",
+        "light": "409mm Fluted",
+        "cryo": "409mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "l85a3": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "518mm Factory",
+        "short": "442mm CQB",
+        "extended": "646mm Fluted",
+        "heavy": "646mm Cut",
+        "heavy_ext": "646mm LSW",
+        "light": "518mm Fluted",
+        "cryo": "518mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "match_trigger": "Match Trigger"
+      }
+    },
+    "vcr2": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "18\" US",
+        "short": "16\" Factory",
+        "extended": "20\" Marksman",
+        "light": "18\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "20_fast": "20rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "m16a4": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "18\" Govt.",
+        "short": "16\" Dissipator",
+        "extended": "20\" Factory",
+        "heavy": "18\" SPR",
+        "heavy_ext": "20\" HBAR",
+        "light": "18\" Pencil",
+        "cryo": "18\" Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer",
+        "full_auto": "A3 Receiver"
+      }
+    },
+    "m4a1": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "12.5\" Mid",
+        "short": "11.5\" Commando",
+        "extended": "14.5\" Carbine",
+        "light": "12.5\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "m277": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "13\" Factory",
+        "extended": "16\" Rifle",
+        "heavy": "13\" Prototype",
+        "heavy_ext": "16\" Custom",
+        "light": "13\" Fluted",
+        "cryo": "13\" Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "15_rnd": "15rnd Magazine",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "25_rnd": "25rnd Magazine",
+        "25_fast": "25rnd Fast Mag",
+        "30_rnd": "30rnd Magazine"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger"
+      }
+    },
+    "ak205": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor"
+      },
+      "barrel": {
+        "basic": "314mm Factory",
+        "heavy": "314mm Prototype",
+        "light": "314mm Fluted",
+        "cryo": "314mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag",
+        "50_rnd": "50rnd Magazine",
+        "60_rnd": "60rnd Magazine"
+      },
+      "ergo": {
+        "mag_flare": "Magwell Flare",
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "m417a2": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "13\" Standard",
+        "short": "12\" Assaulter",
+        "extended": "16.5\" Rifle",
+        "cryo": "13\" Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "10_rnd": "10rnd Magazine",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "25_rnd": "25rnd Magazine"
+      },
+      "ergo": {
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "grtbc": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "10\" Full",
+        "extended": "14.5\" Alt",
+        "light": "10\" Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer",
+        "grtbc_burst_mode": "Burst Mode"
+      }
+    },
+    "qbz192": {
+      "muzzle": {
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "10.5\" Factory",
+        "extended": "14.5\" Common",
+        "cryo": "10.5\" Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "match_trigger": "Match Trigger"
+      }
+    },
+    "sg553r": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "240mm SB",
+        "extended": "303mm LB",
+        "light": "240mm Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer",
+        "burst_training": "Burst Training"
+      }
+    },
+    "sor300sc": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "9\" Factory",
+        "short": "7.5\" Compact",
+        "extended": "10.5\" Custom",
+        "light": "9\" Fluted",
+        "cryo": "9\" Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "sgx": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "6\" Standard",
+        "short": "4.5\" Compact",
+        "extended": "8\" Extended",
+        "light": "6\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "41_rnd": "41rnd Magazine"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "pw5a3": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "225mm Factory",
+        "extended": "245mm Custom",
+        "cryo": "225mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "40_rnd": "40rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "buffer": "Aftermarket Buffer",
+        "burst_training": "Burst Training"
+      }
+    },
+    "pw7a2": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor"
+      },
+      "barrel": {
+        "basic": "180mm Standard",
+        "heavy": "180mm Prototype",
+        "cryo": "180mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip",
+        "subsonic_pen": "Subsonic Tungsten"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "40_rnd": "40rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch"
+      }
+    },
+    "umg40": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "200mm Factory",
+        "extended": "305mm Custom",
+        "heavy": "200mm Custom-H",
+        "heavy_ext": "305mm Custom-H",
+        "light": "200mm Fluted",
+        "cryo": "200mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "25_rnd": "25rnd Magazine",
+        "25_fast": "25rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine"
+      },
+      "ergo": {
+        "buffer": "Aftermarket Buffer",
+        "burst_training": "Burst Training"
+      }
+    },
+    "usg90": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "264mm Factory",
+        "heavy": "264mm Prototype",
+        "heavy_ext": "407mm Civ-S",
+        "light": "264mm Fluted",
+        "cryo": "264mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "50_rnd": "50rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "buffer": "Aftermarket Buffer",
+        "fast_deploy": "Speed Holster"
+      }
+    },
+    "kv9": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "5.5\" Factory",
+        "extended": "6.5\" Extended",
+        "light": "5.5\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "17_rnd": "17rnd Magazine",
+        "17_fast": "17rnd Fast Mag",
+        "23_rnd": "23rnd Magazine",
+        "27_rnd": "27rnd Magazine"
+      },
+      "ergo": {
+        "burst_training": "Burst Training"
+      }
+    },
+    "scw10": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "6.8\" Factory",
+        "extended": "200mm Custom",
+        "light": "6.8\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "15_rnd": "15rnd Magazine",
+        "15_fast": "15rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "25_rnd": "25rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch"
+      }
+    },
+    "sl9": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "9\" Factory",
+        "extended": "11\" Extended",
+        "heavy": "9\" Heavy",
+        "heavy_ext": "11\" Heavy",
+        "light": "9\" Fluted",
+        "cryo": "9\" Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "factory_angled_sl9": "Factory Angled",
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "60_rnd": "60rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "burst_mode": "Burst Mode"
+      }
+    },
+    "cz3a1": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "7.7\" Factory",
+        "extended": "16.2\" Cut",
+        "light": "7.7\" Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "35_rnd": "35rnd Magazine",
+        "35_fast": "35rnd Fast Mag"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "buffer": "Aftermarket Buffer",
+        "burst_training": "Burst Training"
+      }
+    },
+    "pp19": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "cqb_supp": "CQB Suppressor"
+      },
+      "barrel": {
+        "basic": "238mm Factory",
+        "extended": "367mm Civ",
+        "light": "238mm Pencil",
+        "cryo": "238mm Cryogenic"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "35_rnd": "35rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "53_rnd": "53rnd Drum"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "l110": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "heavy": "349mm SB",
+        "heavy_ext": "465mm LB",
+        "light": "349mm Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Links",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "100_rnd": "100rnd Belt Pouch",
+        "200_rnd": "200rnd Belt Box"
+      }
+    },
+    "drsiar": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16.5\" Basic",
+        "short": "14.5\" Carbine",
+        "extended": "20\" LE",
+        "heavy": "16.5\" LSW",
+        "heavy_ext": "20\" SDM-R",
+        "light": "16.5\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag",
+        "50_rnd": "50rnd Magazine",
+        "60_rnd": "60rnd Magazine"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "m60": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "heavy": "17\" Factory",
+        "heavy_ext": "22\" E3 Long",
+        "light": "17\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Links",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "50_rnd": "50rnd Loose Belt",
+        "100_rnd": "100rnd Belt Pouch",
+        "75_rnd": "75rnd Loose Belt",
+        "100_fast": "100rnd Loose Belt"
+      }
+    },
+    "rpkm": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "slant_brake": "Slant Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "521mm Boar-F",
+        "short": "419mm Boar-F",
+        "extended": "600mm Tabuk",
+        "heavy": "521mm Boar",
+        "heavy_ext": "590mm Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "60_rnd": "60rnd Magazine",
+        "75_rnd": "75rnd Drum"
+      },
+      "ergo": {
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "m123k": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "short": "370mm Compact",
+        "heavy": "450mm Standard",
+        "heavy_ext": "612mm VMW"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Links",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "100_rnd": "100rnd Belt Pouch",
+        "200_rnd": "200rnd Belt Box"
+      }
+    },
+    "m250": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "heavy": "406mm Standard",
+        "heavy_ext": "556mm Prototype"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Links",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "50_rnd": "50rnd Belt Pouch",
+        "100_rnd": "100rnd Belt Pouch",
+        "75_rnd": "75rnd Underloaded"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover"
+      }
+    },
+    "kts100": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "short": "330mm Mk3",
+        "heavy": "457mm Mk9 ",
+        "heavy_ext": "508mm Mk8"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag",
+        "50_rnd": "50rnd Magazine",
+        "60_rnd": "60rnd Drum Mag",
+        "60_fast": "60rnd Magazine",
+        "100_rnd": "100rnd Drum Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "match_trigger": "Match Trigger"
+      }
+    },
+    "m240l": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "heavy": "20\" Lima",
+        "heavy_ext": "24\" Bravo",
+        "light": "20\" OH"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Links",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "50_rnd": "50rnd Loose Belt",
+        "75_rnd": "75rnd Belt Box",
+        "100_rnd": "100rnd Belt Box",
+        "75_fast": "75rnd Loose Belt"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover"
+      }
+    },
+    "m121a2": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "short": "460mm Factory",
+        "heavy": "550mm Infantry",
+        "heavy_ext": "660mm VMW"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Links",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "50_rnd": "50rnd Drum",
+        "50_fast": "50rnd Belt Pouch",
+        "100_rnd": "100rnd Belt Box"
+      }
+    },
+    "rpk74m": {
+      "muzzle": {
+        "dp_brake": "Double-port Brake",
+        "slant_brake": "Slant Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "521mm Boar-F",
+        "short": "419mm Boar-F",
+        "heavy": "521mm Boar",
+        "heavy_ext": "590mm Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "45_rnd": "45rnd Magazine",
+        "45_fast": "45rnd Fast Mag",
+        "50_rnd": "50rnd Magazine",
+        "60_rnd": "60rnd Magazine",
+        "95_rnd": "95rnd Drum"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "m39emr": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "18\" EBR",
+        "short": "16\" Short",
+        "extended": "22\" Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "long_range": "Match Grade",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "15_rnd": "15rnd Magazine",
+        "15_fast": "15rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "25_rnd": "25rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "lmr27": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "21.5\" Factory",
+        "extended": "24\" Extended",
+        "light": "21.5\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "factory_angled_lmr27": "Factory Angled",
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "10_rnd": "10rnd Magazine",
+        "10_fast": "10rnd Fast Mag",
+        "15_rnd": "15rnd Magazine",
+        "15_fast": "15rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch"
+      }
+    },
+    "svk86": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "tp_brake": "Triple-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "560mm Cut",
+        "short": "457mm Urban",
+        "extended": "560mm Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "6h64_vert_svk86": "6H64 Vertical",
+        "classic_vert_svk86": "Classic Vertical",
+        "stipp_stubby_svk86": "Stippled Stubby",
+        "lp_stubby_svk86": "Low-Profile Stubby",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "bipod_sr": "Bipod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "10_rnd": "10rnd Magazine",
+        "10_fast": "10rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover"
+      }
+    },
+    "svdm": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "565mm Para",
+        "short": "550mm Factory",
+        "extended": "620mm Classic",
+        "light": "565mm Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "bipod_sr": "Bipod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "5_rnd": "5rnd Magazine",
+        "10_rnd": "10rnd Magazine",
+        "10_fast": "10rnd Fast Mag",
+        "20_rnd": "20rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "grtcps": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16\" Rifle",
+        "short": "14.5\" Carbine",
+        "extended": "20\" Factory",
+        "light": "16\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "15_rnd": "15rnd Magazine",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine"
+      },
+      "ergo": {
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "m2010esr": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "24\" Full",
+        "extended": "26\" Carbon",
+        "light": "24\" Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "lp_stubby_sr": "Low-Profile Stubby",
+        "slim_angled_sr": "Slim Angled",
+        "full_angled_sr": "Full Angled",
+        "bipod_sr": "Bipod",
+        "qd_grip_pod_sr": "QD Grip Pod",
+        "classic_grip_pod_sr": "Classic Grip Pod",
+        "actuated_module": "Actuated Module"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "5_rnd": "5rnd Magazine",
+        "5_fast": "5rnd Fast Mag",
+        "8_rnd": "8rnd Magazine"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "ads_bolt": "DLC Bolt"
+      }
+    },
+    "sv98": {
+      "muzzle": {
+        "tp_brake": "Triple-port Brake",
+        "thread_prot": "Thread Protector",
+        "comp_brake": "Compensated Brake",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)"
+      },
+      "barrel": {
+        "basic": "650mm Factory",
+        "short": "514mm Carbine",
+        "extended": "730mm 3LR",
+        "light": "650mm Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "lp_stubby_sr": "Low-Profile Stubby",
+        "slim_angled_sr": "Slim Angled",
+        "full_angled_sr": "Full Angled",
+        "qd_grip_pod_sr": "QD Grip Pod",
+        "classic_grip_pod_sr": "Classic Grip Pod"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "10_rnd": "10rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "ads_bolt": "DLC Bolt"
+      }
+    },
+    "psr": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "26\" Factory",
+        "extended": "27\" MK22"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "lp_stubby_sr": "Low-Profile Stubby",
+        "slim_angled_sr": "Slim Angled",
+        "full_angled_sr": "Full Angled",
+        "bipod_sr": "Bipod",
+        "qd_grip_pod_sr": "QD Grip Pod",
+        "classic_grip_pod_sr": "Classic Grip Pod",
+        "actuated_module": "Actuated Module"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "7_rnd": "7rnd Magazine",
+        "10_rnd": "10rnd Magazine"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_catch": "Improved Mag Catch",
+        "ads_bolt": "DLC Bolt"
+      }
+    },
+    "miniscout": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16\" Factory",
+        "short": "12\" SBR",
+        "extended": "18\" Extended",
+        "light": "16\" Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "lp_stubby_sr": "Low-Profile Stubby",
+        "slim_angled_sr": "Slim Angled",
+        "full_angled_sr": "Full Angled",
+        "bipod_sr": "Bipod",
+        "qd_grip_pod_sr": "QD Grip Pod",
+        "classic_grip_pod_sr": "Classic Grip Pod",
+        "actuated_module": "Actuated Module"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "10_rnd": "10rnd Magazine",
+        "10_fast": "10rnd Fast Mag",
+        "15_rnd": "15rnd Magazine",
+        "15_fast": "15rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "20_fast": "20rnd Fast Mag"
+      }
+    },
+    "l115": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "27\" Full",
+        "short": "20\" Custom Covert",
+        "extended": "32\" Custom",
+        "light": "27\" Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "lp_stubby_sr": "Low-Profile Stubby",
+        "slim_angled_sr": "Slim Angled",
+        "full_angled_sr": "Full Angled",
+        "bipod_sr": "Bipod",
+        "qd_grip_pod_sr": "QD Grip Pod",
+        "classic_grip_pod_sr": "Classic Grip Pod"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "5_rnd": "5rnd Magazine",
+        "7_rnd": "7rnd Magazine",
+        "7_fast": "7rnd Fast Mag"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "ads_bolt": "DLC Bolt"
+      }
+    },
+    "interdictor": {
+      "muzzle": {
+        "dp_brake": "Multi-port Brake",
+        "flash_hider": "Flash Hider",
+        "long_supp": "Long Suppressor"
+      },
+      "barrel": {
+        "basic": "29\" Full",
+        "extended": "32\" Custom",
+        "light": "29\" Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "lp_stubby_sr": "Low-Profile Stubby",
+        "full_angled_sr": "Full Angled",
+        "bipod_sr": "Bipod",
+        "qd_grip_pod_sr": "QD Grip Pod",
+        "classic_grip_pod_sr": "Classic Grip Pod",
+        "slim_angled_interdictor": "Slim Angled",
+        "actuated_module": "Actuated Module"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "3_rnd": "3rnd Magazine",
+        "5_rnd": "5rnd Magazine",
+        "5_fast": "5rnd Fast Mag",
+        "7_rnd": "7rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch"
+      }
+    },
+    "m87a1": {
+      "muzzle": {
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "20\" Factory",
+        "extended": "24\" Extended"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "buckshot": "#01 Buckshot",
+        "buckshot_00": "#00 Buckshot",
+        "flechette": "Flechette",
+        "slugs": "Slugs"
+      },
+      "mag": {
+        "5_rnd": "5 Shell Tube",
+        "5_fast": "5rnd Speedloader",
+        "6_rnd": "6 Shell Tube",
+        "7_rnd": "7 Shell Tube",
+        "8_rnd": "8 Shell Tube"
+      }
+    },
+    "m1014": {
+      "muzzle": {
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "18.5\" Factory",
+        "extended": "22.5\" Extended"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "buckshot": "#01 Buckshot",
+        "buckshot_00": "#00 Buckshot",
+        "flechette": "Flechette",
+        "slugs": "Slugs"
+      },
+      "mag": {
+        "4_rnd": "4 Shell Tube",
+        "4_fast": "4rnd Speedloader",
+        "6_rnd": "6 Shell Tube",
+        "8_rnd": "8 Shell Tube"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover"
+      }
+    },
+    "ks18k": {
+      "muzzle": {
+        "tp_brake": "Multi-port Brake",
+        "flash_hider": "Flash Hider",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "430mm Cut",
+        "extended": "430mm Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "6h64_vert_ks18k": "6H64 Vertical",
+        "classic_vert_ks18k": "Classic Vertical",
+        "stipp_stubby_ks18k": "Stippled Stubby",
+        "lp_stubby_ks18k": "Low-Profile Stubby",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "buckshot": "#01 Buckshot",
+        "buckshot_00": "#00 Buckshot",
+        "flechette": "Flechette",
+        "slugs": "Slugs"
+      },
+      "mag": {
+        "4_rnd": "4rnd Magazine",
+        "4_fast": "4rnd Fast Mag",
+        "8_rnd": "8rnd Magazine",
+        "8_fast": "8rnd Fast Mag"
+      },
+      "ergo": {
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "db12": {
+      "muzzle": {
+        "flash_hider": "Flash Hider",
+        "cqb_supp": "CQB Suppressor"
+      },
+      "barrel": {
+        "basic": "18.9\" Factory",
+        "extended": "22.9\" Extended"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "factory_angled_db12": "Factory Angled",
+        "cmpct_handstop": "Compact Handstop",
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "slim_angled": "Slim Angled",
+        "6h64_vert_db12": "6H64 Vertical",
+        "classic_vert_db12": "Classic Vertical",
+        "stipp_stubby_db12": "Stippled Stubby",
+        "lp_stubby_db12": "Low-Profile Stubby",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "buckshot": "#01 Buckshot",
+        "buckshot_00": "#00 Buckshot",
+        "flechette": "Flechette",
+        "slugs": "Slugs"
+      },
+      "mag": {
+        "7_rnd": "7 Shell Dual Tubes"
+      }
+    },
+    "p18": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "3.9\" Factory",
+        "light": "3.9\" Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_green": "50 mW Green",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "17_rnd": "17rnd Magazine",
+        "21_rnd": "21rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "fast_deploy": "Speed Holster"
+      }
+    },
+    "es57": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "122mm Factory",
+        "light": "122mm Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_green": "50 mW Green",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "30_rnd": "30rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch"
+      }
+    },
+    "m45a1": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "5\" Factory",
+        "light": "5\" Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_green": "50 mW Green",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "7_rnd": "7rnd Magazine",
+        "11_rnd": "11rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "fast_deploy": "Speed Holster"
+      }
+    },
+    "m44": {
+      "barrel": {
+        "basic": "6.75\" Factory",
+        "short": "5.12\" Compact",
+        "extended": "8.37\" Long"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "6_rnd": "6rnd Speedloader"
+      },
+      "ergo": {
+        "match_trigger": "Match Trigger",
+        "fast_deploy": "Speed Holster",
+        "fast_deploy_10": "Gunslinger"
+      }
+    },
+    "ggh22": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "114mm Factory",
+        "light": "114mm Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_green": "50 mW Green",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "15_rnd": "15rnd Magazine",
+        "20_rnd": "20rnd Magazine",
+        "22_rnd": "22rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "fast_deploy": "Speed Holster"
+      }
+    },
+    "m357trait": {
+      "barrel": {
+        "basic": "5\" Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_green": "50 mW Green",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "8_rnd": "8rnd Speedloader",
+        "8_fast": "8rnd Moon Clip"
+      },
+      "ergo": {
+        "fast_deploy": "Speed Holster"
+      }
+    },
+    "vz61": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "std_supp": "Standard Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator"
+      },
+      "barrel": {
+        "basic": "115mm Factory"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_green": "50 mW Green",
+        "combo_red": "Laser/Light Combo Red",
+        "combo_green": "Laser/Light Combo Green"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "10_rnd": "10rnd Magazine",
+        "20_rnd": "20rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch"
+      }
+    },
+    "brod3": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "11\" Mid",
+        "short": "7\" Compact",
+        "extended": "14.5\" Carbine",
+        "light": "11\" Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "ef88": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16\" Standard",
+        "short": "14.5\" Standard",
+        "extended": "20\" Standard",
+        "heavy_ext": "24\" HBAR",
+        "light": "16\" Factory",
+        "cryo": "16\" Cryogenic",
+        "ext_light": "20\" Marksman",
+        "short_light": "14.5\" CQB"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "synthetic": "Synthetic Tip"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "30_fast": "30rnd Fast Mag",
+        "36_rnd": "36rnd Magazine",
+        "42_rnd": "42rnd Magazine",
+        "42_fast": "42rnd Fast Mag"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "vssm": {
+      "barrel": {
+        "vssm_suppressed": "200mm Factory",
+        "vssm_suppressed_asm": "200mm ASM"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "penetration": "Tungsten Core",
+        "long_range": "Match Grade",
+        "frangible": "Frangible",
+        "range_pen": "Tungsten Match"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "10_rnd": "10rnd Magazine",
+        "10_fast": "10rnd Fast Mag",
+        "20_fast": "20rnd Fast Mag",
+        "30_rnd": "30rnd Magazine"
+      },
+      "ergo": {
+        "mag_catch": "Improved Mag Catch",
+        "full_auto_vssm": "Folding Stock"
+      }
+    },
+    "mk24": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16\" Rifle",
+        "short": "14.5\" Factory",
+        "extended": "18\" GBR",
+        "light": "16\" Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "15_rnd": "15rnd Magazine",
+        "25_rnd": "25rnd Magazine",
+        "25_fast": "25rnd Fast Mag",
+        "30_rnd": "30rnd Magazine",
+        "20_fast": "20rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "elr40": {
+      "muzzle": {
+        "dp_brake": "Multi-port Brake",
+        "flash_hider": "Flash Hider",
+        "long_supp": "Long Suppressor",
+        "light_supp": "CQB Suppressor"
+      },
+      "barrel": {
+        "basic": "29\" Full",
+        "extended": "32\" Custom",
+        "light": "29\" Factory"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "lp_stubby_sr": "Low-Profile Stubby",
+        "slim_angled_sr": "Slim Angled",
+        "full_angled_sr": "Full Angled",
+        "bipod_sr": "Bipod",
+        "qd_grip_pod_sr": "QD Grip Pod",
+        "classic_grip_pod_sr": "Classic Grip Pod",
+        "actuated_module": "Actuated Module"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "7_rnd": "7rnd Magazine",
+        "1_rnd": "Single Shot",
+        "5_rnd": "5rnd Magazine",
+        "7_fast": "7rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_catch": "Improved Mag Catch",
+        "ads_bolt": "DLC Bolt"
+      }
+    },
+    "z84m": {
+      "muzzle": {
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "short": "580mm SP",
+        "heavy": "603mm Factory",
+        "light": "605mm BGR"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "canted_vertical": "Canted Vertical",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Links",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "100_rnd": "100rnd Metal Box",
+        "100_agil": "100rnd Canvas Pouch",
+        "100_fast": "100rnd Polymer Box"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover"
+      }
+    },
+    "rspr": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "7.75\" Factory",
+        "extended": "11\" Rifle",
+        "light": "7.75\" Pencil"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "cmpct_handstop": "Compact Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "slim_angled_smg": "Slim Angled",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "subsonic": "Subsonic",
+        "subsonic_hp": "Subsonic HP"
+      },
+      "mag": {
+        "20_rnd": "20rnd Magazine",
+        "28_rnd": "28rnd Magazine",
+        "20_fast": "20rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "nsw4": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "10.5\" Factory",
+        "extended": "12.5\" Extended",
+        "heavy": "10.3\" Heavy",
+        "light": "10.5\" Lightweight",
+        "cryo": "10.5\" Cryo"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "underslung_mount": "Underslung Mount",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "hollow_pt": "Hollow Point",
+        "frangible": "Frangible",
+        "supersonic": "Supersonic FMJ"
+      },
+      "mag": {
+        "30_rnd": "30rnd Magazine",
+        "20_fast": "20rnd Fast Mag",
+        "20_rnd": "20rnd Magazine",
+        "36_rnd": "36rnd Magazine",
+        "40_rnd": "40rnd Magazine",
+        "40_fast": "40rnd Fast Mag",
+        "30_fast": "30rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "mag_catch": "Improved Mag Catch",
+        "match_trigger": "Match Trigger",
+        "buffer": "Aftermarket Buffer"
+      }
+    },
+    "mk1mod0": {
+      "muzzle": {
+        "sp_brake": "Single-port Brake",
+        "dp_brake": "Double-port Brake",
+        "comp_brake": "Compensated Brake",
+        "linear_comp": "Linear Comp",
+        "flash_hider": "Flash Hider",
+        "flash_comp": "Flash Comp",
+        "std_supp": "Standard Suppressor",
+        "long_supp": "Long Suppressor",
+        "light_supp": "Lightened Suppressor",
+        "cqb_supp": "CQB Suppressor",
+        "compensator": "Compensator",
+        "hybrid_supp_l": "Hybrid Suppressor (L)",
+        "hybrid_supp_s": "Hybrid Suppressor (S)",
+        "hybrid_supp_k": "Hybrid Suppressor (K)"
+      },
+      "barrel": {
+        "basic": "16\" Factory",
+        "extended": "20\" Factory",
+        "light": "16\" Factory Fluted",
+        "ext_light": "20\" Factory Fluted"
+      },
+      "laser": {
+        "5mw_red": "5 mW Red",
+        "5mw_green": "5 mW Green",
+        "50mw_violet": "50 mW Violet",
+        "50mw_green": "50 mW Green",
+        "50mw_blue": "50 mW Blue",
+        "120mw_blue": "120 mW Blue"
+      },
+      "light": {
+        "ads_taclight": "Taclight - Aimed",
+        "flashlight": "Flashlight",
+        "hip_taclight": "Taclight - Hip",
+        "range_finder": "Range Finder"
+      },
+      "grip": {
+        "slim_handstop": "Slim Handstop",
+        "fold_vert": "Folding Vertical",
+        "alloy_vert": "Alloy Vertical",
+        "ribbed_vert": "Ribbed Vertical",
+        "6h64_vert": "6H64 Vertical",
+        "classic_vert": "Classic Vertical",
+        "fold_stubby": "Folding Stubby",
+        "ribbed_stubby": "Ribbed Stubby",
+        "canted_stubby": "Canted Stubby",
+        "stipp_stubby": "Stippled Stubby",
+        "lp_stubby": "Low-Profile Stubby",
+        "adj_angled": "Adjustable Angled ",
+        "slim_angled": "Slim Angled",
+        "full_angled": "Full Angled",
+        "bipod": "Bipod",
+        "ptt_grip_pod": "PTT Grip Pod",
+        "qd_grip_pod": "QD Grip Pod",
+        "classic_grip_pod": "Classic Grip Pod",
+        "actuated_module": "Actuated Module",
+        "rubberized_vert": "Rubberized Vertical"
+      },
+      "ammo": {
+        "standard": "FMJ",
+        "penetration": "Tungsten Core",
+        "lightweight": "Polymer Case",
+        "frangible": "Frangible"
+      },
+      "mag": {
+        "10_rnd": "10rnd Magazine",
+        "15_rnd": "15rnd Magazine",
+        "20_rnd": "20rnd Magazine",
+        "10_fast": "10rnd Fast Mag"
+      },
+      "ergo": {
+        "rail_cover": "Rail Cover",
+        "mag_flare": "Magwell Flare",
+        "mag_catch": "Improved Mag Catch",
+        "buffer": "Aftermarket Buffer"
+      }
+    }
+  }
+}

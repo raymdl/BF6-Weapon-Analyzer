@@ -289,6 +289,59 @@ def ui_indexes(aam_root, descriptors, load):
     return names, rails, assets_by_name, records, hashes
 
 
+def rail_free(asset):
+    return re.sub(r"_(leftrail|rightrail|toprail)$", "", asset.lower())
+
+
+def aam_game_names(aam_root, load, strings):
+    """In-game names of the AAM_* records: {(aam asset, record name): text} and
+    {(aam asset, descriptor asset without rail side): {text}}. The name is the record's
+    Field_fd698f51 string, resolved through the build's English string table."""
+    by_record, by_descriptor = {}, defaultdict(set)
+    for path in sorted(aam_root.rglob("AAM_*.xml")):
+        root, _ = load(path)
+        aam_asset = root.findtext("Class_d46324bc/Field_0c59fa06").lower()
+        for record in [r for cls in AAM_RECORD_CLASSES for r in root.findall(cls)]:
+            pointer = record.findtext("Field_fd698f51") or ""
+            target = root.find(f"Class_fbe1d3bc[@Guid='{pointer.split(' ', 1)[-1]}']") if " " in pointer else None
+            raw_id = target.findtext("Field_3d34898a") if target is not None else None
+            text = strings.get(raw_id[2:].upper()) if raw_id and raw_id.startswith("0x") else None
+            if not text or text == "[EMPTY]":
+                continue
+            by_record[aam_asset, record.findtext("Field_55aded8d") or ""] = text
+            descriptor = record.findtext("Field_85b318a1") or ""
+            if descriptor.startswith("[Ebx] "):
+                by_descriptor[aam_asset, rail_free(descriptor[6:].split(" [", 1)[0])].add(text)
+    return by_record, by_descriptor
+
+
+def attachment_names(records, game_names):
+    """byWeapon[weapon][slot][attachment] = the name the game shows, for every non-sight choice
+    whose linked AAM record (or, failing that, the one record of the same weapon's AAM that points
+    at the linked descriptor) gives exactly one name. Returns (byWeapon, unnamed keys)."""
+    by_record, by_descriptor = game_names
+    weapon_aams = defaultdict(set)
+    for record in records:
+        for source in record["sources"]:
+            for aam in (source.get("uiLink") or {}).get("aamRecords") or []:
+                weapon_aams[record["weapon"]].add(aam["aamAsset"].lower())
+    by_weapon, unnamed = {}, []
+    for record in records:
+        if record["slot"] == "sight":
+            continue
+        links = [s["uiLink"] for s in record["sources"] if s.get("status") == "linked"]
+        texts = {by_record.get((aam["aamAsset"].lower(), aam["name"])) for link in links
+                 for aam in link.get("aamRecords") or []} - {None}
+        if not texts:
+            texts = {text for link in links for asset in link["assets"] for aam in weapon_aams[record["weapon"]]
+                     for text in by_descriptor.get((aam, rail_free(asset)), ())}
+        if len(texts) == 1:
+            by_weapon.setdefault(record["weapon"], {}).setdefault(record["slot"], {})[record["attachment"]] = texts.pop()
+        else:
+            unnamed.append("|".join((record["weapon"], record["slot"], record["attachment"])))
+    return by_weapon, unnamed
+
+
 def weapon_ui(name, slot, indexes, slots_by_name):
     names, rails, assets_by_name, records, _ = indexes
     key = normalized(name)
@@ -723,7 +776,13 @@ GENERATOR = "frosty-attachment-tooltips"
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
 # (file, section, fields); fields None = the whole section. None of its own: its output is the input of optic-tooltips.py,
 # which compares data/attachment-tooltips.json.
-COVERS = []
+COVERS = [("data/attachment-names.json", "whole file", None)]
+NAMES_SOURCE = ("The names the game shows for each weapon's attachments: the weapon's AAM_* attachment records in the "
+                "game files, resolved through the build's English string table (fs_us_loc), text as stored there. "
+                "The site shows its own shorter names (data/attachments.json, data/ammo.json; barrels and ammo by type).")
+NAMES_NOTE = ("byWeapon[weaponId][slot][attachmentId] uses the site's ids. Sights are not listed: the individual optics "
+              "in data/attachments.json SIGHTS already carry their in-game names, and the generic sight categories "
+              "have none. unnamed lists choices whose weapon has no single in-game name record for them.")
 
 
 def owned_leaves(document):
@@ -780,7 +839,8 @@ scripts/optic-tooltips.py adds the individual optics and writes data/attachment-
 Deviations the site keeps are rows in data-src/overrides-tooltips.json, reported applied, STALE,
 REDUNDANT or UNUSED. --check writes no site data (output_json, when given, is still written) and
 exits 1 on any difference between the generated leaves and the committed file, or any deviation
-row not applied.""",
+row not applied. With --strings it also reads each AAM record's in-game name: --names-out writes
+them (data/attachment-names.json), and --check compares that committed file too.""",
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     spec = importlib.util.spec_from_file_location("frosty_raw_tree", REPO / "scripts/frosty-raw-tree.py")
     raw_tree = importlib.util.module_from_spec(spec)
@@ -813,6 +873,10 @@ row not applied.""",
                         help="Reviewed deviations; rows with generator frosty-attachment-tooltips are applied")
     parser.add_argument("--site", type=Path, default=REPO / "data/attachment-tooltips.json",
                         help="Committed tooltip file --check compares with")
+    parser.add_argument("--names-out", type=Path,
+                        help="Write the in-game attachment names (with --strings), e.g. data/attachment-names.json")
+    parser.add_argument("--names-site", type=Path, default=REPO / "data/attachment-names.json",
+                        help="Committed in-game names file --check compares with (with --strings)")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if not args.check and not args.output_json:
@@ -948,6 +1012,26 @@ row not applied.""",
                   f"{json.dumps(new, ensure_ascii=False)}")
         print(f"{len(generated)} generated leaves, {len(site)} site leaves, {len(differences)} differ")
         failed = failed or bool(differences)
+    if args.strings:
+        names, unnamed = attachment_names(records, aam_game_names(aam_root, load_aam, read_strings(args.strings)))
+        names_document = {"source": NAMES_SOURCE, "note": NAMES_NOTE,
+                          "named": sum(len(items) for slots in names.values() for items in slots.values()),
+                          "unnamed": unnamed, "byWeapon": names}
+        if args.names_out:
+            args.names_out.parent.mkdir(parents=True, exist_ok=True)
+            args.names_out.write_text(json.dumps(names_document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"in-game names: {names_document['named']} named, unnamed {unnamed}")
+        committed = read_json(args.names_site) if args.names_site.exists() else {}
+        leaf = lambda d: {(w, s, i): n for w, slots in d.get("byWeapon", {}).items()
+                          for s, items in slots.items() for i, n in items.items()}
+        site, generated = leaf(committed), leaf(names_document)
+        for key in sorted(set(site) | set(generated)):
+            if site.get(key) != generated.get(key):
+                print("NAME DIFF " + " ".join(key) + f": site {json.dumps(site.get(key), ensure_ascii=False)} -> "
+                      f"generated {json.dumps(generated.get(key), ensure_ascii=False)}")
+        if committed != names_document:
+            print(f"{args.names_site} differs from the generated in-game names")
+            failed = True
     if args.check and failed:
         raise SystemExit(1)
 

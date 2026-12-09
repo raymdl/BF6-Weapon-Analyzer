@@ -101,7 +101,8 @@ python scripts/frosty-point-costs.py <RAW> --check
 ```
 
 To regenerate, drop `--check`: the tooltip generator still writes `<tmp>/tooltips.json`
-(not site data); compatibility writes `data/attachments.json` (`--out`) and its
+(not site data), and with `--names-out data/attachment-names.json` the in-game
+attachment names (its `--check` compares that file too); compatibility writes `data/attachments.json` (`--out`) and its
 report (default `reference-data/provenance/frosty-attachment-compatibility.json`);
 individual optics writes `data/attachments.json` and the dated report; optic
 tooltips writes the site file with `--out data/attachment-tooltips.json`. Point costs
