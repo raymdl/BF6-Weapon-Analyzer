@@ -18,7 +18,7 @@ Row evidence for 2.1.2.0 is in the research run folder
 | M121 A2 50 Fast reload | M121 A2 | Reload tier 1: 6.267 / 1.13 = 5.546 s | The package holds its own reload override, 5.6 / 1.009009 = 5.550 s, in both builds | Store the override only after the empty-reload row below is settled: a magazine with an override shows "Empty N/A", so storing it now would remove this magazine's empty reload from the site for a 4 ms gain. Held as two pending rows in `data-src/overrides.json` | 10 Nov 2026, `RUN\GEN-handling\` |
 
 Closed on 10 November 2026 by the multiplayer copies (`builds\2.1.2.0\reports\mp-copies-2026-11-10`,
-guide Stage 2 step 5): the capture held the campaign copy of the weapon metadata and name lists.
+guide Stage 2 step 3): the capture held the campaign copy of the weapon metadata and name lists.
 The M2010 ESR and SV-98 descriptions resolve in the multiplayer copy (strings 5E0EAEEC, 97529B79),
 and its name lists give "ST Prisim 5.00x" (1B975E23) and the PA-SL 2.50x entry on every weapon;
 the site now shows "ST Prisim 5.00x". 2.1.3.0 fixed the string (same id, "ST Prism 5.00x", note line W4) and the

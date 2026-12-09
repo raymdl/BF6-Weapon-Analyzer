@@ -258,13 +258,21 @@ assets. The command now reads the baseline catalog first, checked on that run's 
 2. **Fresh cache.** Rename `Caches\bf6.cache` (to `bf6-<previous client>.cache`) so Frosty
    builds a full cache. The cache is disposable (a rebuild plus the capture takes about 10
    minutes); offer its deletion in the final report.
-3. **Capture the new client.** Frosty's first load of the new client also rewrites the
+3. **Capture the new client, once.** Frosty's first load of the new client also rewrites the
    runtime `SharedTypeDescriptors.ebx`. `--update-check` skips `guard` (it fails on the new
-   client by design) and `record` (it follows the decision):
+   client by design) and `record` (it follows the decision). `--extend-from` makes this the
+   whole capture of the update: in the same Frosty pass that reads the new catalog, the
+   collector adds every file that matches `scripts/update-route-rules.json` (research repo) and
+   is new or changed against the baseline's rebuilt-cache catalog, and writes the full list as
+   `routes-extended.txt`. A new build needs no second capture (Stage 2).
 
    ```bash
-   python scripts/frosty-capture.py <client>-check-<date> --build <open build> --into reports/<client>-check-<date>/collection --catalog --routes-file "<datamining>/builds/<build>/capture/<route list>" --update-check
+   python scripts/frosty-capture.py <client>-check-<date> --build <open build> --into reports/<client>-check-<date>/collection --catalog --routes-file "<datamining>/builds/<build>/capture/<route list>" --extend-from "<baseline rebuilt-cache collection>/asset-catalog.json" --update-check
    ```
+
+   The comparison of step 5 counts the routes the capture added itself apart from "missing in
+   baseline". (Replay of 2.1.2.5 to 2.1.3.0, 8 December 2026: one pass on a rebuilt cache gave
+   the 44,143 routes that had taken three passes, every SHA-256 equal, in 14 minutes.)
 4. **Compare the type layouts.**
 
    ```bash
@@ -316,7 +324,11 @@ assets. The command now reads the baseline catalog first, checked on that run's 
      explained in the client entry as `hotfixCheck`): copy the runtime descriptors into the
      open build's `capture\toolchain\` under a dated name, add the entry `client-check`
      printed to `BUILD.json` `clients` with a `label`, `labelSource`, `catalogCheck`,
-     `rawCheck` and `hotfixCheck`, then `record` and `verify`. Changes only in UI or store
+     `rawCheck`, `hotfixCheck` and the check capture's `frostyArchiveHead` (without it no
+     script can tell the hotfix client's folders from the earlier client's, and
+     `buildpaths.py` stops), then `record` and `verify`. Take new multiplayer copies
+     (`frosty-mp-copies.py`) on the hotfix client: the build is read as of its newest client,
+     and copies dated before that client's first capture are left out. Changes only in UI or store
      assets and `Systems/Gameplay/DataVersion` are the known non-gameplay pattern. Receipts at
      the previous Head carry forward. Run Stage 8 if the hotfix's notes list fixes; the run
      then ends with the report.
@@ -339,14 +351,15 @@ assets. The command now reads the baseline catalog first, checked on that run's 
          "exeFileVersion": "<file version>",
          "descriptorsFile": "capture/toolchain/SharedTypeDescriptors.ebx",
          "descriptorsSha256": "<SHA-256>",
-         "frostyArchiveHead": 0,
-         "sdkVersion": 0
+         "frostyArchiveHead": <gameHead of the check capture's capture-identity.json>,
+         "sdkVersion": <its sdkVersion>
        }]
      }
      ```
 
      For a new build, list which cited raw assets changed: a receipt at the previous build
-     does not carry forward.
+     does not carry forward. Keep the game closed and go straight to Stage 2: compressing
+     and verifying the sealed build can wait until its capture window is over.
    - A result that fits neither is held (Running unattended, item 4).
 
 **Gate:** client identity, layout result, comparison counts, watched values and hotfix-check
@@ -354,87 +367,90 @@ result recorded; the decision recorded in `BUILD.json`; `guard` passes on the bu
 
 ## Stage 2 — Capture the new build
 
-Start from the previous build's newest route list (`capture\raw-routes*.txt`) and extend it
-before the run. A reused list cannot name files that did not exist before (in 2.1.1.0 that
-cost three extra Frosty runs). Add, from the Stage 1 comparison:
-
-- every catalog-added route under `Common/Hardware/Weapons/` and
-  `Common/UI/Static/Metadata/Attachments/` (new weapon folders, `AAM_*` maps, `AD_*`
-  descriptors), and added gameplay routes under `Common/Hardware/` and `Common/Gameplay/`;
-- the season's name metadata `Common/UI/Static/Metadata/S<n>/UI*MetaData*`;
-- the availability tables: `Common/GameSetup/Tweakables/Killswitches/KST_*`,
-  `GameConfigurations/CT_GLA_*` unlock tables, new `GRX_*` and `MUT_*` tweakables;
-- every changed route the old list does not cover.
-
-A watchlist filter cannot find added assets: a new asset is on no list. Scan additions by path
-shape (`Attachment_`, `U_PRG_`, `WPM_`, `PD_`, `GS_`, `_WB`) as well; in 1.4.3.0 that found 12
-assets carrying all of the update's new content.
-
-Write the extended list as the new build's `capture\raw-routes.txt` and capture:
+**One command, one window.** The game is closed only while Frosty works. With the new build's
+folder and `BUILD.json` in place, from the research repo:
 
 ```bash
-python scripts/frosty-capture.py collection --build <build> --into capture/collection --catalog --routes-file "<datamining>/builds/<build>/capture/raw-routes.txt"
+python scripts/frosty-update-run.py window --build <new build> --check "<Stage 1 check folder>"
 ```
 
-Then:
+`BUILD.json` must give the new client its `frostyArchiveHead` and `sdkVersion`, read from the
+check folder's `collection\capture-identity.json` (`gameHead`, `sdkVersion`): `window` stops when
+they differ from the check capture, and `buildpaths.py` stops on a newest client with no Head.
+
+It copies the Stage 1 capture in as `capture\collection` with `routes-extended.txt` as
+`capture\raw-routes.txt`, and puts that capture's catalog, which comes from a rebuilt cache, in
+`capture\collection-fresh-cache`. A rebuilt-cache catalog gives one file GUID to two assets in
+places (1,195 GUIDs in 2.1.3.0) and the site checks stop on that, so a catalog-only pass on the
+cache the capture built, now a loaded one, writes `capture\collection\asset-catalog.json` (27
+seconds on 2.1.3.0). Then it runs every other Frosty job of the update, one at a time: toolchain
+copies; the build's own graph IDs file (`frosty-graph-ids.py`, from the sources in
+`scripts/update-graph-sources.txt`) and its graph bodies; the strings export; the multiplayer
+copies; the sight files, with the previous build's `mesh-list.txt` (a listed mesh the new
+build no longer has is printed as "not dumped": a renamed or removed sight model, not a
+failure); and the attachment icon atlas pages. Then it prints **`YOU CAN PLAY NOW`**: tell the
+operator, since everything after it reads saved files. After that it writes the text catalog
+files and runs `record` and `verify`. `--dry-run` prints the plan. If it reports a job not
+done, the game stays closed: fix the cause and run `window` again, which does only the jobs
+whose output is not there yet. First real use is the update after 2.1.3.0. Until then: the
+copy step has never run; the catalog-only pass was run once on 2.1.3.0; and the ten site checks
+pass on a scratch build of the shape `window` makes (one collection, a loaded-cache catalog,
+a `collection-fresh-cache` holding only the rebuilt-cache catalog).
+
+What a file must match to be captured is one maintained file, `scripts/update-route-rules.json`:
+the gameplay and hardware trees, the UI metadata, persistence, the material-grid curve data,
+and by name the availability tables (`KST_*`, `CT_GLA_*`, `GRX_*`, `MUT_*`,
+`MutatorDatabase*`). A file the update needs that the rules miss is added to the rules, not to
+a list written for one run.
+
+Then, by hand:
 
 1. **Descriptors.** For each new weapon, read its `AAM_<weapon>` map and list every `AD_*`
    descriptor its records point to that the build does not hold. Shared descriptors under
    `Attachments/Shared/` are often older files, so not "catalog-added". Capture the missing
    ones (`frosty-capture.py <topic>-<date> --build <build> --routes-file <list>`, on a
-   rebuilt cache). Without them the weapon's barrels, magazines, iron sights and own muzzles
-   have no tooltip or label. Read labels only from captured descriptors; a string-table text
-   match is not a link, so record such a choice as "not found".
+   rebuilt cache; the game must be closed for it). Without them the weapon's barrels,
+   magazines, iron sights and own muzzles have no tooltip or label. Read labels only from
+   captured descriptors; a string-table text match is not a link, so record such a choice
+   as "not found".
 2. **Follow-up route file.** After any follow-up capture, write `capture\raw-routes-<date>.txt`
    holding `raw-routes.txt` plus every route captured since, and name it in the `BUILD.json`
    notes as the list for the next update. Files under `capture\` never change, so do not edit
    `raw-routes.txt`. The list also holds interface files players report on, so a later
    report can be diffed and not just sized: since 8 December 2026 the scoreboard, kill feed
-   and HUD option files (59 routes, `reports\ui-baseline-2026-12-08` on 2.1.3.0). The graph-body
-   capture adds `d6bcc5f3fff8a519` (the scope shader manager, which applies the custom reticle
-   colour) and `4cdf62b795a2b085` (`SimEx_RootLayerLogic`) to its IDs file.
-3. **Strings and catalog files.** Export strings. Write the text catalog files:
-
-   ```bash
-   python scripts/frosty-catalog-files.py builds/<build>/capture/collection/asset-catalog.json builds/<build>/capture/catalog
-   ```
-
-   No XML export is needed: the generators read the raw capture
-   ([raw mode](../MAINTENANCE.md#raw-mode)). XML-export a subset into `builds/<build>/xml/`
-   only to read an asset by eye ([Frosty tools](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/TOOLS.md#frostycmd)).
-4. **Graph bodies** of the new build, from its own IDs file (Stage 0, step 2).
-5. **Multiplayer copies.** The install holds two copies of many assets under one name, a
-   campaign copy (`win32/sp/...` superbundles) and a multiplayer copy, and Frosty keeps the
-   first it meets, so the capture holds the campaign copy of the weapon name lists (`AAM_*`),
-   most attachment descriptors (`AD_*`), the main UI metadata files and about 3,700 routes in
-   all (found 10 November 2026). The multiplayer game does not read those. After the main
-   capture and every follow-up capture, from the research repo:
+   and HUD option files (59 routes, `reports\ui-baseline-2026-12-08` on 2.1.3.0).
+3. **Multiplayer copies after a follow-up capture.** The install holds two copies of many
+   assets under one name, a campaign copy (`win32/sp/...` superbundles) and a multiplayer
+   copy, and Frosty keeps the first it meets, so the capture holds the campaign copy of the
+   weapon name lists (`AAM_*`), most attachment descriptors (`AD_*`), the main UI metadata
+   files and about 3,700 routes in all (found 10 November 2026). The multiplayer game does
+   not read those. `window` runs this once; run it again after every follow-up capture:
 
    ```bash
    python scripts/frosty-mp-copies.py mp-copies-<yyyy-mm-dd> --build <build>
    ```
 
    It reads the install directly (no Frosty process), writes the differing multiplayer copies
-   to `builds\<build>\reports\mp-copies-<date>\raw` and records them. Keep the folder name
-   shape: `frosty-check-all.py` and the update readers read `reports\mp-copies-*\raw` after
-   the main capture, the latest date last. Run it again in Stage 0 before the next update, so
-   the old build has a multiplayer baseline to diff against; 2.1.1.0 and earlier have none,
-   so their name, label and description comparisons were between campaign copies.
-   The same run writes `asset-catalog.json`: a campaign bundle can still hold an asset under
-   an older name with the file GUID of its multiplayer successor (`AD_SF300` for
-   `AD_SF300_RightRail`), and the capture's catalog can name the campaign one for that GUID.
-   `frosty-check-all.py` reads `reports\mp-*\asset-catalog.json` before the capture's
-   catalogs, so imports resolve to the multiplayer asset.
-   **Any script that reads the capture reads all of it:** `capture\collection\raw`, then
-   `capture\collection-fresh-cache\raw`, then every `reports\mp-copies-*\raw`, later folders
-   winning, as `frosty-check-all.py` does. Run-folder scripts are the ones that miss a folder
-   (2.1.3.0: the icon atlas script skipped the rebuilt-cache folder, where descriptors moved to
-   `Shared` were, and 99 choices lost their icon).
-6. **Sight files** of the new build (Stage 0, step 3), with the previous build's
-   `mesh-list.txt`. A listed mesh the new build no longer has is printed as "not dumped":
-   that is a renamed or removed sight model, not a failure.
-7. `record` and `verify`. Write comparison results (diffs, overlays, reviews) into the new
-   build's `reports\` or `capture\`, never into the sealed build.
+   to `builds\<build>\reports\mp-copies-<date>\raw` and records them. Run it again in Stage 0
+   before the next update, so the old build has a multiplayer baseline to diff against;
+   2.1.1.0 and earlier have none, so their name, label and description comparisons were
+   between campaign copies. The same run writes `asset-catalog.json`: a campaign bundle can
+   still hold an asset under an older name with the file GUID of its multiplayer successor
+   (`AD_SF300` for `AD_SF300_RightRail`), and the capture's catalog can name the campaign one
+   for that GUID, so that catalog is read first.
+4. **Reading a build.** No script lists a build's folders by hand. `scripts/buildpaths.py`
+   (research repo) gives the reading order: the capture, its rebuilt-cache part, later
+   captures by date, the multiplayer copies last, a later folder winning, and only folders
+   taken on the build's newest client. The update scripts take `--build <label>` (or
+   `--old-build` and `--new-build`) and `frosty-check-all.py` reads through it. A run-folder
+   script that walks folders itself is the one that misses one (2.1.3.0: the icon atlas script
+   skipped the rebuilt-cache folder, where descriptors moved to `Shared` were, and 99 choices
+   lost their icon): import `buildpaths` or read `python scripts/buildpaths.py index <build>`.
+5. Write comparison results (diffs, overlays, reviews) into the new build's `reports\` or
+   `capture\`, never into the sealed build. No XML export is needed: the generators read the
+   raw capture ([raw mode](../MAINTENANCE.md#raw-mode)). XML-export a subset into
+   `builds/<build>/xml/` only to read an asset by eye
+   ([Frosty tools](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/TOOLS.md#frostycmd)).
 
 **Gate:** raw failures only for assets the catalog says were removed (any other failure is a
 real problem); missing descriptors captured; next-update route file named; `verify` clean.
@@ -448,6 +464,18 @@ real problem); missing descriptors captured; next-update route file named; `veri
 
 Also compare catalogs for additions and removals, and treat a stable GUID with a changed path
 as a **rename candidate**, never as proof of identical content.
+
+**One command** (research repo, no Frosty, the game can run):
+
+```bash
+python scripts/frosty-update-run.py stage3 --old-build <old> --new-build <new> --run <run folder>
+```
+
+It writes the run folder's shared inputs (`raw-index-old.tsv`, `raw-index-new.tsv`,
+`changed-routes.tsv`, `new-assets.tsv`, `removed-assets.txt`), runs every always-run script
+below that needs no list on the new build and, as the control, on the old one, and writes
+`stage3-summary.md`. Exit 1 from `frosty-check-all.py` or a `--compare` script is a result to
+read. No run folder writes its own input script any more.
 
 ### Scale the run to what changed
 
@@ -632,10 +660,16 @@ The work list is the output of three scripts, run on every new build:
 | Tweakable registry rows | `frosty-registry-diff.py` |
 
 ```bash
-python -I scripts/frosty-weapon-semdiff.py --old-index <run>\raw-index-old.tsv --new-index <run>\raw-index-new.tsv --old-descriptors <baseline descriptors> --new-descriptors <new descriptors> --out <run>\sem-changes.tsv
-python -I scripts/frosty-equipment-list-diff.py <baseline collection> <new collection> --old-descriptors <baseline descriptors> --new-descriptors <new descriptors> --old-extra <baseline fresh-cache collection> --new-extra <new fresh-cache collection> --out <run>\equipment-list-diff.tsv
-python scripts/frosty-registry-diff.py <baseline collection> <new collection> --old-descriptors <baseline descriptors> --new-descriptors <new descriptors> --new-extra <each later reports\*\ capture folder> --out <run>\registry-diff.tsv
+python scripts/frosty-update-run.py lists --old-build <old> --new-build <new> --run <run folder>
 ```
+
+That one command runs the three lists and the sight list below, the weapon, equipment and
+sight controls on the saved 2.1.1.0 to 2.1.2.0 pair (the registry diff has none), the first
+assignment of the weapon rows, a generic diff of the other gameplay files and the route
+ledger, and writes `lists-counts.json` and `lists-summary.md`. A control that fails, or whose
+row count is not the stored one (4,105 weapon rows, 140 sight rows), is marked UNEXPECTED
+there. After changing any list script, run
+`lists --selftest`: it replays 2.1.2.5 to 2.1.3.0 and compares with the stored counts.
 
 - The **semantic diff** decodes every changed weapon and class-trait file in both builds,
   drops the noise fields and compares lists as multisets, so an index shift is not a change.
@@ -651,10 +685,6 @@ python scripts/frosty-registry-diff.py <baseline collection> <new collection> --
 - The **sight list** is a fourth list, from `frosty-sight-diff.py`. It covers what the other
   three cannot see: the weapon list leaves out `MD_*` files, and lens blocks, reticle
   textures and sight meshes are resources.
-
-  ```bash
-  python -I scripts/frosty-sight-diff.py compare "<baseline build>\reports\sight-files-<date>" "<new build>\reports\sight-files-<date>" --old-index <run>\raw-index-old.tsv --new-index <run>\raw-index-new.tsv --old-descriptors <baseline descriptors> --new-descriptors <new descriptors> --out <run>\sight-changes.tsv
-  ```
 
   Sections: `file` (a lens-block file, texture or mesh whose raw SHA-256 differs, or that
   was added or removed), `lens` (a decoded lens-block value: reticle texture, size, colour,
@@ -685,16 +715,37 @@ Then:
    file per list (row key, assignment). The checklist records each list's total and the
    unassigned count.
 
-   Start from the last run's rules, not from nothing. Each 2.1.2.0 assignment worker wrote
-   its rules as a script (`J-sem\assign.py`, `J-equip\assign.py`, `J-reg\assign.py` under
-   `reports\weapon-analyzer-research\2026-11-10-update-2120-post` in the datamining folder),
-   and those rules put 11,455 of the 14,295 rows in noise or out of scope: string-id
-   re-pairing, layout fields at their default, offsets, graph re-bakes, REDSEC, levels and
-   modes, vehicles, gadgets, registry rows moved between files. Copy the scripts into the new
-   run folder, repoint their paths, take out the groups particular to that build (the Mk 1
-   Mod 0 rows), and run them on the new lists first. The main session or the worker then
-   reads only the rows no rule matched, plus a sample of each matched group. Name the new
-   run's rule scripts in the checklist so the next update starts from them.
+   **Weapon rows start from `assign-start.tsv`**, which `lists` writes
+   (`frosty-update-assign.py`): the noise that needs no decoded file is settled (layout
+   defaults, graph re-bakes, offsets, index shifts) and every other row sits in a group of
+   the same field moving the same way on a family of files, so the reader names and judges
+   groups. The build's new layout fields go in `docs/updates/<build>-assign-rules.json`
+   (research repo): the key paths that appear on every object of a class with one value.
+   Still the reader's: string-id re-pairing, weapon names, reach and out-of-scope rows, which
+   need decoded files (2.1.3.0: 190 and 66 of 3,371 rows).
+
+   **The registry, equipment and sight lists start from the last run's rule scripts**
+   (`J-reg\assign.py`, `S-sight\assign.py` under
+   `reports\weapon-analyzer-research\2026-12-08-update-2130`, `J-equip\assign.py` under
+   `2026-11-10-update-2120-post`): copy, repoint, take out the groups particular to that
+   build, run on the new list. Read the rows no rule matched plus a sample of each matched
+   group, and name the new run's scripts in the checklist. Those run folders are not cleaned
+   of these scripts until the rules are maintained ones.
+
+   **The route ledger accounts for files, as the lists account for rows.** `lists` runs
+   `frosty-update-ledger.py`: every changed, added and removed file ends as decoded (a reader
+   compared old and new), opened only (a reader opened an added file or listed a removed one;
+   judging new content is the new-weapon work of Stage 9), out of scope by class
+   (`scripts/update-scope-rules.json`), hash-listed under a written acknowledgement, or
+   unclaimed. Any unclaimed file fails the command, and a file a reader failed to decode is
+   unclaimed whatever its class. A changed file the old capture did not hold has no old copy
+   to compare and is listed as such. Read each
+   unclaimed group; then give it a reader, or acknowledge it in
+   `docs/updates/<build>-route-acks.json` with what was and was not done with it. An
+   acknowledgement is a record that nobody decoded those files, so it says why that is
+   acceptable. (2.1.3.0: 17,517 files; 2,408 decoded, 358 opened only, 13,221 out of scope,
+   1,530 acknowledged.) The second diff's rows (`sem-changes-other.tsv`) are read only for
+   files in scope; nothing assigns them.
 2. **Create the checklist rows from the changed rows.** Group rows that are one change (the
    same field on several weapons, a package with its bindings). For every change, read the
    same field on every other weapon and count the reach (Stage 9, "Reach of a shared
@@ -793,7 +844,8 @@ no client update. Limits:
   an unreleased one has none (the Mk 1 Mod 0 in 2.1.2.0).
 
 **Gate:** decoder validated and graph bodies diffed (Decoding and diffing rules); the three
-lists and the sight list run with their controls; unassigned count 0; every note line
+lists and the sight list run with their controls; unassigned count 0; the route ledger has
+no unclaimed file; every note line
 attached or listed as "announced, nothing stored"; every contradiction settled by a second
 method, or on IN_GAME_CHECKS.md with what was tried;
 the result column filled for every row.
@@ -1045,8 +1097,11 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
    removed; `reports\` had reached 22.5 GB by 2.1.1.0). This follows the push, so it is outside
    an unattended run.
 
-**Gate:** validators clean apart from the known rows; site check exits 0; tests for the
-changed areas pass; labels updated.
+**Gate:** `python scripts/frosty-update-gate.py --build "<datamining>/builds/<build>" --site "<Analyzer repo>"`
+(research repo) prints PASS: the data validation, the ten site checks, the checklist site
+check, the records check, no empty checklist cell, and a mapping file written by the current
+generator from the current site data. A run with `--skip` prints INCOMPLETE, not PASS. Also:
+tests for the changed areas pass; labels updated.
 
 ### New weapons, sight drawings and screenshot import data
 
@@ -1108,7 +1163,8 @@ override after the run had reported itself done.)
    `frosty-site-attachment-mapping-2026-12-08.json` had been written before the fix, and the
    screenshot importer, which reads it, lost the icon link of 10 choices).
 
-**Gate:** both controls found; every finding fixed or answered in the checklist.
+**Gate:** both controls found; every finding fixed or answered in the checklist; the update
+gate (Stage 9) run again after the last fix and printing PASS.
 
 ## Workers
 
@@ -1178,7 +1234,9 @@ new document per investigation.
 
 **Lessons do not go into this guide on update day.** No edits to this guide, the skill or
 the worker briefs during a run or on the day of one; a script fix needed to finish the run
-is allowed and recorded in the checklist. A lesson is written in the report's "After the
+is allowed and recorded in the checklist. The rule is against turning each incident into a
+rule the day it happens; a planned review of the whole procedure may change these files on
+any day (operator, 8 December 2026). A lesson is written in the report's "After the
 run" section and reviewed later in a batch. When it is adopted it becomes, in this order: a
 check in a script that fails the run, with a control on a saved build pair; a line in
 reference material; a line here only when neither is possible

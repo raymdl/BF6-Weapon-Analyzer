@@ -916,6 +916,9 @@ row not applied.""",
         report = {
             "scope": "Current site choices mapped to reviewed hardware and UI descriptions; source identity does not prove live availability or engine behavior",
             "generatedBy": "scripts/frosty-attachment-tooltips.py",
+            # the update gate (research repo scripts/frosty-update-gate.py) compares this with the generator as it
+            # is now: a mapping written before a generator fix is stale (2.1.3.0: 10 icon links lost that way)
+            "generatorSha256": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
             "coverage": coverage, "choices": records,
             "reviewHashes": review_hashes,
             "descriptorSha256": descriptor_sha,

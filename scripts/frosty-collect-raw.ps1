@@ -5,6 +5,11 @@ The full catalog (about 110 MB) is written only with -Catalog: use it for build 
 hotfix checks and tools that read a capture's asset list (frosty-audit-coverage
 --collection-dir, frosty-audit-capture-review). Every run writes capture-identity.json.
 Existing raw files are not overwritten. Use a new directory for each capture.
+ExtendBaselineFile (with ExtendRulesFile) adds to the routes every catalog asset that matches the
+rules and is new or changed against the previous build's catalog: one line per baseline asset,
+lower-case path, then sha1 (empty when unavailable), originalBytes and guid, tab-separated. The
+rules file is JSON: prefixes (lower-case path prefixes), pattern (regex on the path) and exclude
+(a lower-case substring). The full list is written to routes-extended.txt.
 ResourceIdsFile is optional and contains one 16-digit hexadecimal resource ID per line.
 ResourceMetadataOnly records those IDs' SDK metadata without reading resource bodies.
 BundleRoutesFile optionally records archive bundle membership for exact EBX routes.
@@ -16,6 +21,8 @@ param(
     [Parameter(Mandatory)][string]$GamePath,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$RoutesFile,
+    [string]$ExtendBaselineFile,
+    [string]$ExtendRulesFile,
     [string]$ResourceIdsFile,
     [switch]$ResourceMetadataOnly,
     [string]$BundleRoutesFile,
@@ -124,12 +131,50 @@ public static class CatalogCapture {
         Move-Item -LiteralPath $temporaryCatalog -Destination $catalogPath
         Write-Output "Catalog written: $catalogPath"
     }
+    $allRoutes = New-Object 'System.Collections.Generic.List[string]'
     if ($RoutesFile) {
+        foreach ($route in [IO.File]::ReadAllLines($RoutesFile)) {
+            if (-not [string]::IsNullOrWhiteSpace($route)) { $allRoutes.Add($route) }
+        }
+    }
+    if ($ExtendBaselineFile) {
+        # One-pass update capture: add every catalog asset that matches the route rules and is new or
+        # changed against the previous build's catalog, so the first capture of a new client is the
+        # whole capture and needs no second run with a longer list.
+        if (-not $ExtendRulesFile) { throw 'ExtendBaselineFile requires ExtendRulesFile' }
+        $rules = Get-Content -LiteralPath $ExtendRulesFile -Raw | ConvertFrom-Json
+        $have = New-Object 'System.Collections.Generic.HashSet[string]'
+        foreach ($route in $allRoutes) { [void]$have.Add($route.ToLowerInvariant()) }
+        $baseline = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+        foreach ($line in [IO.File]::ReadLines($ExtendBaselineFile)) {
+            $tab = $line.IndexOf("`t")
+            if ($tab -gt 0) { $baseline[$line.Substring(0, $tab)] = $line.Substring($tab + 1) }
+        }
+        $pattern = New-Object regex($rules.pattern, 'IgnoreCase')
+        $zeroHash = New-Object string('0', 40)
+        $added = 0; $changed = 0
+        foreach ($entry in $assetManager.EnumerateEbx()) {
+            $low = $entry.Name.ToLowerInvariant()
+            if ($have.Contains($low)) { continue }
+            if ($rules.exclude -and $low.Contains($rules.exclude)) { continue }
+            $wanted = $false
+            foreach ($prefix in $rules.prefixes) { if ($low.StartsWith($prefix)) { $wanted = $true; break } }
+            if (-not $wanted -and -not $pattern.IsMatch($entry.Name)) { continue }
+            $hash = $entry.Sha1.ToString(); if ($hash -eq $zeroHash) { $hash = '' }
+            $now = "$hash`t$($entry.OriginalSize)`t$($entry.Guid)"
+            $old = $null
+            if (-not $baseline.TryGetValue($low, [ref]$old)) { $added++ } elseif ($old -ne $now) { $changed++ } else { continue }
+            [void]$have.Add($low); $allRoutes.Add($entry.Name)
+        }
+        [IO.File]::WriteAllLines((Join-Path $outputRoot 'routes-extended.txt'), $allRoutes)
+        Write-Output "Route list extended from the catalog: $added added, $changed changed, $($allRoutes.Count) routes"
+    }
+    if ($allRoutes.Count -gt 0) {
         $statusPath = Join-Path $outputRoot 'raw-status.jsonl'
         $statusWriter = [IO.StreamWriter]::new($statusPath, $true)
         try {
             $index = 0
-            foreach ($route in [IO.File]::ReadAllLines($RoutesFile)) {
+            foreach ($route in $allRoutes) {
                 if ([string]::IsNullOrWhiteSpace($route)) { continue }
                 $item = [ordered]@{path=$route; status='failed'; file=$null; bytes=$null; sha256=$null; reason=$null}
                 try {

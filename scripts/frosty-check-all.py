@@ -203,23 +203,28 @@ def main():
         version(build_doc["build"])
         refuse_backwards(build_doc["build"])
     cap = args.build / "capture"
-    # reports/mp-copies-*: the multiplayer copies of assets whose capture holds the campaign copy
-    # (frosty-mp-copies.py in the research repository); a later folder replaces an earlier one.
-    raws = [cap / "collection" / "raw", cap / "collection-fresh-cache" / "raw",
-            *sorted((args.build / "reports").glob("mp-copies-*/raw")), *args.raw]
+    # The build's capture folders in the one reading order every update script uses (buildpaths.py in
+    # the research repository): the capture, its rebuilt-cache part, later captures by date, and the
+    # multiplayer copies last, a later folder replacing an earlier one.
+    spec = importlib.util.spec_from_file_location("buildpaths", args.research / "scripts" / "buildpaths.py")
+    buildpaths = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(buildpaths)
+    raws = [*buildpaths.raw_roots(args.build), *args.raw]
     for needed in [*raws, cap / "collection" / "asset-catalog.json"]:
         if not needed.exists():
             sys.exit(f"missing: {needed}")
     raw = []
     for folder in raws:
         raw += ["--raw", str(folder)]
-    raw += ["--descriptors", str(cap / "toolchain" / "SharedTypeDescriptors.ebx")]
-    # reports/mp-*/asset-catalog.json: file GUIDs whose loaded-cache catalog entry is a campaign-only
-    # route of a renamed asset (frosty-mp-copies.py); read first, so they decide those GUIDs.
-    for catalog in sorted((args.build / "reports").glob("mp-*/asset-catalog.json")):
+    raw += ["--descriptors", str(buildpaths.descriptors(args.build))]
+    # Catalogs in buildpaths' order: reports/mp-*/asset-catalog.json first (file GUIDs whose loaded-cache
+    # catalog entry is a campaign-only route of a renamed asset, frosty-mp-copies.py), then the capture's
+    # loaded-cache catalog and, when the build has one, its rebuilt-cache catalog.
+    catalogs = buildpaths.catalogs(args.build)
+    if cap / "collection" / "asset-catalog.json" not in catalogs:
+        sys.exit(f"missing: {cap / 'collection' / 'asset-catalog.json'}")
+    for catalog in catalogs:
         raw += ["--catalog", str(catalog)]
-    raw += ["--catalog", str(cap / "collection" / "asset-catalog.json"),
-            "--catalog", str(cap / "collection-fresh-cache" / "asset-catalog.json")]
     strings = ["--strings", str(cap / "fs_us_loc.strings.tsv")]
     out = args.out or Path(tempfile.mkdtemp(prefix="frosty-check-all-"))
     out.mkdir(parents=True, exist_ok=True)
