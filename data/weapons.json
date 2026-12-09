@@ -11163,6 +11163,7 @@
     "name": "Mk 1 Mod 0",
     "description": "Sniper companion to the Mk 24, the Mk 1 Mod 0 excels at long range lethality thanks to its 6.5x48mm chambering.",
     "cls": "DMR",
+    "fixedZero": 75,
     "cal": "6.5×48mm",
     "rpm": 257.142,
     "mag": 11,
@@ -11328,6 +11329,7 @@
       "notes": [
         "name and description are the English strings F6899154 and 7AFB17F2 linked from the UIWeaponAbilityMetaData_S5B1 record 8411d70f-1ae6-4917-b5c7-ed71f969df6c (label MRGG-S).",
         "Damage is a flat 41.5 at every range as stored (PD_65x48mm_Semi_Match curve 0/21/21/75/75 m, registry XYValues equal). Community reports of 8 December 2026 say it has no damage falloff in game, like the M250; not measured by us.",
+        "Zeroing is a single 75 m distance in MRGGS_WB (Field_410f6aa8 [75], the carbines' block); the six other DMRs and the bolt-action rifles store the 100 to 500 m bracket. Stuck at 75 m in game (operator's clan report, 8 December 2026). The site locks it to a 75 m zero (fixedZero). Suspected game error: ATTACHMENT_BUGS.md #34.",
         "Not tested in game by us."
       ]
     }

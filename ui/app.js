@@ -370,7 +370,9 @@ function isZeroableWeapon(weapon) {
   return weapon?.cls === 'DMR' || weapon?.cls === 'Sniper Rifle';
 }
 function zeroDistanceFor(weapon) {
-  return isZeroableWeapon(weapon) ? state.recoil.zeroDistance : null;
+  if (!isZeroableWeapon(weapon)) return null;
+  // A weapon whose zeroing is locked in game (data fixedZero) ignores the selector.
+  return Number.isFinite(weapon.fixedZero) ? weapon.fixedZero : state.recoil.zeroDistance;
 }
 const targetDropCache = new Map();
 function targetVerticalOffsetMeters(weapon) {
@@ -4084,7 +4086,14 @@ function renderRecoil({ plotOnly = false } = {}) {
   const zeroReadout = document.getElementById('rcZeroReadout');
   if (zeroReadout) zeroReadout.hidden = !isTarget || !builds.some(isZeroableWeapon);
   const zeroCycle = document.getElementById('rcZeroCycleBtn');
-  if (zeroCycle) zeroCycle.textContent = `${state.recoil.zeroDistance} m`;
+  if (zeroCycle) {
+    // When every shown DMR/sniper has a locked zero, show it and stop cycling.
+    const zeroable = builds.filter(isZeroableWeapon);
+    const locked = zeroable.length > 0 && zeroable.every(b => Number.isFinite(b.fixedZero));
+    zeroCycle.textContent = `${locked ? zeroDistanceFor(zeroable[0]) : state.recoil.zeroDistance} m`;
+    zeroCycle.disabled = locked;
+    zeroCycle.title = locked ? 'Zeroing is fixed in game for this weapon' : 'Cycle DMR/sniper zero distance';
+  }
   if (!isTarget) document.getElementById('rcMain')?.classList.remove('aiming');
   const hint = document.getElementById('rcHint');
   recoilTouchControls?.sync();

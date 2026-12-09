@@ -81,6 +81,7 @@ NOT_OWNED = OrderedDict([
             'on 22 of 68 weapons (12ga (00 Buck), .338 Lapua Mag, NATO spacing are hand labels); the bullet is in the report'),
     ('damageStatus', 'editorial: project acceptance status (DATA_SOURCES.md)'),
     ('damageSource', 'editorial: text naming the curve and the build first read'),
+    ('fixedZero', 'zeroing locked to this distance in metres; Mk 1 Mod 0 75 m from its WB single-distance zeroing list (not read by this checker), confirmed in game by report'),
     ('provenance', 'provenance: field-level evidence notes and recorded measurements (provenance.measured)'),
 ])
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
