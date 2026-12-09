@@ -65,6 +65,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 29 | Match Trigger | M433 | Game error | The Match Trigger does nothing on the M433. Its weapon file points to a shared package whose effect list is empty, where every other weapon holds a working local chain. Slow-fire recordings show no recoil or recovery change on the M433 and a clear one on the NSW4 and B36A4. | Matches game: the M433 override drops the semi-auto effects |
 | 30 | G43 Magnifier (Optic Accessory) | PP-19 | Game error | The magnifier is meant to double the sight's magnification (4.00x on a 2.00x sight). On the PP-19 it gives 3.00x on every sight, because none of its eight magnifier-capable sights carries the key that selects the per-sight zoom, so the magnifier falls back to its default. | Not modelled: the site shows no magnifier zoom on any weapon |
 | 33 | 15 Rnd magazine (Compact, `AD_Shared_MAG_015Cpt1_762N`) | Mk 24, TR-7, M277 | Description error | New text in 2.1.3.0: "Extended magazine with increased capacity at the cost of movement speed while aiming down sights (ADS)." The stored effects are those of a compact magazine against the weapon's default magazine (capacity -5, ADS time -1, sway x0.667, reload x1.13) with no ADS-movement penalty. | Matches source data: the site applies the stored effects; showing the game's text with a mismatch mark is pending the 2.1.3.0 site update |
+| 34 | None (zeroing, no attachment) | Mk 1 Mod 0 | Suspected game error | Zeroing is fixed at 75 m and cannot be changed. The six other DMRs and the seven bolt-action rifles offer 100 to 500 m. The Mk 1 Mod 0 stores the carbines' single-distance zeroing list instead of the DMR bracket. | Matches game (clan report, 8 December 2026): locked to a 75 m zero in the Soldier Target view (`fixedZero`) |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -707,6 +708,22 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   difference).
 - **Site.** The site folds the magnifier into the Secondary Optic accessory and shows no zoom for
   it on any weapon, so nothing on the site is wrong; the PP-19 difference is not shown.
+
+### 34. Mk 1 Mod 0 zeroing is fixed at 75 m
+
+- **Status.** Suspected game error. The Mk 1 Mod 0 is a DMR, but its zeroing cannot be adjusted;
+  every other DMR and every bolt-action rifle offers 100 to 500 m. Whether a fixed 75 m zero is
+  intended is not known.
+- **Source (2.1.3.0).** `MRGGS_WB` stores the carbines' zeroing block: one distance in
+  `Field_410f6aa8` [75], minimum and maximum -1, RangeFindingInAdsOnly false, delay 0.01. The six other
+  DMRs and the seven bolt-action rifles store the 100 to 500 bracket. The Mk 24, which the Mk 1 Mod 0
+  is built on, stores a single 100. Zeroing lists of all weapons: Frosty Research
+  `docs/frosty/WEAPONS.md` (L4072 and the Mk 1 Mod 0 section).
+- **Evidence.** Reported in game by a member of the operator's clan, 8 December 2026: zeroing stays
+  at 75 m. No recording.
+- **Site.** The Soldier Target view uses a 75 m zero for the Mk 1 Mod 0 (`fixedZero` in
+  `data/weapons.json`); its zeroing button shows 75 m and does not cycle.
+- **What would close it.** A patch that gives the Mk 1 Mod 0 the DMR 100 to 500 m zeroing bracket.
 
 ## Description errors
 
