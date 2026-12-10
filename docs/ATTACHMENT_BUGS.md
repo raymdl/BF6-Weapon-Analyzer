@@ -66,7 +66,8 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 30 | G43 Magnifier (Optic Accessory) | PP-19 | Game error | The magnifier is meant to double the sight's magnification (4.00x on a 2.00x sight). On the PP-19 it gives 3.00x on every sight, because none of its eight magnifier-capable sights carries the key that selects the per-sight zoom, so the magnifier falls back to its default. | Not modelled: the site shows no magnifier zoom on any weapon |
 | 33 | 15 Rnd magazine (Compact, `AD_Shared_MAG_015Cpt1_762N`) | Mk 24, TR-7, M277 | Description error | New text in 2.1.3.0: "Extended magazine with increased capacity at the cost of movement speed while aiming down sights (ADS)." The stored effects are those of a compact magazine against the weapon's default magazine (capacity -5, ADS time -1, sway x0.667, reload x1.13) with no ADS-movement penalty. | Matches source data: the site applies the stored effects; showing the game's text with a mismatch mark is pending the 2.1.3.0 site update |
 | 34 | None (zeroing, no attachment) | Mk 1 Mod 0 | Suspected game error | Zeroing is fixed at 75 m and cannot be changed. The six other DMRs and the seven bolt-action rifles offer 100 to 500 m. The Mk 1 Mod 0 stores the carbines' single-distance zeroing list instead of the DMR bracket. | Matches game (clan report, 8 December 2026): locked to a 75 m zero in the Soldier Target view (`fixedZero`) |
-| 35 | Grips (seen with the Adjustable Angled and the PVQ-31 4.00x) | Mk 1 Mod 0; other weapons by operator report | Visual error | When aiming, the soldier's thumb covers a large part of the scope view. It depends on the soldier skin: on 2.1.3.0 the Support skin Seized Horizon shows it and the Assault skin Fall Ranger does not, same gun and optic. In the files the two skins have the same thumb shape, skeleton and first-person setup. One hand-material setting (name unknown) is off on Seized Horizon and on for Fall Ranger. EA fixed a similar scope obstruction on the Last Hand skin in 2.1.3.0 by changing that skin's first-person meshes. Cause not established. | Not modelled |
+| 35 | Sights and scopes | Many weapons across classes | Visual error | On some soldier skins the left thumb or hand is drawn inside the scope picture and can cover its lower half. Suspected cause: those skins' hands are not hidden from the scope picture as they should be. | Not modelled |
+| 36 | Scopes of 2.50x and above | GRT-CPS | Visual error | The gun's rail guards are drawn at the bottom of the scope picture, where its other parts are left out. Suspected cause: one setting of their material is off where the gun's other parts have it on. | Not modelled |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -833,68 +834,72 @@ sets the Soldier Target zoom. The M4A1, PW7A2, M16A4 and UMG-40 have two iron si
 their in-game names (Flip-Up Irons, Carry Handle Irons, Aperture Sight, CQB Sights) with the same
 zoom and sway reduction.
 
-### 35. Thumb covers the scope view with some soldier skins
+### 35. Thumb drawn inside the scope picture with some soldier skins
 
-- **In-game.** Aiming down a magnified optic, the soldier's gloved thumb fills a large part of the
-  scope view. The operator reports it on several guns and optics; the match screenshot of
-  9 December 2026 (2.1.3.0) shows the Mk 1 Mod 0 with the Adjustable Angled and the PVQ-31 4.00x.
-- **Skin-dependent (operator, firing range, 9 December 2026, 2.1.3.0).** Mk 1 Mod 0, same
-  magnified optic, standing with a level aim:
-  - **Seized Horizon** (Support; Task Force Vector, Atlas; black gloves, bare forearms): the thumb
-    sits in the lower part of the scope view.
-  - **Fall Ranger** (Assault; tan gloves, sleeves): no thumb in the view. Also none on the M2010 ESR
-    with a stubby grip and an empty left rail, with iron sights or a scope.
+- **In-game.** Aiming through a sight or scope, the soldier's left thumb or hand is drawn inside
+  the sight's picture, enlarged. At worst it covers the lower half of the picture up to the aim
+  point. Checked in the firing range on 9 December 2026 (2.1.3.0).
+- **When it happens.** Three things together:
+  - **Skin.** It shows on Seized Horizon, Trusted Reserve, Night Owl, Primed Execution and
+    Shoalshadow Harrower, and not on Atlas's Standard Issue or Fall Ranger. With the same
+    character, gun, grip and optic, Seized Horizon shows the hand and Standard Issue hides it.
+    Class, character and faction do not explain it.
+  - **Grip.** It shows with no grip, the short stubby grips and the Adjustable Angled, where the
+    left hand holds the handguard with the thumb at rail height. It does not show with the
+    vertical grips, the Bipod, the Actuated Module or a top-rail laser, which put the hand lower.
+  - **Gun and optic.** Seen on many weapons across classes, from 1.00x sights to an 8x scope. It
+    depends on the gun's shape: it shows where the left hand can wrap its thumb over the top of
+    the handguard, as on the AR-shaped rifles and carbines, the DMRs and the sniper rifles
+    checked. It does not show where the hand sits low or the optic sits high: the LMGs checked,
+    the VCR-2, SL9, USG-90, M1014 and DB-12. How much shows varies, from the whole thumb across
+    the picture (Mk 1 Mod 0, GRT-CPS) to barely visible (B36A4). On the GRT-CPS, seven sights from
+    1.00x to 1.75x show the hand on Seized Horizon and none on Standard Issue.
+- **Suspected cause.** The game hides the soldier's hand from the scope picture, and on the
+  affected skins it does not. One setting of the skin's first-person hand material
+  (`65a3e3c636f88bf4`; its name is not in the files) is 0 on the five skins that show the hand and
+  1 on the two that do not, and three of the five were picked from it before they were checked.
+  Nothing else stored for the hand separates the two groups, and the game's shader programs read
+  the setting. What they do with it cannot be read, so the link is a match across seven skins, not
+  a mechanism. EA's 2.1.3.0 notes fix the same symptom on one skin, Last Hand, whose setting is
+  now 1.
+- **Other skins expected to show it.** 33 of 441 first-person outfits store 0. Besides the five
+  above, the named ones are: Bob's Standard Issue, Wingside Shadow and Aviator Bob; Torrent's
+  Conspiracy Realist; Brooke's Hero's Edge; Streets's Operational Discipline; Holm's Raving Punk;
+  Brodie's Kick Drum; MacKenzie's Bounce Jockey; Fearsome Wraith; Guaranteed Impact; Bundled
+  Brigadier; Cool Customer. Saito's Equalizer is uncertain. None of these has been checked in
+  game.
+- **Ruled out.** Hand shape, size and skeleton, which are the same on every skin. The aiming thumb
+  pose table, as the thumb shows on guns with and without a row in it. The optic record, which is
+  the same on every gun.
+- **Details.** Per-gun and per-grip results, file values and the screenshot list are in the
+  [research
+  note](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#l4135---the-hand-drawn-in-the-scope-picture-on-some-soldier-skins-9-december-2026).
+- **Related.** The GRT-CPS's rail guards drawn in the scope picture (entry 36) look like the same
+  kind of fault on a gun part: a material setting left off, so the scope picture does not leave
+  the part out.
+- **Site.** Not modelled.
 
-  Class and skin changed together and were not separated; the operator doubts the class plays a
-  part. The match screenshot shows the same Seized Horizon glove (same shape and
-  stitching); it looks tan under the map's lighting.
-- **Cause.** Not established. The soldier-skin files were traced on 2.1.3.0 (research lead L4135):
-  - **Thumb shape.** Same on every skin. Seized Horizon is Atlas outfit Set_007 and Fall Ranger is
-    HIVE outfit Set_005. Both use the shared first-person skeleton with no per-skin bone scale or
-    offset. On all 14 first-person arm meshes of the two characters the thumb tip moves with one
-    bone and is the same size within about 2 mm. Seized Horizon's thumb is 0.7 mm (median) bulkier
-    than Fall Ranger's, which is inside the spread of the other outfits.
-  - **Outfit setup.** Same on every skin. The character files give every outfit the same
-    first-person parts, with no hand pose, hand offset or first-person value, and the arm mesh
-    files have the same settings. No vertex near the left hand is stray or stretched on any
-    outfit.
-  - **Hand material.** One setting differs, name and effect unknown. It is off on Seized Horizon's
-    hand material and on for Fall Ranger's. It is on for 418 of 451 first-person hand materials
-    and off for 33. On Atlas it is off for Seized Horizon and Trusted Reserve, and on for Standard
-    Issue and Viral Agent. It is the only per-skin difference found that matches the two
-    observations; whether it decides the bug is not shown. Its name could not be found (a search
-    of 2.76 billion candidate names), and no game data file refers to it.
-  - **EA's Last Hand fix.** The 2.1.3.0 notes say scopes of 2.50x or higher no longer obstruct the
-    view with the Last Hand skin. In that update only Last Hand's two first-person mesh files
-    (arms and body) and its character file changed; no animation, texture or outfit file. So EA
-    fixed that skin-specific obstruction in the skin's own first-person mesh data. The old files
-    were not kept, so what changed inside them is not known.
-  - **Where the trail stops.** The aiming pose is compressed and was not decoded, and the code
-    that draws the scope view and uses the setting cannot be read. So the files do not show
-    where the thumb ends up when aiming on either skin.
-  - **Check that tests the setting.** Same class, Mk 1 Mod 0 with the PVQ-31 4.00x: Atlas skins
-    Trusted Reserve (setting off) against Standard Issue or Viral Agent (setting on). If only
-    Trusted Reserve shows the thumb, the setting predicts the bug. If only Seized Horizon shows
-    it, the cause is that skin's own first-person mesh, as with Last Hand.
-- **Thumb pose table (research lead L4135).** While aiming, the game lays one thumb pose
-  (`P_1P_HK433_Stand_Idle_ADS_LeftThumb_01`) over the left thumb only, picked by a table
-  (`Wep.ADS.LeftThumb.CDB`) on weapon, grip and sight type. It lists 17 weapons, mostly with the
-  Low-Profile Stubby, Ribbed Stubby or Adjustable Angled; the Mk 1 Mod 0 and the DRS-IAR are not
-  among them. The table does not predict the bug: with Fall Ranger the firing range shows no thumb both with a
-  row (M2010 ESR) and without one (Mk 1 Mod 0). Whether the pose causes, fixes or is unrelated to the
-  bug is not established; the pose's bone data could not be read. The full row list is in the
-  research note.
-- **Old community reports.** An EA forum post on the M2010 ESR with the Low-Profile Stubby, an EA
-  forum post on the MP5's iron sight and an r/Battlefield6 post on the M27-IAR (the site's DRS-IAR)
-  with an LPVO show the same thumb; the Reddit poster says it does not happen every time. They are
-  old and do not reflect the current build (operator, 9 December 2026).
-- **Rail items.** Every left-rail and top-rail item sets a "rail occupied" flag
-  (`Wep.OccupyRail.Bool`); an empty slot leaves it off. No game data file reads the flag, so any
-  effect of a rail item on the thumb runs in game code. The old posts say a laser or rangefinder
-  removed the thumb; not checked on the current build.
-- **Optics ruled out.** Under `U_WPM_SCP_Elcan4x`, `MRGGS_WB` links `WPM_SCP_ELCAN`, render FOV
-  `Field_7768ebf2` 32, as do all 64 weapons that offer the sight; the entry 11 render FOV rule finds
-  nothing on the Mk 1 Mod 0.
+### 36. GRT-CPS rail guards drawn inside the scope picture
+
+- **In-game.** On the GRT-CPS, with scopes of 2.50x or higher, two small tan plates stand at the
+  bottom of the scope picture, one each side of the centre line. Seen with the BF-2M 2.50x, the
+  SSDS 6.00x and an 8x scope in the firing range on 9 December 2026 (2.1.3.0).
+- **When it happens.** With any grip, with or without a top-rail laser, and on skins that show the
+  hand in the scope picture (entry 35) and skins that hide it. Not seen on the Mk 1 Mod 0, M39
+  EMR, SVK or SVDM. Other guns have not been checked at 8x.
+- **Which part.** The gun's rail guards, by shape: drawn from the eye position, the rail-guard
+  model from the game files gives the same two curved plates with a round fitting at each base.
+  Their place in the picture was fitted, so the shape is the evidence. The folded front sight does
+  not match.
+- **Suspected cause.** From 2.50x up the game leaves the gun's parts out of the scope picture,
+  and these two are drawn anyway. One setting of their material (`0576325c7dd2932d`, unnamed) is
+  0, where the gun body, with the same material and textures, and the rail covers of 26 other
+  guns have 1. It is a match in the files, not a mechanism.
+- **Details.** In the [research
+  note](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#l4135-grt-cps-rail-guards-drawn-in-the-scope-picture-9-december-2026).
+- **Related.** The thumb drawn in the scope picture on some soldier skins (entry 35) looks like
+  the same kind of fault on a hand: a material setting left off, so the scope picture does not
+  leave the hand out.
 - **Site.** Not modelled.
 
 ## Source data inconsistencies

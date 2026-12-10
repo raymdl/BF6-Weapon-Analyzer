@@ -861,6 +861,11 @@ For each entry in [ATTACHMENT_BUGS.md](ATTACHMENT_BUGS.md):
 1. **Patch notes.** A "fixed" or "corrected" line that matches makes the entry a candidate
    for resolved; it does not prove it.
 2. **Source side.** Did any asset behind the entry change? This rests on hashes, not decoding.
+   Entry 35 rests on resources no capture holds: export the first-person outfit shader-state
+   depots (names matching `win32/pf/pf_cha*_bundle_1p_win32_shaderstate` in an `export-res` `#list`
+   run) and every `*_1parms_mesh`, run `python scripts/frosty-hand-setting.py table` in the Frosty
+   Research repo, and `compare` it with `builds\2.1.3.0\reports\soldier-1p-arms-meshes-2026-12-09\hand-setting-baseline.tsv`;
+   a changed setting, or a changed file on a setting-0 outfit, is the fix to check in game.
 3. **Description side.** Compare string sets (Stage 6); decode metadata per the decoding rules rather
    than recording the entry as unverified.
 4. Re-run the multi-package scan and the relative-to-default comparison. One script does this
