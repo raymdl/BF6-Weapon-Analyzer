@@ -1,0 +1,932 @@
+{
+  "source": "Reference only; the site does not load this file. How long each bullet stays in flight: TimeToLive (Field_5ef7b9a1, seconds) of every projectile in data/ballistics.json, read from its own PD_* file (a GRX registry row <PD>.BulletEntityData.TimeToLive replaces it), and which projectile each weapon fires with each ammunition, read from the weapon and ammunition files. Written by scripts/frosty-ammo.py --lifetimes-out; --check compares this file.",
+  "note": "projectiles[route].timeToLiveS: seconds, as stored. byWeapon[weaponId]: base = the projectile the weapon fires; ammo[ammoId] = the projectile with that ammunition (data/ammo.json ids); magazines[magId] = a magazine that fires its own projectile (from data/attachments.json WEAPON_MAG projectileOverride). Drag and gravity are in data/ballistics.json, muzzle velocity in data/weapons.json bulletVel. A bullet is removed when its lifetime ends, which caps its range: distance = ln(1 + k v0 T) / k for level flight with drag k, muzzle velocity v0 and lifetime T.",
+  "projectiles": {
+    "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck275_Pump": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck275_Pump": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette275_Pump": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaSlug275_Pump": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_57x28mm": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.40SW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi": {
+      "timeToLiveS": 3.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.416Barrett": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.416Barrett_Match": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_545x39mm": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck275_Semi": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck275_Semi": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette275_Semi": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaSlug275_Semi": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum2": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum2_Match": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck300_Semi": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck300_Semi": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette300_Semi": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaSlug300_Semi": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.300WinMag": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.300WinMag_Match": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_68x51mm_MG": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_68x51mm_Carbine": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.357Magnum": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi": {
+      "timeToLiveS": 3.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi_Match": {
+      "timeToLiveS": 3.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.44Magnum": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.45ACP": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck300_Pump": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck300_Pump": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette300_Pump": {
+      "timeToLiveS": 0.5
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_12gaSlug300_Pump": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Bolt": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x39mm": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_9x19mm": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.338NormaMagnum": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.338NormaMagnum_Match": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Bolt": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Bolt_Match": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi": {
+      "timeToLiveS": 3.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi_Match": {
+      "timeToLiveS": 3.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi": {
+      "timeToLiveS": 3.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi_Match": {
+      "timeToLiveS": 3.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Semi": {
+      "timeToLiveS": 7.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Match": {
+      "timeToLiveS": 7.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_65x48mm": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.375EnABELR_Match": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_MG": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW": {
+      "timeToLiveS": 2.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_.375EnABELR_API": {
+      "timeToLiveS": 6.0
+    },
+    "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match": {
+      "timeToLiveS": 2.0
+    }
+  },
+  "byWeapon": {
+    "m433": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO"
+      }
+    },
+    "b36a4": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO"
+      }
+    },
+    "sor556": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO"
+      }
+    },
+    "ak4d": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO"
+      }
+    },
+    "tr7": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO"
+      }
+    },
+    "kord6p67": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_545x39mm",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_545x39mm",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_545x39mm",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_545x39mm",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_545x39mm",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_545x39mm"
+      }
+    },
+    "nvo228e": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x39mm",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x39mm",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x39mm",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x39mm",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x39mm",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x39mm"
+      }
+    },
+    "l85a3": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO"
+      }
+    },
+    "vcr2": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO"
+      }
+    },
+    "m16a4": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO"
+      }
+    },
+    "m4a1": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine"
+      }
+    },
+    "m277": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_Carbine"
+      }
+    },
+    "ak205": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_Carbine"
+      }
+    },
+    "m417a2": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Carbine"
+      }
+    },
+    "grtbc": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine"
+      }
+    },
+    "qbz192": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_58x42mm_Carbine"
+      }
+    },
+    "sg553r": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_Carbine"
+      }
+    },
+    "sor300sc": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine"
+      }
+    },
+    "sgx": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW"
+      }
+    },
+    "pw5a3": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW"
+      }
+    },
+    "pw7a2": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW",
+        "subsonic_pen": "Common/Hardware/Weapons/_Bullets/PD_46x30_PDW"
+      }
+    },
+    "umg40": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_.40SW_PDW"
+      }
+    },
+    "usg90": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_57x28mm_PDW"
+      }
+    },
+    "kv9": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW"
+      }
+    },
+    "scw10": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_10x25mm_PDW"
+      }
+    },
+    "sl9": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW"
+      }
+    },
+    "cz3a1": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW"
+      }
+    },
+    "pp19": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_9x19mm_PDW"
+      }
+    },
+    "l110": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG"
+      }
+    },
+    "drsiar": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG"
+      }
+    },
+    "m60": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG"
+      }
+    },
+    "rpkm": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_MG"
+      }
+    },
+    "m123k": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG"
+      }
+    },
+    "m250": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_68x51mm_MG"
+      }
+    },
+    "kts100": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_MG"
+      }
+    },
+    "m240l": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG"
+      }
+    },
+    "m121a2": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_MG"
+      }
+    },
+    "rpk74m": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_545x39mm_MG"
+      }
+    },
+    "m39emr": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi_Match",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x51mmNATO_Semi"
+      }
+    },
+    "lmr27": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi"
+      }
+    },
+    "svk86": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi_Match",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum_Semi"
+      }
+    },
+    "svdm": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi_Match",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Semi"
+      }
+    },
+    "grtcps": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Semi"
+      }
+    },
+    "m2010esr": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.300WinMag",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.300WinMag",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.300WinMag",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_.300WinMag_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.300WinMag"
+      }
+    },
+    "sv98": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Bolt",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Bolt",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Bolt",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Bolt_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_Bolt"
+      }
+    },
+    "psr": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.338NormaMagnum",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.338NormaMagnum",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.338NormaMagnum",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_.338NormaMagnum_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.338NormaMagnum"
+      }
+    },
+    "interdictor": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.416Barrett",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.416Barrett",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.416Barrett",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_.416Barrett_Match",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.416Barrett"
+      }
+    },
+    "l115": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum2",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum2",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum2",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum2_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.338LapuaMagnum2"
+      }
+    },
+    "miniscout": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Bolt",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Bolt",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Bolt",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Bolt"
+      }
+    },
+    "m87a1": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck300_Pump",
+      "ammo": {
+        "buckshot": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck300_Pump",
+        "buckshot_00": "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck300_Pump",
+        "flechette": "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette300_Pump",
+        "slugs": "Common/Hardware/Weapons/_Bullets/PD_12gaSlug300_Pump"
+      }
+    },
+    "m1014": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck300_Semi",
+      "ammo": {
+        "buckshot": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck300_Semi",
+        "buckshot_00": "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck300_Semi",
+        "flechette": "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette300_Semi",
+        "slugs": "Common/Hardware/Weapons/_Bullets/PD_12gaSlug300_Semi"
+      }
+    },
+    "ks18k": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck275_Semi",
+      "ammo": {
+        "buckshot": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck275_Semi",
+        "buckshot_00": "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck275_Semi",
+        "flechette": "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette275_Semi",
+        "slugs": "Common/Hardware/Weapons/_Bullets/PD_12gaSlug275_Semi"
+      }
+    },
+    "db12": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck275_Pump",
+      "ammo": {
+        "buckshot": "Common/Hardware/Weapons/_Bullets/PD_12gaNo01Buck275_Pump",
+        "buckshot_00": "Common/Hardware/Weapons/_Bullets/PD_12gaNo00Buck275_Pump",
+        "flechette": "Common/Hardware/Weapons/_Bullets/PD_12gaFlechette275_Pump",
+        "slugs": "Common/Hardware/Weapons/_Bullets/PD_12gaSlug275_Pump"
+      }
+    },
+    "p18": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x19mm",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_9x19mm",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x19mm",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x19mm",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_9x19mm",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_9x19mm",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_9x19mm"
+      }
+    },
+    "es57": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_57x28mm",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_57x28mm",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_57x28mm",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_57x28mm",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_57x28mm",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_57x28mm",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_57x28mm",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_57x28mm"
+      }
+    },
+    "m45a1": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.45ACP",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.45ACP",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.45ACP",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.45ACP",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.45ACP"
+      }
+    },
+    "m44": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.44Magnum",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.44Magnum",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.44Magnum",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.44Magnum",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.44Magnum"
+      }
+    },
+    "ggh22": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.40SW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.40SW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.40SW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.40SW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.40SW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_.40SW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_.40SW",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_.40SW"
+      }
+    },
+    "m357trait": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.357Magnum",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.357Magnum",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.357Magnum",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.357Magnum",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.357Magnum"
+      }
+    },
+    "vz61": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_32ACP_PDW"
+      }
+    },
+    "brod3": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO_Carbine"
+      }
+    },
+    "ef88": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO",
+        "synthetic": "Common/Hardware/Weapons/_Bullets/PD_556x45mmNATO"
+      }
+    },
+    "vssm": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Semi",
+      "ammo": {
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Semi",
+        "range_pen": "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Match",
+        "long_range": "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_9x39mm_Semi"
+      }
+    },
+    "mk24": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_65x48mm",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_65x48mm",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_65x48mm",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_65x48mm",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_65x48mm",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_65x48mm"
+      }
+    },
+    "elr40": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.375EnABELR_Match",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.375EnABELR_Match",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.375EnABELR_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.375EnABELR_Match"
+      },
+      "magazines": {
+        "1_rnd": "Common/Hardware/Weapons/_Bullets/PD_.375EnABELR_API"
+      }
+    },
+    "z84m": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_MG",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_MG",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_MG",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_MG",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_MG",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x54mmR_MG"
+      }
+    },
+    "rspr": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW",
+        "subsonic": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW",
+        "subsonic_hp": "Common/Hardware/Weapons/_Bullets/PD_762x39mm_PDW"
+      }
+    },
+    "nsw4": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "hollow_pt": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine",
+        "supersonic": "Common/Hardware/Weapons/_Bullets/PD_.300BLK_Carbine"
+      }
+    },
+    "mk1mod0": {
+      "base": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+      "ammo": {
+        "standard": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+        "penetration": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+        "lightweight": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match",
+        "frangible": "Common/Hardware/Weapons/_Bullets/PD_65x48mm_Semi_Match"
+      }
+    }
+  }
+}

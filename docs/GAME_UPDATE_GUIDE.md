@@ -999,7 +999,7 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
 
    It runs ten checks against the committed data: tooltips, availability, compatibility,
    individual optics, optic tooltips, point costs, handling, barrel ADS, weapon records and
-   ammunition with projectiles. When all ten pass, run it once more with `--stamp`: that writes
+   ammunition with projectiles and their lifetimes. When all ten pass, run it once more with `--stamp`: that writes
    `data/provenance/data-status.json` (the build each data file section was verified through)
    and is the only way those labels move.
    Run it on the new build before changing anything: its failures are the update's work list
@@ -1009,7 +1009,8 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
    weapon first needs rows in new dated mapping files. Deliberate differences are rows in
    `data-src/overrides*.json`; a row the new build makes STALE, REDUNDANT or UNUSED fails the
    run and is reviewed, not silenced. All ten must exit 0 on the committed data at the end of
-   Stage 9. The availability, weapon-record and ammunition scripts only check; they do not write yet.
+   Stage 9. The availability and weapon-record scripts only check; the ammunition script writes only
+   the lifetimes reference file below.
    Three generators need refreshed inputs
    first; a run with the check turned off is not a result:
    - `frosty-sniper-brakes.py`: its trace hashes the source graphs (2.1.2.0: 298 differed after
@@ -1019,6 +1020,21 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
      material grids of the new build are captured.
    - `frosty-hit-zones.py`: needs the material grids through the bounded reader; capture them
      on every new build whose comparison shows changed grids or bullet materials.
+
+   **Reference files.** `data/attachment-names.json` (in-game attachment names) and
+   `data/projectile-lifetimes.json` (bullet lifetimes and the projectile each weapon and ammunition
+   fires) are for readers; the site does not load them. The tooltips and ammunition checks compare
+   them and fail when the build changes them. Rewrite both on every new build, after the weapon,
+   attachment and ammunition data are final (a new weapon or ammunition changes both):
+
+   ```bash
+   python scripts/frosty-attachment-tooltips.py Common/Hardware/Weapons <tmp>/tooltips.json <RAW> --strings <capture>/fs_us_loc.strings.tsv --optic-mapping-json <tmp>/optic-mapping.json --names-out data/attachment-names.json
+   python scripts/frosty-ammo.py <RAW> --lifetimes-out data/projectile-lifetimes.json
+   ```
+
+   Set each file's `generatedFrom` and `generatedNote` row in `data/provenance/data-status.json` to the
+   new build when its content changed. A change to these two files alone does not move the `index.html`
+   header date.
 
    **Site-to-game attachment mapping.** After the site data changes (new weapon, renamed or
    removed choices), write a new dated `frosty-site-attachment-mapping-<date>.json` by running

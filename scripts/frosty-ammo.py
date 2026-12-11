@@ -22,7 +22,8 @@ mapping --mapping, slot "ammo": weapon + id -> Attachment_<W>_AMO_* record):
                           (2.1.2.0: Field_3538f6ad[].Field_5bed6412.Field_c1ad37da)
   PD  _Bullets/PD_*      gravity Field_d9d33d20, drag Field_30c37c24 (rows <PD>.BulletEntityData.Gravity / .Drag override),
                           damage curve Field_2ad7e688 (row <PD>.BulletEntityData.TweakableDamageCurve.XYValues overrides),
-                          TimeToLive Field_5ef7b9a1 (reported; the site stores no lifetime)
+                          TimeToLive Field_5ef7b9a1 (row <PD>.BulletEntityData.TimeToLive overrides; written only to the
+                          reference file data/projectile-lifetimes.json, which the site does not load)
 Effects reached by the ammunition's selectors (FIELD_MAP.md):
   Class_303a33cc Field_c427eabf  ADS move step (site adsMoveSpeedTierShift = -step)
   Class_5830cb87 Field_8359723e  health regeneration delay added, s
@@ -102,6 +103,18 @@ COVERS = [('data/ballistics.json', f.split('.', 1)[1], None) if f.startswith('ba
           else ('data/ammo.json', 'AMMO[]', [f]) if f in EFFECT_FIELDS
           else ('data/ammo.json', 'WEAPON_AMMO[]', [f.split('.', 1)[-1]]) for f in OWNED]
 COVERS.append(('data/ammo.json', 'WEAPON_AMMO[]', ['effectOverrides']))
+COVERS.append(('data/projectile-lifetimes.json', 'whole file', None))
+LIFETIMES_SOURCE = ('Reference only; the site does not load this file. How long each bullet stays in flight: TimeToLive '
+                    '(Field_5ef7b9a1, seconds) of every projectile in data/ballistics.json, read from its own PD_* file '
+                    '(a GRX registry row <PD>.BulletEntityData.TimeToLive replaces it), and which projectile each weapon '
+                    'fires with each ammunition, read from the weapon and ammunition files. Written by '
+                    'scripts/frosty-ammo.py --lifetimes-out; --check compares this file.')
+LIFETIMES_NOTE = ('projectiles[route].timeToLiveS: seconds, as stored. byWeapon[weaponId]: base = the projectile the '
+                  'weapon fires; ammo[ammoId] = the projectile with that ammunition (data/ammo.json ids); magazines[magId] '
+                  '= a magazine that fires its own projectile (from data/attachments.json WEAPON_MAG projectileOverride). '
+                  'Drag and gravity are in data/ballistics.json, muzzle velocity in data/weapons.json bulletVel. A bullet '
+                  'is removed when its lifetime ends, which caps its range: distance = ln(1 + k v0 T) / k for level '
+                  'flight with drag k, muzzle velocity v0 and lifetime T.')
 # Join keys, families another check owns and the provenance block are not data sections.
 NOT_COVERED = [('data/ammo.json', f.split('.', 1)[0] + '[]' if f.startswith('AMMO.') else 'WEAPON_AMMO[]',
                 [f.split('.', 1)[1] if f.startswith('AMMO.') else f], why)
@@ -362,6 +375,10 @@ def main():
                         help='Reviewed deviations; rows with generator "frosty-ammo" are read')
     parser.add_argument('--report-out', type=Path, help='Write every source value and difference as JSON')
     parser.add_argument('--check', action='store_true', help='Exit 1 on any difference not covered by an applied deviation row')
+    parser.add_argument('--lifetimes-out', type=Path,
+                        help='Write the projectile lifetimes and weapon/ammo mapping, e.g. data/projectile-lifetimes.json')
+    parser.add_argument('--lifetimes-site', type=Path, default=ROOT / 'data/projectile-lifetimes.json',
+                        help='Committed lifetimes file that --check compares (default data/projectile-lifetimes.json)')
     args = parser.parse_args()
     if not args.raw:
         parser.error('raw mode only: give --raw, --descriptors and --catalog')
@@ -379,6 +396,7 @@ def main():
     catalog = {a['id']: a for a in ammo['AMMO']}
 
     problems, diffs, compared = [], [], set()
+    fired = {}
     counts = defaultdict(Counter)
     unread = defaultdict(list)
     evidence = {}
@@ -505,6 +523,8 @@ def main():
                 check((w, 'ammo', aid, 'projectileOverrides.dmg'), 'projectileOverrides', a_ if not ok else 'same', b_ if not ok else 'same')
 
         # Ballistics selections.
+        fired[w] = {'base': g['base'], 'ammo': {aid: (next(iter(srcs[aid]['swaps'])) if srcs[aid]['swaps'] else g['base'])
+                                               for aid in wa['ammo'] if aid in srcs}}
         bw = ball['weapons'].get(w)
         if bw is None:
             check((w, 'ballistics', 'base', 'base'), 'ballistics.weapons', '<absent>', g['base'])
@@ -540,6 +560,39 @@ def main():
     for f in ('source',):
         if f in ball:
             counts['ballistics.' + f]['stored'] += 1
+
+    # Reference file: lifetimes of the ballistics.json projectiles and the projectile each selection fires.
+    lifetimes = {}
+    for key in ball['projectiles']:
+        p = rd.projectiles.get(rd.proper(key), {})
+        if p.get('timeToLive') is None:
+            problems.append(f'projectile {key}: no TimeToLive read')
+        lifetimes[key] = {'timeToLiveS': p.get('timeToLive')}
+    by_weapon = {}
+    for w in ammo['WEAPON_AMMO']:
+        if w not in fired:
+            continue
+        entry = dict(fired[w])
+        mag = {m: v['projectileOverride']['route'] for m, v in mags.get(w, {}).get('mags', {}).items() if v.get('projectileOverride')}
+        if mag:
+            entry['magazines'] = mag
+        by_weapon[w] = entry
+    lifetimes_doc = {'source': LIFETIMES_SOURCE, 'note': LIFETIMES_NOTE, 'projectiles': lifetimes, 'byWeapon': by_weapon}
+    lifetimes_text = json.dumps(lifetimes_doc, indent=2, ensure_ascii=False) + '\n'
+    committed = args.lifetimes_site.read_text(encoding='utf-8') if args.lifetimes_site.exists() else None
+    lifetimes_differ = committed is None or json.loads(committed) != lifetimes_doc
+    if lifetimes_differ:
+        old = json.loads(committed) if committed else {}
+        for key in sorted(set(old.get('projectiles', {})) | set(lifetimes)):
+            a_, b_ = old.get('projectiles', {}).get(key), lifetimes.get(key)
+            if a_ != b_:
+                print(f'LIFETIME DIFF {key}: file {a_} -> source {b_}')
+        for w in sorted(set(old.get('byWeapon', {})) | set(by_weapon)):
+            if old.get('byWeapon', {}).get(w) != by_weapon.get(w):
+                print(f'LIFETIME DIFF byWeapon {w}: file {old.get("byWeapon", {}).get(w)} -> source {by_weapon.get(w)}')
+        print(f'{args.lifetimes_site} differs from the source lifetimes and mapping')
+    else:
+        print(f'{args.lifetimes_site.name}: {len(lifetimes)} projectiles, {len(by_weapon)} weapons, same as the source')
 
     # Deviations.
     overrides = []
@@ -599,7 +652,13 @@ def main():
             'deviations': report, 'unread': unread, 'problems': problems, 'weapons': evidence,
             'projectiles': rd.projectiles, 'sourceHashes': dict(sorted(files.read.items())),
         }, indent=1, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
-    failed = problems or any(d[0] not in covered for d in diffs) or any(r_['status'] != 'applied' for r_ in report)
+    if args.lifetimes_out:
+        if problems:
+            sys.exit(f'not writing {args.lifetimes_out}: {len(problems)} problems')
+        args.lifetimes_out.write_text(lifetimes_text, encoding='utf-8')
+        print(f'wrote {args.lifetimes_out}')
+    failed = (problems or any(d[0] not in covered for d in diffs) or any(r_['status'] != 'applied' for r_ in report)
+              or (lifetimes_differ and not args.lifetimes_out))
     if args.check and failed:
         sys.exit(1)
 
