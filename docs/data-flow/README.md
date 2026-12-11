@@ -14,10 +14,10 @@ New to the project? Read [How much to trust each result](#how-much-to-trust-each
 
 **Checked against:** [`71f3d25`](https://github.com/raymdl/BF6-Weapon-Analyzer/tree/71f3d25)
 on 30 October 2026. Each page states the commit it was last checked against.
-The live data is Frosty build **2.1.1.0** (Season 5, reviewed 13 October 2026),
-applied over a 1.4.2.5 baseline with the reviewed 1.4.3.0 changes; the site header
-shows v2.1.1.0. It is the last build checked for every site value, with hotfixes
-checked through 22 October 2026; a build named on a single value is the build that
+The live data is Frosty build **2.1.3.0** (Season 5, reviewed 8 December 2026),
+applied over a 1.4.2.5 baseline with each later update's reviewed changes; the site header
+shows v2.1.3.0. It is the last build checked for every site value, with hotfixes
+checked through 8 December 2026; a build named on a single value is the build that
 value was first read from. [Sources](SOURCES.md#source-authority-is-field-specific)
 gives the full chain and the build labels.
 
@@ -155,8 +155,8 @@ evidence or assumptions.
 
 ## Dataset size
 
-As of 25 October 2026 the data contains **67 weapons, 353 weapon/ammo
-selections and 69 projectile records**. Several selections share one projectile.
+The data contains **69 weapons, 366 weapon/ammo
+selections and 70 projectile records**. Several selections share one projectile.
 The site loads **nine** JSON files at startup. [`ship-surface.json`](../../ship-surface.json)
 (`runtimeData`) is the authoritative list; `validate-ship-surface.mjs` checks it.
 Other counts in these pages are also dated illustrations; the linked data or

@@ -113,8 +113,8 @@ rounding boundary can differ by one point.
 
 ### Tungsten Core example
 
-M2010 ESR, PSR and SV-98 use −6 ADS and hip amount steps. L115 and Interdictor
-use −1. Mini Scout binds both modifiers and uses −7. With multiplier 0.94:
+M2010 ESR, PSR, SV-98, L115 and Interdictor use −6 ADS and hip amount steps (the
+L115 and Interdictor used −1 until 2.1.2.0). Mini Scout binds both modifiers and uses −7. With multiplier 0.94:
 
 | Penalty steps | Recoil factor | Recoil increase |
 |---|---:|---:|
@@ -362,7 +362,7 @@ Twelve controlled captures support no Slim Angled moving-ADS penalty. No grip an
 Slim Angled match within one pixel, while Folding Stubby widens the moving indicator.
 Production uses `movingAdsSpreadTierMod: 0` for `ks18k` Slim Angled. The alternate Frosty
 field remains unidentified; this is indicator evidence, not a pellet-distribution test.
-Evidence: `reference-data/provenance/ks18k-ads-indicator-2026-09-21.json`.
+Evidence: [`ks18k-ads-indicator-2026-09-21.json`](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/ks18k-ads-indicator-2026-09-21.json).
 
 ## Site stat cards and attribute grouping
 

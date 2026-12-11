@@ -222,7 +222,7 @@ from a single-attachment panel observation.
 ![Ordinary magazine versus animation-override reload calculation, with PP-19 timing example](img/reload-paths.svg)
 
 The [exception register](../data/reload-exceptions.json) preserves five animation
-record identities covering six magazine entries (the ELR-40 record added with 2.1.1.0), plus a screenshot exception and
+record identities covering eight magazine entries (the ELR-40 record added with 2.1.1.0), plus a screenshot exception and
 composed-loadout evidence. The browser does not load this file; the maintained
 magazine fields contain the accepted values and validation checks their agreement.
 The PP-19 20 Fast suspected-game-bug note records observed behavior; a fix remains
@@ -273,7 +273,7 @@ Weapon sway displays the percentage change from sight, muzzle, magazine and
 barrel source factors against the bare weapon. Factors multiply: 1.5 means +50%,
 0.6666667 means about -33.3%, and 0.4444444 means about -55.6%. Weapon-specific
 muzzle exceptions are retained. Iron sights carry ×0.6666667 through
-`SIGHTS[iron].weaponSwayMultByWeapon` on the 59 weapons whose iron sights import
+`SIGHTS[iron].weaponSwayMultByWeapon` on the 60 weapons whose iron sights import
 `WPM_Sway_IronSights_P05`; bolt-action rifles have none by design, and BROD 3 has
 none in game (bug 16). Optics carry no sway factor. Camera sway is not modelled.
 M4A1 recordings show the reduction (vertical sway ratio 0.68 against ROX) and BROD 3
@@ -321,7 +321,7 @@ metadata; a configured `autoRpm` can change cadence, as with VSSM Folding Stock'
 and `decTimeExp` in both aim-state groups, without modifying the base weapon.
 The current recovery equation consumes them. Smooth recoil uses source operands:
 `1.2` recovery and a `0.05`-second duration override for ordinary modifiers, or
-`1.728` and `0.066667` for 19 mapped Bolt weapon–muzzle combinations. The resolver
+`1.728` and `0.066667` for 18 mapped Bolt weapon–muzzle combinations. The resolver
 merges `muzzle.weaponOverrides[weaponId]` over the muzzle catalog record first.
 This selects the attachment-specific values in both aim states; it is not a
 weapon-class override. Base duration is read from each weapon's recoil group.
@@ -352,7 +352,7 @@ display layer and do not add or change attachment effects. See the
 ## Approved source operand additions
 
 Smooth Bolt muzzle overrides also add -0.5 to `decTimeExp` in both aim states,
-after any ergonomic exponent override. The 19 existing source-mapped selections
+after any ergonomic exponent override. The 18 existing source-mapped selections
 use this addition; ordinary Smooth modifiers do not. The recovery equation is
 unchanged and remains a model assumption.
 

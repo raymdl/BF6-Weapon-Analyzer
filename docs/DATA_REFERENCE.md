@@ -22,9 +22,9 @@ counts and other integers must be equal to the source.
 
 | File | Shape and consumer |
 |---|---|
-| [weapons.json](../data/weapons.json) | Ordered array of 68 base weapon records; UI, attachment resolver, simulation. IDs join all per-weapon maps. `description` supplies plain-text tooltips on weapon buttons and comparison names; it does not affect calculations. |
+| [weapons.json](../data/weapons.json) | Ordered array of 69 base weapon records; UI, attachment resolver, simulation. IDs join all per-weapon maps. `description` supplies plain-text tooltips on weapon buttons and comparison names; it does not affect calculations. |
 | [attachments.json](../data/attachments.json) | Seven ordered catalogs plus availability, ergonomics and magazine maps; loadout/attachment/share modules. |
-| [attachment-tooltips.json](../data/attachment-tooltips.json) | Runtime description dictionary and `byWeapon[weaponId][slot][attachmentId]` lookup keys; loadout UI only. Covers all 3,385 non-optic choices, including 26 approved game-panel transcriptions and 45 choices whose missing string ID an approved panel resolves, plus 68 Iron Sights choices and 2,100 individual-optic choices (41 optics sharing the game's 16 class descriptions, filled by `scripts/optic-tooltips.py`). |
+| [attachment-tooltips.json](../data/attachment-tooltips.json) | Runtime description dictionary and `byWeapon[weaponId][slot][attachmentId]` lookup keys; loadout UI only. Covers all 3,456 non-optic choices, including 26 approved game-panel transcriptions and 45 choices whose missing string ID an approved panel resolves, plus 69 Iron Sights choices and 2,141 individual-optic choices (41 optics sharing the game's 16 class descriptions, filled by `scripts/optic-tooltips.py`). |
 | [attachment-names.json](../data/attachment-names.json) | Reference only; not loaded by the UI. The names the game shows for every non-optic attachment, `byWeapon[weaponId][slot][attachmentId]` with the site's ids (3,453 choices at 2.1.3.0; `unnamed` lists the 3 with no single name record). Written by `scripts/frosty-attachment-tooltips.py --names-out` from each weapon's AAM records and the English string table, text as the files store it (`5 mW Red`, `480mm Factory`). The UI keeps its own names, by type for barrels and ammo. |
 | [sight-previews.json](../data/sight-previews.json) | Written by `scripts/build-sight-previews.mjs`; loadout UI only. `width` and `height` (280 × 210, the size every drawing is shown at), `optics` (sight ids with a drawing in `assets/sights/optic/<id>.svg`) and `irons[weaponId]` (iron-sight ids with a drawing in `assets/sights/iron/<weaponId>.svg`, or `<weaponId>__<sight id>.svg` for a second iron sight). A sight not listed shows its tooltip without a drawing; the page loads without this file. See [MAINTENANCE.md](../MAINTENANCE.md#regenerate-sight-drawings). |
 | [weapon_attributes.json](../data/weapon_attributes.json) | Runtime `generatedFrom` (the build whose files produced the tables, 1.4.3.0), `generatedNote` (which weapons were read at later builds and what was re-read since) and provenance names; per-weapon Precision `tables` with `base` keys and `rows`, `shotgunDispersion` angles, and `mobilityInputs` exceptions. Consumed by `sim/weapon-attributes.js`; `shotgunDispersion` is also joined onto each shotgun as `pelletDispersion` for the sprays' pellet cone. Contains no screenshot scores. See [the model](WEAPON_ATTRIBUTES_MODEL.md). |
@@ -172,14 +172,14 @@ non-finite multipliers are validation errors, not generic 1.34 head / 1 limb
 defaults. Scripts throw; the browser reports the error and marks dependent results unavailable. Removed M60/M121 A2 Lightweight options do not have generated entries.
 
 `ballistics.weapons[id]` maps `base` and `ammo[ammoId]` to keys in
-`ballistics.projectiles`. Each of the 69 projectile records has `guid`,
+`ballistics.projectiles`. Each of the 70 projectile records has `guid`,
 `gravityMps2` and `dragPerMeter`. The source object records the attachment-trace
 name/hash and projectile XML hashes. These are maps, not positional arrays.
 All supported ammo selections have a projectile; missing selection data returns
 an unavailable model instead of global coefficients.
 
 `COLLATERAL_MULT_OVERRIDE[id][ammoId]` stores the exact generated multiplier,
-with the same 68/360 coverage. The name is retained for compatibility. The map contains every supported selection.
+covering 69 weapons and 364 of the 366 selections (the M357 Trait's Penetration and Frangible have no entry). The name is retained for compatibility.
 
 ## Complete live array inventory
 
@@ -192,10 +192,10 @@ research outputs and frozen site copies are excluded. Scalar maps follow the tab
 | `weapons.json: []` | Weapon records with unique IDs. | Roster/UI iteration; joins use IDs. |
 | `weapons[].dmg[]` | `{r,d,source?}` ordered nondecreasing ranges; duplicates encode discontinuities. | Damage, BTK, TTK, target damage. Never deduplicate equal ranges. |
 | `weapons[].spread.adsStand[]`, `.adsMove[]`, `.hipStand[]`, `.hipMove[]` | Exactly `[minimum, maximum]` in degrees. | Selected aim/stance bounds; effective minima may be replaced by ladders. |
-| `attachments: SIGHTS[]`, `MUZZLES[]`, `BARRELS[]`, `GRIPS[]`, `LASERS[]`, `LIGHTS[]`, `ERGOS[]` | Ordered ID-bearing catalogs. At review: 46 (6 of them Iron Sights and legacy categories), 18, 12, 50, 9, 5, 14 entries respectively. | Selection and positional share tokens; preserve existing order. |
+| `attachments: SIGHTS[]`, `MUZZLES[]`, `BARRELS[]`, `GRIPS[]`, `LASERS[]`, `LIGHTS[]`, `ERGOS[]` | Ordered ID-bearing catalogs. At 2.1.3.0: 50, 18, 12, 51, 9, 5, 14 entries respectively. | Selection and positional share tokens; preserve existing order. |
 | `WEAPON_ATTS[id].sight[]`, `.muzzle[]`, `.barrel[]`, `.grip[]`, `.laser[]`, `.light[]` | Allowed catalog IDs, possibly empty. | Availability and menu order/filtering; empty is not an unknown numeric zero. |
 | `WEAPON_ERGO[id].avail[]` | Allowed ergonomic IDs. | Selection validation. |
-| `ammo: AMMO[]` | Ordered catalog, 15 entries at review. | Selection, effects and positional share tokens. |
+| `ammo: AMMO[]` | Ordered catalog, 16 entries at 2.1.3.0. | Selection, effects and positional share tokens. |
 | `WEAPON_AMMO[id].projectileOverrides[ammo].dmg[]` | Same curve contract as weapon damage; eight curves at review. | Four shotguns' 00-buck/slug overrides. |
 | `WEAPON_MAG[id].mags[mag].projectileOverride` | Bullet a magazine fires in place of the weapon's: `route` (key in `ballistics.json` `projectiles`), `dmg[]`, `headshot`, `limb`, `collateralMult` per ammo (`null` = not known). One entry at review. | ELR-40 Single Shot. Takes precedence over the ammunition's damage curve, hit zones, collateral and drag. |
 | `RELOAD_SPEED_MULTIPLIERS[]` | Three exact named reload factors. | Direct factor lookup; no extrapolated powers. |
@@ -217,7 +217,7 @@ research outputs and frozen site copies are excluded. Scalar maps follow the tab
 The balance maps `RECOIL_MULT`, `HIP_SPREAD_BASE_INDEX`,
 `HIP_SPREAD_BASE_INDEX_OVERRIDES`, and `COLLATERAL_MULT_OVERRIDE` are keyed lookups,
 not positional ladders. `VELOCITY_LADDER` and `HEALTH_REGEN_DELAY_S` are scalars.
-`COLLATERAL_MULT_OVERRIDE` now contains all 360 supported weapon/ammo pairs,
+`COLLATERAL_MULT_OVERRIDE` contains 364 of the 366 supported weapon/ammo pairs,
 generated by `scripts/frosty-collateral.py` from the retained Frosty table trace.
 The generator sums the source base and shifts, clamps to table indices 0..9,
 and retains source precision. Screenshot comparisons use two decimal places.

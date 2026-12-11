@@ -208,7 +208,7 @@ versions as fallback data.
 
 ## Presentation and research boundaries
 
-The header's displayed version (Season 5, v2.1.1.0) and the Site Versions menu
+The header's displayed version (Season 5, v2.1.3.0) and the Site Versions menu
 are maintained in the page. They identify the represented product/source context, not independent
 measurement of every field on that build. Static artwork, favicon and social
 preview assets are maintained presentation inputs.

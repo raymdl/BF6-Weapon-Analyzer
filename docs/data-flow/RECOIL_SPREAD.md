@@ -35,13 +35,13 @@ flowchart TB
 
 [`sim/core.js`](../../sim/core.js) selects the explicit ADS/hip group and consumes
 amount/variation factors, exponents, direction and recovery fields (the recovery factor
-multiplied by `RECOIL_RECOVERY_SCALE`, 0.8, since 14 October 2026). The attachment
+multiplied by `RECOIL_RECOVERY_SCALE`, 0.865, since 19 November 2026). The attachment
 resolver supplies field-scoped modifications. The `recoil_decay.json` maps are
 still fetched at startup but are retained legacy data, not current recovery
 fallbacks.
 
-As of 25 October 2026 all 134 base aim-state durations (67 weapons × ADS/hip) are 25 ms. Ordinary
-Smooth selections use 50 ms and a 1.2 recovery factor; 19 mapped Bolt-type pairs
+All 138 base aim-state durations (69 weapons × ADS/hip) are 25 ms. Ordinary
+Smooth selections use 50 ms and a 1.2 recovery factor; 18 mapped Bolt-type pairs
 use 66.667 ms and 1.728, plus their recovery-time exponent adjustment. Ergonomic
 duration addition is applied after the muzzle override. The PP-19 Flash Comp
 had a `weaponOverrides` entry that removed the smoothing until 2.1.3.0, when `GS_PP19`

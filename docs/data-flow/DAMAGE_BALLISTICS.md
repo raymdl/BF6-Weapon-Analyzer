@@ -32,9 +32,9 @@ flowchart LR
 ```
 
 Base curves are reviewed Frosty curves, promoted by hand; no generator writes
-them. Of the 67 `damageSource` entries, 62 name 1.4.2.5 curves, the Interdictor
-names its 1.4.3.0 curve, and the Mk 24, ELR-40, Z84M and RSPR name 2.1.1.0
-curves. Selected ammo can replace the curve and pellet count; eight retained
+them. Of the 69 `damageSource` entries, 62 name 1.4.2.5 curves, the Interdictor
+names its 1.4.3.0 curve, the Mk 24, ELR-40, Z84M and RSPR name 2.1.1.0
+curves, the NSW4 its 2.1.2.0 curve and the Mk 1 Mod 0 its 2.1.3.0 curve. Selected ammo can replace the curve and pellet count; eight retained
 override curves cover the four shotguns'
 00-buck/slug alternatives. See [weapons.json](../../data/weapons.json),
 [ammo.json](../../data/ammo.json), and the [curve review](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-damage-curve-review-2026-09-13.json).

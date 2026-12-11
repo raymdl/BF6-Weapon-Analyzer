@@ -21,7 +21,7 @@ Closed on 10 November 2026 by the multiplayer copies (`builds\2.1.2.0\reports\mp
 guide Stage 2 step 3): the capture held the campaign copy of the weapon metadata and name lists.
 The M2010 ESR and SV-98 descriptions resolve in the multiplayer copy (strings 5E0EAEEC, 97529B79),
 and its name lists give "ST Prisim 5.00x" (1B975E23) and the PA-SL 2.50x entry on every weapon;
-the site now shows "ST Prisim 5.00x". 2.1.3.0 fixed the string (same id, "ST Prism 5.00x", note line W4) and the
+the site showed "ST Prisim 5.00x" until 2.1.3.0 fixed the string (same id, "ST Prism 5.00x", note line W4) and the
 site follows it.
 
 Closed on 10 November 2026 by `scripts/frosty-weapons.py` (`RUN\GEN-weapons\differences.md`): the

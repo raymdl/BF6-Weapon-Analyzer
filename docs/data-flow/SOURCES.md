@@ -197,8 +197,8 @@ Commands and flags for every generator are in
 come from each generator's committed report. The barrel ADS, handling and sniper
 brake reports date from 13–14 September 2026 and cover the 63 weapons of that
 time; the four Season 5 weapons' values were read from raw 2.1.1.0 files in the
-update commit (`016013a`). The compatibility report was regenerated from 2.1.1.0
-on 13 October 2026 and covers all 67 weapons.
+update commit (`016013a`). The compatibility report was last regenerated from 2.1.3.0
+on 8 December 2026.
 
 | Generator | Inputs and joins | Owned output |
 |---|---|---|
@@ -268,8 +268,9 @@ well as a rerun.
 ## Weapon Attributes inputs
 
 `data/weapon_attributes.json` holds the Precision lookup tables (one per weapon,
-67), the shotgun dispersion angles and the traced Mobility inputs. The 63 launch
-tables were first read at 1.4.3.0 and the four Season 5 tables at 2.1.1.0.
+69), the shotgun dispersion angles and the traced Mobility inputs. The 63 launch
+tables were first read at 1.4.3.0, the four Season 5 tables at 2.1.1.0, the NSW4
+table at 2.1.2.0 and the Mk 1 Mod 0 table at 2.1.3.0.
 `generatedFrom` is 1.4.3.0: the 13 October 2026 update comparison found the hip-spread
 ladder and every weapon row unchanged, so they were not re-derived. `generatedNote`
 records this and the later re-reads. It is
@@ -316,12 +317,11 @@ flowchart LR
 creates descriptions and `byWeapon[weapon][slot][attachment]` lookups. Approved
 `screenshot:` keys hold one selection-specific transcription. When the captured
 choice's string ID is missing from the English table, the panel also resolves that
-ID for every other choice whose descriptor links it, keyed by the real ID. As of
-24 October 2026 the tooltip file covers all 3,250 non-optic selections (3,179
-Frosty text, 26 approved panel transcriptions, 45 through a panel-resolved string
-ID; none deferred), plus Iron Sights on all 67 weapons and 1,996 individual-optic
+ID for every other choice whose descriptor links it, keyed by the real ID. The tooltip file covers all 3,456 non-optic selections (Frosty text, approved
+panel transcriptions, and text through a panel-resolved string ID), plus Iron
+Sights on all 69 weapons and 2,141 individual-optic
 entries that [`optic-tooltips.py`](../../scripts/optic-tooltips.py) fills from the
-optics report and the optic category mapping (5,313 entries in all). See the
+optics report and the optic category mapping (5,666 entries in all). See the
 [current mapping audit](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/UI_TEXT.md#current-site-mapping).
 
 Weapon names and descriptions are promoted separately;

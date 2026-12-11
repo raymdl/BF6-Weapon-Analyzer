@@ -4299,6 +4299,12 @@
         "date": "2026-10-01",
         "relation": "supports",
         "value": 760
+      },
+      {
+        "receipt": "frosty-2026-12-11-L4136-long-range-reach-creator-records.json",
+        "date": "2026-12-11",
+        "relation": "supports",
+        "value": 760
       }
     ],
     "data/weapons.json:/[id=m2010esr]/cal": [
@@ -6171,6 +6177,12 @@
         "receipt": "frosty-2026-09-24-L53-zeroing-bracket.json",
         "date": "2026-09-24",
         "relation": "supports",
+        "value": 321
+      },
+      {
+        "receipt": "frosty-2026-12-11-L4136-long-range-reach-creator-records.json",
+        "date": "2026-12-11",
+        "relation": "context",
         "value": 321
       }
     ],

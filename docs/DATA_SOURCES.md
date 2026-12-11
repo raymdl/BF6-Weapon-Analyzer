@@ -62,7 +62,7 @@ retain asset findings and collection/recheck requirements.
 
 Attachment tooltip text is maintained separately from mechanics. The
 [display-name and description audit](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/UI_TEXT.md#current-site-mapping)
-covers all 3,250 non-optic choices: Frosty UI descriptions, 26 explicitly approved
+covers all 3,456 non-optic choices: Frosty UI descriptions, 26 explicitly approved
 game-panel transcriptions, and 45 descriptions whose missing string ID an approved
 panel resolves. Panel transcriptions preserve the
 original unresolved Frosty pointers and do not populate other weapons. The

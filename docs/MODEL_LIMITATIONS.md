@@ -69,7 +69,7 @@ See the [recoil and spread guide](RECOIL_SPREAD_MODEL.md#mounted-stance-deployed
 **Recoil recovery and smooth-recoil attachments.** The source factors, exponent
 fields, and native class layouts do not independently validate the current recovery
 equation. The model uses a 0.05-second duration override and 1.2 recovery-factor
-multiplier for ordinary Smooth modifiers, or 0.066667 seconds and 1.728 for 19
+multiplier for ordinary Smooth modifiers, or 0.066667 seconds and 1.728 for 18
 source-mapped Bolt weapon–muzzle combinations, in ADS and hip. The current base
 duration check found 0.025 seconds in both aim states for all 69 weapons; the
 simulator reads each weapon record rather than imposing that value globally.
