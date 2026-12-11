@@ -8,6 +8,7 @@
  */
 import { createLiveFire, triggerModeFor } from '../sim/live-fire.js';
 import { summarizeTargetImpacts } from '../sim/target.js';
+import { flightTimeAtDistance } from '../sim/ballistics.js';
 
 const STATS_REFRESH_MS = 150;
 const MAX_FRAME_S = 0.1;
@@ -90,6 +91,20 @@ export function createFiringRange({
     return live;
   }
 
+  /** Seconds a bullet takes to reach the target at the set distance; 0 without ballistics. */
+  function flightSeconds(sim) {
+    return flightTimeAtDistance(sim.state.weapon._projectileModel, readDistance()) ?? 0;
+  }
+
+  /** Shots whose bullets have reached the target. Every shot flies the same time, so they are a prefix. */
+  function landedImpacts(sim) {
+    const impacts = sim.state.impacts;
+    const firedBy = sim.state.t - flightSeconds(sim) + 1e-9;
+    let n = impacts.length;
+    while (n > 0 && impacts[n - 1].t > firedBy) n--;
+    return n === impacts.length ? impacts : impacts.slice(0, n);
+  }
+
   function markStats() {
     statsDirty = true;
     if (statsTimer != null) return;
@@ -110,6 +125,7 @@ export function createFiringRange({
     lastTick = now;
     const deg = readDegreesPerCount();
     const before = sim.state.shots;
+    const landedBefore = landedImpacts(sim).length;
     movedUp = mouse.y < 0;
     if (bar) {
       moveBarCursor(sim);
@@ -119,10 +135,12 @@ export function createFiringRange({
       sim.advance(dt, { x: mouse.x * deg, y: -mouse.y * deg });
     }
     mouse = { x: 0, y: 0 };
-    if (sim.state.shots !== before) markStats();
+    const landed = landedImpacts(sim).length;
+    if (sim.state.shots !== before || landed !== landedBefore) markStats();
     render();
     if (dragSlider) setSliderFromCursor(sim);
-    if (locked || !sim.settled()) schedule();
+    // Bullets still in flight keep the clock running until they land.
+    if (locked || !sim.settled() || landed < sim.state.impacts.length) schedule();
   }
 
   function schedule() {
@@ -435,20 +453,23 @@ export function createFiringRange({
   function lethalImpact(sim) {
     const w = sim.state.weapon;
     if (!Number.isFinite(w._hsMult) || !Number.isFinite(w._limbMult)) return null;
-    const impacts = sim.state.impacts;
+    const impacts = landedImpacts(sim);
     if (!impacts.length) return null;
     const summary = summarizeTargetImpacts(w, readDistance(), rangeImpactZones(impacts));
     if (summary.lethalShot == null) return null;
     const impact = impacts[summary.lethalShot - 1];
-    // Time to kill runs from the first shot on the board.
-    return { impact, hits: summary.lethalHit, shot: summary.lethalShot, ms: (impact.t - impacts[0].t) * 1000 };
+    // Time to kill runs from the first shot on the board until the lethal
+    // bullet arrives, as the damage chart's Flight option counts it.
+    const flight = flightSeconds(sim);
+    return { impact, hits: summary.lethalHit, shot: summary.lethalShot, landedAt: impact.t + flight, ms: (impact.t - impacts[0].t + flight) * 1000 };
   }
 
   function drawOverlay(frame, sim) {
     const { ctx, PL, PT, PW, PH, toX, toY, targetImpactYcm, targetHitTest, aimOffset, cmAt, sprayDotRadius } = frame;
     const w = sim.state.weapon;
     const col = '#c9a227';
-    const impacts = sim.state.impacts;
+    // A shot shows once its bullet reaches the target distance.
+    const impacts = landedImpacts(sim);
 
     // Hit zones are resolved once per shot; the zone is a world-space result
     // so later zoom or pan changes never move a hit onto a miss.
@@ -484,7 +505,7 @@ export function createFiringRange({
     // The killing shot gets a ring that pulses out as it lands and fades.
     const kill = lethalImpact(sim);
     if (kill) {
-      const age = sim.state.t - kill.impact.t;
+      const age = sim.state.t - kill.landedAt;
       // The capture frame flashes red once per new kill.
       if (kill.impact !== flashedKill && age < KILL_PULSE_S) {
         flashedKill = kill.impact;
@@ -589,7 +610,7 @@ export function createFiringRange({
     clampAim(frame, sim);
     drawOverlay(frame, sim);
     syncCursor(frame, sim, syncAimedControl(sim));
-    const zones = rangeImpactZones(sim.state.impacts);
+    const zones = rangeImpactZones(landedImpacts(sim));
     return {
       ...frame,
       targetHits: [{ weapon: sim.state.weapon, zones, hits: zones.flat().filter(Boolean).length, total: zones.flat().length }],
@@ -639,6 +660,8 @@ export function createFiringRange({
     isLocked: () => locked,
     supportsLock: () => supportsLock,
     live: () => ensureLive(),
+    /** Shots on the board whose bullets have landed. */
+    landed: () => { const sim = ensureLive(); return sim ? landedImpacts(sim) : []; },
     triggerModeFor,
   };
 }

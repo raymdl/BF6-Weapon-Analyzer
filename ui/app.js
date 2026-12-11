@@ -3057,7 +3057,7 @@ function refreshRangeStats() {
   const slot = document.getElementById('rcRangeStats');
   const live = firingRange?.live();
   if (!slot || !live) return;
-  const zones = rangeImpactZones(live.state.impacts);
+  const zones = rangeImpactZones(firingRange.landed());
   slot.outerHTML = rangeStatsHtml({ targetHits: [{ weapon: live.state.weapon, zones, hits: zones.flat().filter(Boolean).length, total: zones.flat().length }] });
 }
 
