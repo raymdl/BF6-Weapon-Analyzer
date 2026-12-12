@@ -88,9 +88,11 @@ function buildDialog() {
         <div class="import-list"></div>
       </div>
     </div>
-    <div class="import-foot"><button class="import-cancel" type="button">Cancel</button><button class="loadout-done import-apply" type="button" disabled>Apply</button></div>`;
+    <div class="import-foot"><button class="import-cancel import-copy" type="button" disabled title="Copy the marked screenshot and attachment list as one image, to paste and share">Copy Image</button><button class="import-cancel import-save" type="button" disabled title="Save the marked screenshot and attachment list as one PNG">Save Image</button><button class="import-cancel" type="button">Cancel</button><button class="loadout-done import-apply" type="button" disabled>Apply</button></div>`;
   dialog.querySelector('.import-close').addEventListener('click', () => dialog.close());
-  dialog.querySelector('.import-cancel').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.import-cancel:not(.import-copy):not(.import-save)').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.import-copy').addEventListener('click', copySnapshot);
+  dialog.querySelector('.import-save').addEventListener('click', saveSnapshot);
   // An attachment list open inside the overlay takes the first Escape or outside click; the overlay the next one.
   let listWasOpen = false;
   const listOpen = () => !!dialog.querySelector('.att-menu');
@@ -147,8 +149,79 @@ export async function importScreenshot(blob, { targets, target, onTarget, apply 
 }
 export const importDialogOpen = () => !!dialog?.open;
 
+/**
+ * Copy the dialog as one picture: the marked screenshot with the weapon, total and attachment rows drawn beside it,
+ * as they stand now (the visitor's corrections included), coloured as the dialog shows them.
+ */
+function renderSnapshot() {
+  const shot = dialog.querySelector('.import-shot canvas');
+  const visible = e => e && !e.hidden && e.offsetParent !== null;
+  const shown = row => { const s = row.querySelector('.import-sel'); if (visible(s)) return s; return [...row.querySelectorAll('.import-name')].find(visible); };
+  const rows = [...dialog.querySelectorAll('.import-row')].map(row => {
+    const v = shown(row), num = row.querySelector('.import-num'), slot = row.querySelector('.import-slot');
+    return { num: num.textContent, numColor: getComputedStyle(num).color, slot: slot.textContent.toUpperCase(),
+      text: v ? (v.tagName === 'SELECT' ? v.selectedOptions[0]?.text ?? '' : v.textContent) : '', color: v ? getComputedStyle(v).color : '' };
+  });
+  const wsel = dialog.querySelector('.import-weapon-sel'), total = dialog.querySelector('.import-total');
+  const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
+
+  const H = shot.height, rowH = Math.round(H / Math.max(14, rows.length + 3)), pad = Math.round(rowH * 0.35);
+  const fs = Math.round(rowH * 0.42), font = w => `${w} ${fs}px 'Segoe UI', system-ui, sans-serif`;
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  // the side is as wide as its longest line needs
+  g.font = font(700);
+  const slotW = Math.max(...rows.map(r => g.measureText(r.slot).width), 0), numW = g.measureText('00').width;
+  const textW = Math.max(...rows.map(r => g.measureText(r.text).width), 0);
+  const headW = g.measureText(wsel?.selectedOptions[0]?.text ?? '').width + g.measureText(total?.textContent ?? '').width + pad * 2;
+  const sideW = Math.ceil(Math.max(rowH * 6, pad * 4 + numW + slotW + textW + pad * 2, headW + pad * 2));
+  c.width = shot.width + sideW; c.height = Math.max(H, (rows.length + 1.5) * rowH + pad * 2);
+  g.fillStyle = v('--bg2'); g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(shot, 0, 0);
+  g.fillStyle = v('--border'); g.fillRect(shot.width, 0, Math.max(1, Math.round(fs / 12)), c.height);
+  const x0 = shot.width + pad * 1.5, x1 = c.width - pad * 1.5;
+  g.textBaseline = 'middle';
+  let y = pad + rowH / 2;
+  g.font = font(700); g.fillStyle = v('--text'); g.textAlign = 'left'; g.fillText(wsel?.selectedOptions[0]?.text ?? '', x0, y);
+  if (total) { g.fillStyle = getComputedStyle(total).color; g.textAlign = 'right'; g.fillText(total.textContent, x1, y); }
+  y += rowH;
+  for (const r of rows) {
+    const top = y - rowH / 2 + rowH * 0.08;
+    g.fillStyle = v('--bg3'); g.beginPath(); g.roundRect(x0 - pad / 2, top, x1 - x0 + pad, rowH * 0.84, fs / 3); g.fill();
+    g.textAlign = 'left';
+    g.font = font(700); g.fillStyle = r.numColor; g.fillText(r.num, x0, y);
+    g.font = font(400); g.fillStyle = v('--muted'); g.fillText(r.slot, x0 + numW + pad / 2, y);
+    g.font = font(700); g.fillStyle = r.color || v('--text'); g.fillText(r.text, x0 + numW + slotW + pad * 1.5, y);
+    y += rowH;
+  }
+  return c;
+}
+const snapshotPng = () => new Promise((resolve, reject) => renderSnapshot().toBlob(b => (b ? resolve(b) : reject(new Error('no image'))), 'image/png'));
+function flash(btn, text) {
+  btn.dataset.label ??= btn.textContent;
+  btn.textContent = text; clearTimeout(btn.resetTimer);
+  btn.resetTimer = setTimeout(() => { btn.textContent = btn.dataset.label; }, 1800);
+}
+async function copySnapshot() {
+  const btn = dialog.querySelector('.import-copy');
+  try {
+    // the blob as a promise, so Safari still counts the write as part of the click
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': snapshotPng() })]);
+    flash(btn, 'Copied');
+  } catch { flash(btn, 'Copy failed'); }
+}
+async function saveSnapshot() {
+  const btn = dialog.querySelector('.import-save');
+  try {
+    const url = URL.createObjectURL(await snapshotPng());
+    const name = (dialog.querySelector('.import-weapon-sel')?.selectedOptions[0]?.text ?? 'loadout').replace(/[^\w.-]+/g, '-');
+    const a = el('a'); a.href = url; a.download = `${name}-loadout.png`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch { flash(btn, 'Save failed'); }
+}
+
 function clearResult({ status, weaponEl, list, warns, applyBtn, label }) {
   weaponEl.textContent = ''; list.textContent = ''; warns.textContent = '';
+  for (const b of dialog.querySelectorAll('.import-copy, .import-save')) b.disabled = true;
   applyBtn.disabled = true; applyBtn.textContent = `Apply to ${label}`; applyBtn.onclick = null;
   status.hidden = false;
 }
@@ -334,6 +407,7 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
   }
   sync();
   if (!ok) return;
+  for (const b of dialog.querySelectorAll('.import-copy, .import-save')) b.disabled = false;
   applyBtn.disabled = false;
   applyBtn.onclick = () => { dialog.close(); apply(r.weapon, entries.map(e => e.value()).filter(Boolean).map(({ slot, id }) => ({ slot, id }))); };
 }

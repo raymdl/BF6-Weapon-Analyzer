@@ -828,7 +828,9 @@ body.rc-plot-expanded{overflow:hidden}
 .import-foot{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;border-top:1px solid var(--border);flex-shrink:0}
 .import-cancel{min-height:34px;padding:0 14px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:.78rem;letter-spacing:.03em}
 .import-cancel:hover{color:var(--text);border-color:var(--muted)}
-.import-apply:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.import-apply:disabled,.import-copy:disabled,.import-save:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.import-copy,.import-save{min-width:104px}
+.import-save{margin-right:auto}
 @media (max-width:700px){
   .import-body{flex-direction:column}
   .import-shot{flex:0 0 38%}
