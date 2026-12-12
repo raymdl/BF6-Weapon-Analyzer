@@ -783,6 +783,7 @@ body.rc-plot-expanded{overflow:hidden}
 /* Screenshot import: the drop box in the slot menu, then the review dialog */
 .import-drop{margin:3px 4px 2px;padding:14px 10px;border:1px dashed var(--border);border-radius:4px;color:var(--muted);font-size:0.68rem;letter-spacing:.03em;text-align:center;line-height:1.4}
 .import-drop.over{border-color:var(--accent);color:var(--text)}
+.import-drop-note{margin-top:6px;font-size:.6rem;opacity:.75}
 .slot-menu .import-choose{display:block;text-align:center}
 .import-dialog{width:min(1040px,calc(100vw - 32px));height:min(620px,calc(100dvh - 32px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);overflow:hidden}
 .import-dialog:not([open]){display:none}

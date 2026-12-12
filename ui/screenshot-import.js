@@ -39,6 +39,25 @@ function readImage(image, weapon = null) {
   return new Promise((resolve, reject) => { pending.set(id, { resolve, reject }); worker.postMessage({ type: 'read', id, image, weapon }); });
 }
 
+// usage counts (event names only, nothing the visitor entered); a no-op until the counter script is on the page
+const count = name => { try { window.goatcounter?.count?.({ path: name, title: name, event: true }); } catch { /* counting never breaks the import */ } };
+const seg = s => String(s ?? 'none').replace(/[^\w.-]+/g, '-'), att = v => (v ? `${seg(v.slot)}/${seg(v.id)}` : 'none');
+/** Once a screenshot is read as a weapon: the weapon and each tile as read. Ids only; the screenshot is never sent. */
+function countRead(r) {
+  const w = seg(r.weapon);
+  count(`import/weapon/${w}`);
+  for (const t of r.tiles) if (!t.unclear && t.slot && t.id) count(`import/read/${w}/${att(t)}`);
+}
+/** On Apply, for debugging the reader: what each unread tile was filled with, and each read tile the visitor changed. */
+function countApply(weapon, entries) {
+  const w = seg(weapon);
+  for (const e of entries) {
+    const v = e.value();
+    if (e.unclear) count(`import/unread/${w}/${v ? att(v) : 'left-default'}`);
+    else if (e.read && e.changed()) count(`import/fixed/${w}/${att(e.read)}/to/${att(v)}`);
+  }
+}
+
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 export const imageFromClipboard = e => [...(e.clipboardData?.items ?? [])].find(i => i.type.startsWith('image/'))?.getAsFile() ?? null;
 
@@ -61,7 +80,9 @@ export function renderDropBox(menu, onImage) {
     const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/'));
     if (f) onImage(f);
   });
-  box.append(text, input);
+  // usage counts send the weapon and attachment ids once a screenshot is read (countRead); the screenshot itself stays here
+  const note = el('div', 'import-drop-note', 'The screenshot stays in your browser. Anonymous counts of the weapon and attachments it reads help improve the reader.');
+  box.append(text, note, input);
   menu.append(box);
   if (touch) {  // straight from the rear camera
     const cam = el('input'); cam.type = 'file'; cam.accept = 'image/*'; cam.setAttribute('capture', 'environment'); cam.hidden = true;
@@ -115,7 +136,7 @@ export async function importScreenshot(blob, { targets, target, onTarget, apply 
   const $ = s => dialog.querySelector(s);
   const pick = targets.find(t => t.to === target) ?? targets[0];
   const ctx = { status: $('.import-status'), weaponEl: $('.import-weapon'), list: $('.import-list'), warns: $('.import-warns'),
-    applyBtn: $('.import-apply'), g: $('canvas').getContext('2d'), apply, cls: pick.cls, label: pick.label };
+    applyBtn: $('.import-apply'), g: $('canvas').getContext('2d'), apply, cls: pick.cls, label: pick.label, counted: false };
   const title = $('.import-title'); title.textContent = 'Import screenshot to ';
   const tsel = el('select', `import-sel import-target-sel ${pick.cls}`);
   tsel.setAttribute('aria-label', 'Import to');
@@ -145,6 +166,7 @@ export async function importScreenshot(blob, { targets, target, onTarget, apply 
   const { g } = ctx;
   g.canvas.width = bmp.width; g.canvas.height = bmp.height; g.drawImage(bmp, 0, 0); bmp.close();
   ctx.image = g.getImageData(0, 0, g.canvas.width, g.canvas.height);
+  count('import-screenshot');
   await readInto(ctx, null, run);
 }
 export const importDialogOpen = () => !!dialog?.open;
@@ -206,7 +228,7 @@ async function copySnapshot() {
   try {
     // the blob as a promise, so Safari still counts the write as part of the click
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': snapshotPng() })]);
-    flash(btn, 'Copied');
+    flash(btn, 'Copied'); count('import-copy');
   } catch { flash(btn, 'Copy failed'); }
 }
 async function saveSnapshot() {
@@ -214,7 +236,7 @@ async function saveSnapshot() {
   try {
     const url = URL.createObjectURL(await snapshotPng());
     const name = (dialog.querySelector('.import-weapon-sel')?.selectedOptions[0]?.text ?? 'loadout').replace(/[^\w.-]+/g, '-');
-    const a = el('a'); a.href = url; a.download = `${name}-loadout.png`; a.click();
+    const a = el('a'); a.href = url; a.download = `${name}-loadout.png`; a.click(); count('import-save');
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   } catch { flash(btn, 'Save failed'); }
 }
@@ -243,7 +265,7 @@ async function readInto(ctx, weapon, run = ++importSeq) {
     say(weapon ? 'Reading the screenshot as the chosen weapon…' : 'Reading the screenshot…');
     result = await readImage(ctx.image, weapon);
   } catch (e) {
-    say(`The screenshot couldn't be read: ${e.message}`);
+    say(`The screenshot couldn't be read: ${e.message}`); count('import-failed');
     if (picker && !stale()) {
       // the picker shows no weapon, so choosing the same one again reads again
       if (!picker.querySelector('option[value=""]')) { const o = el('option', null, 'Choose a weapon'); o.value = ''; o.disabled = true; picker.prepend(o); }
@@ -252,6 +274,10 @@ async function readInto(ctx, weapon, run = ++importSeq) {
     return;
   }
   if (stale() || !dialog.open) return;  // another screenshot or weapon came in meanwhile, or the dialog was closed
+  // once per screenshot: a re-read as a chosen weapon is the same screenshot
+  if (!weapon && result.tiles?.some(t => t.unclear)) count('import-unclear');
+  // the loadout once per screenshot, when it is first read as a weapon (by the reader, or as the one the visitor chose)
+  if (!ctx.counted && typeof result.weapon === 'string') { ctx.counted = true; countRead(result); }
   showResult(result, { ...ctx, onWeapon: wid => readInto(ctx, wid) });
 }
 
@@ -385,6 +411,7 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
       entry.cover = by => { entry.covered = by; if (sel) sel.hidden = !!by; from.hidden = !by; from.textContent = !by ? '' : by === '?' ? 'From the hidden tile' : `From tile ${by}`; };
     }
     entry.num = o.num;
+    entry.read = o.kind === 'tile' || o.kind === 'hidden' ? { slot: t.slot, id: t.id } : null;  // what the reader gave this row
     item.appendChild(noteEl);
     entries.push(entry);
     list.appendChild(item);
@@ -406,8 +433,8 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
     }
   }
   sync();
-  if (!ok) return;
+  if (!ok) { count('import-no-weapon'); return; }
   for (const b of dialog.querySelectorAll('.import-copy, .import-save')) b.disabled = false;
   applyBtn.disabled = false;
-  applyBtn.onclick = () => { dialog.close(); apply(r.weapon, entries.map(e => e.value()).filter(Boolean).map(({ slot, id }) => ({ slot, id }))); };
+  applyBtn.onclick = () => { count('import-apply'); if (entries.some(e => e.changed())) count('import-corrected'); countApply(r.weapon, entries); dialog.close(); apply(r.weapon, entries.map(e => e.value()).filter(Boolean).map(({ slot, id }) => ({ slot, id }))); };
 }
