@@ -68,6 +68,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 34 | None (zeroing, no attachment) | Mk 1 Mod 0 | Suspected game error | Zeroing is fixed at 75 m and cannot be changed. The six other DMRs and the seven bolt-action rifles offer 100 to 500 m. The Mk 1 Mod 0 stores the carbines' single-distance zeroing list instead of the DMR bracket. | Matches game (clan report, 8 December 2026): locked to a 75 m zero in the Soldier Target view (`fixedZero`) |
 | 35 | Sights and scopes | Many weapons across classes | Visual error | On some soldier skins the left thumb or hand is drawn inside the scope picture and can cover its lower half. Suspected cause: those skins' hands are not hidden from the scope picture as they should be. | Not modelled |
 | 36 | Scopes of 2.50x and above | GRT-CPS | Visual error | The gun's rail guards are drawn at the bottom of the scope picture, where its other parts are left out. Suspected cause: one setting of their material is off where the gun's other parts have it on. | Not modelled |
+| 37 | Unstoppable Force weapon package | Z84M | Visual error | When aiming down sights the gun and arms move out of view and nothing is drawn while aiming, the optic included. Started with update 2.1.3.0. Suspected cause: the update added a short iron sight for this package that is fitted even when an optic is used. The PW5A3 Broadsword package has the same rule and is a candidate, not checked. | Not modelled |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -900,6 +901,26 @@ zoom and sway reduction.
 - **Related.** The thumb drawn in the scope picture on some soldier skins (entry 35) looks like
   the same kind of fault on a hand: a material setting left off, so the scope picture does not
   leave the hand out.
+- **Site.** Not modelled.
+
+### 37. Z84M Unstoppable Force: the gun leaves the view when aiming
+
+- **In-game.** With the Unstoppable Force package on the Z84M, the gun and arms are drawn normally
+  from the hip. When aiming starts they move forward and down out of view within about 0.1 s
+  (still drawn, the laser included), and nothing is drawn while aiming: no gun, no optic. Seen in
+  an operator-supplied firing-range video on 2.1.3.0 with the package as shipped (EOTech holo
+  sight, laser, light, bipod).
+- **When it happens.** Since update 2.1.3.0; it worked before. In the same video the Warfighter
+  package aims normally. Other optics and iron sights on Unstoppable Force have not been checked.
+- **Suspected cause.** Update 2.1.3.0 gave the Z84M a short iron sight for its short barrel and
+  added a matching part for this package. The rule that fits the package's short iron sight asks
+  only for the package, not for iron sights being fitted, unlike every other rule for this
+  package's parts. If the game follows it, an iron sight with its own aiming data is fitted
+  together with the optic. It is a match in the files, not a mechanism.
+- **Candidate.** The PW5A3 Broadsword package is the only other weapon package whose iron sight
+  has a rule of this kind. It has not been checked in game.
+- **Details.** In the [research
+  note](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#z84m-unstoppable-force-package-gun-leaves-the-view-when-aiming-12-december-2026).
 - **Site.** Not modelled.
 
 ## Source data inconsistencies
