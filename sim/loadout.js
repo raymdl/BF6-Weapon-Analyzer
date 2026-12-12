@@ -7,12 +7,28 @@ export function attachmentSlots(weapon, data) {
   return data.WEAPON_ATTS?.[weapon?.id]?.slots ?? {};
 }
 
+/**
+ * Grip menu order: weapon-specific (Factory) grips, then verticals, stubbies, handstops and angled, bipods and grip
+ * pods, then anything else (Actuated Module, Underslung Mount). Within a kind: cheapest first, and at equal cost the
+ * one without the moving ADS accuracy penalty first. Sorted here rather than in the GRIPS list, whose positions
+ * share links use.
+ */
+const GRIP_KINDS = [/^Factory /, /Vertical/, /Stubby/, /Handstop|Angled/, /Bipod|Grip Pod/];
+const gripKind = a => { const i = GRIP_KINDS.findIndex(re => re.test(a.name ?? '')); return i < 0 ? GRIP_KINDS.length : i; };
+function sortGrips(grips, weapon) {
+  const pts = a => a.weaponOverrides?.[weapon?.id]?.pts ?? a.pts ?? 0;
+  const movingPenalty = a => ((a.weaponOverrides?.[weapon?.id]?.movingAdsSpreadTierMod ?? a.movingAdsSpreadTierMod ?? 0) < 0 ? 1 : 0);
+  return grips.sort((a, b) => gripKind(a) - gripKind(b) || pts(a) - pts(b) || movingPenalty(a) - movingPenalty(b));
+}
+
 /** Options retain their attachment type independently of their physical slot. */
 export function availableMountAttachments(weapon, slot, data) {
   const wa = data.WEAPON_ATTS?.[weapon?.id];
-  return (attachmentSlots(weapon, data)[slot]?.accepts ?? []).flatMap(type =>
-    (data[MOUNT_CATALOGS[type]] ?? []).filter(a => a.id !== 'none' && wa[type]?.includes(a.id))
-      .map(a => ({ ...a, type })));
+  return (attachmentSlots(weapon, data)[slot]?.accepts ?? []).flatMap(type => {
+    const list = (data[MOUNT_CATALOGS[type]] ?? []).filter(a => a.id !== 'none' && wa[type]?.includes(a.id))
+      .map(a => ({ ...a, type }));
+    return type === 'grip' ? sortGrips(list, weapon) : list;
+  });
 }
 
 /** Convert old shared-slot state once; an explicit rail selection takes priority. */
