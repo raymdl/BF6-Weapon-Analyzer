@@ -12,7 +12,7 @@ or database.
 ```mermaid
 flowchart TD
     Page["index.html + styles + Chart.js"] --> App["ui/app.js"]
-    App --> Fetch["Promise.all: fetch nine live JSON files"]
+    App --> Fetch["Promise.all: fetch ten live JSON files"]
     Fetch --> Context["Indexes and calculation contexts"]
     Context --> Restore["Restore URL and loadout defaults"]
     Restore --> Build["Selected build: applyAttachments"]

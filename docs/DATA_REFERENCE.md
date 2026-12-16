@@ -65,9 +65,10 @@ Recoil groups contain `dir`, `amount`, `amountMult`, `amountExp`, `dirVar`,
 The simulator consumes these for amount/variation and per-axis recovery.
 `duration` supplies the time over which each impulse is delivered, with recovery
 active during delivery. Muzzle overrides and ergonomic additions change that time.
-All 136 base aim-state durations in the current 68-weapon dataset are 0.025
+All 138 base aim-state durations in the current 69-weapon dataset are 0.025
 seconds (the 63 weapons of September 2026 were checked against Frosty, the four
-Season 5 weapons read from 2.1.1.0, the NSW4 from 2.1.2.0); this is not a global simulator constant.
+Season 5 weapons read from 2.1.1.0, the NSW4 from 2.1.2.0, the Mk 1 Mod 0
+from 2.1.3.0); this is not a global simulator constant.
 `decNorm` and `shootingDecScale` remain retained without separate native norm or
 shooting-state behavior. See [recoil and spread](RECOIL_SPREAD_MODEL.md).
 

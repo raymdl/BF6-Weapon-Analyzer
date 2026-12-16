@@ -1120,8 +1120,9 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
 
 **Gate:** `python scripts/frosty-update-gate.py --build "<datamining>/builds/<build>" --site "<Analyzer repo>"`
 (research repo) prints PASS: the data validation, the ten site checks, the checklist site
-check, the records check, no empty checklist cell, and a mapping file written by the current
-generator from the current site data. A run with `--skip` prints INCOMPLETE, not PASS. Also:
+check, the records check, no empty checklist cell, a mapping file written by the current
+generator from the current site data, and material grids unchanged since they were last read
+(they are in no route list, so only this check shows a change). A run with `--skip` prints INCOMPLETE, not PASS. Also:
 tests for the changed areas pass; labels updated.
 
 ### New weapons, sight drawings and screenshot import data

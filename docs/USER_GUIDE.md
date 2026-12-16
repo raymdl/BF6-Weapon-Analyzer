@@ -47,7 +47,7 @@ Hover a weapon button or a weapon name above the comparison stats to read its
 in-game description. All 69 weapons have descriptions, also exposed as accessible
 descriptions. Of the 63 weapons before Season 5, 61 use Frosty text and two (M2010
 ESR, SV-98) use verified game captures; the four Season 5 weapons' descriptions were
-read from the 2.1.1.0 files.
+read from the 2.1.1.0 files, the NSW4's from 2.1.2.0 and the Mk 1 Mod 0's from 2.1.3.0.
 
 Hover an attachment control or option to read its in-game description where
 available. The selected control also exposes the text as an accessible description.
@@ -105,6 +105,26 @@ header pins at the top, and its chosen weapon joins the header once its own row 
 scrolled under; tap the pinned rows to return to that weapon. Weapons further down pin
 at the bottom the same way, chosen weapon first and its header after it.
 The attachment menus appear once a weapon is chosen.
+
+### Import a loadout from a screenshot
+
+The upload button beside **Copy** reads a weapon and its attachments from a screenshot
+of the in-game loadout. Drop, paste or choose the image. A dialog shows what was read
+before anything changes: correct any attachment there, choose which weapon it goes to,
+and select **Apply**. The first import loads the reader, about 46 MB of files before
+compression, so it takes longer than later ones.
+
+The screenshot is read in the browser and is not uploaded.
+
+### What the site counts
+
+The site has no accounts. Two services count visits and use:
+
+- **Cloudflare Web Analytics** counts page views on every page load.
+- **GoatCounter** counts screenshot imports: the weapon and attachments read, any
+  attachment corrected or left unread, and whether an import was applied, copied, saved
+  or failed. Its script loads with the page but sends nothing until an import. The
+  screenshot itself is never sent.
 
 ## Overview and attachment effects
 
