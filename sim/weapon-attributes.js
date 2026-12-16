@@ -140,6 +140,9 @@ export function createWeaponAttributeModel({ balance, catalogs, attributes }) {
       precision = { panel: null, method: 'missing-input' };
     } else if (table) {
       const k = keys(weapon, build, table, recoilBuild, recoilMult);
+      // The game's Precision bar does not change when the fire selector is set to semi-auto
+      // (checked in game on the M433), so the lookup keeps the loadout's own fire rate.
+      if (atts.fireMode === 'single') k.rpm = applyAttachments(weapon, { ...atts, fireMode: undefined }).rpm;
       precision = lookup(table, k);
     }
     const rounded = value => Number.isFinite(value) ? Math.round(value) : null;

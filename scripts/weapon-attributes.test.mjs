@@ -29,6 +29,16 @@ for(const file of ['composite-current-panels-2026-09-21','composite-remaining-pa
   assert.deepEqual(failures,[]);
  });
 }
+test('selecting semi-auto changes no score',()=>{
+ const failures=[];
+ for(const weapon of weapons.filter(w=>w.availableFireModes?.includes('single'))) {
+  const atts={};resetAttsForWeapon(atts,weapon,catalogs);
+  const {precisionMethod:_,...plain}=calculate(weapon,atts),{precisionMethod:__,...semi}=calculate(weapon,{...atts,fireMode:'single'});
+  if(JSON.stringify(plain)!==JSON.stringify(semi)) failures.push(`${weapon.id} ${JSON.stringify(semi)} expected ${JSON.stringify(plain)}`);
+ }
+ assert.deepEqual(failures,[]);
+});
+
 test('missing Precision table does not invent a score',()=>{
  const model=createWeaponAttributeModel({balance,catalogs,attributes:{...read('data/weapon_attributes.json'),tables:{}}});
  const weapon=weapons.find(w=>w.id==='ef88');const atts={};resetAttsForWeapon(atts,weapon,catalogs);

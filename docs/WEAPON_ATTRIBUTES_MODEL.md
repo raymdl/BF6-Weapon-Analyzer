@@ -203,7 +203,7 @@ The checker constructs six keys:
 |---|---|
 | `amountSum` | Table base amount sum plus resolved ADS recoil amount tier changes |
 | `variationSum` | Table base variation sum plus resolved variation tier changes |
-| `rpm` | Resolved firing rate |
+| `rpm` | Resolved firing rate. With semi-auto selected, the rate of the loadout's default mode: the game's bar does not change with the selector (checked on the M433, 16 December 2026) |
 | `minAngle` | The checker's `recoilIncAds` input; do not substitute an arbitrary ADS spread field based on the key name |
 | `duration` | Resolved ADS recoil duration |
 | `decrease` | ADS decrease factor multiplied by the separately stored recoil-decay multiplier; the simulator's recovery scale (0.865) is not applied here, so the score matches the stat screen |
