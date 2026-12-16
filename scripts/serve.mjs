@@ -9,7 +9,8 @@ const types = {
   '.mjs': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
 };
 
-createServer((request, response) => {
+/** A server for the repository's files; the caller picks the port. */
+export const createSiteServer = () => createServer((request, response) => {
   const relative = normalize(decodeURIComponent(new URL(request.url, `http://${request.headers.host}`).pathname))
     .replace(/^([/\\])+/, '');
   let path = join(root, relative);
@@ -24,4 +25,8 @@ createServer((request, response) => {
   } catch {
     response.writeHead(404).end('Not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`BF6 Weapon Analyzer: http://localhost:${port}/`));
+});
+
+if (process.argv[1] === import.meta.filename) {
+  createSiteServer().listen(port, '127.0.0.1', () => console.log(`BF6 Weapon Analyzer: http://localhost:${port}/`));
+}

@@ -13,7 +13,8 @@ node scripts/test.mjs
 [CI](../.github/workflows/validate-data.yml) runs these on pushes and pull requests
 using Node 20. The runner selects the top-level `scripts/*.test.mjs` files and
 passes them to Node's test runner. It excludes frozen site copies and Python research
-tests. No dependency install, browser harness, raw captures or Git history is required.
+tests. `page-load.test.mjs` needs Chrome, which CI's runner has; a computer without it skips that test.
+No dependency install, raw captures or Git history is required.
 The runner reports the current test count.
 
 `validate-data.mjs` checks IDs/classes, required values, curves and acceptance policy,
@@ -48,6 +49,7 @@ All paths in this table are under `scripts/`.
 | [optic-costs.test.mjs](../scripts/optic-costs.test.mjs) | Each weapon's optic categories and point costs equal the latest Frosty optic mapping. |
 | [required-data.test.mjs](../scripts/required-data.test.mjs) | Missing/non-finite source fields, strict callers, and non-blocking browser reporting with independent stats preserved. |
 | [runtime-syntax.test.mjs](../scripts/runtime-syntax.test.mjs) | UI and simulation modules parse. This does not execute a browser. |
+| [page-load.test.mjs](../scripts/page-load.test.mjs) | The page starts in headless Chrome from a comparison link: no uncaught error, both weapons shown, weapon list drawn. Other hosts are blocked, so a run is not counted as a visit. |
 | [recoil.test.mjs](../scripts/recoil.test.mjs) | Analytic recovery, timed delivery, overlapping impulses, clock reset/burst pauses, compensation, aim-state factors, and deterministic seeds. Attachment tests also cover Smooth duration and receiver composition without base mutation. |
 | [live-fire.test.mjs](../scripts/live-fire.test.mjs) | The live stepper reproduces the batch recoil path and spread sequence shot for shot under a held trigger, trigger-mode gating (auto, single, burst), magazine and reload, settling after release, the sensitivity conversion constants, and the pellet cone around each shell of a pellet load. |
 | [recoil-gestures.test.mjs](../scripts/recoil-gestures.test.mjs) | Desktop modifier-click redraw and Soldier aim, drag/cancel exclusions, and the Angle Plot origin. |
