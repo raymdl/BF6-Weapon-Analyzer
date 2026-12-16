@@ -242,6 +242,7 @@ def main():
         ("optic-tooltips", ["optic-tooltips.py", "--tooltips", t, "--mapping", om, "--individual", optics]),
         ("point-costs", ["frosty-point-costs.py", *raw]),
         ("handling", ["frosty-attachment-handling.py", *raw]),
+        ("effects", ["frosty-attachment-effects.py", *raw]),
         ("barrel-ads", ["frosty-barrel-ads.py", *raw, "--identities", str(identities)]),
         ("weapons", ["frosty-weapons.py", *raw, *strings]),
         ("ammo", ["frosty-ammo.py", *raw]),

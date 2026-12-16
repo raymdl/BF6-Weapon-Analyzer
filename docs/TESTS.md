@@ -10,8 +10,8 @@ node scripts/validate-ship-surface.mjs
 node scripts/test.mjs
 ```
 
-[CI](../.github/workflows/validate-data.yml) runs these on pushes and pull requests
-using Node 20. The runner selects the top-level `scripts/*.test.mjs` files and
+[CI](../.github/workflows/validate-data.yml) runs these on pushes to `main` and on pull requests
+using Node 20, and publishes a push to GitHub Pages only when they pass. The runner selects the top-level `scripts/*.test.mjs` files and
 passes them to Node's test runner. It excludes frozen site copies and Python research
 tests. `page-load.test.mjs` needs Chrome, which CI's runner has; a computer without it skips that test.
 No dependency install, raw captures or Git history is required.

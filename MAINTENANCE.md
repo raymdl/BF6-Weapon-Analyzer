@@ -15,7 +15,7 @@ node scripts/test.mjs
 git diff --check
 ```
 
-CI runs the first three using Node 20. The local server is
+CI runs the first three using Node 20, and a push to `main` is published only when they pass. The local server is
 `node scripts/serve.mjs` (port 5174), or `serve.bat` on Windows. No dependency
 installation is needed for the normal product suite. UI changes also require the
 [manual walkthrough](docs/TESTS.md#manual-ui-verification).
@@ -186,6 +186,21 @@ keeps different from the files is a row in `data-src/overrides-weapons.json` (ge
 `frosty-weapons`, `field` the printed leaf path, kinds `convention`, `observed`,
 `pending-check`, `precision`). Run it on the previous build as well: the differences
 between the two runs are the update's weapon changes.
+
+Attachment effects (recoil, smoothing, spread, sway, handling, velocity and spotting values of
+muzzles, barrels, ergonomics, grips and lights in `data/attachments.json`) and the shared ladders
+(`ADS_SPD_TIERS`, `ADS_MOVE_TIERS`, `DRAW_TIME_TABLES`, `CONSOLE_RECOIL_MULT`) have a checker; it
+writes no site data:
+
+```sh
+python scripts/frosty-attachment-effects.py --raw <capture>/raw ... --descriptors <...> --catalog <...> --check
+```
+
+It joins each choice to its record through the point-cost mapping and adds up the effects the record
+reaches. Ergonomics effects that apply in one fire mode only (Match Trigger, burst and full-auto
+packages) and deployed bipod effects are not read. A value the site keeps different from the files is
+a row in `data-src/overrides-effects.json`. A new effect field on a site entry fails the run until the
+script compares it or lists it in `NOT_READ`.
 
 Ammunition effects (`data/ammo.json`) and projectile values (`data/ballistics.json`)
 have a checker as well; it writes no site data:

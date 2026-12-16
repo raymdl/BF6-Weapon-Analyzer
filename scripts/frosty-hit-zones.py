@@ -49,7 +49,7 @@ AMMO_BY_SUFFIX = {
     "FMJ": "standard", "Tungsten": "penetration", "Frangible": "frangible", "HollowPoint": "hollow_pt",
     "BallisticTip": "synthetic", "PolymerCase": "lightweight", "Polymer_Case": "lightweight", "PolymerLinks": "lightweight",
     "Match": "long_range", "MatchTungsten": "range_pen", "Subsonic": "subsonic",
-    "SubsonicHollowPoint": "subsonic_hp", "SubsonicTungsten": "subsonic_pen",
+    "SubsonicHollowPoint": "subsonic_hp", "SubsonicTungsten": "subsonic_pen", "Supersonic": "supersonic",
     "Buckshot": "buckshot", "No00Buckshot": "buckshot_00", "Flechette": "flechette", "Slugs": "slugs",
 }
 

@@ -388,7 +388,8 @@ copies; the build's own graph IDs file (`frosty-graph-ids.py`, from the sources 
 `scripts/update-graph-sources.txt`) and its graph bodies; the strings export; the multiplayer
 copies; the sight files, with the previous build's `mesh-list.txt` (a listed mesh the new
 build no longer has is printed as "not dumped": a renamed or removed sight model, not a
-failure); and the attachment icon atlas pages. Then it prints **`YOU CAN PLAY NOW`**: tell the
+failure); the attachment icon atlas pages; and the two material grids the hit zones are read
+from (raw capture). Then it prints **`YOU CAN PLAY NOW`**: tell the
 operator, since everything after it reads saved files. After that it writes the text catalog
 files and runs `record` and `verify`. `--dry-run` prints the plan. If it reports a job not
 done, the game stays closed: fix the cause and run `window` again, which does only the jobs
@@ -997,9 +998,10 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
    python scripts/frosty-check-all.py --build "<datamining>/builds/<build>" --research "<research repo>" [--raw "<later capture>/raw"]
    ```
 
-   It runs ten checks against the committed data: tooltips, availability, compatibility,
-   individual optics, optic tooltips, point costs, handling, barrel ADS, weapon records and
-   ammunition with projectiles and their lifetimes. When all ten pass, run it once more with `--stamp`: that writes
+   It runs eleven checks against the committed data: tooltips, availability, compatibility,
+   individual optics, optic tooltips, point costs, handling, attachment effects (muzzle, barrel,
+   ergonomics, grip and light values, and the shared stat ladders), barrel ADS, weapon records and
+   ammunition with projectiles and their lifetimes. When all eleven pass, run it once more with `--stamp`: that writes
    `data/provenance/data-status.json` (the build each data file section was verified through)
    and is the only way those labels move.
    Run it on the new build before changing anything: its failures are the update's work list
@@ -1008,18 +1010,27 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
    generators that write (`--out` and the default outputs), not by hand; a new attachment or
    weapon first needs rows in new dated mapping files. Deliberate differences are rows in
    `data-src/overrides*.json`; a row the new build makes STALE, REDUNDANT or UNUSED fails the
-   run and is reviewed, not silenced. All ten must exit 0 on the committed data at the end of
-   Stage 9. The availability and weapon-record scripts only check; the ammunition script writes only
+   run and is reviewed, not silenced. All eleven must exit 0 on the committed data at the end of
+   Stage 9. The availability, attachment-effects and weapon-record scripts only check; the ammunition script writes only
    the lifetimes reference file below.
    Three generators need refreshed inputs
    first; a run with the check turned off is not a result:
    - `frosty-sniper-brakes.py`: its trace hashes the source graphs (2.1.2.0: 298 differed after
      a re-bake). Refresh the trace on any update whose comparison shows changed graphs.
    - `frosty-ballistics.py`: needs a hit-zones trace taken on the new build (the current one is
-     from the 2026-09 XML export and fails on 4,286 stale sources). Refresh it once the
-     material grids of the new build are captured.
-   - `frosty-hit-zones.py`: needs the material grids through the bounded reader; capture them
-     on every new build whose comparison shows changed grids or bullet materials.
+     from the 2026-09 XML export and fails on 4,286 stale sources). Refresh it from the
+     material grids `window` captured.
+   - `frosty-hit-zones.py`: needs the material grids `window` captured.
+
+   **Headshot, limb and collateral values.** Run this on every new build (research repo):
+
+   ```bash
+   python scripts/frosty-material-grid-read.py --build "<datamining>/builds/<build>" --site "<Analyzer repo>" --write
+   ```
+
+   It compares the site's hit zones and the collateral table with the two captured grids, names each
+   difference, and records the read when there is none. The update gate fails until that is done for
+   the build's grids. A difference is a site change: regenerate `data/hit_zones.json`, then run it again.
 
    **Reference files.** `data/attachment-names.json` (in-game attachment names) and
    `data/projectile-lifetimes.json` (bullet lifetimes and the projectile each weapon and ammunition
@@ -1119,9 +1130,9 @@ reused. Apply what it settles and remove the item from IN_GAME_CHECKS.md in the 
    an unattended run.
 
 **Gate:** `python scripts/frosty-update-gate.py --build "<datamining>/builds/<build>" --site "<Analyzer repo>"`
-(research repo) prints PASS: the data validation, the ten site checks, the checklist site
-check, the records check, no empty checklist cell, a mapping file written by the current
-generator from the current site data, and material grids unchanged since they were last read
+(research repo) prints PASS: the data validation, the eleven site checks, the checklist site
+check, the records check, no empty checklist cell, a mapping file that holds what the current
+generator writes from the current site data, and material grids unchanged since they were last read
 (they are in no route list, so only this check shows a change). A run with `--skip` prints INCOMPLETE, not PASS. Also:
 tests for the changed areas pass; labels updated.
 
