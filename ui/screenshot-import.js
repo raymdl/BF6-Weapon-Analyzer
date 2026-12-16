@@ -19,17 +19,27 @@ let onStage = () => {};
 function startWorker() {
   if (workerReady) return workerReady;
   worker = new Worker(ENGINE_URL, { type: 'module' });
+  const started = worker;
   workerReady = new Promise((resolve, reject) => {
+    // A crash ends the reader at any point: fail the start and every read still waiting, and start afresh next time.
+    const fail = message => {
+      const error = new Error(message);
+      started.terminate();
+      if (worker === started) workerReady = null;
+      reject(error);
+      for (const read of pending.values()) read.reject(error);
+      pending.clear();
+    };
     worker.onmessage = ({ data: m }) => {
       if (m.type === 'stage') onStage(m.text);
       else if (m.type === 'ready') resolve();
       else if (m.type === 'result') { pending.get(m.id)?.resolve(m.result); pending.delete(m.id); }
       else if (m.type === 'error') {
-        if (m.id === undefined) { workerReady = null; worker.terminate(); reject(new Error(m.message)); }
+        if (m.id === undefined) fail(m.message);
         else { pending.get(m.id)?.reject(new Error(m.message)); pending.delete(m.id); }
       }
     };
-    worker.onerror = e => { workerReady = null; reject(new Error(e.message || 'The screenshot reader failed to load')); };
+    worker.onerror = e => fail(e.message || 'The screenshot reader failed to load');
   });
   worker.postMessage({ type: 'init', site: SITE_URL });
   return workerReady;

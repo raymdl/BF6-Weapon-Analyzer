@@ -616,7 +616,7 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
   // Tables and weapon bases use Frosty's source order: higher means faster.
   // Catalog magazine/movement shifts have the opposite sign; ADS tier mods do not.
   // Sum all contributions before clamping to the table's 0-based bounds.
-  let _adsTimeMs = null, _sprintRecoveryMs = null, _adsMoveSpeedMult = null, _deployTimeMs = null, _undeployTimeMs = null;
+  let _adsTimeMs = null, _sprintRecoveryMs = null, _adsMoveSpeedMult = null, _adsMoveIndex = null, _deployTimeMs = null, _undeployTimeMs = null;
   let _drawTimeResolution = null;
   if (wm?.defAds != null && wm?.defAms != null) {
     const adsIdx = Math.max(0, Math.min(ADS_SPD_TIERS.length - 1,
@@ -628,6 +628,7 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
       - (sightData?.adsMoveSpeedTierShift ?? 0)));
     _adsTimeMs       = ADS_SPD_TIERS[adsIdx];
     _adsMoveSpeedMult = ADS_MOVE_TIERS[amsIdx];
+    _adsMoveIndex = amsIdx;
     const timingAttachments = [magData, grp, ergoData, bar, muz, las, lit, ammoType, classTrait];
     _drawTimeResolution = resolveDrawTime({
       weaponMag: wm,
@@ -722,7 +723,7 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
       .map(att => att?.utilities)),
     _movingAdsSpreadTierMod: movingAdsSpreadTierMod,
     _adsTimeTierMod:         combinedAdsTimeTierMod,
-    _adsTimeMs, _sprintRecoveryMs, _adsMoveSpeedMult, _deployTimeMs, _undeployTimeMs,
+    _adsTimeMs, _sprintRecoveryMs, _adsMoveSpeedMult, _adsMoveIndex, _deployTimeMs, _undeployTimeMs,
     _hsMult:                 hsMult,
     _limbMult:               limbMult,
     _collateralMult:         collateralMult,

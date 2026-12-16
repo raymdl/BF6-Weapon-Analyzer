@@ -1080,7 +1080,28 @@ function updateAssumedFootnote() {
   });
 }
 
+/**
+ * Rendering the sidebar replaces its controls, which would drop keyboard focus to
+ * the page. This notes the focused control by its section, label and place, and
+ * returns a function that focuses its replacement. Mouse focus is left alone.
+ */
+const SIDEBAR_FOCUSABLE = 'button, select, input, [tabindex]';
+function keepSidebarFocus() {
+  const el = document.activeElement;
+  if (!el?.matches(':focus-visible') || !document.getElementById('loadoutPanel')?.contains(el)) return () => {};
+  const labelOf = node => node.getAttribute('aria-label') || node.textContent.trim();
+  const { id } = el, label = labelOf(el);
+  const boxId = el.parentElement.closest('[id]').id;
+  const index = [...document.getElementById(boxId).querySelectorAll(SIDEBAR_FOCUSABLE)].indexOf(el);
+  return () => {
+    if (document.activeElement && document.activeElement !== document.body) return;
+    const all = [...(document.getElementById(boxId)?.querySelectorAll(SIDEBAR_FOCUSABLE) ?? [])];
+    const next = (id && document.getElementById(id)) || all.find(node => labelOf(node) === label) || all[Math.min(index, all.length - 1)];
+    next?.focus({ preventScroll: true });
+  };
+}
 function renderSidebar() {
+  const restoreFocus = keepSidebarFocus();
   shownSlots().forEach((_, i) => {
     renderSavedLoadoutSection(`savedSec${i + 1}`, i);
     buildClassFilter(`classFilter${i + 1}`, i);
@@ -1092,6 +1113,7 @@ function renderSidebar() {
   syncSlotSections();
   syncSlotMenuButtons();
   updateAssumedFootnote();
+  restoreFocus();
 }
 /** Show the sidebar sections for Weapons 3 and 4, and set the add button. */
 function syncSlotSections() {
@@ -4799,7 +4821,10 @@ function flashShare(text, ok) {
 
 async function copyShareLink() {
   syncUrl();
-  const url = location.href;
+  // A link copied from the popout opens the full page.
+  const link = new URL(location.href);
+  link.searchParams.delete('popout');
+  const url = link.href;
   let ok = false;
   try { await navigator.clipboard.writeText(url); ok = true; } catch { /* fall through */ }
   if (!ok) {
@@ -4904,6 +4929,14 @@ function bindShareMenu() {
 }
 
 function bindEvents() {
+  // The page writes its own hash with replaceState, which fires no event. A hashchange is
+  // a link pasted into this tab, Back, or the popout opened again: load what it describes.
+  window.addEventListener('hashchange', () => location.reload());
+
+  // Focus rings on the recoil menus show only while moving by keyboard (see .rc-select).
+  document.addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); }, true);
+  document.addEventListener('pointerdown', () => document.documentElement.classList.remove('kbd'), true);
+
   // Logo → home. Every loadout and view choice lives in the location hash, so
   // reloading the bare path is the one reset guaranteed to match a cold load
   // rather than a hand-rolled teardown that misses a slot or a cached build.

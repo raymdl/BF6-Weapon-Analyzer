@@ -33,7 +33,8 @@ export function createWeaponAttributeModel({ balance, catalogs, attributes }) {
       deploy: draw[wm?.deployTimeTable]?.deploy.indexOf(build._deployTimeMs) ?? -1,
       adsTime: balance.ADS_SPD_TIERS.indexOf(build._adsTimeMs),
       sprint: draw.sprint.indexOf(build._sprintRecoveryMs),
-      adsMove: balance.ADS_MOVE_TIERS.indexOf(build._adsMoveSpeedMult),
+      // The table's first two rows hold the same value, so the value alone cannot give the row.
+      adsMove: build._adsMoveIndex ?? -1,
       movingAds: balance.MOVING_ACC_TIERS.indexOf(build.spread?.adsMove?.[0]),
     };
   }
