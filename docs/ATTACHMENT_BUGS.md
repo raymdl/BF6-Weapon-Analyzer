@@ -69,6 +69,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 35 | Sights and scopes | Many weapons across classes | Visual error | On some soldier skins the left thumb or hand is drawn inside the scope picture and can cover its lower half. Suspected cause: those skins' hands are not hidden from the scope picture as they should be. | Not modelled |
 | 36 | Scopes of 2.50x and above | GRT-CPS | Visual error | The gun's rail guards are drawn at the bottom of the scope picture, where its other parts are left out. Suspected cause: one setting of their material is off where the gun's other parts have it on. | Not modelled |
 | 37 | Unstoppable Force weapon package | Z84M | Visual error | When aiming down sights the gun and arms move out of view and nothing is drawn while aiming, the optic included. Started with update 2.1.3.0. Suspected cause: the update added a short iron sight for this package that is fitted even when an optic is used. The PW5A3 Broadsword package has the same rule and is a candidate, not checked. | Not modelled |
+| 38 | Low-Profile Stubby with the CQB Sights | PW7A2 | Visual error | When aiming, the soldier's left hand stands in front of the folded iron sight and covers the front post, so the sight cannot be used. | Not modelled |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -921,6 +922,20 @@ zoom and sway reduction.
   has a rule of this kind. It has not been checked in game.
 - **Details.** In the [research
   note](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#z84m-unstoppable-force-package-gun-leaves-the-view-when-aiming-12-december-2026).
+- **Site.** Not modelled.
+
+### 38. PW7A2 CQB Sights blocked by the left hand with the Low-Profile Stubby
+
+- **In-game.** Aiming with the CQB Sights and the Low-Profile Stubby, the soldier's left hand stands
+  directly in front of the rear notch. It covers the front post and the aim point, so the sight
+  cannot be used. Seen in the firing range on 17 December 2026 (2.1.3.1). A shot without the grip
+  shows the front post clear.
+- **Why this sight.** The CQB Sights are the gun's folded irons. Their sight line is about 21 mm
+  lower than the Aperture Sight's (99.3 against 119.9 mm in the files), which puts it at the height
+  of the hand. Where the hand sits while aiming cannot be read from the files.
+- **Not checked.** Other grips with the CQB Sights, and the UMG-40's CQB Sights.
+- **Not the same as entry 35.** That is the hand drawn inside a scope's picture on some skins. Iron
+  sights have no scope picture; here the hand itself is in the way.
 - **Site.** Not modelled.
 
 ## Source data inconsistencies
