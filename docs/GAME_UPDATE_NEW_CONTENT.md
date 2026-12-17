@@ -86,7 +86,7 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
 ## Sight drawings for new weapons and optics
 
 The Sight menu shows a drawing of each sight (added 17 November 2026 on 2.1.2.0: 41 optics,
-72 iron sights). A sight without a drawing still works: its tooltip shows the text only. So
+72 iron sights; 73 since the Mk 1 Mod 0, 17 December). A sight without a drawing still works: its tooltip shows the text only. So
 this step never blocks the rest of Stage 9, and it runs after the weapon or optic is in
 `data/attachments.json`.
 
@@ -98,8 +98,9 @@ this step never blocks the rest of Stage 9, and it runs after the weapon or opti
    ```
 
    The current folders are `builds\2.1.2.5\reports\optic-redraw-2026-12-07\svg` and
-   `builds\2.1.2.5\reports\iron-redraw-2026-12-07\svg` in the datamining folder (the redraw
-   of 7 December 2026, after the reticle rework). The
+   `builds\2.1.3.0\reports\iron-redraw-2026-12-17\svg` in the datamining folder (the redraw
+   of 7 December 2026, after the reticle rework; the iron sights with the Z84M, PW7A2 CQB
+   Sights and Mk 1 Mod 0 drawn on 2.1.3.0). The
    script rewrites `assets/sights/` and `data/sight-previews.json`; with unchanged folders
    `git status` stays clean. Expect every new weapon (its iron sights, and a second iron sight if it has one) and every
    new optic. An existing optic added to more weapons needs nothing: an optic has one drawing
@@ -107,9 +108,10 @@ this step never blocks the rest of Stage 9, and it runs after the weapon or opti
 2. **Move the drawing scripts to the open build, once per build.** They are run-folder
    scripts with the 2.1.2.0 paths written in, and 2.1.2.0 is sealed by then. Copy the script
    folders and their kept inputs into dated folders under the new build's `reports\` and
-   change the build paths. On 2.1.2.5 the scripts are in `optic-redraw-2026-12-07` and
-   `iron-redraw-2026-12-07`; they still read meshes and kept inputs from the sealed 2.1.2.0
-   folders and keep their own caches. Record what had to change in the checklist's
+   change the build paths. The optic scripts are in 2.1.2.5's `optic-redraw-2026-12-07` and still
+   read meshes and kept inputs from the sealed 2.1.2.0 folders. The iron-sight scripts are in
+   2.1.3.0's `iron-redraw-2026-12-17`, which holds its own inputs; its `README.txt` lists the
+   steps for adding or redrawing a sight. Record what had to change in the checklist's
    "Decisions made during the run".
 3. **Draw** by the recipe in the research repo's
    [sight drawings](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#sight-drawings-2120-17-november-2026)
