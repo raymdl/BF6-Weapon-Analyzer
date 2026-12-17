@@ -332,6 +332,19 @@ assets. The command now reads the baseline catalog first, checked on that run's 
      assets and `Systems/Gameplay/DataVersion` are the known non-gameplay pattern. Receipts at
      the previous Head carry forward. Run Stage 8 if the hotfix's notes list fixes; the run
      then ends with the report.
+     - **Mode and level files** (hotfix check group `modes-levels`: `Gamemodes/` and
+       `_Layers_Gameplay/`) are out of site scope, and no route list holds the level layers, so
+       only their catalog record shows a change. Explain each in `hotfixCheck` by capturing the
+       changed files into `reports\<topic>-<date>` and comparing them with the earlier capture
+       (`scripts/frosty-level-links.py` for sector links and order; 2.1.3.1, 17 December 2026:
+       Operation High Roller's sector order).
+     - **Same archive Head.** A hotfix can keep the previous client's Head (2.1.3.1). `buildpaths.py`
+       then reads both clients' folders, newest dated last, which is right only because the
+       catalog comparison shows nothing else changed: say so in `catalogCheck`.
+     - **Label.** Use EA's hotfix number when EA gives one. Without one, use the next number in
+       EA's pattern (the last digit plus one: 1.1.3.1, 1.4.3.1, 2.1.3.1) for the first hotfix
+       after a release, stating in `labelSource` that EA has not confirmed it; otherwise
+       `<build> hotfix <date>`.
    - **New build** (layouts differ, or assets were added, removed or changed in gameplay
      data): `record <old build>` (it adds the step 3 capture), `seal <old build>`, compress it
      with `compact /c /s:"builds\<old build>" /exe:lzx /i /q` (bytes, read-only flags and
