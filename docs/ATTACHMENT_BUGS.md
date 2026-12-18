@@ -70,6 +70,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 36 | Scopes of 2.50x and above | GRT-CPS | Visual error | The gun's rail guards are drawn at the bottom of the scope picture, where its other parts are left out. Suspected cause: one setting of their material is off where the gun's other parts have it on. | Not modelled |
 | 37 | Unstoppable Force weapon package | Z84M | Visual error | When aiming down sights the gun and arms move out of view and nothing is drawn while aiming, the optic included. Started with update 2.1.3.0. Suspected cause: the update added a short iron sight for this package that is fitted even when an optic is used. The PW5A3 Broadsword package has the same rule and is a candidate, not checked. | Not modelled |
 | 38 | Low-Profile Stubby with the CQB Sights | PW7A2 | Visual error | When aiming, the soldier's left hand stands in front of the folded iron sight and covers the front post, so the sight cannot be used. | Not modelled |
+| 39 | Weapon packages (loadout menu) | All weapons | Suspected game error | A package chosen for a weapon is forgotten when another weapon is equipped: the first weapon goes back to the package whose attachments were last edited. Started with update 2.1.3.0. Suspected cause: the update rewired the menu's Equip handlers, and choosing a package no longer saves it as the weapon's active package. | Not modelled |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -733,6 +734,24 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
 - **Site.** The Soldier Target view uses a 75 m zero for the Mk 1 Mod 0 (`fixedZero` in
   `data/weapons.json`); its zeroing button shows 75 m and does not cycle.
 - **What would close it.** A patch that gives the Mk 1 Mod 0 the DMR 100 to 500 m zeroing bracket.
+
+### 39. Weapon package choice is forgotten when another weapon is equipped
+
+- **Status.** Suspected game error, since update 2.1.3.0.
+- **In-game.** Choose a package for weapon A and equip it, then equip weapon B in the same slot.
+  Weapon A's tile goes back to an earlier package, and equipping A again gives that package. Seen on
+  the UMG-40 and PW7A2 on 18 December 2026 (2.1.3.1), in the loadout menu.
+- **Which package it goes back to.** The one whose attachments were last edited in Customize. Editing
+  an attachment on the wanted package makes it the one the weapon keeps. Attachment choices on every
+  package are kept.
+- **Does not fix it.** Deploying or entering the firing range, the package's Favorite button,
+  restarting the game, repairing the install.
+- **Suspected cause.** 2.1.3.0 rewired the Equip handlers of the weapon and package screens: they
+  were given the equipped loadout item and are now given only a loadout id, and the package screen
+  no longer receives the equipped package id. The handlers' compiled logic cannot be read, so the
+  lost save step itself is not seen. Detail: [Frosty
+  note](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/UI_TEXT.md#weapon-package-choice-not-saved-on-equip-18-december-2026).
+- **Site.** Not modelled.
 
 ## Description errors
 
