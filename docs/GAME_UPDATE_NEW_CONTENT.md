@@ -225,9 +225,12 @@ mapping file (step 1) are final.
 3. **Check coverage.** The icon script ends with every site choice that has no icon. On 2.1.2.0
    that is one: the M1014 8 Rnd magazine. A choice without an icon is still offered by cost and
    checked by the stat panel, but a new weapon or attachment in that list needs a look at its
-   icon link (the mapping's `uiLink.assets`, or the optic's AAM record). Iron sights are not
-   choices: they have no icon, the main irons are read by cost and position, and the dialog
-   offers a weapon's other irons (M16A4, M4A1, PW7A2, UMG-40) as corrections only.
+   icon link (the mapping's `uiLink.assets`, or the optic's AAM record). Iron sights are in the
+   list too. Their icon comes from the weapon's "Iron Sights" AAM record; one named otherwise, or
+   a weapon's second irons (M16A4, M4A1, PW7A2, UMG-40), needs a row in the icon script's
+   `IRON_AD` or `IRON_SPRITE` table. The reader takes irons by cost where no optic shares it, and
+   uses the icon to tell the two sets apart and on the bolt actions, whose optics cost the same.
+   The M16A4's two sets share one icon, so its tile reads as the main irons.
    Optic accessories get their icons from the same AAM records (their `OpticAccessory` atlas
    sprites). The reader treats a tile on the accessory spot, right of the sight in the top row,
    as an accessory, and no tile elsewhere as one. On 2.1.2.0 every accessory choice has an icon.

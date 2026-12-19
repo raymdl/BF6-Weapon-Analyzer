@@ -9,7 +9,7 @@ site's own data). Which icon each choice uses comes from the game:
   scripts/frosty-ebx-decode.py; an optic with no record on a weapon takes the sprite it uses on most weapons;
 - the AD_* asset's atlas sprite (ad-refs.json, sprites.json) and the atlas page images, from the attachment icon
   atlas export in the Datamining build folder (about 80 MB, not in this repository).
-Iron sights have no icon: the reader finds them by cost and position.
+- iron sights: the weapon's AAM record '<weapon> - Iron Sights', or the IRON_* tables below for the few named otherwise.
 
 It also adds each optic's tile label ("SIGHT 1.50X", "VARIABLE 1-4X", "THERMAL HYBRID": its AD_* asset's label in the
 research repo's latest attachment descriptions file) to import-data.json's labels, beside the ones the data script wrote.
@@ -128,6 +128,33 @@ for w, recs in records.items():
         if k in seen: continue
         seen.add(k); add(w, 'accessory', k[0], hit, ad)
 
+# Iron sights: not in import-data.json's choices (the reader takes them by cost where it can), so they are added here with
+# the site's points. The main irons come from the weapon's AAM record; these are the ones that record does not give:
+# - IRON_AD: an AD asset under another name (the B36A4's "Standard Scope") and the second irons;
+# - IRON_SPRITE: the AD asset sits beside the weapon, outside the atlas export's AD list, so its sprite is named here
+#   (decoded 19 Dec 2026 from 2.1.3.0: AD_MG5_IronSights -> 69, AD_RSAR999_IronSights -> 107).
+UI_AD = 'Common/UI/Static/Metadata/Attachments/'
+IRON_AD = {('b36a4', 'iron'): UI_AD + 'G36/AD_G36_Sight', ('m4a1', 'carry_handle_irons'): UI_AD + 'M4A1/AD_M4A1_CarrySights',
+           ('pw7a2', 'cqb_sights'): UI_AD + 'MP7A2/AD_MP7A2_Sight_CQB', ('umg40', 'cqb_sights'): UI_AD + 'UMP40/AD_UMP40_Sight_CQC',
+           ('m16a4', 'flip_up_irons'): UI_AD + 'M16A3/AD_M16A3_IronSights_USGI'}  # same icon as its main irons
+IRON_SPRITE = {('m121a2', 'iron'): ('T_UI_DPF_MG5_Sight_Single_Icon', 'Common/Hardware/Weapons/MG/MG5/AD_MG5_IronSights'),
+               ('rspr', 'iron'): ('T_UI_DPF_RSAR999_Sight_Single_Icon', 'Common/Hardware/Weapons/SMG/RSAR999/AD_RSAR999_IronSights')}
+attachments = json.loads((REPO / 'data/attachments.json').read_text(encoding='utf-8'))
+iron_pts = {s['id']: s['pts'] for s in attachments['SIGHTS'] if s.get('category') == 'iron'}
+for w, pts in data['iron'].items(): site[(w, 'sight', 'iron')] = pts
+for k in data['names']:
+    w, slot, i = k.split('|')
+    if slot == 'sight' and i in iron_pts: site[(w, slot, i)] = attachments['WEAPON_ATTS'][w].get('sightPoints', {}).get(i, iron_pts[i])
+irons = [k for k in site if k[1] == 'sight' and (k[2] == 'iron' or k[2] in iron_pts)]
+for w, slot, i in irons:
+    if (w, i) in IRON_SPRITE:
+        sprite, ad = IRON_SPRITE[(w, i)]
+        hit = next((('Sight_IconAtlas', s['index']) for s in sprites['Sight_IconAtlas'] if s['name'] == sprite), None)
+    else:
+        ad = IRON_AD.get((w, i)) or next((a for n, a in records.get(w, []) if i == 'iron' and re.search(r'- iron sights?$', n, re.I)), None)
+        hit = sprite_for_ad(ad) if ad else None
+    if hit: add(w, slot, i, hit, ad)
+
 # --- icon features (as the reader computes them for a screenshot tile)
 pages = {}
 def crop(atlas, idx):
@@ -166,7 +193,7 @@ s = json.dumps({'n': N, 'sprites': out_sprites, 'entries': entries}, separators=
 (OUT / 'icon-features.json').write_text(s)
 print(len(out_sprites), 'sprites', len(entries), 'entries', len(s) // 1024, 'KB raw', len(gzip.compress(s.encode())) // 1024, 'KB gzip')
 
-# --- optic tile labels into import-data.json (other slots' labels come from the data script)
+# --- sight tile labels into import-data.json (other slots' labels come from the data script)
 desc = args.descriptions or sorted((Path(args.mapping).parent).glob('frosty-attachment-descriptions-*.json'))[-1]
 if desc.name.split('descriptions-')[-1] != Path(args.mapping).name.split('mapping-')[-1]:
     print(f'WARNING: {desc.name} and {Path(args.mapping).name} differ in date: check both are from the current build')
@@ -175,9 +202,9 @@ sight_labels = {f"{e['weapon']}|sight|{e['id']}": adlabel[e['path'].lower()] for
 data['labels'] = {k: v for k, v in data.get('labels', {}).items() if k.split('|')[1] != 'sight'} | sight_labels
 (OUT / 'import-data.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 nsight = sum(1 for k in site if k[1] == 'sight')
-print(f'{len(sight_labels)} of {nsight} optic choices labelled from {desc.name}')
+print(f'{len(sight_labels)} of {nsight} sights labelled from {desc.name}')
 
-# --- coverage: site choices with no icon (irons are not choices: found by cost and position)
+# --- coverage: site choices with no icon, irons included
 missing = sorted(set(site) - {(e['weapon'], e['slot'], e['id']) for e in lib})
 print(len(missing), 'site choices without an icon (read by cost and the stat panel only):')
 for slot, n in collections.Counter(k[1] for k in missing).most_common(): print(f'  {slot}: {n}')

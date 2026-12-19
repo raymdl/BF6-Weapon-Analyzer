@@ -187,9 +187,9 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       ({ n, stats: st, labels: lab } = components(m, W, H));
     }
     const keep = top < 0.2 ? new Uint8Array(W * H) : Uint8Array.from(m);  // sight crop only: multi-part icons (ammo) need every part
-    for (let i = 1; i < n; i++) {  // tile-border specks at the crop edge stretch the icon box
+    for (let i = 1; i < n; i++) {  // tile-border specks at the crop edge, or a stray pixel or two anywhere, stretch the icon box
       const [x0, y0, w0, h0, a0] = st[i];
-      const speck = a0 < 6 && (x0 === 0 || y0 === 0 || x0 + w0 === W || y0 + h0 === H);
+      const speck = a0 < 3 || a0 < 6 && (x0 === 0 || y0 === 0 || x0 + w0 === W || y0 + h0 === H);
       // something bright behind the tile showing through its edge (the light streak across the top row): icons end
       // well above the crop's bottom edge and never run down its right edge
       const streak = top >= 0.2 && (y0 + h0 === H || (x0 + w0 === W && h0 > 0.8 * H));
@@ -254,7 +254,13 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       if (BARS.includes(k) || k === 'mag') {
         let c;
         if (k === 'mag') c = toks.filter(([[bx0, by0], v]) => Math.abs(bx0 - x0) < 40 && by0 - y0 >= 5 && by0 - y0 < 100 && /^\d+$/.test(v)).map(([[, by0], v]) => [by0, v]);
-        else c = toks.filter(([[bx0, by0], v]) => bx0 > x1 + 100 && Math.abs(by0 - y0) < 15 && /^\d+$/.test(v)).map(([[bx0], v]) => [-bx0, v]);
+        else {
+          // the value is the first number right of the bar; a number further right on the row is the screen's own (the
+          // party counter beside the detailed panel's HIPFIRE). Its dim leading zero can be a box of its own: step past it.
+          const row = toks.filter(([[bx0, by0], v]) => bx0 > x1 + 100 && Math.abs(by0 - y0) < 15 && /^\d+$/.test(v)).sort((a, b) => a[0][0] - b[0][0]);
+          let i = 0; while (i + 1 < row.length && row[i + 1][0][0] - row[i][0][2] < row[i][0][3] - row[i][0][1]) i++;
+          c = row.length ? [[0, row[i][1]]] : [];
+        }
         if (c.length) {
           let v = parseInt(c.reduce((a, b) => (cmpTuple(b, a) < 0 ? b : a))[1]);
           if (BARS.includes(k) && v > 100) v %= 100;  // a leading-zero glyph misread as 1 ("077" -> "177")
@@ -523,6 +529,18 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       if (sl) { pick.set(ti, [1, { slot: sl, id: 'none' }]); usedS.add(sl); t.zero = true; } else pick.delete(ti);
     });
     const choices = CHOICES[wid] || [];
+    // on the sight spot, the irons' cost decides when no other sight has it (all but the bolt actions; choices hold no
+    // irons), and the stat panel has no say: the icon only picks between a weapon's two sets of irons
+    const ironCost = data.iron[wid], ironTi = spots.findIndex(s => s?.length === 1 && s[0] === 'sight');
+    const ironsOnly = ironCost !== undefined && !choices.some(([sl, , p]) => sl === 'sight' && p === ironCost);  // no optic at the irons' cost
+    const byCost = ironTi >= 0 && ironsOnly && tiles[ironTi].cost === ironCost
+      && ![...pick].some(([ti, [, e]]) => ti !== ironTi && e.slot === 'sight');
+    if (byCost) {
+      const cur = pick.get(ironTi);
+      if (cur) usedS.delete(cur[1].slot);
+      const sets = scored.filter(([, ti, e]) => ti === ironTi && e.slot === 'sight' && e.pts === ironCost);  // best icon first
+      pick.set(ironTi, [null, { slot: 'sight', id: sets[0]?.[2].id ?? 'iron' }]); usedS.add('sight');
+    }
     // a label with the tile's cost that only one choice has decides the tile: the panel check cannot drop it
     tiles.forEach((t, ti) => {
       if (!t.lab || t.cost === 0) return;
@@ -590,25 +608,26 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
         const sights = scored.filter(([, tj, e2]) => tj === ti && e2.slot === 'sight' && e2.pts === t.cost).map(([s2, , e2]) => [s2, e2]);  // already sorted by score
         if (sights.length && sights[0][0] > 0.45) pick.set(ti, sights[0]);
         else if (choices.some(([sl2, i2, pp]) => sl2 === 'sight' && i2 === 'iron' && pp === t.cost) || t.cost === 5) pick.set(ti, [null, { slot: 'sight', id: 'iron' }]);
-        t.panelChanged = true;
+        t.panelChanged = !(ironsOnly && t.cost === ironCost);  // irons by their cost, not by the panel
       } else { pick.delete(ti); t.options = [['?', 'not identified']]; }
     }
     if (chk) for (const [ti, [ss, sl, i]] of chk.pick) {
       const old = (pick.get(ti) || [null, null])[1];
       if (!old || old.slot !== sl || old.id !== i) { pick.set(ti, [ss, { slot: sl, id: i }]); tiles[ti].panelChanged = true; delete tiles[ti].options; }
     }
-    // no sight read: the top-row tile at the weapon's iron-sight cost is the irons (irons have no icon template)
+    // no sight read: the top-row tile at the weapon's iron-sight cost is the irons
     if (![...pick.values()].some(([, e]) => e && e.slot === 'sight')) {
       const iron = data.iron[wid];
       const topT = [...tiles.keys()].filter(ti => tiles[ti].box[1] < 0.2 * H && !isAcc(ti) && iron !== undefined && tiles[ti].cost === iron);
       if (topT.length) {
         const ti = topT.reduce((a, b) => (tiles[b].box[1] < tiles[a].box[1] ? b : a));
-        pick.set(ti, [null, { slot: 'sight', id: 'iron' }]); tiles[ti].panelChanged = true; delete tiles[ti].options;
+        tiles[ti].panelChanged = !ironsOnly || pick.has(ti);  // cost alone decides, unless the tile's icon had matched something else
+        pick.set(ti, [null, { slot: 'sight', id: 'iron' }]); delete tiles[ti].options;
       }
     }
     // which sight: the taller crop's shape score (keeps the hood: Mini Flex sloped, ROX square) plus the usual score
-    for (const [ti, [, e]] of [...pick]) {
-      if (!e || e.slot !== 'sight' || e.id === 'iron') continue;
+    for (const [ti, [sc, e]] of [...pick]) {
+      if (!e || e.slot !== 'sight' || (byCost && ti === ironTi) || (sc === null && e.id === 'iron')) continue;  // irons taken by cost or position
       const alts = scored.filter(([, tj, e2]) => tj === ti && e2.slot === 'sight' && e2.pts === tiles[ti].cost).map(([, , e2]) => { const [tl, , full] = tall.get(ti + '|' + e2.id); return [full + tl, e2]; });
       if (alts.length) {
         const best2 = alts.reduce((a, b) => (b[0] > a[0] ? b : a));

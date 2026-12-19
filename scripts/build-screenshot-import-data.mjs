@@ -1,7 +1,7 @@
 // Builds vendor/screenshot-import/import-data.json, the screenshot reader's lookup data, from the site's own data:
 // weapons (id, name, rpm, mag), each weapon's attachment choices (slot, id, points) as the loadout sidebar offers them,
-// iron-sight costs, and the sidebar's display names. Iron sights stay out of the choices: they have no icon, and the
-// reader finds them by cost and position (the review dialog offers a weapon's other irons as corrections).
+// iron-sight costs, and the sidebar's display names. Iron sights stay out of the choices: the
+// reader takes them by cost where no optic shares it, and the icon script adds their icons itself.
 // Also each choice's tile label (the short name an in-game tile shows on hover, "CRYO", "20 FAST"), from the research
 // repo's latest attachment mapping and description files (BF6_RESEARCH=<folder>, default the sibling checkout).
 // Also each weapon's rails and the slots on them (mounts), for the reader's empty-slot labels.

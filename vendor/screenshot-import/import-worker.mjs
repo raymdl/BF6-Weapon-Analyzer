@@ -70,7 +70,7 @@ const siteName = (w, slot, id) => data.names[`${w}|${slot}|${id}`]
   ?? (slot === 'sight' && sights.has(id) ? sights.get(id).weaponOverrides?.[w]?.name ?? sights.get(id).name : id);
 const ptsOf = (w, slot, id) => id === 'none' ? 0 : slot === 'sight' && id === 'iron' ? data.iron[w] ?? 0
   : (data.choices[w] ?? []).find(([sl, i]) => sl === slot && i === id)?.[2] ?? sitePts(w, slot, id);
-// a weapon's other iron sights (flip-up, carry handle, CQB): no icon, like the main irons, so offered as corrections only
+// a weapon's other iron sights (flip-up, carry handle, CQB): import-data.json's choices leave irons out, so they are listed here
 const secondIrons = w => sidebarOrder(w, 'sight').filter(id => id !== 'iron' && sights.get(id)?.category === 'iron');
 // every slot that can show as a tile on this weapon, in the sidebar's order, with its default and all its choices
 const SLOT_ORDER = ['muzzle', 'barrel', 'laser', 'light', 'sight', 'accessory', 'grip', 'ammo', 'mag', 'ergo'];
