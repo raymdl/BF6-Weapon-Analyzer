@@ -266,6 +266,16 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       if (row.length >= 1) out.velocity = row[0][1];
       if (row.length >= 2) out.adsMs = row[1][1];
     }
+    // the detailed panel (C) gives each on its own labelled row, with its unit: "MUZZLE VELOCITY 560M/S", "ADS TIME IN 133MS"
+    const rowValue = (label, re) => {
+      const lab = toks.find(([, t]) => t.toUpperCase().replace(/[^A-Z]/g, '').includes(label));
+      if (!lab) return undefined;
+      const [[, ly0, lx1]] = lab;
+      const v = toks.filter(([[bx0, by0], t]) => bx0 > lx1 && Math.abs(by0 - ly0) < 15 && re.test(t.replace(/\s+/g, ''))).sort((a, b) => a[0][0] - b[0][0])[0];
+      return v && parseInt(re.exec(v[1].replace(/\s+/g, ''))[1]);
+    };
+    if (out.velocity === undefined) { const v = rowValue('MUZZLEVELOCITY', /^(\d{2,4})M\/?S$/i); if (v !== undefined) out.velocity = v; }
+    if (out.adsMs === undefined) { const v = rowValue('ADSTIMEIN', /^(\d{2,4})MS$/i); if (v !== undefined) out.adsMs = v; }
     const used = toks.map(([, t]) => /^(\d{1,3})\/(\d{2,3})/.exec(t)).filter(m => m && parseInt(m[2]) >= 50 && parseInt(m[1]) <= parseInt(m[2]));
     if (used.length) out._pointsUsed = parseInt(used[0][1]);
     return out;
@@ -295,7 +305,8 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
         for (let i = lists.length - 1; ; i--) { if (i < 0) break outer; if (++pos[i] < lists[i].length) break; pos[i] = 0; }
       }
     }
-    if (!combos.length || !Object.keys(panel).length) return null;
+    // only stats can confirm a loadout: the header's points total alone (_pointsUsed) checks nothing
+    if (!combos.length || !Object.keys(panel).some(k => !k.startsWith('_'))) return null;
     const sims = simulate(combos.map(c => ({ weapon: wid, atts: Object.fromEntries(c.filter(p => !p[1].startsWith('_')).map(p => [p[1], p[2]])) })));
     const ranked = [];
     combos.forEach((c, i) => {
@@ -362,6 +373,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       const [x0, y0, x1, y1] = bbox(b), rx0 = (x0 - mx) / mh, ry0 = (y0 - my) / mh, rx1 = (x1 - mx) / mh, ry1 = (y1 - my) / mh;
       if (ry1 < -3.6 && rx1 < 1.2) return true;  // header, "90/100"
       if (rx0 > 2.8 && ry0 > -0.3) return true;  // stat panel
+      if (rx0 > 2.8 && ry0 > -4.6) return true;  // the detailed stat panel (C) starts higher, near the top-row tiles
       return insideTiles(tiles, b);
     };
   }
@@ -521,11 +533,14 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       const [sc, e] = pick.get(ti) || [null, null];
       if ((e && e.slot === 'sight') || t.cost === 0) return;
       if (t.byLabel) { pc.set(ti, [[sc, e.slot, e.id]]); return; }  // fixed, but still part of the panel's loadout
-      const mine = scored.filter(([, tj, ee]) => tj === ti && ee.slot !== 'sight' && ee.pts === t.cost && (ee.slot === 'accessory') === isAcc(ti)).map(([ss, , ee]) => [ss, ee.slot, ee.id]).sort((a, b) => cmpTuple(b, a));
+      // a tile on the sight spot holds a sight, whatever icon it matched best: a muzzle there can pass the panel check
+      // (the panel shows nothing a muzzle changes on some weapons), so only its sights are tried
+      const sightSpot = spots[ti]?.length === 1 && spots[ti][0] === 'sight', fits = sl => !sightSpot || sl === 'sight';
+      const mine = scored.filter(([, tj, ee]) => tj === ti && ee.slot !== 'sight' && fits(ee.slot) && ee.pts === t.cost && (ee.slot === 'accessory') === isAcc(ti)).map(([ss, , ee]) => [ss, ee.slot, ee.id]).sort((a, b) => cmpTuple(b, a));
       const top = mine.length ? mine[0][0] : 0, c = [], seen = new Set();
-      if (e) { c.push([sc !== null ? sc : top, e.slot, e.id]); seen.add(e.slot + '|' + e.id); }
+      if (e && fits(e.slot)) { c.push([sc !== null ? sc : top, e.slot, e.id]); seen.add(e.slot + '|' + e.id); }
       for (const [ss, sl, i] of mine) if (ss >= top - 0.2 && !seen.has(sl + '|' + i) && c.length < 4) { c.push([ss, sl, i]); seen.add(sl + '|' + i); }
-      for (const [sl, i] of t.options || []) if (!seen.has(sl + '|' + i)) { c.push([top - 0.3, sl, i]); seen.add(sl + '|' + i); }
+      for (const [sl, i] of t.options || []) if (fits(sl) && !seen.has(sl + '|' + i)) { c.push([top - 0.3, sl, i]); seen.add(sl + '|' + i); }
       if (c.length) pc.set(ti, [...c, [top - 1.2, `_free${ti}`, 'none']]);
     });
     let seen = tiles.reduce((a, t) => a + t.cost, 0);
