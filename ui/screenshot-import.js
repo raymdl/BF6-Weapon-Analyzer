@@ -7,6 +7,7 @@
  */
 
 import { attachStyledMenu } from './loadout.js';
+import { SITE_URL as SITE_ADDRESS } from './capture.js';
 
 const ENGINE_URL = new URL('../vendor/screenshot-import/import-worker.mjs', import.meta.url);
 const SITE_URL = new URL('../', import.meta.url).href;
@@ -197,34 +198,59 @@ function renderSnapshot() {
   const wsel = dialog.querySelector('.import-weapon-sel'), total = dialog.querySelector('.import-total');
   const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
 
-  const H = shot.height, rowH = Math.round(H / Math.max(14, rows.length + 3)), pad = Math.round(rowH * 0.35);
-  const fs = Math.round(rowH * 0.42), font = w => `${w} ${fs}px 'Segoe UI', system-ui, sans-serif`;
+  // drawn as the dialog itself, at its CSS sizes scaled to the screenshot: a title bar with the site's name, the
+  // screenshot in its dark well, the list beside it, and the site's address under the list (so a shared picture
+  // says where it came from), all inside the dialog's rounded border
+  const H = shot.height, W = shot.width, k = Math.max(1, W / 760), px = n => n * k;
+  const font = (w, size) => `${w} ${px(size)}px 'Segoe UI', system-ui, sans-serif`;
+  const set = (w, size, ls = 0, color) => { g.font = font(w, size); if ('letterSpacing' in g) g.letterSpacing = `${px(ls)}px`; if (color) g.fillStyle = color; };
   const c = document.createElement('canvas'), g = c.getContext('2d');
-  // the side is as wide as its longest line needs
-  g.font = font(700);
-  const slotW = Math.max(...rows.map(r => g.measureText(r.slot).width), 0), numW = g.measureText('00').width;
-  const textW = Math.max(...rows.map(r => g.measureText(r.text).width), 0);
-  const headW = g.measureText(wsel?.selectedOptions[0]?.text ?? '').width + g.measureText(total?.textContent ?? '').width + pad * 2;
-  const sideW = Math.ceil(Math.max(rowH * 6, pad * 4 + numW + slotW + textW + pad * 2, headW + pad * 2));
-  c.width = shot.width + sideW; c.height = Math.max(H, (rows.length + 1.5) * rowH + pad * 2);
+  const weapon = wsel?.selectedOptions[0]?.text ?? '', url = SITE_ADDRESS;
+  // the side is only as wide as its longest line needs, so the picture stays no wider than it must
+  set(400, 10.4, 0.7); const slotW = Math.max(...rows.map(r => g.measureText(r.slot).width), 0);
+  set(700, 11.5, 0.3); const textW = Math.max(...rows.map(r => g.measureText(r.text).width), 0);
+  set(700, 12.5, 0.3); const headW = g.measureText(weapon).width + g.measureText(total?.textContent ?? '').width + px(16);
+  set(400, 10.4, 0.3); const urlW = g.measureText(url).width;
+  const sideW = Math.ceil(Math.max(px(220), urlW, headW, px(7 + 14 + 8) + slotW + px(8) + textW + px(7)) + px(24));
+  const headH = px(46), rowH = px(22), gap = px(4), weaponH = px(20), urlH = px(16);
+  const sideH = px(10) + weaponH + px(8) + rows.length * (rowH + gap) - gap + px(12) + urlH + px(8);
+  // a wide screenshot is letterboxed in its well, as the dialog shows it, so the picture keeps the dialog's
+  // proportions (1040 x 620, .import-dialog) instead of growing into a long strip
+  c.width = Math.ceil(W + px(24)) + sideW;
+  const bodyH = Math.ceil(Math.max(H + px(24), sideH, c.width * 620 / 1040 - headH));
+  c.height = Math.ceil(headH + bodyH);
+  const line = px(1), radius = px(8);
+  g.beginPath(); g.roundRect(0, 0, c.width, c.height, radius); g.clip();
   g.fillStyle = v('--bg2'); g.fillRect(0, 0, c.width, c.height);
-  g.drawImage(shot, 0, 0);
-  g.fillStyle = v('--border'); g.fillRect(shot.width, 0, Math.max(1, Math.round(fs / 12)), c.height);
-  const x0 = shot.width + pad * 1.5, x1 = c.width - pad * 1.5;
-  g.textBaseline = 'middle';
-  let y = pad + rowH / 2;
-  g.font = font(700); g.fillStyle = v('--text'); g.textAlign = 'left'; g.fillText(wsel?.selectedOptions[0]?.text ?? '', x0, y);
-  if (total) { g.fillStyle = getComputedStyle(total).color; g.textAlign = 'right'; g.fillText(total.textContent, x1, y); }
-  y += rowH;
+  g.fillStyle = v('--bg'); g.fillRect(0, headH, W + px(24), bodyH);
+  g.fillStyle = v('--border'); g.fillRect(0, headH - line, c.width, line); g.fillRect(W + px(24), headH, line, bodyH);
+  const sx = px(12), sy = headH + (bodyH - H) / 2;
+  g.save(); g.beginPath(); g.roundRect(sx, sy, W, H, px(3)); g.clip(); g.drawImage(shot, sx, sy); g.restore();
+  // title bar: the site's logo
+  g.textBaseline = 'middle'; g.textAlign = 'left';
+  let y = headH / 2, x = px(12);
+  set(700, 16.8, 3, v('--accent')); g.fillText('BF6', x, y); x += g.measureText('BF6 ').width;
+  set(400, 16.8, 3, v('--muted')); g.fillText('/ WEAPON ANALYZER', x, y);
+  // side: weapon and total, then a card per slot
+  const x0 = W + px(24) + px(12), x1 = c.width - px(12);
+  y = headH + px(10) + weaponH / 2;
+  g.textAlign = 'left'; set(700, 12.5, 0.3, v('--text')); g.fillText(weapon, x0, y);
+  if (total) { g.textAlign = 'right'; set(700, 12.5, 0.3, getComputedStyle(total).color); g.fillText(total.textContent, x1, y); }
+  y = headH + px(10) + weaponH + px(8);
   for (const r of rows) {
-    const top = y - rowH / 2 + rowH * 0.08;
-    g.fillStyle = v('--bg3'); g.beginPath(); g.roundRect(x0 - pad / 2, top, x1 - x0 + pad, rowH * 0.84, fs / 3); g.fill();
+    g.fillStyle = v('--bg3'); g.beginPath(); g.roundRect(x0, y, x1 - x0, rowH, px(4)); g.fill();
+    const my = y + rowH / 2, nx = x0 + px(7), sx2 = nx + px(14 + 8), tx = sx2 + slotW + px(8);
     g.textAlign = 'left';
-    g.font = font(700); g.fillStyle = r.numColor; g.fillText(r.num, x0, y);
-    g.font = font(400); g.fillStyle = v('--muted'); g.fillText(r.slot, x0 + numW + pad / 2, y);
-    g.font = font(700); g.fillStyle = r.color || v('--text'); g.fillText(r.text, x0 + numW + slotW + pad * 1.5, y);
-    y += rowH;
+    set(700, 10.9, 0, r.numColor); g.fillText(r.num, nx, my);
+    set(400, 10.4, 0.7, v('--muted')); g.fillText(r.slot, sx2, my);
+    set(700, 11.5, 0.3, r.color || v('--text')); g.fillText(r.text, tx, my);
+    y += rowH + gap;
   }
+  // the site's address, quietly in the list's bottom corner
+  g.textAlign = 'right'; set(400, 10.4, 0.3, v('--muted')); g.fillText(url, x1, headH + bodyH - px(8) - urlH / 2);
+  // the dialog's outer border
+  g.lineWidth = line; g.strokeStyle = v('--border');
+  g.beginPath(); g.roundRect(line / 2, line / 2, c.width - line, c.height - line, radius - line / 2); g.stroke();
   return c;
 }
 const snapshotPng = () => new Promise((resolve, reject) => renderSnapshot().toBlob(b => (b ? resolve(b) : reject(new Error('no image'))), 'image/png'));

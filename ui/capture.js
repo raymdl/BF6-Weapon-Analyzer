@@ -26,7 +26,7 @@
 // "localhost:5175". If this ever moves off GitHub Pages — a custom domain, a
 // different host — update this constant. Nothing else reads it, and images
 // already in the wild will keep pointing at the old address.
-const SITE_URL = 'raymdl.github.io/BF6-Weapon-Analyzer';
+export const SITE_URL = 'raymdl.github.io/BF6-Weapon-Analyzer';
 
 /** Controls are meaningless in a static image. .loadout-btn is mobile-only. */
 const CHROME_SELECTOR = '.share-wrap,.panel-toggle,#rcPopoutBtn,.loadout-btn,.att-tool,.sb-sec:has(.saved-row)';
