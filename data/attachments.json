@@ -10138,17 +10138,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -10451,17 +10454,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -10764,17 +10770,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -11075,17 +11084,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -11381,17 +11393,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -11687,13 +11702,15 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "rail": {
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -11992,17 +12009,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -12306,17 +12326,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -12615,17 +12638,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -12929,17 +12955,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -13209,17 +13238,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -13522,17 +13554,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -13821,17 +13856,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -14290,17 +14328,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -14593,13 +14634,15 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "rail": {
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -14887,17 +14930,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -15190,17 +15236,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -15497,17 +15546,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -15796,17 +15848,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -16080,17 +16135,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -16368,17 +16426,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -16668,17 +16729,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -16946,12 +17010,14 @@
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "left"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -17238,17 +17304,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -17534,17 +17603,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -17835,13 +17907,15 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "rail": {
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -18127,17 +18201,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -18420,17 +18497,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -19008,17 +19088,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -19320,17 +19403,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -19629,17 +19715,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -19940,17 +20029,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -20341,17 +20433,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -20650,17 +20745,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -20961,13 +21059,15 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "rail": {
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -21262,17 +21362,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -21570,17 +21673,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -21880,17 +21986,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -22337,17 +22446,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -22695,17 +22807,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -23046,17 +23161,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -23399,17 +23517,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -23753,17 +23874,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -24095,17 +24219,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -24597,17 +24724,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -25099,17 +25229,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -25609,17 +25742,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -26101,17 +26237,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "sightPoints": {
@@ -26603,17 +26742,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -27102,17 +27244,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -27406,17 +27551,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -27743,17 +27891,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -28032,17 +28183,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -28321,7 +28475,8 @@
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "bottom"
         }
       }
     },
@@ -28370,7 +28525,8 @@
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "bottom"
         }
       }
     },
@@ -28418,7 +28574,8 @@
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "bottom"
         }
       }
     },
@@ -28466,7 +28623,8 @@
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "bottom"
         }
       }
     },
@@ -28585,7 +28743,8 @@
           "accepts": [
             "laser",
             "light"
-          ]
+          ],
+          "mount": "bottom"
         }
       }
     },
@@ -28633,7 +28792,8 @@
             "grip",
             "laser",
             "light"
-          ]
+          ],
+          "mount": "bottom"
         }
       }
     },
@@ -28702,17 +28862,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -29016,17 +29179,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -29304,17 +29470,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -29658,17 +29827,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -29929,17 +30101,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "sightPoints": {
@@ -30501,17 +30676,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "right"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "dependencies": [
@@ -30804,17 +30982,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -31113,17 +31294,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "right"
         }
       },
       "dependencies": [
@@ -31423,17 +31607,20 @@
         "grip": {
           "accepts": [
             "grip"
-          ]
+          ],
+          "mount": "bottom"
         },
         "laser": {
           "accepts": [
             "laser"
-          ]
+          ],
+          "mount": "top"
         },
         "light": {
           "accepts": [
             "light"
-          ]
+          ],
+          "mount": "left"
         }
       },
       "sight": [

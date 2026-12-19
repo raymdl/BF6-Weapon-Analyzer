@@ -14,6 +14,9 @@ const SPOTS = [[[-5.8, -2.3], ['muzzle']], [[-4.2, -1.9], ['barrel']], [[-3.1, -
   [[3.9, -5.5], ['accessory']]];
 const SPOT_TOL = 0.45;
 const BARS = ['hipfire', 'precision', 'control', 'mobility'];
+// an empty slot's in-game label (fs_us_loc, shown in capitals): its site slots, or the rail it names (data.mounts)
+const EMPTY_LABELS = { MUZZLE: ['muzzle'], ERGONOMICS: ['ergo'], OPTICACCESSORY: ['accessory'], UNDERBARREL: 'bottom',
+  LEFTACCESSORY: 'left', RIGHTACCESSORY: 'right', TOPACCESSORY: 'top' };
 const MISMATCH = 1.0;
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const cmpTuple = (a, b) => { for (let i = 0; i < Math.min(a.length, b.length); i++) { const c = cmp(a[i], b[i]); if (c) return c; } return a.length - b.length; };
@@ -368,14 +371,27 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
   function textFilter(tiles) {
     const anchor = tileSpots(tiles)[1];
     if (!anchor) return undefined;
-    const [mx, my, , mh] = anchor;
+    const [mx, my, , mh] = anchor, labelArea = emptyLabelArea(tiles);
     return b => {
       const [x0, y0, x1, y1] = bbox(b), rx0 = (x0 - mx) / mh, ry0 = (y0 - my) / mh, rx1 = (x1 - mx) / mh, ry1 = (y1 - my) / mh;
       if (ry1 < -3.6 && rx1 < 1.2) return true;  // header, "90/100"
       if (rx0 > 2.8 && ry0 > -0.3) return true;  // stat panel
       if (rx0 > 2.8 && ry0 > -4.6) return true;  // the detailed stat panel (C) starts higher, near the top-row tiles
+      if (labelArea(b)) return true;
       return insideTiles(tiles, b);
     };
+  }
+  // where an empty slot's label ("+ MUZZLE", "RIGHT ACCESSORY") can be: small text among the tiles (ERGONOMICS and OPTIC
+  // ACCESSORY sit well right of them on the compact layout), below the tiles' top, which keeps out the currency counter
+  // above them ("2,200" reads as a reload time)
+  function emptyLabelArea(tiles) {
+    const anchor = tileSpots(tiles)[1];
+    if (!anchor) return () => false;
+    const mh = anchor[3];
+    const minX = Math.min(...tiles.map(t => t.box[0])), maxX = Math.max(...tiles.map(t => t.box[0] + t.box[2]));
+    const minY = Math.min(...tiles.map(t => t.box[1])), maxY = Math.max(...tiles.map(t => t.box[1] + t.box[3]));
+    return b => { const [x0, y0, x1, y1] = bbox(b);
+      return x0 > minX - 3 * mh && x1 < maxX + 4 * mh && y0 > minY && y1 < maxY + 1.5 * mh && y1 - y0 < 0.35 * mh; };
   }
   // a text box in the label area of one of `tiles`
   const insideTiles = (tiles, b) => { const [x0, y0, x1, y1] = bbox(b);
@@ -416,7 +432,19 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       }
       tiles = tiles.concat(extra);
     }
+    // an empty slot shows its name instead of a tile: those slots hold nothing, so no tile can be one of them. A rail's
+    // label (UNDERBARREL, RIGHT ACCESSORY) names the slots this weapon mounts there (data.mounts, from the game files).
+    // A label is ignored for a slot when a tile sits on a spot only that slot uses (muzzle, ergo, accessory): the game
+    // never shows both, so the text is something else (the detailed panel's MUZZLE VELOCITY row lies in the label area
+    // and could be read as two boxes).
     const spots = tileSpots(tiles)[0];
+    const tiled = new Set(spots.filter(s => s?.length === 1).map(s => s[0]));
+    const mounts = data.mounts?.[wid] ?? {}, emptySlots = new Set(), labelArea = emptyLabelArea(tiles);
+    for (const [b, t] of res) {
+      if (insideTiles(tiles, b) || !labelArea(b)) continue;  // the full read (no weapon name found) has text from everywhere
+      const v = EMPTY_LABELS[t.toUpperCase().replace(/0/g, 'O').replace(/[^A-Z]/g, '')];
+      if (v) for (const sl of Array.isArray(v) ? v : mounts[v] ?? []) if (!tiled.has(sl)) emptySlots.add(sl);
+    }
     const isAcc = ti => !!spots[ti]?.includes('accessory');  // on the optic accessory spot (top row, right of the sight)
     const gray = new cv.Mat(); cv.cvtColor(img, gray, cv.COLOR_BGR2GRAY);
     const tall = new Map();  // sight shape scores from the taller crop that keeps the hood
@@ -445,6 +473,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       t.cut = new Set(ch.filter(([sl, i]) => exact.has(sl) && labelOf(sl, i) !== t.lab && labelOf(sl, i).startsWith(t.lab)).map(([sl]) => sl));
       if (t.lab && pmag && (CHOICES[wid] || []).filter(([sl, i]) => labelOf(sl, i) === t.lab).every(([sl, i]) => sl === 'mag' && !magOk(sl, i))) t.lab = null;
       for (const e of cands) {
+        if (emptySlots.has(e.slot)) continue;
         const sp = sprites[e.sprite];
         let s = shapeScore(icon, sp);
         const tl = e.slot === 'sight' ? [shapeScore(sght, sp), s] : null;
@@ -512,12 +541,13 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     tiles.forEach((t, ti) => {
       if (pick.has(ti)) return;
       // a tile on the optic accessory spot is an accessory; one elsewhere is not (before the label hint: "optic" is in secondary_optic)
-      let opts = [...new Map(choices.filter(([sl, , p]) => p === t.cost && !usedS.has(sl) && (sl === 'accessory') === isAcc(ti)).map(([sl, i]) => [sl + '|' + i, [sl, i]])).values()].sort(cmpTuple);
+      let opts = [...new Map(choices.filter(([sl, , p]) => p === t.cost && !usedS.has(sl) && !emptySlots.has(sl) && (sl === 'accessory') === isAcc(ti)).map(([sl, i]) => [sl + '|' + i, [sl, i]])).values()].sort(cmpTuple);
       const words = new Set((t.label.match(/[A-Za-z]{4,}/g) || []).map(w => w.toLowerCase()));
       const hinted = t.lab ? opts.filter(o => labelOf(o[0], o[1]) === t.lab) : opts.filter(o => [...words].some(w => o[1].includes(w) || w.startsWith(o[0])));
       if (hinted.length) opts = hinted;
       const orAll = (f2, o) => { const r = o.filter(f2); return r.length ? r : o; };
       if (pmag) opts = orAll(o => o[0] !== 'mag' || magn(o[1]) === pmag, opts);
+      if (spots[ti]) opts = opts.filter(o => spots[ti].includes(o[0]));  // never a slot the tile's spot cannot hold
       if (ti === ri) opts = orAll(o => o[0] === 'ergo', opts);
       else if (ri >= 0) opts = orAll(o => o[0] !== 'ergo', opts);
       // barrel icons are long thin rods (aspect >= 5); suppressors top out near 4.4
@@ -533,9 +563,9 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       const [sc, e] = pick.get(ti) || [null, null];
       if ((e && e.slot === 'sight') || t.cost === 0) return;
       if (t.byLabel) { pc.set(ti, [[sc, e.slot, e.id]]); return; }  // fixed, but still part of the panel's loadout
-      // a tile on the sight spot holds a sight, whatever icon it matched best: a muzzle there can pass the panel check
-      // (the panel shows nothing a muzzle changes on some weapons), so only its sights are tried
-      const sightSpot = spots[ti]?.length === 1 && spots[ti][0] === 'sight', fits = sl => !sightSpot || sl === 'sight';
+      // a tile holds only what its spot can, whatever icon it matched best: a muzzle on the sight spot or a laser on the
+      // ammo spot can pass the panel check (the panel shows nothing either changes on some weapons)
+      const fits = sl => !spots[ti] || spots[ti].includes(sl);
       const mine = scored.filter(([, tj, ee]) => tj === ti && ee.slot !== 'sight' && fits(ee.slot) && ee.pts === t.cost && (ee.slot === 'accessory') === isAcc(ti)).map(([ss, , ee]) => [ss, ee.slot, ee.id]).sort((a, b) => cmpTuple(b, a));
       const top = mine.length ? mine[0][0] : 0, c = [], seen = new Set();
       if (e && fits(e.slot)) { c.push([sc !== null ? sc : top, e.slot, e.id]); seen.add(e.slot + '|' + e.id); }
@@ -548,7 +578,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     if (total < seen) total = 100;
     if (seen < total) {  // a tile hidden by an overlay: try each choice at the remaining cost, or nothing
       const used = new Set([...pick.values()].filter(([, e]) => e).map(([, e]) => e.slot));
-      pc.set(-1, [[0, '_none', 'none'], ...choices.filter(([sl, , pp]) => pp === total - seen && !used.has(sl) && sl !== 'sight').map(([sl, i]) => [-0.5, sl, i])]);
+      pc.set(-1, [[0, '_none', 'none'], ...choices.filter(([sl, , pp]) => pp === total - seen && !used.has(sl) && !emptySlots.has(sl) && sl !== 'sight').map(([sl, i]) => [-0.5, sl, i])]);
     }
     const chk = check(wid, tiles, pc, panel);
     let hidden = chk ? chk.pick.get(-1) ?? null : null;
@@ -617,7 +647,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       weapon: wid, weaponHow: how, panel, warnings: warns,
       panelCheck: chk && { mismatches: chk.mismatches, combos: chk.combos, equalAlternatives: chk.equalAlternatives, hiddenExact: chk.hiddenExact },
       hiddenTile: guessed ? { cost: total - seen, slot: hidden[1], id: hidden[2], inferred: true } : null,
-      pointsSeen: seen,
+      pointsSeen: seen, emptySlots: [...emptySlots].sort(),
       tiles: tiles.map((t, ti) => { const [s, e] = pick.get(ti) || [null, null]; return { box: t.box, cost: t.cost, label: t.label, slot: e ? e.slot : null, id: e ? e.id : null, score: s, unclear: !!t.unclear, spot: spots[ti], panelChanged: !!t.panelChanged, secondLook: !!t.secondLook, zero: !!t.zero, byLabel: !!t.byLabel }; }),
     };
   }

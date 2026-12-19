@@ -4,6 +4,7 @@
 // reader finds them by cost and position (the review dialog offers a weapon's other irons as corrections).
 // Also each choice's tile label (the short name an in-game tile shows on hover, "CRYO", "20 FAST"), from the research
 // repo's latest attachment mapping and description files (BF6_RESEARCH=<folder>, default the sibling checkout).
+// Also each weapon's rails and the slots on them (mounts), for the reader's empty-slot labels.
 // Usage: node scripts/build-screenshot-import-data.mjs   (run before scripts/build-screenshot-import-icons.py)
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -38,7 +39,10 @@ for (const c of mapping.choices) {
   if (texts.size === 1) labelOf.set(`${c.weapon}|${c.slot}|${c.attachment}`, [...texts][0]);  // two labels: leave it out
 }
 
-const out = { weapons: [], choices: {}, iron: {}, names: {}, labels: {} };
+// mounts: each physical rail the weapon has and the slots on it ({ bottom: ['grip'], right: ['laser', 'light'] }),
+// from the compatibility generator's slots. The game labels an empty rail by it (UNDERBARREL, RIGHT ACCESSORY), and
+// the reader sets those slots to None. A weapon offering a grip, laser or light with no rail recorded stops the build.
+const out = { weapons: [], choices: {}, iron: {}, names: {}, labels: {}, mounts: {} };
 for (const w of W) {
   out.weapons.push({ id: w.id, name: w.name, rpm: w.rpm, mag: w.mag });
   const rail = A.WEAPON_ATTS[w.id]?.slots?.rail?.accepts ?? [];
@@ -58,6 +62,14 @@ for (const w of W) {
     }
   }
   out.choices[w.id] = choices;
+  const mounts = {};
+  for (const [key, def] of Object.entries(A.WEAPON_ATTS[w.id]?.slots ?? {})) {
+    const offered = def.accepts.filter(t => choices.some(([sl]) => sl === t));
+    if (!offered.length) continue;
+    if (!def.mount) throw new Error(`${w.id}: slot ${key} offers ${offered.join('/')} but has no mount (rerun scripts/frosty-attachment-compatibility.py)`);
+    (mounts[def.mount] ??= []).push(...offered);
+  }
+  out.mounts[w.id] = mounts;
 }
 
 const file = fileURLToPath(new URL('vendor/screenshot-import/import-data.json', root));

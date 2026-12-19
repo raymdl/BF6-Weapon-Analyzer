@@ -32,6 +32,18 @@ ACCESSORY_FAMILIES = {
 NOT_OFFERED_FAMILIES = {
     'CantedFML19': '"Canted Thermal", kill switch on since 2.1.3.0 (KST_CH2_S1_Weapons)',
 }
+# Physical rail slot categories and the site's name for each; the game labels an empty rail RIGHT ACCESSORY,
+# UNDERBARREL and so on. An unknown category stops the generator rather than going unnamed.
+RAILS = {'SC_BottomRail': 'bottom', 'SC_LeftRail': 'left', 'SC_RightRail': 'right', 'SC_TopRail': 'top'}
+
+
+def rail_name(physical):
+    stem = Path(physical).stem
+    if stem not in RAILS:
+        raise SystemExit(f'Unknown rail slot category: {physical}')
+    return RAILS[stem]
+
+
 EXTERNAL = re.compile(r'\[Ebx\] (.+) \[([0-9a-f-]{36})\]', re.I)
 
 
@@ -166,13 +178,17 @@ def main():
                 groups[next(iter(categories[slot]))].append(slot)
         if sum(len(types) > 1 for types in groups.values()) > 1:
             raise ValueError(f'Multiple shared rails are not supported: {weapon}')
-        # Keep empty category rows as before; they do not offer attachments.
+        # Keep empty category rows as before; they do not offer attachments. Each row that offers attachments
+        # names its physical rail ("mount"): the game labels an empty rail by it (screenshot import reads that).
         slots = {slot: {'accepts': [slot]} for slot in MOUNTS}
-        for types in groups.values():
+        for physical, types in groups.items():
+            mount = rail_name(physical)
             if len(types) > 1:
                 for slot in types:
                     del slots[slot]
-                slots['rail'] = {'accepts': types}
+                slots['rail'] = {'accepts': types, 'mount': mount}
+            else:
+                slots[types[0]]['mount'] = mount
         wa['slots'] = slots
 
     if unresolved:

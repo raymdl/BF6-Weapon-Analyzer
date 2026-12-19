@@ -209,7 +209,11 @@ mapping file (step 1) are final.
    what the site offers, Optic Accessory choices included. It also writes each choice's tile
    label, the short name a hovered tile shows ("CRYO", "20 FAST"): the attachment's `AD_*` asset
    from the mapping's `uiLink.assets`, and that asset's label from the descriptions file. On
-   2.1.2.5 every choice but sights and optic accessories has one (3,396). The second decodes the AAM records
+   2.1.2.5 every choice but sights and optic accessories has one (3,396). It also writes each
+   weapon's rails and the slots on them (`mounts`, from the `mount` of each slot in
+   `data/attachments.json`), which the reader uses for empty-slot labels; it stops if a weapon
+   offers a grip, laser or light on a slot with no `mount` (rerun
+   `frosty-attachment-compatibility.py`). The second decodes the AAM records
    for the optics and the optic accessories (cached in
    `.local-archive/screenshot-import-build/`; delete that folder when the capture changes) and
    writes `icon-features.json` for those choices. It also adds the optics' tile labels ("Sight

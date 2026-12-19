@@ -117,6 +117,13 @@ self.onmessage = async ({ data: msg }) => {
     try {
       const recognize = await ready, r = await recognize(msg.image, { weapon: msg.weapon ?? null });
       const ok = typeof r.weapon === 'string', slots = ok ? slotsFor(r.weapon) : [];
+      // a slot the screenshot shows empty (its label instead of a tile) starts at None, and is not offered for unread tiles
+      const empty = new Set(r.emptySlots ?? []), notEmpty = o => !empty.has(o.slot) || o.id === 'none';
+      for (const s of slots) {
+        const parts = s.slot === 'rail' ? railOf(r.weapon) : [s.slot];
+        if (!parts.length || !parts.every(sl => empty.has(sl)) || !s.options.some(o => o.id === 'none')) continue;
+        s.defaultId = 'none'; if (s.slot === 'rail') s.defaultSlot = parts[0];
+      }
       const weapons = Array.isArray(r.weapon) ? r.weapon : [r.weapon];
       const result = { ...r, weaponName: weapons.map(w => data.weapons.find(x => x.id === w)?.name ?? w).join(' / '),
         tiles: r.tiles.map(t => {
@@ -125,9 +132,9 @@ self.onmessage = async ({ data: msg }) => {
           // a 0-point tile reads as 'none': the slot's default where the slot has no None
           if (def && t.id === 'none' && !def.options.some(o => o.id === 'none')) t = { ...t, slot: def.defaultSlot ?? def.slot, id: def.defaultId };
           if (def) return { ...named(r, t), options: def.options };
-          const spots = t.slot && !t.unclear ? [t.slot] : t.spot, options = optionsFor(r.weapon, t.cost, spots);
+          const spots = t.slot && !t.unclear ? [t.slot] : t.spot, options = optionsFor(r.weapon, t.cost, spots).filter(notEmpty);
           // an unclear tile whose cost matches nothing may have its cost misread too: offer its spot at any cost
-          return { ...named(r, t), options: options.length || !t.unclear ? options : optionsFor(r.weapon, null, spots) };
+          return { ...named(r, t), options: options.length || !t.unclear ? options : optionsFor(r.weapon, null, spots).filter(notEmpty) };
         }),
         slots, railSlots: ok ? railOf(r.weapon) : [], weapons: weaponList,
         hiddenTile: r.hiddenTile && { ...named(r, r.hiddenTile), options: optionsFor(r.weapon, r.hiddenTile.cost, null) } };

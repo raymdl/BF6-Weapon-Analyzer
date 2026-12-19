@@ -135,7 +135,8 @@ the optic mapping, the compatibility report and the research repo's optic names
 ([evidence](../reference-data/provenance/frosty-individual-optics-2026-10-21.json)).
 
 `WEAPON_ATTS[id]` supplies category ID arrays, `barrelDef`, optional `sightPoints`,
-and explicit `slots` with accepted attachment types. Shared rails store a typed
+and explicit `slots` with accepted attachment types and, where a slot offers any, its physical
+rail (`mount`: `bottom`, `left`, `right` or `top`). Shared rails store a typed
 `atts.rail = { type, id }` selection or `null`; category lists retain their own
 attachment types. `scripts/frosty-attachment-compatibility.py` generates these
 slots from root-listed Frosty ability branches. Optional `dependencies` contain

@@ -13,6 +13,10 @@ lists. A shared mount uses `rail: { accepts: ['grip', 'laser', 'light'] }` or
 `rail: { accepts: ['laser', 'light'] }`. Separate mounts use their own slot keys,
 for example `grip: { accepts: ['grip'] }`. Grips always remain in the `grip`
 availability list and `GRIPS` catalog, even when they occupy a shared rail.
+Each slot that offers attachments also names its physical rail, `mount`: `bottom`,
+`left`, `right` or `top` (`grip: { accepts: ['grip'], mount: 'bottom' }`). The site
+does not use it; screenshot import reads an empty rail's in-game label (UNDERBARREL,
+RIGHT ACCESSORY) by it.
 
 A shared selection is `atts.rail = { type: 'grip', id: 'canted_stubby' }`;
 `null` means empty. The category keys consumed by that rail are absent from the
