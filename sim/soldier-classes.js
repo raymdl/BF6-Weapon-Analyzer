@@ -1,27 +1,27 @@
+import { invalidData, requireNumber } from './required-data.js';
+
 /**
  * sim/soldier-classes.js — Soldier classes, their signature sets and training paths.
  *
- * A slot's `soldier` is `{ cls, path }` (ids below) or null for no class. Only
- * entries with an `effect` change the site's numbers; the rest are listed for
- * reference in the class popup. Names and wording follow the in-game Class
- * Details and Select Training Path screens (2.1.1.0); values come from the
- * Frosty research receipts L4070 (weapon traits) and L108 (Steady Aim).
+ * A slot's `soldier` is `{ cls, path }` (ids below) or null for no class. The
+ * class's signature weapon entry and the perks with an `effect` change the
+ * site's numbers; the rest are listed for reference in the class popup. Names
+ * and wording follow the in-game Class Details and Select Training Path screens
+ * (2.1.1.0). The numbers are in SOLDIER_EFFECTS (data/balance_tables.json),
+ * under the class id or the perk's `effect` key, and are read from the game
+ * files by scripts/frosty-attachment-effects.py.
  *
- * Weapon-trait `effect` fields use the attachment catalog's names and signs:
+ * Weapon-trait fields use the attachment catalog's names and signs:
  * sprint recovery, draw and hip spread shifts are negative for better, the ADS
- * time tier mod positive for faster.
+ * time tier mod positive for faster. Every sniper rifle carries a weapon sway
+ * penalty (`sniperSwayPenalty`) that only the Recon trait cancels.
  */
-
-// Every sniper rifle carries a weapon sway penalty that only the Recon trait
-// cancels (float32 operands 2.25 and 0.4444444; their product is 0.99999987).
-export const SNIPER_SWAY_PENALTY = 2.25;
 
 export const SOLDIER_CLASSES = [
   {
     id: 'assault', name: 'Assault', weaponClass: 'Assault Rifle', defaultPath: 'breacher',
     gadget: { name: 'Adrenaline Injector', text: 'Brief sprint boost and resistance to explosives, flash and stun.' },
-    weapon: { name: 'Assault Rifle Proficiency', text: 'Assault rifles draw, holster and fire out of a sprint faster.',
-      effect: { sprintRecoveryTierShift: -1, deployTimeTierShift: -1 } },
+    weapon: { name: 'Assault Rifle Proficiency', text: 'Assault rifles draw, holster and fire out of a sprint faster.' },
     trait: { name: 'Mission Focused', text: 'Nearby squadmates progress objectives faster.' },
     ability: { name: 'Rally Squad', text: 'You and nearby squadmates gain a temporary adrenaline effect.' },
     paths: [
@@ -40,8 +40,7 @@ export const SOLDIER_CLASSES = [
   {
     id: 'engineer', name: 'Engineer', weaponClass: 'SMG', defaultPath: 'anti-armor',
     gadget: { name: 'Repair Tool', text: 'Repairs friendly vehicles and equipment; damages enemy ones.' },
-    weapon: { name: 'SMG Proficiency', text: 'SMGs have tighter hipfire spread.',
-      effect: { hipSpreadTierMod: -1 } },
+    weapon: { name: 'SMG Proficiency', text: 'SMGs have tighter hipfire spread.' },
     trait: { name: 'Mechanized Infantry', text: 'Less explosive damage near friendly vehicles; empty ones cannot be taken by enemies.' },
     ability: { name: 'Thermal Overdrive', text: 'Repair Tool works 50% faster for 10s.' },
     paths: [
@@ -60,8 +59,7 @@ export const SOLDIER_CLASSES = [
   {
     id: 'support', name: 'Support', weaponClass: 'LMG', defaultPath: 'combat-medic',
     gadget: { name: 'Supply Bag', text: 'Resupplies nearby infantry and speeds up their health regeneration.' },
-    weapon: { name: 'LMG Proficiency', text: 'LMGs aim down sights faster and carry no sprint speed penalty.',
-      effect: { adsTimeTierMod: 1 } },
+    weapon: { name: 'LMG Proficiency', text: 'LMGs aim down sights faster and carry no sprint speed penalty.' },
     trait: { name: 'Field Sustainment', text: 'Teammates who interact with you receive a health pack.' },
     ability: { name: 'Restock Allies', text: 'Resupply and heal nearby allies for 10s; revives take 1.7s.' },
     paths: [
@@ -74,15 +72,14 @@ export const SOLDIER_CLASSES = [
         { name: 'Logistics Expert', text: 'Faster ammo resupply from the Supply Bag.' },
         { name: 'Explosives Resistant', text: '25% less explosive splash damage while prone or mounted.' },
         { name: 'Steady Aim', text: 'Less recoil when firing from a mounted position.',
-          effect: { mountedRecoilTierMod: 3 } },
+          effect: 'steadyAim' },
       ] },
     ],
   },
   {
     id: 'recon', name: 'Recon', weaponClass: 'Sniper Rifle', defaultPath: 'sniper',
     gadget: { name: 'Motion Sensor', text: 'Spots nearby moving enemies, vehicles and gadgets.' },
-    weapon: { name: 'Sniper Rifle Proficiency', text: 'Sniper rifles sway less and rechamber faster. Hold breath to steady the scope.',
-      effect: { weaponSwayMult: 0.4444443881511688 } },
+    weapon: { name: 'Sniper Rifle Proficiency', text: 'Sniper rifles sway less and rechamber faster. Hold breath to steady the scope.' },
     trait: { name: 'Aim-Spot', text: 'Enemies you look at while aiming down sights are spotted for your team.' },
     ability: { name: 'UAV Overwatch', text: 'A UAV follows you and spots enemies within 100 m for 60s.' },
     paths: [
@@ -119,15 +116,18 @@ export function normalizeSoldier(soldier) {
  * What a soldier changes for one weapon type: `weaponTrait` is the signature
  * weapon record when the weapon is that class's own type (else null), and
  * `mountedRecoilTierMod` the recoil exponent tiers the selected path adds
- * while mounted, on any weapon.
+ * while mounted, on any weapon. `effects` is SOLDIER_EFFECTS.
  */
-export function soldierEffects(soldier, weaponCls) {
+export function soldierEffects(soldier, weaponCls, effects) {
   const picked = normalizeSoldier(soldier);
   const cls = picked && BY_ID.get(picked.cls);
   const path = cls?.paths.find(p => p.id === picked.path);
+  const signature = cls?.weaponClass === weaponCls;
+  if (signature && !effects?.[cls.id]) invalidData(`Missing SOLDIER_EFFECTS.${cls.id}`);
   return {
     soldier: picked,
-    weaponTrait: cls?.weaponClass === weaponCls ? { id: cls.id, name: cls.weapon.name, ...cls.weapon.effect } : null,
-    mountedRecoilTierMod: (path?.perks ?? []).reduce((sum, perk) => sum + (perk.effect?.mountedRecoilTierMod ?? 0), 0),
+    weaponTrait: signature ? { id: cls.id, name: cls.weapon.name, ...effects?.[cls.id] } : null,
+    mountedRecoilTierMod: (path?.perks ?? []).filter(perk => perk.effect).reduce((sum, perk) => sum
+      + requireNumber(effects?.[perk.effect]?.mountedRecoilTierMod, `SOLDIER_EFFECTS.${perk.effect}`), 0),
   };
 }

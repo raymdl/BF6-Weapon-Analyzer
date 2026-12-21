@@ -733,7 +733,8 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
 - **Evidence.** Reported in game by a member of the operator's clan, 8 December 2026: zeroing stays
   at 75 m. No recording.
 - **Site.** The Soldier Target view uses a 75 m zero for the Mk 1 Mod 0 (`fixedZero` in
-  `data/weapons.json`); its zeroing button shows 75 m and does not cycle.
+  `data/weapons.json`); its zeroing button shows 75 m and does not cycle. The value is written from
+  the weapon file, so the update check removes the lock when the game stores the bracket.
 - **What would close it.** A patch that gives the Mk 1 Mod 0 the DMR 100 to 500 m zeroing bracket.
 
 ### 39. Weapon package choice is forgotten when another weapon is equipped

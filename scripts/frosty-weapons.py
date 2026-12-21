@@ -56,6 +56,7 @@ OWNED = OrderedDict([
     ('name', 'UIWeaponAbilityMetaData record Field_fd698f51 -> fs_us_loc'),
     ('description', 'UIWeaponAbilityMetaData record Field_490f0dd0 -> fs_us_loc'),
     ('cls', 'weapon folder class (Common/Hardware/Weapons/<class>/), site class names'),
+    ('fixedZero', 'WB zeroing distances Field_410f6aa8, on DMRs and sniper rifles that store only one, metres'),
     ('rpm', 'WB FireLogic RateOfFire / RateOfFireForBurst / RateOfFireForSingleFire by primary mode; bolt cycle'),
     ('fireMode', 'WB FireLogic primary mode Field_16e6fa59 (bolt/pump by folder)'),
     ('availableFireModes', 'WB FireLogic primary + alternates Field_9b956c3d'),
@@ -88,7 +89,6 @@ NOT_OWNED = OrderedDict([
             'on 22 of 68 weapons (12ga (00 Buck), .338 Lapua Mag, NATO spacing are hand labels); the bullet is in the report'),
     ('damageStatus', 'editorial: project acceptance status (DATA_SOURCES.md)'),
     ('damageSource', 'editorial: text naming the curve and the build first read'),
-    ('fixedZero', 'zeroing locked to this distance in metres; Mk 1 Mod 0 75 m from its WB single-distance zeroing list (not read by this checker), confirmed in game by report'),
     ('provenance', 'provenance: field-level evidence notes and recorded measurements (provenance.measured)'),
 ])
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
@@ -139,6 +139,8 @@ SEMI_NOINC = 'gbm_noincrease_semi_p00'
 # Field_6e081af4 0. In 2.1.1.0 and 2.1.2.0 only the M87A1, M1014 and DB-12 store it (1 = revolvers and the
 # KTS100 [1] entry, 2 = every other entry).
 SHELL_RELOAD_TYPE = 0
+# The site shows a zero for these types and offers these distances (ui/app.js isZeroableWeapon, cycleTargetZero).
+ZEROED, SITE_ZEROES = ('DMR', 'Sniper Rifle'), [100, 200, 300, 400, 500]
 GRX = 'common/gamesetup/tweakables/gameremixer/grx_weapons'
 
 
@@ -369,6 +371,7 @@ def read_weapon(files, registry, internal):
     out['mag'] = g('mag', ammo[F('7f22bfb4')], P + 'Ammo.MagazineCapacity')
     out['bulletVel'] = g('vel', shot[F('0bf4f62b')][F('32a99b9c')], P + 'Shot.InitialSpeed.z')
     out['worldSpot'], out['minimapSpot'] = only(wobjs, '9918e670'), only(wobjs, '31022dc5')
+    out['zeroes'] = only(wobjs, '410f6aa8')
     out['pellets'] = shot[F('db0fcea2')]
     pr, pg = files.imp(shot[F('808dd66c')])
     out['bulletRoute'] = pr
@@ -532,6 +535,8 @@ def record(r, gates):
     """Site-shaped fields from read_weapon(). gates: [(site ergo id, primary, alternates, rates)]."""
     w = OrderedDict()
     w['cls'] = CLS.get(r['folder'], r['folder'])
+    if w['cls'] in ZEROED and len(r['zeroes']) == 1:
+        w['fixedZero'] = r['zeroes'][0]
     pm = r['primaryMode']
     wb_modes = [pm] + [m for m in r['altModes'] if m != pm]
     if pm == 2:
@@ -850,6 +855,8 @@ def main():
                 if diff not in diffs:
                     diffs.append(diff)
         gen = record(r, site_gates)
+        if gen['cls'] in ZEROED and len(r['zeroes']) != 1 and r['zeroes'] != SITE_ZEROES:
+            diffs.append((sid, 'zero distances<ui/app.js>', SITE_ZEROES, r['zeroes'], 'differs'))
         # UI strings from the identity's primary record; when the files do not hold it (the
         # multiplayer copy of the main file leaves out the season weapons), the first record held.
         recs = sorted(ids[sid].get('uiRecords') or [], key=lambda x: not x.get('primary'))
@@ -1023,7 +1030,7 @@ def main():
         for line in left:
             print(f'LEFT {line}')
         for sid in args.add:
-            print(f'ADDED {sid}: write by hand {", ".join(k for k in NOT_OWNED if k != "fixedZero")}, then the attachment steps')
+            print(f'ADDED {sid}: write by hand {", ".join(NOT_OWNED)}, then the attachment steps')
         return
     failed = problems or any((d[0], d[1]) not in covered for d in diffs) or any(r_['status'] != 'applied' for r_ in report)
     if args.check and failed:

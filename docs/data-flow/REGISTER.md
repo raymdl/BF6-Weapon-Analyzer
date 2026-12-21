@@ -12,7 +12,7 @@ assumption IDs here instead of repeating the limits.
 
 | File / field family | Maintenance and authority | Writer / use / boundary |
 |---|---|---|
-| `weapons.json`: roster, IDs, class, base scalars | **CUR**, mixed-source field-level promotion. | `frosty-weapons.py` checks and writes every field but the few its `NOT_OWNED` list names (calibre label, damage notes, fixed zero, provenance); reviewed differences are in `data-src/overrides-weapons.json`. Consumed by UI and resolver. |
+| `weapons.json`: roster, IDs, class, base scalars | **CUR**, mixed-source field-level promotion. | `frosty-weapons.py` checks and writes every field but the few its `NOT_OWNED` list names (calibre label, damage notes, provenance); reviewed differences are in `data-src/overrides-weapons.json`. Consumed by UI and resolver. |
 | `weapons.json`: `name`, `description` | **CUR**, reviewed Frosty localization promotion. | Candidate description extractor supports review. |
 | `weapons[].dmg`, `damageSource` | **CUR**, accepted Frosty curves and reviewed discontinuities. | [Curve review](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-damage-curve-review-2026-09-13.json); range and target damage. |
 | `weapons[].recoil.ads/hip`, `spread`, `spreadDyn` | **CUR**, reviewed source literals and retained operands. | Resolver and `core.js`; some fields are stored but not executed (see below). |
@@ -27,6 +27,7 @@ assumption IDs here instead of repeating the limits.
 | `ammo.json`: ordered catalog, points, availability, effects | **CUR**, reviewed ammo identity/source/menu evidence. | Resolver/loadout/share modules. |
 | `WEAPON_AMMO.projectileOverrides` and `.velocityTreatments` | **CUR**, source curves/pellets and reviewed velocity treatments. | Selected damage and precise speed. |
 | `balance_tables.json`: finite arrays, base maps and geometric factors | **CUR**, reviewed source row order, decoded fields and policy. | `applyAttachments.js` / `core.js`; preserve precision, repeated rows and axis signs. |
+| `balance_tables.json`: `SOLDIER_EFFECTS` | **GEN**, class selectors in the weapon files. | `frosty-attachment-effects.py`; class weapon traits, sniper sway penalty, Steady Aim. |
 | `balance_tables.json`: `COLLATERAL_MULT_OVERRIDE` | **GEN**, raw material grids + reviewed clamp. | `frosty-material-grid-read.py` (research repo, step `material-grids`); display only. |
 | `ballistics.json` | **GEN**, game projectile files. | `frosty-ammo.py`; selected GUID/gravity/drag. |
 | `hit_zones.json` | **GEN**, current graph/raw grids/type descriptors and reviewed material interpretation. `source.generatedFrom` is the build whose files produced the values (1.4.3.0); `source.generatedNote` lists the weapons read at later builds. The last build checked is in `data/provenance/data-status.json`. | `frosty-hit-zones.py`, compared and written by the `material-grids` step; head/limb multipliers for range and target damage. |

@@ -55,8 +55,8 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    **Class-keyed site rules.** A new weapon can be built on another class's template. Compare
    it with its class-mates on every site rule that is keyed on weapon class and list each
    exception in the proposal (2.1.3.0: the Mk 1 Mod 0 is a DMR built on the Mk 24's template
-   with one fixed 75 m zero, while the site's zero selector offers the cycle to every DMR).
-   Known class-keyed rules: the zero selector (`isZeroableWeapon()` in `ui/app.js`).
+   with one fixed 75 m zero). Known class-keyed rule: the zero selector (`isZeroableWeapon()` in
+   `ui/app.js`); `frosty-weapons.py` writes the lock for one that stores a single distance.
 6. **Rows per weapon:** `reference-data/provenance/frosty-draw-time-*.json` and
    `frosty-optic-category-mapping-*.json` (two tests read them),
    `data/provenance/live-baseline.json`, and the weapon and ammunition counts in `README.md`
@@ -74,12 +74,10 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    ATTACHMENT_BUGS.md as suspected game errors.
 10. **Soldier class.** The site applies a class's signature weapon trait by weapon type
     (`sim/soldier-classes.js`, `weaponClass`: assault rifles, SMGs, LMGs, sniper rifles), so a
-    new weapon needs no class entry. Check by import-table GUID that its `_WB` imports the
-    trait package of its type and no other (`WM_AssaultTrait`, `WPM_SupportTrait`,
-    `WM_ReconTrait` with `WPM_SwayPenalty`; the Engineer trait is a `GS_` binding), as L4070
-    did (2.1.2.0: the NSW4 carbine imports none; Mk 24 and ELR-40 were the controls). The
-    trait files are in the semantic diff; the class and training-path texts come from the
-    in-game Class Details screens, so a changed screen is the only signal for them.
+    new weapon needs no class entry. The `effects` step reads the trait numbers from the weapon
+    files (`SOLDIER_EFFECTS` in `data/balance_tables.json`) and reports any weapon that lacks its
+    type's trait or carries another. The class and training-path texts come from the in-game Class
+    Details screens, so a changed screen is the only signal for them.
 11. **KDM stats site name** (held: a commit to the bot repo). The KDM bot takes weapon names
     from `config/bf6-equipment-catalogue.json` in the kdm-discord-bot repo and shows the
     internal code name for any weapon missing there. Add one entry per new weapon:

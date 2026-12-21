@@ -79,7 +79,6 @@ NOT_COVERED = [
       for catalog in ("MUZZLES", "BARRELS")),
     *(("data/attachments.json", f"{catalog}[]", ["utilities"], "text for effects that change no number (docs/ATTACHMENT_MODEL.md)")
       for catalog in ("GRIPS", "LASERS", "LIGHTS", "ERGOS")),
-    ("data/attachments.json", "LASERS[]", ["laserVisible"], "seen in game: whether others see the beam"),
     ("data/attachments.json", "WEAPON_ATTS[]", ["barrelDef"], "site rule, not the game's default: Basic when offered, so weapons compare on the same "
      "barrel, else Heavy; scripts/validate-data.mjs checks it"),
     ("data/attachments.json", "GRIPS[]", ["stanceSway"], "seen in game recordings: text, no value"),

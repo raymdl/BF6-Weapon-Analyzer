@@ -117,7 +117,7 @@ weapon's availability map. Supported effect families are:
 | `setsFireModeAuto`, `setsFireModeBurst`, `autoRpm` | Receiver/ergonomic fire-mode selection; burst overrides are also supported by the resolver. |
 | `semiAuto` | Ergonomic effects applied only while the selected fire mode is semi-automatic (Match Trigger): `adsRecoilTierMod`, `hipRecoilTierMod`, `recoilDecreaseFactorMult`, `spreadIncMult`. |
 | `recoilDurationOverride`, `recoilDurationAdd` | Seconds of impulse delivery. Selected Smooth source overrides duration to 0.05 or 0.066667, then ergonomics adds its adjustment; the result clamps at zero. Recovery acts during delivery. Native operation/order remain model assumptions. |
-| `visualRecoil`, `laserVisible` | Qualitative/display behavior; no separate camera, sway, visibility or aim-assist simulation. |
+| `visualRecoil`, `laserVisible` | Qualitative/display behavior; no separate camera, sway, visibility or aim-assist simulation. `laserVisible` is true when the game file names a laser beam effect for other players. |
 | `suppressor`, `worldSpotMult`, `minimapSpotMult` | Suppression selection and multiplicative spot-on-fire range factors. Zero is meaningful. |
 | `weaponSwayMult` | Muzzle/magazine sway amount factor, displayed relative to the bare weapon; no camera sway simulation. Barrels and iron sights use per-weapon `weaponSwayMultByWeapon`. |
 | `utilities` | Label → value map of non-numeric capabilities (e.g. `"Fire while Sprinting": "Yes"`), shown as green chips in Attachment Effects. |
@@ -194,6 +194,7 @@ research outputs and frozen site copies are excluded. Scalar maps follow the tab
 | Array path | Element / order contract | Active use |
 |---|---|---|
 | `weapons.json: []` | Weapon records with unique IDs. | Roster/UI iteration; joins use IDs. |
+| `weapons[].fixedZero` | Metres; only on a DMR or sniper rifle that stores a single zero distance. | Locks the Soldier Target zero selector for that weapon. |
 | `weapons[].dmg[]` | `{r,d,source?}` ordered nondecreasing ranges; duplicates encode discontinuities. | Damage, BTK, TTK, target damage. Never deduplicate equal ranges. |
 | `weapons[].spread.adsStand[]`, `.adsMove[]`, `.hipStand[]`, `.hipMove[]` | Exactly `[minimum, maximum]` in degrees. | Selected aim/stance bounds; effective minima may be replaced by ladders. |
 | `attachments: SIGHTS[]`, `MUZZLES[]`, `BARRELS[]`, `GRIPS[]`, `LASERS[]`, `LIGHTS[]`, `ERGOS[]` | Ordered ID-bearing catalogs. At 2.1.3.0: 50, 18, 12, 51, 9, 5, 14 entries respectively. | Selection and positional share tokens; preserve existing order. |
@@ -207,6 +208,7 @@ research outputs and frozen site copies are excluded. Scalar maps follow the tab
 | `MOVING_ACC_TIERS[]` | Seven source-ordered moving-ADS minima. | Index lookup. |
 | `ADS_SPD_TIERS[]` | Eight source-ordered ADS-in durations. | Index lookup, milliseconds. |
 | `ADS_MOVE_TIERS[]` | Twelve source-ordered movement fractions, including repeated rows. | Index lookup; round only on display. |
+| `SOLDIER_EFFECTS` | `sniperSwayPenalty` factor, one field set per soldier class id, and `steadyAim.mountedRecoilTierMod`. | Class weapon traits and the Steady Aim perk ([soldier-classes.js](../sim/soldier-classes.js)); signs as in the attachment catalog. |
 | `DRAW_TIME_TABLES.sprint[]` | Twelve source-ordered durations. | Sprint recovery, milliseconds. |
 | `DRAW_TIME_TABLES.primary.deploy[]`, `.undeploy[]` | Twelve entries each, common selected coordinate. | Primary draw/holster timing. |
 | `DRAW_TIME_TABLES.sidearm.deploy[]`, `.undeploy[]` | Fifteen entries each, including repeated early rows. | Sidearm-table draw/holster timing. |

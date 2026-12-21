@@ -932,5 +932,24 @@
         66.667
       ]
     }
+  },
+  "SOLDIER_EFFECTS": {
+    "sniperSwayPenalty": 2.25,
+    "assault": {
+      "sprintRecoveryTierShift": -1,
+      "deployTimeTierShift": -1
+    },
+    "engineer": {
+      "hipSpreadTierMod": -1
+    },
+    "support": {
+      "adsTimeTierMod": 1
+    },
+    "recon": {
+      "weaponSwayMult": 0.4444444
+    },
+    "steadyAim": {
+      "mountedRecoilTierMod": 3
+    }
   }
 }

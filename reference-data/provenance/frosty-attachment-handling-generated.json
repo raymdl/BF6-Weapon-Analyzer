@@ -223,7 +223,7 @@
       "entries": 9
     },
     "laser shared.laserVisible": {
-      "owner": "hand",
+      "owner": "frosty-attachment-effects.py",
       "entries": 8
     },
     "laser shared.name": {

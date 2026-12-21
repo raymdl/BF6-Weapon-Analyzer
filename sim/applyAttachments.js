@@ -3,7 +3,7 @@ import { requireNumber } from './required-data.js';
 import { baseRecoilGroup } from './core.js';
 import { normalizeAttachments, resolveMountAttachments } from './loadout.js';
 import { resolveHitMultipliers } from './damage.js';
-import { SNIPER_SWAY_PENALTY, soldierClass, soldierEffects } from './soldier-classes.js';
+import { soldierClass, soldierEffects } from './soldier-classes.js';
 
 /**
  * sim/applyAttachments.js — Applies attachment effects to a raw weapon object.
@@ -24,7 +24,7 @@ import { SNIPER_SWAY_PENALTY, soldierClass, soldierEffects } from './soldier-cla
  *     COLLATERAL_MULT_OVERRIDE, HIT_ZONES,
  *     MOVING_ACC_TIERS,
  *     ADS_SPD_TIERS, ADS_MOVE_TIERS,
- *     DRAW_TIME_TABLES,
+ *     DRAW_TIME_TABLES, SOLDIER_EFFECTS,
  *     VELOCITY_LADDER, HEALTH_REGEN_DELAY_S,
  *   });
  *
@@ -45,6 +45,7 @@ let _ctx = {
   MOVING_ACC_TIERS: [],
   ADS_SPD_TIERS: [], ADS_MOVE_TIERS: [],
   DRAW_TIME_TABLES: null,
+  SOLDIER_EFFECTS: null,
   RELOAD_SPEED_MULTIPLIERS: [1, 1.13, 1.277],
   VELOCITY_LADDER: 0.8,
   HEALTH_REGEN_DELAY_S: 5,
@@ -351,7 +352,7 @@ export function attachmentContributions(w, atts, defaultAtts) {
   const out = [];
   // The soldier class's signature weapon trait, measured on the bare weapon. It
   // is left out of the other rows' solo builds; `without` rows keep it on both sides.
-  const { soldier, weaponTrait } = soldierEffects(atts.soldier, w.cls);
+  const { soldier, weaponTrait } = soldierEffects(atts.soldier, w.cls, _ctx.SOLDIER_EFFECTS);
   if (weaponTrait) {
     out.push({ slot: 'class', mode: 'solo', record: weaponTrait,
       build: applyAttachments(w, { ...bareAtts, soldier }, { neutralMagazine: true }), base: bare });
@@ -393,7 +394,7 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
     COLLATERAL_MULT_OVERRIDE, HIT_ZONES,
     MOVING_ACC_TIERS,
     ADS_SPD_TIERS, ADS_MOVE_TIERS,
-    DRAW_TIME_TABLES,
+    DRAW_TIME_TABLES, SOLDIER_EFFECTS,
   } = _ctx;
 
   // Sight categories carry only effects that are uniform across their optics.
@@ -435,8 +436,9 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
   // ── Soldier class ────────────────────────────────────────────────────────────
   // `atts.soldier` is the slot's class and training path. The signature weapon
   // trait applies on that class's own weapon type; one ladder step per stat.
-  const { soldier, weaponTrait: classTrait, mountedRecoilTierMod } = soldierEffects(atts.soldier, w.cls);
-  const swayPenalty = w.cls === 'Sniper Rifle' ? SNIPER_SWAY_PENALTY : 1;
+  const { soldier, weaponTrait: classTrait, mountedRecoilTierMod } = soldierEffects(atts.soldier, w.cls, SOLDIER_EFFECTS);
+  const swayPenalty = w.cls === 'Sniper Rifle'
+    ? requireNumber(SOLDIER_EFFECTS?.sniperSwayPenalty, 'SOLDIER_EFFECTS.sniperSwayPenalty') : 1;
 
   // ── ADS Recoil ──────────────────────────────────────────────────────────────
   // Tier formula: effectiveRecoilV = recoilV × ADSRecoilAmountMultiplier ^ (sum of tier mods)

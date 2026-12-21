@@ -66,7 +66,7 @@ NOT_OWNED = {
     'grip per weapon': {'adsRecoilTierMod': 'frosty-attachment-effects.py', 'hipRecoilTierMod': 'frosty-attachment-effects.py',
                         'hipSpreadTierMod': 'frosty-attachment-effects.py', 'weaponSwayMult': 'frosty-attachment-effects.py', 'deployed': 'frosty-catalog-values.py'},
     'laser shared': {'id': 'catalog', 'name': 'catalog', 'pts': 'frosty-point-costs.py',
-                     'laserVisible': 'hand', 'utilities': 'hand', 'hipSpreadIncMult': 'frosty-attachment-effects.py',
+                     'laserVisible': 'frosty-attachment-effects.py', 'utilities': 'hand', 'hipSpreadIncMult': 'frosty-attachment-effects.py',
                      'hipSpreadFiringDecCoefMult': 'frosty-attachment-effects.py',
                      'hipSpreadFiringDecOffsetMult': 'frosty-attachment-effects.py',
                      'hipSpreadNotFiringDecOffsetMult': 'frosty-attachment-effects.py',

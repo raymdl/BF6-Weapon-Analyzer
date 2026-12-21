@@ -63,7 +63,8 @@ measurement. The −4 / −5 direction-variation tiers are not applied: the PSR 
 no rise in horizontal variation when deployed (four shots per clip, weak). The 1/3 ADS
 bloom factor is the source operand; the 17 October indicator clips suggest a smaller
 deployed bloom, with an unverified indicator scale. Mounting without a bipod or grip
-pod changes nothing, and the Steady Aim perk's mounted recoil package is not modelled.
+pod changes nothing unless the Steady Aim perk is selected: its +3 recoil amount tiers
+are applied, its −2 variation tiers are left out as for the bipods.
 See the [recoil and spread guide](RECOIL_SPREAD_MODEL.md#mounted-stance-deployed-bipod-and-grip-pods).
 
 **Recoil recovery and smooth-recoil attachments.** The source factors, exponent

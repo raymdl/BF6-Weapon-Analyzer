@@ -85,7 +85,7 @@ It is the fixture they replay.
 ## Considered and dropped
 
 - **A gate check for class and perk text** (8 December). The site's class popup text is
-  hand-written in `sim/soldier-classes.js` and no check reads it. Dropped by the operator:
+  hand-written in `sim/soldier-classes.js` and no check reads it (the numbers are read from the files). Dropped by the operator:
   the wording changes rarely, a perk rework would be in the patch notes, and a miss costs
   one stale sentence. Checked by hand on 2.1.3.0: no class or perk string changed.
 
