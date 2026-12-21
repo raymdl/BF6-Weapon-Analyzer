@@ -5,7 +5,7 @@ Usage (from the repo root; frosty-check-all.py runs it):
   python scripts/frosty-catalog-values.py --raw <capture>/raw ... --descriptors <SharedTypeDescriptors.ebx>
       --catalog <asset-catalog.json> ... [--check | --write]
 
-Each site choice joins to its Attachment_* record through the point-cost mapping, and the record to its effect
+Each site choice joins to its Attachment_* record through data-src/attachment-identities.json, and the record to its effect
 objects as in frosty-attachment-effects.py (record_effects). Where each value comes from:
 
   WEAPON_MAG mags[].mag          the number in the magazine's in-game name (data/attachment-names.json, two tubes on
@@ -35,6 +35,8 @@ import json
 from pathlib import Path
 import re
 import sys
+
+from attachment_identities import identity_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 F = lambda h: "Field_" + h
@@ -192,7 +194,7 @@ def main():
     data, tables, attributes = docs["attachments"], docs["balance_tables"], docs["weapon_attributes"]
     weapons = {w["id"]: w for w in json.loads((ROOT / "data/weapons.json").read_text(encoding="utf-8"))}
     names = json.loads((ROOT / "data/attachment-names.json").read_text(encoding="utf-8"))["byWeapon"]
-    mapping = json.loads(sorted((ROOT / "reference-data/provenance").glob(fx.MAPPING))[-1].read_text(encoding="utf-8-sig"))["rows"]
+    mapping = identity_rows(R.proper.values())
     entry = {slot: {e["id"]: e for e in data[catalog]} for slot, catalog in
              (("grip", "GRIPS"), ("ergo", "ERGOS"), ("muzzle", "MUZZLES"))}
     check, files = Check(weapons_script.f32), {}
@@ -290,7 +292,7 @@ def main():
         check.value("default magazine", weapon, data["WEAPON_MAG"][weapon].get("def"), got[0] if len(got) == 1 else got,
                     (lambda v, w=weapon: data["WEAPON_MAG"][w].__setitem__("def", v)) if len(got) == 1 else None)
         if weapon not in folders:
-            check.problems.append(f"{weapon}: no mapping row")
+            check.problems.append(f"{weapon}: no attachment record found")
             continue
         wb = files[folders[weapon]][0]
         arrays = {R.imp(o[F("5b9b2235")])[0].rsplit("/", 1)[-1].lower() for o in wb if o["$class"] == "Class_01419c76" and R.imp(o.get(F("5b9b2235")))}

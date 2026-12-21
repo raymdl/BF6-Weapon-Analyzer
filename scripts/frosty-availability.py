@@ -22,8 +22,7 @@ weapon missing from the site, or a site weapon in no list, is a problem and fail
 The modifier-package condition of the guide is not applied: the WB list has no id join (the
 10 November trace matched it by name and it decides nothing the four above do not).
 
-Site entries join to records through the reviewed identity rows of the point-cost mapping
-(--mapping); Optic Accessory choices join by family, as frosty-attachment-compatibility.py
+Site entries join to records through data-src/attachment-identities.json; Optic Accessory choices join by family, as frosty-attachment-compatibility.py
 groups them. Names of unlisted records come from the weapon's AAM_<W> label join (no stored
 link exists; a missing name is printed as such).
 
@@ -45,7 +44,7 @@ from pathlib import Path, PurePosixPath
 import re
 import sys
 
-from identity_files import newest
+from attachment_identities import capture_routes, identity_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = 'frosty-availability'
@@ -307,9 +306,6 @@ def main():
     raw_tree = load_raw_tree()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     raw_tree.add_raw_arguments(parser)
-    parser.add_argument('--mapping', type=Path,
-                        default=newest('frosty-point-cost-mapping'),
-                        help='Reviewed identity rows: site (weapon, slot, id) -> Attachment_* records')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-availability.json',
                         help='Reviewed deviations; rows with generator "frosty-availability" are read')
     parser.add_argument('--strings', type=Path, help='fs_us_loc.strings.tsv of the build (names of unlisted records)')
@@ -325,8 +321,7 @@ def main():
     catalog = json.loads((ROOT / 'data/attachments.json').read_text(encoding='utf-8'))
     ammo = json.loads((ROOT / 'data/ammo.json').read_text(encoding='utf-8'))
     site = site_lists(catalog, ammo)
-    mapping = json.loads(args.mapping.read_text(encoding='utf-8'))['rows']
-    rows = {(r['weapon'], r['slot'], r['id']): r['records'] for r in mapping}
+    rows = {(r['weapon'], r['slot'], r['id']): r['records'] for r in identity_rows(capture_routes(export))}
     weapons = sorted(catalog['WEAPON_ATTS'])
 
     # Site slot of an unlisted record: the slot its record name holds on other weapons, else its code.
@@ -486,7 +481,7 @@ def main():
 
     if args.report_out:
         args.report_out.write_text(json.dumps({
-            'generatedBy': 'scripts/frosty-availability.py', 'sourceForm': 'raw', 'mapping': args.mapping.name,
+            'generatedBy': 'scripts/frosty-availability.py', 'sourceForm': 'raw',
             'differences': [dict(zip(('finding', 'weapon', 'slot', 'id', 'source', 'site', 'detail'), d)) for d in diffs],
             'deviations': report, 'problems': problems,
             'records': {w: verdicts[w] for w in sorted(verdicts)},

@@ -88,13 +88,16 @@ section with neither a check nor a written reason for having none fails the run.
 Writers keep it. A row is reported `STALE` when the source moved, `REDUNDANT` when site and source
 agree and `UNUSED` when it matches nothing; each is reviewed, not silenced.
 
-**Identities.** Every site choice joins to its game record through dated files in
-`reference-data/provenance/` (`frosty-point-cost-mapping-*`, `frosty-handling-mapping-*`,
-`frosty-weapon-identities-*`, `frosty-optic-render-fov-*`, `frosty-optic-names-*`; the newest is
-read, `scripts/identity_files.py`). A new attachment, optic or weapon needs its row in a new dated copy
-first; an entry without a row, or a row without an entry, stops the run. For a new weapon,
-`scripts/frosty-new-weapon-lists.py` writes the lists and the rows
-([steps](docs/GAME_UPDATE_NEW_CONTENT.md#adding-a-new-weapon)).
+**Identities.** `data-src/attachment-identities.json` says which game record is which site attachment,
+by record name: one line per name for all weapons, the weapons of each choice where a name differs
+between weapons, magazines per weapon, and the records that share a choice's name but are not the one
+the game offers. `scripts/attachment_identities.py` joins it to the capture for every script, so a known
+name needs nothing on a new weapon; an unknown name needs one line. A listed choice with no record, or
+an offered record with no listed choice, fails the availability check. For a new weapon,
+`scripts/frosty-new-weapon-lists.py` writes the lists and the new names
+([steps](docs/GAME_UPDATE_NEW_CONTENT.md#adding-a-new-weapon)). Weapons and optics have dated files in
+`reference-data/provenance/` (`frosty-weapon-identities-*`, `frosty-optic-render-fov-*`,
+`frosty-optic-names-*`; the newest is read, `scripts/identity_files.py`).
 
 Rules the scripts rely on:
 
@@ -140,7 +143,7 @@ in-game check; record confirmed cases in
 The tooltips come from the four-step raw chain in "Regenerate attachment modifiers"
 above: `frosty-attachment-tooltips.py` writes every non-optic tooltip and the iron
 sights (raw `AD_*` descriptors and the build's strings, joined to site choices
-through the point-cost mapping), and `optic-tooltips.py` adds the individual optics
+through `data-src/attachment-identities.json`), and `optic-tooltips.py` adds the individual optics
 from the generated optic mapping and the individual-optics report and writes
 `data/attachment-tooltips.json` (`--out`, CRLF, committed key order). Approved panel
 text is enabled explicitly in `panelLinkageInvestigation` of
@@ -239,9 +242,8 @@ its catalog as a second `--catalog` after the loaded-cache one: the first catalo
 GUID decides it, because the fresh-cache catalog also lists leftover assets that reuse a live
 asset's GUID, and a GUID that the deciding catalog lists twice stops the run when it is
 dereferenced. Outputs written this way carry `"sourceForm": "raw"` and hashes of the raw files;
-the key names (`sourceXml`, `xmlSha256`) are unchanged. Add `--known-fields-only` to leave out fields the old XML export never showed. For weapons added after
-September 2026, pass the newest dated identity files with `--identity-audit`, `--barrel-mapping`,
-`--optic-mapping` and `--descriptions` (research repo, `reference-data/provenance/*-2026-10-13.json`).
+the key names (`sourceXml`, `xmlSha256`) are unchanged. Add `--known-fields-only` to leave out fields the old XML export never showed. `frosty-assumption-review.py` still takes its
+identities from a research audit (`--identity-audit`, `reference-data/provenance/*-2026-10-13.json` there).
 
 The configuration comparison still reads an XML export:
 

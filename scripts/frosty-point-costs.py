@@ -1,7 +1,7 @@
 """Generate attachment point costs from the Attachment_* records' cost field (Field_6ee865a5).
 
-Every site cost entry (weapon, slot, site id) is joined to its record(s) by the reviewed identity
-file (--mapping); the cost is read from the capture on each run. The site stores costs in shapes
+Every site cost entry (weapon, slot, site id) is joined to its record(s) by
+data-src/attachment-identities.json; the cost is read from the capture on each run. The site stores costs in shapes
 the simulator resolves as follows (sim/loadout.js computeAttPts):
   muzzle, ergo        MUZZLES/ERGOS[].pts, per-weapon exception weaponOverrides[weapon].pts
   barrel, grip,       BARRELS/GRIPS/LASERS/LIGHTS[].pts only: one cost for every weapon
@@ -29,7 +29,7 @@ import json
 from pathlib import Path
 import sys
 
-from identity_files import newest
+from attachment_identities import capture_routes, identity_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGS = {'muzzle': 'MUZZLES', 'barrel': 'BARRELS', 'grip': 'GRIPS', 'laser': 'LASERS',
@@ -108,9 +108,6 @@ def main():
     spec.loader.exec_module(raw_tree)
     parser.add_argument('--root', type=Path, help='XML export root (or use --raw)')
     raw_tree.add_raw_arguments(parser)
-    parser.add_argument('--mapping', type=Path,
-                        default=newest('frosty-point-cost-mapping'),
-                        help='Reviewed point-cost identity rows')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides.json',
                         help='Reviewed deviations; rows with generator "frosty-point-costs" are read')
     parser.add_argument('--out', type=Path, default=ROOT / 'data/attachments.json',
@@ -130,8 +127,7 @@ def main():
     ammo_text = ammo_path.read_bytes().decode('utf-8')
     catalog, ammo = json.loads(catalog_text), json.loads(ammo_text)
     committed = site_entries(catalog, ammo)
-    mapping = json.loads(args.mapping.read_text(encoding='utf-8'))
-    rows = {(r['weapon'], r['slot'], r['id']): r for r in mapping['rows']}
+    rows = {(r['weapon'], r['slot'], r['id']): r for r in identity_rows(capture_routes(export))}
     overrides = []
     if args.overrides.exists():
         overrides = [o for o in json.loads(args.overrides.read_text(encoding='utf-8'))['overrides']
@@ -139,12 +135,9 @@ def main():
 
     problems = []        # (kind, key, detail): every one fails the run
     source, evidence, hashes = {}, [], {}
-    for key in sorted(set(committed) | set(rows)):
+    for key in sorted(committed):
         if key not in rows:
             problems.append(('unmapped site entry', key, f'site {committed[key]}'))
-            continue
-        if key not in committed:
-            problems.append(('mapping row not on site', key, ''))
             continue
         costs = {}
         for route in rows[key]['records']:
@@ -244,7 +237,7 @@ def main():
             sys.exit(1)
         return
     report = {'generatedBy': 'scripts/frosty-point-costs.py', 'field': 'Attachment_* Field_6ee865a5',
-              'mapping': args.mapping.name, 'deviations': deviation_report,
+              'deviations': deviation_report,
               'problems': [{'kind': k, 'weapon': key[0], 'slot': key[1], 'id': key[2], 'detail': d} for k, key, d in problems],
               'sourceHashes': dict(sorted(hashes.items()))}
     for path, doc, original in ((args.out, catalog, catalog_text), (args.ammo_out, ammo, ammo_text)):

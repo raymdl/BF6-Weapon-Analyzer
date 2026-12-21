@@ -1,9 +1,8 @@
 <#
 Capture the full EBX catalog and selected raw EBX/resource streams without object decoding.
 Use a new OutputDirectory per build. Catalog-only runs pass -Catalog and omit RoutesFile.
-The full catalog (about 110 MB) is written only with -Catalog: use it for build captures,
-hotfix checks and tools that read a capture's asset list (frosty-audit-coverage
---collection-dir, frosty-audit-capture-review). Every run writes capture-identity.json.
+The full catalog (about 110 MB) is written only with -Catalog: use it for build captures
+and hotfix checks. Every run writes capture-identity.json.
 Existing raw files are not overwritten. Use a new directory for each capture.
 ExtendBaselineFile (with ExtendRulesFile) adds to the routes every catalog asset that matches the
 rules and is new or changed against the previous build's catalog: one line per baseline asset,

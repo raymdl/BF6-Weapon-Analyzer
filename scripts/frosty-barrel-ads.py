@@ -1,6 +1,6 @@
 """Generate barrel ADS steps from the Frosty WB animation/FOV route.
 
-The prior comparison supplies attachment identities only, never numeric values.
+data-src/attachment-identities.json says which record each barrel is.
 Rebuild the ability/selector graph from XML on each run. GS ADS is a separate
 route and is not added to animation/FOV. This does not prove native timing.
 """
@@ -9,7 +9,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-from identity_files import newest
+from attachment_identities import capture_routes, identity_rows, weapon_identities
 
 ROOT = Path(__file__).resolve().parents[1]
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
@@ -24,12 +24,6 @@ def main():
     spec.loader.exec_module(raw_tree)
     parser.add_argument('--root', type=Path)
     raw_tree.add_raw_arguments(parser)
-    parser.add_argument('--barrel-mapping', type=Path,
-                        default=newest('frosty-barrel-ads'),
-                        help='Reviewed barrel identity rows; its "identities" rows add weapons to --identities')
-    parser.add_argument('--identities', type=Path,
-                        default=newest('frosty-weapon-identities'),
-                        help='Reviewed weapon identities')
     parser.add_argument('--out', type=Path, default=ROOT / 'data/attachments.json',
                         help='Where to write the regenerated catalog')
     parser.add_argument('--report-out', type=Path,
@@ -44,9 +38,9 @@ def main():
     spec.loader.exec_module(cfg)
     catalog_path = ROOT / 'data/attachments.json'
     catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
-    mapping_doc = json.loads(args.barrel_mapping.read_text(encoding='utf-8'))
-    mapping = mapping_doc['rows']
-    identities = json.loads(args.identities.read_text(encoding='utf-8'))['weapons'] + mapping_doc.get('identities', [])
+    mapping = [{'weapon': r['weapon'], 'barrel': r['id'], 'attachment': f'{record}.xml'}
+               for r in identity_rows(capture_routes(export)) if r['slot'] == 'barrel' for record in r['records']]
+    identities = weapon_identities()
     folders = {r['weapon']: Path(r['attachment']).parent for r in mapping}
     weapons = []
     for w in identities:

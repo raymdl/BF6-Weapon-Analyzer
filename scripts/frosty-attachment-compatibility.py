@@ -58,13 +58,6 @@ def main():
     spec = importlib.util.spec_from_file_location('tooltips', REPO / 'scripts/frosty-attachment-tooltips.py')
     tooltips = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tooltips)
-    parser.add_argument('--identity-mapping', type=Path, default=tooltips.IDENTITY_MAPPING,
-                        help='Dated identity mapping whose rows supply the attachment identities')
-    parser.add_argument('--weapon-identities', type=Path, default=tooltips.WEAPON_MAPPING,
-                        help='Dated file whose identities (or weapons) list maps site ids to internal ids')
-    parser.add_argument('--identity-audit', type=Path,
-                        help='Legacy: research full-pass audit (with --barrel-mapping) in place of --identity-mapping')
-    parser.add_argument('--barrel-mapping', type=Path, help='Legacy: reviewed barrel identity rows')
     parser.add_argument('--individual-optics', type=Path,
                         default=sorted(provenance.glob('frosty-individual-optics-*.json'))[-1],
                         help='Individual-optics report whose optic sources name the sight choices')
@@ -79,18 +72,13 @@ def main():
     args = parser.parse_args()
     export = raw_tree.open_input(parser, args, args.root)
     args.root = export.root
-    if args.identity_audit:
-        sources, reviews = tooltips.reviewed_identities(args.identity_audit, args.barrel_mapping or 'frosty-barrel-ads-2026-09-13.json')
-    else:
-        # Individual optics are not slot or dependency choices here (the Optic Accessory step
-        # below names them); the iron sight is, as in the earlier audit.
-        sources, reviews = tooltips.mapped_identities(args.identity_mapping, export)
-        for key in [k for k in sources if k[1] == 'sight' and k[2] != 'iron']:
-            del sources[key]
+    # Individual optics are not slot or dependency choices here (the Optic Accessory step
+    # below names them); the iron sight is, as in the earlier audit.
+    sources, reviews = tooltips.mapped_identities(export)
+    for key in [k for k in sources if k[1] == 'sight' and k[2] != 'iron']:
+        del sources[key]
     offered = {(c['weapon'], c['slot'], c['attachment']) for c in tooltips.current_choices()}
-    identity_path = args.weapon_identities
-    identities = {w['siteId']: w['internalId'] for w in tooltips.weapon_identities(identity_path)}
-    reviews[identity_path.name] = hashlib.sha256(identity_path.read_bytes()).hexdigest()
+    identities = {w['siteId']: w['internalId'] for w in tooltips.weapon_identities()}
     catalog_path = REPO / 'data/attachments.json'
     original_bytes = catalog_path.read_bytes().decode('utf-8')
     original = original_bytes.replace('\r\n', '\n')

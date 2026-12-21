@@ -16,14 +16,14 @@ site holds one cost for those). Anything else is printed as a QUESTION with the 
 
 --answers: JSON {"<record name>": "<slot>:<id>"} for the questions; null leaves a record off the site. An id the
 site does not have yet needs its catalogue entry (MUZZLES, GRIPS, ...) first.
---write puts the lists into data/attachments.json and data/ammo.json, and the identity rows into today's copy of
-the point-cost and handling mappings. It is refused while a question is open or while the weapon is not released
-(in no loadout menu list, see frosty-availability.py). Then run frosty-check-all.py --write: it fills costs, effects, handling, sights, slots, dependencies and texts, and checks the lists again.
+--write puts the lists into data/attachments.json and data/ammo.json, and the record names the site has not met yet
+into data-src/attachment-identities.json. It is refused while a question is open or while the weapon is not released
+(in no loadout menu list, see frosty-availability.py). Then run frosty-check-all.py --write: it fills costs, effects,
+handling, sights, slots, dependencies and texts, and checks the lists again.
 --self-test takes each weapon on the site as if it were new and compares the result with its reviewed lists.
 It exits 1 when a settled record is wrong; run it before trusting the lists of a new weapon.
 """
 import argparse
-import datetime
 import importlib.util
 import json
 import re
@@ -32,7 +32,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
-from identity_files import newest, PROVENANCE
+import attachment_identities as identity
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED_COST = ('barrel', 'grip', 'laser', 'light')
@@ -225,26 +225,7 @@ def save_json(path, value):
     path.write_text(text, encoding='utf-8', newline='\r\n' if '\r\n' in old else '\n')
 
 
-def add_rows(family, weapon, new_rows, note, extra=None):
-    """Today's copy of a mapping with the weapon's rows added, one row per line as the files are kept."""
-    source = newest(family)
-    text = source.read_bytes().decode('utf-8')
-    doc = json.loads(text)
-    head, tail = text.split('\n  "rows": [\n', 1)
-    rows = [r for r in doc['rows'] if r['weapon'] != weapon] + new_rows
-    rows.sort(key=lambda r: r['weapon'])
-    head = re.sub(r'"date": "[^"]+"', f'"date": "{datetime.date.today().isoformat()}"', head, count=1)
-    head += f'\n  "added_{weapon}": {json.dumps(note, ensure_ascii=False)},'
-    if extra:
-        head = extra(head, doc)
-    out = head + '\n  "rows": [\n' + ',\n'.join('    ' + json.dumps(r, ensure_ascii=False) for r in rows) + '\n  ]\n}\n'
-    json.loads(out)
-    target = PROVENANCE / f'{family}-{datetime.date.today().isoformat()}.json'
-    target.write_bytes(out.encode('utf-8'))
-    return target
-
-
-def write(weapon, internal, settled, records, catalog, ammo):
+def write(weapon, internal, settled, records, catalog, ammo, routes):
     ids = defaultdict(list)
     for route, (key, _) in settled.items():
         ids[key[0]].append((key[1], route))
@@ -268,29 +249,16 @@ def write(weapon, internal, settled, records, catalog, ammo):
     rounds = {i: records[r]['cost'] for i, r in sorted(ids['ammo'], key=lambda x: (records[x[1]]['cost'], x[0] != 'standard', x[0]))}
     ammo['WEAPON_AMMO'][weapon] = {'def': 'standard' if 'standard' in rounds else next(iter(rounds)), 'ammo': rounds}
 
-    note = f'frosty-new-weapon-lists.py: {weapon} = {internal}'
-    ordered = sorted(settled.items(), key=lambda x: x[1][0])
-    grouped = defaultdict(list)
-    for route, (key, why) in ordered:
-        grouped[key].append((records[route]['route'], why))
-    cost_rows = [{'weapon': weapon, 'slot': s, 'id': i, 'records': [r for r, _ in found], 'basis': f'{note}: {found[0][1]}'}
-                 for (s, i), found in grouped.items()]
-    handling_rows = [{'weapon': weapon, 'slot': s, 'attachment': i, 'sources': [f'{r}.xml' for r, _ in found],
-                      'basis': f'{note}: {found[0][1]}'}
-                     for (s, i), found in grouped.items() if s in ('grip', 'laser', 'mag')]
-
-    def identity(head, doc):
-        if any(x['siteId'] == weapon for x in doc['identities']):
-            return head
-        row = {'siteId': weapon, 'internalId': internal, 'evidence': newest('frosty-weapon-identities').name}
-        return re.sub(r'"identities": \[\n', lambda m: m[0] + '    ' + json.dumps(row) + ',\n', head, count=1)
-
     save_json(ROOT / 'data/attachments.json', catalog)
     save_json(ROOT / 'data/ammo.json', ammo)
-    for target in (add_rows('frosty-point-cost-mapping', weapon, cost_rows, note),
-                   add_rows('frosty-handling-mapping', weapon, handling_rows, note, identity)):
-        print('WROTE', target.relative_to(ROOT).as_posix())
-    print('WROTE data/attachments.json, data/ammo.json: run frosty-check-all.py --write next')
+    known, held = identity.load(), identity.records_by_weapon(routes)
+    for name, route in held[internal.lower()].items():
+        if route.lower() in settled:
+            identity.add(known, held, weapon, name, *settled[route.lower()][0])
+        elif identity.meaning(known, weapon, name) in {key for key, _ in settled.values()}:
+            known['notThisRecord'].setdefault(weapon, []).append(name)
+    identity.save(known)
+    print('WROTE data/attachments.json, data/ammo.json, data-src/attachment-identities.json: run frosty-check-all.py --write next')
 
 
 def main():
@@ -314,7 +282,8 @@ def main():
     catalog = json.loads((ROOT / 'data/attachments.json').read_text(encoding='utf-8'))
     ammo = json.loads((ROOT / 'data/ammo.json').read_text(encoding='utf-8'))
     classes = {w['id']: w['cls'] for w in json.loads((ROOT / 'data/weapons.json').read_text(encoding='utf-8'))}
-    rows = json.loads(newest('frosty-point-cost-mapping').read_text(encoding='utf-8'))['rows']
+    routes = list(files.routes.values())
+    rows = identity.identity_rows(routes)
     folders = defaultdict(Counter)
     for row in rows:
         for route in row['records']:
@@ -327,11 +296,9 @@ def main():
     weapon = args.weapon
     if weapon not in classes:
         sys.exit(f'{weapon} is not in data/weapons.json: run frosty-weapons.py --write --add {weapon} first')
-    identity = next((x for x in json.loads(newest('frosty-weapon-identities').read_text(encoding='utf-8'))['weapons']
-                     if x['siteId'] == weapon), None)
-    if identity is None:
-        sys.exit(f'{weapon} has no row in {newest("frosty-weapon-identities").name}')
-    internal = identity['internalId']
+    internal = next((x['internalId'] for x in identity.weapon_identities() if x['siteId'] == weapon), None)
+    if internal is None:
+        sys.exit(f'{weapon} has no row in the newest frosty-weapon-identities file')
     found = [k for k in files.routes if k.endswith(f'/equipment_{internal.lower()}')]
     if len(found) != 1:
         sys.exit(f'{len(found)} Equipment_{internal} files in the capture')
@@ -380,7 +347,7 @@ def main():
     if args.write and not released:
         sys.exit('nothing written: the weapon is not released')
     if args.write:
-        write(weapon, internal, settled, records, catalog, ammo)
+        write(weapon, internal, settled, records, catalog, ammo, routes)
 
 
 if __name__ == '__main__':

@@ -23,7 +23,7 @@ Per site weapon (identity file --identities: site id -> internal name and UI rec
   Attachment-gated fire modes: WB-imported WPM package Class_897c99a7 (selectors Field_819acc98, effects
     Field_9690d604) with a Class_032c7d25 mode effect (primary Field_7313f5d3, alternates Field_2a5a28ee) and
     Class_582cbe36 rate effects; selector -> <W>_Ability branch action Field_7e54e22c -> branch unlock
-    Field_f86e0433 -> Attachment_* record Field_157a7d74 -> site ergonomics id (point-cost mapping, --mapping).
+    Field_f86e0433 -> Attachment_* record Field_157a7d74 -> site ergonomics id (data-src/attachment-identities.json).
 
 Families the checker does not own are in NOT_OWNED and counted; any other key stops the run.
 It also checks the per-weapon values part A reads into other files (RELATED below).
@@ -43,6 +43,7 @@ import re
 import struct
 import sys
 
+from attachment_identities import capture_routes, identity_rows
 from identity_files import newest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -759,9 +760,6 @@ def main():
     parser.add_argument('--identities', type=Path,
                         default=newest('frosty-weapon-identities'),
                         help='Reviewed identity rows: site weapon id -> internal name, UI record')
-    parser.add_argument('--mapping', type=Path,
-                        default=newest('frosty-point-cost-mapping'),
-                        help='Reviewed attachment identity rows (ergonomics record -> site id, for gated fire modes)')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-weapons.json',
                         help='Reviewed deviations; rows with generator "frosty-weapons" are read')
     parser.add_argument('--strings', type=Path, help='fs_us_loc.strings.tsv of the build (names and descriptions)')
@@ -789,9 +787,8 @@ def main():
     site, decay, balance, attachments, role_tags = documents = [json.loads(t.decode('utf-8')) for t in files_out.values()]
     mags = attachments['WEAPON_MAG']
     ids = {r['siteId']: r for r in json.loads(args.identities.read_text(encoding='utf-8'))['weapons']}
-    mapping = json.loads(args.mapping.read_text(encoding='utf-8'))['rows']
     ergo_of = {}
-    for row in mapping:
+    for row in identity_rows(capture_routes(export)):
         if row['slot'] == 'ergo':
             for rec in row['records']:
                 ergo_of[(row['weapon'], rec.lower())] = row['id']

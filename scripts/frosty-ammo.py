@@ -55,6 +55,7 @@ from pathlib import Path, PurePosixPath
 import struct
 import sys
 
+from attachment_identities import capture_routes, identity_rows
 from identity_files import newest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -487,9 +488,6 @@ def main():
     parser.add_argument('--identities', type=Path,
                         default=newest('frosty-weapon-identities'),
                         help='Reviewed identity rows: site weapon id -> internal name')
-    parser.add_argument('--mapping', type=Path,
-                        default=newest('frosty-point-cost-mapping'),
-                        help='Reviewed attachment identity rows (slot "ammo": weapon + id -> Attachment_*_AMO_* record)')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-ammo.json',
                         help='Reviewed deviations; rows with generator "frosty-ammo" are read')
     parser.add_argument('--report-out', type=Path, help='Write every source value and difference as JSON')
@@ -512,7 +510,7 @@ def main():
     ball = json.loads((ROOT / 'data/ballistics.json').read_text(encoding='utf-8'))
     mags = json.loads((ROOT / 'data/attachments.json').read_text(encoding='utf-8'))['WEAPON_MAG']
     ids = {r['siteId']: r['internalId'] for r in json.loads(args.identities.read_text(encoding='utf-8'))['weapons']}
-    mapping = {(r['weapon'], r['id']): r['records'] for r in json.loads(args.mapping.read_text(encoding='utf-8'))['rows']
+    mapping = {(r['weapon'], r['id']): r['records'] for r in identity_rows(capture_routes(export))
                if r['slot'] == 'ammo'}
     catalog = {a['id']: a for a in ammo['AMMO']}
 
@@ -756,7 +754,7 @@ def main():
     if args.report_out:
         args.report_out.write_text(json.dumps({
             'generatedBy': 'scripts/frosty-ammo.py', 'sourceForm': 'raw', 'identities': args.identities.name,
-            'mapping': args.mapping.name, 'owned': OWNED, 'notOwned': NOT_OWNED,
+            'owned': OWNED, 'notOwned': NOT_OWNED,
             'counts': {k: dict(v) for k, v in counts.items()},
             'differences': [{'key': list(d[0]), 'site': d[1], 'source': d[2], 'class': d[3]} for d in diffs],
             'deviations': report, 'unread': unread, 'problems': problems + roster, 'weapons': evidence,

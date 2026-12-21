@@ -160,7 +160,7 @@ An item goes on IN_GAME_CHECKS.md only by the
    Its differences are the update's site changes. Each must belong to a checklist row; one that
    does not is a missed change or a [known site difference](KNOWN_SITE_DIFFERENCES.md).
 2. **New content first,** when there is any: [new weapons, sights and importer data](GAME_UPDATE_NEW_CONTENT.md).
-   A new attachment needs a row in new dated mapping files before any writer knows it.
+   A new attachment's record name goes into `data-src/attachment-identities.json` before any writer knows it.
 3. **Write, then read the result.** The second command (`<R>`) refreshes the site-to-game mapping
    ([what it needs](GAME_UPDATE_REFERENCE.md#site-to-game-mapping)); when it writes a file, run the first again.
 

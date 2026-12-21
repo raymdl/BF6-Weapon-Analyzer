@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 
+from attachment_identities import FILE as IDENTITIES, capture_routes, identity_rows, weapon_identities
 from identity_files import newest
 
 
@@ -107,49 +108,19 @@ def source_graph(export, include_optics=False, identities=None):
             cache[path], hashes[path] = export.load(path)
         return cache[path]
 
-    handling = read_json(local_file("reference-data/provenance/frosty-handling-mapping-followup.json"))
-    progressions = defaultdict(list)
-    for row in handling["rows"]:
-        if "abilityProgression" in row:
-            progressions[row["internalId"]].append(row["abilityProgression"])
-    rows, issues = cfg.attachment_graph(base, weapons, read_xml, ability_progressions=progressions, include_optics=include_optics)
-    return {row.get("sourceKey") or row["attachmentXml"]: row for row in rows}, hashes, issues
+    rows, issues = cfg.attachment_graph(base, weapons, read_xml, include_optics=include_optics)
+    return {row["attachmentXml"]: row for row in rows}, hashes, issues
 
 
-IDENTITY_MAPPING = newest("frosty-point-cost-mapping")
-WEAPON_MAPPING = newest("frosty-handling-mapping")
 FOLLOWUP = newest("frosty-attachment-identity-followup")
 DESCRIPTOR_FOLDERS = ("Common/UI/Static/Metadata/Attachments", "Common/Hardware/Weapons")
 
 
-def weapon_identities(path=WEAPON_MAPPING):
-    """[{siteId, internalId}] of every site weapon, from a dated identity file of this repository:
-    the handling mapping's identities list, or a file with a weapons list of the same rows."""
-    document = read_json(Path(path))
-    return [{"siteId": r["siteId"], "internalId": r["internalId"]}
-            for r in document.get("identities") or document["weapons"]]
-
-
-def mapped_identities(mapping=IDENTITY_MAPPING, export=None, slots=None):
-    """Reviewed site identities from a dated identity mapping of this repository.
-
-    Every row (weapon, slot, id) names the Attachment_* record(s) of one site entry; the rows of
-    the point-cost mapping cover every site cost entry (the earlier full-pass audit, its
-    follow-ups and the 2.1.2.0 additions). Returns the shape reviewed_identities returns:
-    sources[(weapon, slot, id)] = {attachment .xml path: {mapping file name}}. With a raw
-    export the path takes the capture's own letter case (the graph keys)."""
-    mapping = Path(mapping)
-    sources, reviews = defaultdict(lambda: defaultdict(set)), {}
-    reviews[mapping.name] = hashlib.sha256(mapping.read_bytes()).hexdigest()
-    for row in read_json(mapping)["rows"]:
-        if slots and row["slot"] not in slots:
-            continue
-        for record in row["records"]:
-            path = record if record.lower().endswith(".xml") else record + ".xml"
-            if export is not None and export.export is not None:
-                path = export.export.files.get(path.lower(), (path,))[0]
-            sources[row["weapon"], row["slot"], row["id"]][path].add(mapping.name)
-    return sources, reviews
+def mapped_identities(export):
+    """sources[(weapon, slot, id)] = {attachment .xml path: {identity file name}}, and the identity file's hash."""
+    rows = identity_rows(capture_routes(export))
+    return ({(r["weapon"], r["slot"], r["id"]): {f"{record}.xml": {IDENTITIES.name} for record in r["records"]} for r in rows},
+            {IDENTITIES.name: hashlib.sha256(IDENTITIES.read_bytes()).hexdigest()})
 
 
 def read_strings(path):
@@ -194,59 +165,6 @@ def raw_descriptors(export, strings_path, folders=DESCRIPTOR_FOLDERS):
     return {"sourceStrings": Path(strings_path).name,
             "sourceStringsSha256": hashlib.sha256(Path(strings_path).read_bytes()).hexdigest(),
             "count": len(records), "attachments": records}
-
-
-def reviewed_identities(audit_file="frosty-attachment-full-pass-2026-09-06.json",
-                        barrel_file="frosty-barrel-ads-2026-09-13.json"):
-    """audit_file and barrel_file: a name in reference-data/provenance, or a full path."""
-    sources, reviews = defaultdict(lambda: defaultdict(set)), {}
-    audit_name, barrel_name = Path(audit_file).name, Path(barrel_file).name
-
-    def review(name):
-        path = local_file(Path("reference-data/provenance") / name)
-        reviews[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-        return read_json(path)
-
-    audit = review(audit_file)
-    handling_followup = review("frosty-handling-mapping-followup.json")
-    excluded = {r["attachmentXml"] for r in handling_followup["excludedSourceAttachments"]}
-    for row in audit["candidateComparisons"]:
-        if row.get("status") != "mapped" or row.get("attachmentXml") in excluded:
-            continue
-        if not all(row.get(k) for k in ("siteWeaponId", "slot", "siteId")):
-            continue
-        option = row["siteId"]
-        unlock = Path(row.get("unlock") or "").name
-        if row["slot"] == "muzzle":
-            # The later review corrected the old audit's reversed labels.
-            if unlock.startswith("U_WPM_MZL_ImprvdSuppressor01_"):
-                option = "cqb_supp"
-            elif unlock.startswith("U_WPM_MZL_ImprvdSuppressor02_"):
-                option = "light_supp"
-        sources[row["siteWeaponId"], row["slot"], option][row["attachmentXml"]].add(audit_name)
-
-    def replace(rows, name):
-        grouped = defaultdict(lambda: defaultdict(set))
-        for key, path in rows:
-            grouped[key][path].add(name)
-        sources.update(grouped)
-
-    followup = review("frosty-attachment-followup-2026-09-06.json")
-    replace([((r["weapon"], "muzzle", "cqb_supp"), r["attachmentXml"]) for r in followup["cqb"]],
-            "frosty-attachment-followup-2026-09-06.json")
-    barrels = review(barrel_file)
-    replace([((r["weapon"], "barrel", r["barrel"]), r["attachment"]) for r in barrels["rows"]], barrel_name)
-    handling = review("frosty-attachment-handling-generated.json")
-    if handling["additionalIdentitiesSha256"] != reviews["frosty-handling-mapping-followup.json"]:
-        raise ValueError("Handling identity review changed; regenerate its source mapping first")
-    replace([((r["weapon"], r["slot"], r["attachment"]), path)
-             for r in handling["rows"] for path in r["sourceAttachments"]],
-            "frosty-attachment-handling-generated.json")
-    identities = review("frosty-attachment-identity-followup-2026-10-25.json")
-    replace([((r["weapon"], r["slot"], r["attachment"]), r["attachmentXml"])
-             for r in identities["rows"]],
-            "frosty-attachment-identity-followup-2026-10-25.json")
-    return sources, reviews
 
 
 AAM_RECORD_CLASSES = ("Class_ccf7da47", "Class_7f133c7b")
@@ -835,8 +753,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__ + """
 
 Raw mode reads the capture: hardware graph, AAM_* records, AD_* descriptors (with --strings, the
-build's fs_us_loc.strings.tsv) and the reviewed identities of this repository (--identity-mapping,
---weapon-identities, --followup). The output holds every non-optic tooltip and the iron sights;
+build's fs_us_loc.strings.tsv) and the attachment identities (data-src/attachment-identities.json)
+with their text reviews (--followup). The output holds every non-optic tooltip and the iron sights;
 scripts/optic-tooltips.py adds the individual optics and writes data/attachment-tooltips.json.
 Deviations the site keeps are rows in data-src/overrides-tooltips.json, reported applied, STALE,
 REDUNDANT or UNUSED. --check writes no site data (output_json, when given, is still written) and
@@ -862,13 +780,6 @@ them (data/attachment-names.json), and --check compares that committed file too.
                              "instead of a --descriptions file")
     parser.add_argument("--descriptions", type=Path,
                         help="Attachment UI labels and descriptions written by frosty-descriptions.py (without --strings)")
-    parser.add_argument("--identity-mapping", type=Path, default=IDENTITY_MAPPING,
-                        help="Dated identity mapping whose rows supply the attachment identities")
-    parser.add_argument("--identity-audit", type=Path,
-                        help="Legacy: research full-pass audit (with --barrel-mapping) in place of --identity-mapping")
-    parser.add_argument("--barrel-mapping", type=Path, help="Legacy: reviewed barrel identity rows")
-    parser.add_argument("--weapon-identities", type=Path, default=WEAPON_MAPPING,
-                        help="Dated file whose identities (or weapons) list maps site ids to internal ids")
     parser.add_argument("--followup", type=Path, default=FOLLOWUP,
                         help="Identity follow-up with the UI-link reviews and approved panel texts")
     parser.add_argument("--overrides", type=Path, default=REPO / "data-src/overrides-tooltips.json",
@@ -909,12 +820,8 @@ them (data/attachment-names.json), and --check compares that committed file too.
             "xmlSha256": extra_sha,
             "description": {"id": string_id, "text": text_by_id[string_id]}}
     choices = current_choices()
-    identities = weapon_identities(args.weapon_identities)
-    if args.identity_audit:
-        sources, review_hashes = reviewed_identities(args.identity_audit, args.barrel_mapping or "frosty-barrel-ads-2026-09-13.json")
-    else:
-        sources, review_hashes = mapped_identities(args.identity_mapping, export)
-    review_hashes[args.weapon_identities.name] = hashlib.sha256(args.weapon_identities.read_bytes()).hexdigest()
+    identities = weapon_identities()
+    sources, review_hashes = mapped_identities(export)
     graph, graph_hashes, graph_issues = source_graph(export, include_optics=bool(args.optic_mapping_json), identities=identities)
     graph_hashes[extra_asset + ".xml"] = descriptors[extra_asset.lower()]["xmlSha256"]
     indexes = ui_indexes(aam_root, descriptors, load_aam)

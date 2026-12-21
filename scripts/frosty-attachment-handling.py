@@ -1,6 +1,6 @@
 """Generate grip, laser and magazine handling from the capture (raw or XML export).
 
-The identity file (--mapping) names, for every site grip, laser and magazine selection, the source
+data-src/attachment-identities.json names, for every site grip, laser and magazine selection, the source
 attachment record(s); every value is read from the capture on each run through the ability/selector
 graph (WB modifier effects and GS_<weapon> bindings of the selected selectors).
 
@@ -36,7 +36,6 @@ selection); the last three fail the run.
 """
 import argparse
 from collections import Counter, defaultdict
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -44,7 +43,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-from identity_files import newest
+from attachment_identities import capture_routes, identity_rows, load as load_identities, weapon_identities
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = 'frosty-attachment-handling'
@@ -139,9 +138,6 @@ def main():
     spec.loader.exec_module(raw_tree)
     parser.add_argument('--root', type=Path, help='XML export root (or use --raw)')
     raw_tree.add_raw_arguments(parser)
-    parser.add_argument('--mapping', type=Path,
-                        default=newest('frosty-handling-mapping'),
-                        help='Reviewed handling identity rows and weapon identities')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides.json',
                         help='Reviewed deviations; rows with generator "frosty-attachment-handling" are read')
     parser.add_argument('--out', type=Path, default=ROOT / 'data/attachments.json',
@@ -169,7 +165,6 @@ def main():
     attributes = json.loads(texts['weapon_attributes.json'])
     reload_register = json.loads(texts['reload-exceptions.json'])
     ladder = json.loads((ROOT / 'data/balance_tables.json').read_text(encoding='utf-8'))['RELOAD_SPEED_MULTIPLIERS']
-    mapping_document = json.loads(args.mapping.read_text(encoding='utf-8'))
     overrides = []
     if args.overrides.exists():
         overrides = [o for o in json.loads(args.overrides.read_text(encoding='utf-8'))['overrides']
@@ -178,7 +173,7 @@ def main():
 
     gs_files = {p.stem[3:].lower(): p for p in (root / 'Common/Hardware/Weapons').rglob('GS_*.xml')}
     weapons = []
-    for w in mapping_document['identities']:
+    for w in weapon_identities():
         gs = gs_files[w['internalId'].lower()]
         wb, = gs.parent.glob('*_WB.xml')
         weapons.append({**w, 'gsXml': gs.relative_to(root).as_posix(), 'wbXml': wb.relative_to(root).as_posix()})
@@ -194,13 +189,8 @@ def main():
         return obj
 
     unbound = {(r['internalId'], r['attachmentXml'], r['selector']['guid'])
-               for r in mapping_document.get('reviewedUnboundSelectors', [])}
-    ability_progressions = defaultdict(list)
-    for row in mapping_document['rows']:
-        if 'abilityProgression' in row:
-            internal, = [w['internalId'] for w in weapons if w['siteId'] == row['weapon']]
-            ability_progressions[internal].append(row['abilityProgression'])
-    graph, graph_issues = cfg.attachment_graph(root, weapons, read, ability_progressions=ability_progressions)
+               for r in load_identities()['unboundSelectors']}
+    graph, graph_issues = cfg.attachment_graph(root, weapons, read)
     reviewed_unbound = []
     for issue in graph_issues:
         key = (issue.get('weapon'), issue.get('attachmentXml'), issue.get('selector', {}).get('guid'))
@@ -219,7 +209,7 @@ def main():
     # The graph also lists legacy and test-only assets outside the current-weapon modifiers.
     if any(not i['reference']['asset'].startswith(('Game/KingstonLegacy/', 'Test/TestData/')) for i in missing_wb):
         raise ValueError('Missing WB modifier asset; cannot infer zero handling effects')
-    graph = {(r.get('sourceKey') or r['attachmentXml']).lower(): r for r in graph}   # raw routes keep the capture's folder case
+    graph = {r['attachmentXml'].lower(): r for r in graph}   # raw routes keep the capture's folder case
 
     base_evidence = []
     registry = read(cfg.REGISTRY)
@@ -263,18 +253,8 @@ def main():
     for wid, wm in catalog['WEAPON_MAG'].items():
         for aid, mag in wm['mags'].items():
             current[(wid, 'mag', aid)] = mag
-    mapping = {}
-    for row in mapping_document['rows']:
-        key = (row['weapon'], row['slot'], row['attachment'])
-        if key not in current:
-            problems.append(('mapping row not on site', key, ''))
-            continue
-        if 'abilityProgression' in row:
-            source, = [k for k, entry in graph.items()
-                       if entry.get('progression', {}).get('asset') == row['abilityProgression']]
-            mapping[key] = [source]
-        else:
-            mapping[key] = row['sources']
+    mapping = {(r['weapon'], r['slot'], r['id']): [f'{record}.xml' for record in r['records']]
+               for r in identity_rows(capture_routes(export)) if r['slot'] in ('grip', 'laser', 'mag')}
 
     def branch_operands(branch, slot):
         operands, issues = defaultdict(dict), {}
@@ -566,12 +546,7 @@ def main():
         if differences or problems:
             sys.exit(1)
         return
-    followup_key = 'reference-data/provenance/frosty-handling-mapping-followup.json'
-    report = {'generatedBy': 'scripts/frosty-attachment-handling.py', 'mapping': args.mapping.name,
-              'mappingSha256': hashlib.sha256(args.mapping.read_bytes()).hexdigest(),
-              # The follow-up identities the mapping was built from (frosty-attachment-tooltips.py checks this).
-              'additionalIdentities': Path(followup_key).name,
-              'additionalIdentitiesSha256': mapping_document.get('sources', {}).get(followup_key),
+    report = {'generatedBy': 'scripts/frosty-attachment-handling.py',
               'baseIndices': base_evidence, 'deviations': deviation_report, 'copies': copies,
               'notOwned': {f'{label}.{k}': {'owner': NOT_OWNED[label][k], 'entries': n}
                            for (label, k), n in sorted(not_owned_counts.items())},

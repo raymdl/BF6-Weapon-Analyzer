@@ -30,14 +30,17 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    (magazines by their card label, "20 FAST" being `20_fast`), prints what it left out and why
    (kill switch on, no ability branch, not in the equipment list), and prints a QUESTION for each
    record it cannot settle. Get the operator's answer to each question and put it in the answers file. `--write` fills the lists
-   and adds the rows to dated mapping files; it refuses while a question is open or while the
+   and adds record names the site has not met to `data-src/attachment-identities.json`; it refuses while a question is open or while the
    weapon is [not released](GAME_UPDATE_REFERENCE.md#availability-of-new-content).
    `frosty-check-all.py --write` then fills the values: costs, effects, handling, magazines,
    projectiles, hit zones, collateral, Precision table, names and texts. Settle everything it still
-   reports. New attachments on existing weapons are only reported by the availability step; add those
-   by hand, with their mapping rows.
+   reports. New attachments on existing weapons are only reported by the availability step: add the
+   id to the weapon's list, and its record name to `data-src/attachment-identities.json` when that
+   does not know it yet.
 
-   **The update readers are the independent check**, one worker each, all reading raw files through
+   **The update readers are a second opinion, for the next new weapon only.** They are older code for the
+   same job as the commands. If they find nothing the commands missed, delete them after that weapon, with
+   steps 2 to 4 here, except what `frosty-bug-rules.py` imports. One worker each, all reading raw files through
    `scripts/frosty-ebx-decode.py`: A, weapon records; B, ammunition, ballistics, hit zones, damage
    curves, collateral; C, attachments, magazines, optic categories, tooltips, dependencies. The readers are in the research repo under
    `scripts/update-readers/` (see its README): set the build label and a new working folder in
@@ -57,9 +60,7 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    exception in the proposal (2.1.3.0: the Mk 1 Mod 0 is a DMR built on the Mk 24's template
    with one fixed 75 m zero). Known class-keyed rule: the zero selector (`isZeroableWeapon()` in
    `ui/app.js`); `frosty-weapons.py` writes the lock for one that stores a single distance.
-6. **Rows per weapon:** `reference-data/provenance/frosty-draw-time-*.json` and
-   `frosty-optic-category-mapping-*.json` (two tests read them),
-   `data/provenance/live-baseline.json`, and the weapon and ammunition counts in `README.md`
+6. **Rows per weapon:** `data/provenance/live-baseline.json`, and the weapon and ammunition counts in `README.md`
    and `docs/`.
 7. **Check in the local site** that each weapon loads with its magazines, ammunition and
    attachments, and compare with the operator's in-game panel where the loadouts match.

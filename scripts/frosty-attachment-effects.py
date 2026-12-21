@@ -6,7 +6,7 @@ Usage (from the repo root; frosty-check-all.py runs it):
   python scripts/frosty-attachment-effects.py --raw <capture>/raw ... --descriptors <SharedTypeDescriptors.ebx>
       --catalog <asset-catalog.json> ... --check | --write
 
-Each site choice joins to its Attachment_* record through the point-cost mapping. The record's ability
+Each site choice joins to its Attachment_* record through data-src/attachment-identities.json. The record's ability
 branch gives the selectors, and the effects those selectors reach in the weapon's _WB and GS_ files give the
 values. --check writes nothing and exits 1 on any difference. --write puts the game's values into
 data/attachments.json and data/balance_tables.json: into the attachment when most weapons that offer it changed,
@@ -38,8 +38,9 @@ from pathlib import Path
 import struct
 import sys
 
+from attachment_identities import identity_rows
+
 ROOT = Path(__file__).resolve().parents[1]
-MAPPING = "frosty-point-cost-mapping-*.json"
 
 STEPS = ["adsRecoilTierMod", "hipRecoilTierMod", "adsRecoilVariationTierMod", "hipRecoilVariationTierMod"]
 SMOOTH = ["adsRecoilDecayMult", "hipRecoilDecayMult", "recoilDurationOverride", "recoilDecreaseTimeExponentAdd"]
@@ -414,7 +415,7 @@ def main():
     paths = [a.site / "data/attachments.json", a.site / "data/balance_tables.json"]
     texts = [p.read_bytes().decode("utf-8") for p in paths]
     data, tables = map(json.loads, texts)
-    mapping = json.loads(sorted((ROOT / "reference-data/provenance").glob(MAPPING))[-1].read_text(encoding="utf-8-sig"))
+    identities = identity_rows(R.proper.values())
 
     problems, equal_count, weapon_files = [], collections.Counter(), {}
     entries = {slot: {e["id"]: e for e in data[catalog]} for slot, (catalog, _) in SLOTS.items()}
@@ -430,7 +431,7 @@ def main():
                  for o in json.loads(a.overrides.read_text(encoding="utf-8"))["overrides"]}
     used, read, different, reviewed = set(), collections.defaultdict(dict), collections.defaultdict(set), collections.defaultdict(dict)
     unreadable = 0
-    for row in mapping["rows"]:
+    for row in identities:
         slot = row["slot"]
         if slot not in SLOTS or row["id"] == "none":
             continue
@@ -463,7 +464,7 @@ def main():
     cells, table_problems = check_tables(R, tables, a.write)
     problems += table_problems
     weapons = json.loads((a.site / "data/weapons.json").read_text(encoding="utf-8"))
-    folders = {row["weapon"]: row["records"][0].rsplit("/", 1)[0].lower() + "/" for row in mapping["rows"] if row["records"]}
+    folders = {row["weapon"]: row["records"][0].rsplit("/", 1)[0].lower() + "/" for row in identities}
     soldier, unread = soldier_effects(R, wc, {w["id"]: w["cls"] for w in weapons}, folders, weapon_files, tables["VELOCITY_LADDER"])
     problems += unread
     held = tables.get("SOLDIER_EFFECTS") or {}

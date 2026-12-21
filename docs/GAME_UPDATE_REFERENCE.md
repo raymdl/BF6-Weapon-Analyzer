@@ -957,11 +957,10 @@ file that holds what the current generator writes. A run with `--skip` prints IN
 `frosty-update-gate.py --write-mapping` (research repo) writes a new dated
 `frosty-site-attachment-mapping-<date>.json` and `frosty-attachment-descriptions-<date>.json` when
 their content changed. After the site data changes (new weapon, renamed or
-removed choices), the mapping's reviewed inputs must be
-updated first or the run fails or leaves new choices unmapped: write a new dated identity
-follow-up file (pattern: `frosty-attachment-identity-followup-2026-11-19.json`) holding the
-new weapon's identity, one evidence-backed row per new or renamed choice, and a retirement
-for each panel-review row whose choice the site removed. Run it before any reverse check ("site choice with no stored
+removed choices), `data-src/attachment-identities.json`
+must know the new record names first, or new choices stay unmapped. When the site removed a choice
+that has a panel-review row, write a new dated follow-up file (pattern:
+`frosty-attachment-identity-followup-2026-11-19.json`) that retires the row. Run it before any reverse check ("site choice with no stored
 effect"); a check on the previous mapping misses new weapons and renamed choices.
 
 ### When a game change breaks a test
