@@ -61,11 +61,12 @@ function openAttachmentMenu(sel, options) {
   const items = [];
   const choose = id => {
     closeAttachmentMenu();
+    // Focus first: a change can redraw the section, which then focuses the new copy of this row.
+    sel.focus();
     if (sel.value !== id) {
       sel.value = id;
       sel.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    sel.focus();
   };
   for (const optData of options) {
     const item = document.createElement('button');
@@ -211,7 +212,8 @@ function appendSelectRow(container, { label, value, options, onChange, disabled 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'att-tool att-tool-lock' + (lock.on ? ' on' : '');
-    btn.title = lock.on && lock.held === false ? `${label} is locked at ${lock.heldName}, which this weapon cannot take; it is back to the default here and returns on a weapon that can.`
+    btn.title = lock.on && lock.held === false && lock.offered ? `${label} is locked at ${lock.heldName}, but this loadout has another choice; the lock applies again at the next weapon change.`
+      : lock.on && lock.held === false ? `${label} is locked at ${lock.heldName}, which this weapon cannot take; it is back to the default here and returns on a weapon that can.`
       : lock.on ? `${label} is locked: it stays through a weapon change where the weapon can take it.`
       : `Lock ${label} so it stays through a weapon change.`;
     btn.setAttribute('aria-label', `${lock.on ? 'Unlock' : 'Lock'} ${label}`);
@@ -224,7 +226,7 @@ function appendSelectRow(container, { label, value, options, onChange, disabled 
     // Says what the lock holds, since the row shows this weapon's default instead.
     const note = document.createElement('div');
     note.className = 'att-lock-note';
-    note.textContent = `Locked: ${lock.heldName} · not on this weapon`;
+    note.textContent = `Locked: ${lock.heldName} · not ${lock.offered ? 'in this loadout' : 'on this weapon'}`;
     container.appendChild(note);
   }
 }
@@ -250,7 +252,7 @@ export function renderAttachmentSection({
     const lockKey = key === 'rail' ? 'laser' : key;
     const on = Object.hasOwn(locks, lockKey);
     const status = on && lockHeld ? lockHeld(lockKey) : null;
-    return { key: lockKey, on, held: status ? status.held : undefined, heldName: status?.name,
+    return { key: lockKey, on, held: status ? status.held : undefined, heldName: status?.name, offered: status?.offered,
       toggle: () => onLockToggle(lockKey, label) };
   };
   const normalizeSelection = () => {
@@ -302,7 +304,11 @@ export function renderAttachmentSection({
     // onChange first, so a locked slot's lock moves to the new choice before the rows redraw.
     onChange({ key, value });
     if (key === 'ergo' || key === 'fireMode' || wa?.dependencies?.length) {
+      // The rows are drawn afresh, so keyboard focus moves to the new copy of the changed one.
+      const row = hoverDevice?.matches && document.activeElement?.closest?.('.att-row');
+      const lockKey = row && container.contains(row) ? row.dataset.lockKey : null;
       renderAttachmentSection({ containerId, container, atts, weapon, data, onChange, decorate, locks, onLockToggle, lockHeld });
+      if (lockKey) container.querySelector(`[data-lock-key="${lockKey}"] .att-sel`)?.focus({ preventScroll: true });
     } else {
       updateAttTotal(containerId, atts, weapon, data);
     }

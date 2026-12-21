@@ -419,7 +419,7 @@ body:not(.is-popout) #statsArea>.panel+.panel{border-top:1px solid var(--border)
 .rc-comp-row .rc-comp-range{flex:0 0 50px}
 /* Room for "125%" is held from the start, so the controls after it stay put
    while the slider is dragged. */
-.rc-comp-row .rc-readout{min-width:26px;text-align:right}
+.rc-comp-row .rc-readout{min-width:30px;text-align:right}
 .rc-shots-input:focus{border-color:var(--accent)}
 .rc-shots-input.idle{opacity:0.62}
 .rc-shots-label--disabled{opacity:0.35}

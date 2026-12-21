@@ -667,12 +667,20 @@ function buildAttachmentSection(containerId, slotIdx) {
     lockHeld: key => lockHeldStatus(slot, key),
   });
 }
+/** Whether the weapon offers a locked choice (`{ type, id }`), itself or under another name. */
+function lockOffered(weapon, key, want) {
+  if (!want) return true;
+  const railKey = key === 'laser' && Loadout.attachmentSlots(weapon, _atts).rail ? 'rail' : key;
+  const record = id => Loadout.catalogRecord(LOADOUT_DATA, want.type, id);
+  return Loadout.availableAttachments(weapon, railKey, LOADOUT_DATA).some(a => (a.type ?? key) === want.type
+    && (a.id === want.id || Loadout.equivalentAttachments(record(want.id), record(a.id))));
+}
 /** Whether a locked slot shows its locked choice, and that choice's name for when it does not. */
 function lockHeldStatus(slot, key) {
   const want = slot.locked[key];
   const have = lockedValue(slot.atts, key);
   // A device on a combined rail and one in its own slot compare as type and id.
-  const norm = v => v == null ? null : typeof v === 'object' ? { type: v.type, id: v.id } : { type: key, id: v };
+  const norm = v => v == null || v === 'none' ? null : typeof v === 'object' ? { type: v.type, id: v.id } : { type: key, id: v };
   const w = norm(want), h = norm(have);
   // The same attachment under another weapon's name counts as the locked choice.
   const held = (!w && !h) || (!!w && !!h && w.type === h.type && (w.id === h.id
@@ -685,7 +693,8 @@ function lockHeldStatus(slot, key) {
   if (key === 'mag') name = Object.values(WEAPON_MAG).map(m => m.mags[id]).find(Boolean)?.name ?? id;
   else if (want && typeof want === 'object') name = ATT_BY_ID[{ grip: 'GRIPS', laser: 'LASERS', light: 'LIGHTS' }[want.type]]?.[id]?.name ?? id;
   else name = ATT_BY_ID[catalog[key]]?.[id]?.name ?? id;
-  return { held: false, name };
+  // A link, a copy or a clash with another attachment can show a different choice on a weapon that does take the locked one.
+  return { held: false, name: name ?? 'None', offered: lockOffered(slot.weapon, key, w) };
 }
 
 // ── SAVED LOADOUTS AND THE ATTACHMENT LOCK ───────────────────────────────────
@@ -763,6 +772,11 @@ function saveLoadout(slotIdx) {
 let savedNaming = null;
 /** The last deleted loadout, kept for Undo: { entry, timer }. */
 let savedUndo = null;
+/** What a saved loadout keeps of a slot: the attachment code, and the fire mode when one has been chosen. */
+function savedRecord(slot) {
+  const { fireMode } = Loadout.normalizeAttachments(slot.atts, slot.weapon, LOADOUT_DATA);
+  return { atts: shareCodec.encodeAtts(slot.weapon, slot.atts), ...(fireMode ? { fireMode } : {}) };
+}
 function commitSavedName(slotIdx, name) {
   const slot = state.slots[slotIdx];
   savedNaming = null;
@@ -770,7 +784,7 @@ function commitSavedName(slotIdx, name) {
   if (!name || !slot.weapon) { renderSavedLoadoutSection(`savedSec${slotIdx + 1}`, slotIdx); return; }
   const wid = slot.weapon.id;
   const list = readSavedLoadouts().filter(e => !(e.name === name && e.weapon === wid));
-  list.push({ name, weapon: wid, atts: shareCodec.encodeAtts(slot.weapon, slot.atts) });
+  list.push({ name, weapon: wid, ...savedRecord(slot) });
   writeSavedLoadouts(list);
   slot.savedName = name;
   renderSidebar();
@@ -782,7 +796,7 @@ function loadSavedLoadout(slotIdx, name, weaponId) {
   const slot = state.slots[slotIdx];
   slot.cls = w.cls;
   slot.weapon = w;
-  slot.atts = shareCodec.decodeAtts(w, entry.atts ?? '');
+  slot.atts = Loadout.normalizeAttachments({ ...shareCodec.decodeAtts(w, entry.atts ?? ''), fireMode: entry.fireMode }, w, LOADOUT_DATA);
   // A saved loadout is the whole set, so any locks from before are let go.
   slot.locked = {};
   saveLocks(slotIdx);
@@ -813,8 +827,9 @@ function undoSavedDelete() {
   writeSavedLoadouts([...readSavedLoadouts().filter(e => !(e.name === entry.name && e.weapon === entry.weapon)), entry]);
   // A slot that still holds the deleted loadout unchanged shows its name again.
   state.slots.forEach((s, i) => {
-    if (loadedIn[i] && s.weapon?.id === entry.weapon && !s.savedName
-        && shareCodec.encodeAtts(s.weapon, s.atts) === (entry.atts ?? '')) s.savedName = entry.name;
+    if (!loadedIn[i] || s.weapon?.id !== entry.weapon || s.savedName) return;
+    const now = savedRecord(s);
+    if (now.atts === (entry.atts ?? '') && now.fireMode === entry.fireMode) s.savedName = entry.name;
   });
   renderSidebar();
 }
@@ -1001,7 +1016,7 @@ function renderSavedLoadoutSection(containerId, slotIdx) {
   };
   menu.onclick = e => e.stopPropagation();
   document.addEventListener('click', close);
-  menu.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); btn.focus(); } });
+  pick.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); close(); btn.focus(); } });
   let lastWeapon = null;
   for (const entry of saved) {
     const w = W.find(x => x.id === entry.weapon);
@@ -1561,6 +1576,7 @@ function renderOverview() {
     group.className = `wbadge-modes${slotIdx > 0 ? ` w${slotIdx + 1}` : ''}`;
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', 'Fire mode');
+    group.dataset.slot = slotIdx;
     for (const mode of modes) {
       const source = slot.weapon.fireModes?.[mode];
       const label = mechanismLabel(source?.mechanism ?? mode, source?.burstRounds) ?? FIRE_MODE_LABELS[mode];
@@ -1579,7 +1595,11 @@ function renderOverview() {
       } else if (mode !== current) {
         b.title = `Switch to ${label}`;
       }
-      b.addEventListener('click', () => setFireMode(slotIdx, mode));
+      b.addEventListener('click', () => {
+        setFireMode(slotIdx, mode);
+        // The header is drawn afresh, so focus moves to the new copy of the button.
+        document.querySelector(`.wbadge-modes[data-slot="${slotIdx}"] .wbadge-mode.on`)?.focus({ preventScroll: true });
+      });
       group.appendChild(b);
     }
     hdr.appendChild(group);
@@ -2854,16 +2874,22 @@ function targetCenterY(ySpan) {
   return Math.max(frame.centerY - slack, Math.min(frame.centerY + slack, wanted));
 }
 
+/** This screen's size, or 1920 × 1080 on a phone or tablet, whose own screen is not the one the game runs on. */
+function defaultTargetResolution() {
+  if (matchMedia('(pointer: coarse)').matches) return { width: 1920, height: 1080 };
+  return { width: Math.max(1, Math.round(window.screen?.width || 1920)), height: Math.max(1, Math.round(window.screen?.height || 1080)) };
+}
 /** The display the target view projects for: game resolution and horizontal FOV. */
 function targetDisplaySettings() {
   const readPositive = (id, fallback) => {
     const entered = +(document.getElementById(id)?.value ?? '');
     return Number.isFinite(entered) && entered > 0 ? Math.max(1, Math.round(entered)) : fallback;
   };
+  const defaults = defaultTargetResolution();
   const enteredFov = +(document.getElementById('rcTargetFov')?.value ?? ADS_1X_HFOV_DEG);
   return {
-    width: readPositive('rcTargetWidth', Math.max(1, Math.round(window.screen?.width || 1920))),
-    height: readPositive('rcTargetHeight', Math.max(1, Math.round(window.screen?.height || 1080))),
+    width: readPositive('rcTargetWidth', defaults.width),
+    height: readPositive('rcTargetHeight', defaults.height),
     hFovDeg: Math.max(1, Math.min(179, enteredFov || ADS_1X_HFOV_DEG)),
   };
 }
@@ -2988,6 +3014,8 @@ function setFireMode(slotIdx, mode) {
   const slot = state.slots[slotIdx];
   if (!rangeFireModes(slot).includes(mode) || selectedFireMode(slot.weapon, slot.atts) === mode) return;
   slot.atts.fireMode = mode;
+  slot.savedName = null;
+  syncSavedLoadoutRow(slotIdx);
   renderStats();
 }
 /** X on the range steps Auto, Burst, Semi and round again, over the modes the loadout offers. */
@@ -3054,7 +3082,7 @@ function renderRangeFireModes(isRange) {
     b.title = name;
     b.setAttribute('aria-label', name);
     b.setAttribute('aria-pressed', String(mode === current));
-    b.addEventListener('click', () => setFireMode(0, mode));
+    b.addEventListener('click', () => { setFireMode(0, mode); el.querySelector('.rc-fm-btn.on')?.focus({ preventScroll: true }); });
     seg.appendChild(b);
   }
 }
@@ -4083,8 +4111,9 @@ function renderRecoil({ plotOnly = false } = {}) {
   const targetFovInput = document.getElementById('rcTargetFov');
   if (!targetDisplaySettingsLoaded) {
     targetDisplaySettingsLoaded = true;
-    if (targetWidthInput) targetWidthInput.value = Math.max(1, Math.round(window.screen?.width || 1920));
-    if (targetHeightInput) targetHeightInput.value = Math.max(1, Math.round(window.screen?.height || 1080));
+    const defaults = defaultTargetResolution();
+    if (targetWidthInput) targetWidthInput.value = defaults.width;
+    if (targetHeightInput) targetHeightInput.value = defaults.height;
     if (targetFovInput) targetFovInput.value = String(ADS_1X_HFOV_DEG);
     try {
       const storedWidth = Number(localStorage.getItem('bf6.targetResolutionWidth'));
@@ -4126,7 +4155,7 @@ function renderRecoil({ plotOnly = false } = {}) {
     // The same legend whether or not the plot holds the mouse; the banner on
     // the plot is what says to click in.
     const rangeHint = !firingRange?.supportsLock()
-      ? 'Firing Range needs a browser with pointer capture and a mouse'
+      ? 'The Firing Range is fired with a mouse, so it works on a computer only'
       : [key('Click', 'fire'), key('R', 'reload'), key('C', 'clear'), key('Esc', 'release'),
         key('Shift+drag', 'pan'), key('Shift+scroll', 'zoom'), key('Ctrl+scroll', 'distance')].join('');
     const touchHint = isRange ? null : recoilTouchControls?.hint();
@@ -4377,8 +4406,8 @@ function renderRecoil({ plotOnly = false } = {}) {
     (() => {
       const eff = w => w ? +(selectedRecoilAmountFor(w) * (1 - compPct)).toFixed(3) : null;
       const ld = w => { if (!w) return null; const wa = selectedRecoilAmountFor(w); return { eff: wa * (1 - compPct), wa }; };
-      const ttHtml = (selW, atts, colCls) => {
-        if (!selW || !atts) return '';
+      const ttHtml = (selW, w, atts, colCls) => {
+        if (!selW || !w || !atts) return '';
         const mk = o => ({ ...defaultAttsForWeapon(selW), ...o });
         const ra = w => selectedRecoilAmountBeforePlatformFor(w);
         const muz = ATT_BY_ID.MUZZLES[atts.muzzle] ?? MUZZLES[0];
@@ -4389,28 +4418,37 @@ function renderRecoil({ plotOnly = false } = {}) {
         const ergoObj = ATT_BY_ID.ERGOS[atts.ergo ?? 'none'] ?? ERGOS[0];
         const baseRecoil = ra(applyAttachments(selW, mk({})));
         let prev = baseRecoil, lines = [];
-        const try_ = (lbl, newAtts) => {
-          const r = ra(applyAttachments(selW, mk(newAtts)));
+        const step = (lbl, build) => {
+          const r = ra(build);
           const d = +(r - prev).toFixed(2);
           if (Math.abs(d) >= 0.005) { lines.push(`<div class="rc-tt-row"><span>${lbl}</span><span class="${d > 0 ? 'rc-tt-pos' : 'rc-tt-neg'}">${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(2)}°</span></div>`); prev = r; }
         };
-        if (muz.id !== 'none') try_(muz.name, { muzzle: muz.id });
-        if (grp.id !== 'none') try_(grp.name, { muzzle: muz.id, ...gripSelection });
+        // Each part joins the ones above it, so the lines add up to the full build.
+        const fitted = {};
+        const add = (lbl, part) => { Object.assign(fitted, part); step(lbl, applyAttachments(selW, mk(fitted))); };
+        if (muz.id !== 'none') add(muz.name, { muzzle: muz.id });
+        const barrel = ATT_BY_ID.BARRELS[atts.barrel];
+        if (barrel) add(barrel.name, { barrel: barrel.id });
+        if (grp.id !== 'none') add(grp.name, gripSelection);
         const defaultAmmo = WEAPON_AMMO[selW.id]?.def ?? 'standard';
-        if ((atts.ammo ?? 'standard') !== defaultAmmo || (ammoObj.adsRecoilTierMod ?? 0) !== 0)
-          try_(ammoObj.name, { muzzle: muz.id, ...gripSelection, ammo: ammoObj.id });
-        if (ergoObj.id !== 'none' || (ergoObj.adsRecoilTierMod ?? 0) !== 0)
-          try_(ergoObj.name, { muzzle: muz.id, ...gripSelection, ammo: ammoObj.id, ergo: ergoObj.id });
+        if ((atts.ammo ?? 'standard') !== defaultAmmo || (ammoObj.adsRecoilTierMod ?? 0) !== 0) add(ammoObj.name, { ammo: ammoObj.id });
+        // An ergonomic can change recoil in one fire mode only, so the chosen mode goes with it.
+        if (ergoObj.id !== 'none' || (ergoObj.adsRecoilTierMod ?? 0) !== 0) add(ergoObj.name, { ergo: ergoObj.id, fireMode: atts.fireMode });
+        // Mounted, a bipod or grip pod deploys and the training path can add its own reduction.
+        if (w._deployed) {
+          if (hasDeployable(w)) step(`${grp.name} deployed`, applyDeployedState(applyAttachments(selW, atts)));
+          step('Training path (mounted)', w);
+        }
         if (state.recoil.platform === 'console') {
           const after = +(prev * CONSOLE_RECOIL_MULT).toFixed(2), d = +(after - prev).toFixed(2);
           lines.push(`<div class="rc-tt-row"><span>Console Recoil Reduction</span><span class="rc-tt-neg">−${Math.abs(d).toFixed(2)}°</span></div>`);
           prev = after;
         }
-        const comp = +(prev * compPct).toFixed(2), effVal = +(prev - comp).toFixed(2);
+        const comp = +(prev * compPct).toFixed(2);
         if (comp >= 0.005) lines.push(`<div class="rc-tt-row"><span>Recoil Compensation (${Math.round(compPct * 100)}%)</span><span class="rc-tt-neg">−${comp.toFixed(2)}°</span></div>`);
         const wn = selW.name ? `<div class="rc-tt-wname ${colCls}">${weaponDisplayLabel(selW)}</div>` : '';
         const effLbl = aim === 'hip' ? 'Effective Hipfire Recoil' : 'Effective ADS Recoil';
-        return wn + `<div class="rc-tt-row rc-tt-eff"><span>${effLbl}</span><span>${effVal.toFixed(2)}°</span></div><div class="rc-tt-row"><span>Base Weapon Recoil</span><span>${baseRecoil.toFixed(2)}°</span></div>` + lines.join('');
+        return wn + `<div class="rc-tt-row rc-tt-eff"><span>${effLbl}</span><span>${eff(w).toFixed(2)}°</span></div><div class="rc-tt-row"><span>Base Weapon Recoil</span><span>${baseRecoil.toFixed(2)}°</span></div>` + lines.join('');
       };
       return {
         lbl: 'Recoil / Shot', layered: true,
@@ -4418,7 +4456,7 @@ function renderRecoil({ plotOnly = false } = {}) {
           const value = eff(w);
           return { slot, val: value.toFixed(2) + '°', bar: value / RECOIL_BAR_SCALE, ghost: ld(w) };
         }),
-        tooltip: joinTips(shown.map(({ slot, sel }) => ttHtml(sel.weapon, sel.atts, `c${slot + 1}`))),
+        tooltip: joinTips(shown.map(({ w, slot, sel }) => ttHtml(sel.weapon, w, sel.atts, `c${slot + 1}`))),
       };
     })(),
     (() => {
@@ -5003,7 +5041,7 @@ function bindEvents() {
   document.addEventListener('click', e => {
     if (!document.getElementById('slotMenu')?.contains(e.target)) closeSlotMenu();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSlotMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('slotMenu').hidden) { e.preventDefault(); closeSlotMenu(); } });
 
   // Share menu — copy the link, or a PNG of the whole view
   bindShareMenu();
@@ -5076,6 +5114,8 @@ function bindEvents() {
   document.addEventListener('keydown', e => {
     if (!document.body.classList.contains('loadout-open')) return;
     if (e.key === 'Escape') {
+      // An open list or name field inside the panel takes the first Escape.
+      if (e.defaultPrevented) return;
       e.preventDefault();
       setLoadoutOverlay(false);
       return;
@@ -5325,6 +5365,7 @@ if (new URLSearchParams(location.search).get('popout') === '1') {
 
 _restoringUrl = true;
 loadLockPreferences();
+applyCollapseToDom();
 restoreFromUrl();
 syncRangeCompare();
 bindEvents();

@@ -124,19 +124,21 @@ function ensurePop() {
     pop.querySelector(`[data-path="${next.path}"]`)?.focus({ preventScroll: true });
     clearTimeout(closeTimer);
   });
-  pop.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || !open) return;
-    const { slotIdx, clsId } = open;
-    close();
-    rows.get(slotIdx)?.row.querySelector(`[data-soldier="${clsId}"]`)?.focus();
-  });
   pop.addEventListener('focusout', e => {
     if (!pop.contains(e.relatedTarget) && !e.relatedTarget?.closest?.('.soldier-row')) closeSoon();
   });
   document.addEventListener('pointerdown', e => {
     if (open && !pop.contains(e.target) && !e.target.closest?.('.soldier-row')) close();
   }, true);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) close(); });
+  // Captured first, so the Escape that closes this does not also close the Loadout window behind it.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !open) return;
+    e.preventDefault();
+    const { slotIdx, clsId } = open;
+    const focused = pop.contains(document.activeElement);
+    close();
+    if (focused) rows.get(slotIdx)?.row.querySelector(`[data-soldier="${clsId}"]`)?.focus();
+  }, true);
   document.addEventListener('scroll', e => { if (open && !pop.contains(e.target)) close(); }, true);
   window.addEventListener('resize', close);
 }

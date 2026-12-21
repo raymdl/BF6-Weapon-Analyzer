@@ -73,7 +73,9 @@ export function createFiringRange({
   // asynchronously, so where the click landed waits for it.
   let pressPending = null;
 
-  const supportsLock = typeof canvas.requestPointerLock === 'function' && 'pointerLockElement' in doc;
+  const canCapture = typeof canvas.requestPointerLock === 'function' && 'pointerLockElement' in doc;
+  // Phones can offer capture too, but there is no mouse to aim with. Read each time, since one can be plugged in.
+  const supportsLock = () => canCapture && (win.matchMedia?.('(any-pointer: fine)').matches ?? true);
 
   function ensureLive() {
     const w = readBuild();
@@ -160,7 +162,7 @@ export function createFiringRange({
   }
 
   function requestLock() {
-    if (!supportsLock || locked || !active) return;
+    if (!supportsLock() || locked || !active) return;
     // No focus ring while the browser decides: a refusal would flash one.
     canvas.classList?.add('lock-pending');
     canvas.focus?.({ preventScroll: true });
@@ -579,7 +581,8 @@ export function createFiringRange({
 
     // The banner says how to get in, and once in, how to get out.
     {
-      const label = !supportsLock ? 'Pointer capture is not available in this browser'
+      const label = !canCapture ? 'Pointer capture is not available in this browser'
+        : !supportsLock() ? 'Needs a mouse: desktop only'
         : locked ? 'Press Esc to release control' : 'Click the plot to take control';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = '600 12px sans-serif';
@@ -587,7 +590,7 @@ export function createFiringRange({
       const cx = PL + PW / 2, cy = PT + PH - 22;
       ctx.fillStyle = 'rgba(8,13,13,0.78)';
       ctx.fillRect(cx - width / 2, cy - 11, width, 22);
-      ctx.fillStyle = supportsLock ? '#e1e8e8' : '#ff7b1c';
+      ctx.fillStyle = supportsLock() ? '#e1e8e8' : '#ff7b1c';
       ctx.fillText(label, cx, cy);
       // Once the plot has the mouse, the trigger hint sits just above the banner.
       if (locked) {
@@ -658,7 +661,7 @@ export function createFiringRange({
     reload,
     releaseLock,
     isLocked: () => locked,
-    supportsLock: () => supportsLock,
+    supportsLock,
     live: () => ensureLive(),
     /** Shots on the board whose bullets have landed. */
     landed: () => { const sim = ensureLive(); return sim ? landedImpacts(sim) : []; },

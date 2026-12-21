@@ -100,16 +100,16 @@ export const SOLDIER_CLASSES = [
   },
 ];
 
-const BY_ID = Object.fromEntries(SOLDIER_CLASSES.map(c => [c.id, c]));
+const BY_ID = new Map(SOLDIER_CLASSES.map(c => [c.id, c]));
 
 /** The class record for an id, or null. */
 export function soldierClass(id) {
-  return BY_ID[id] ?? null;
+  return BY_ID.get(id) ?? null;
 }
 
 /** A valid `{ cls, path }` (an unknown path falls back to the class default), or null. */
 export function normalizeSoldier(soldier) {
-  const cls = BY_ID[soldier?.cls];
+  const cls = BY_ID.get(soldier?.cls);
   if (!cls) return null;
   const path = cls.paths.some(p => p.id === soldier.path) ? soldier.path : cls.defaultPath;
   return { cls: cls.id, path };
@@ -123,7 +123,7 @@ export function normalizeSoldier(soldier) {
  */
 export function soldierEffects(soldier, weaponCls) {
   const picked = normalizeSoldier(soldier);
-  const cls = picked && BY_ID[picked.cls];
+  const cls = picked && BY_ID.get(picked.cls);
   const path = cls?.paths.find(p => p.id === picked.path);
   return {
     soldier: picked,

@@ -28,7 +28,7 @@
 <body>
 <header>
   <h1 class="logo-h1"><a class="logo" id="homeLink" href="./" title="Back to the start — clears the selected weapons and every loadout option">BF6 <span>/ Weapon Analyzer</span></a></h1>
-  <div class="hdr-tag">Season 5 (v2.1.3.0) - <time datetime="2026-12-19">Updated 19 DEC 2026</time></div>
+  <div class="hdr-tag">Season 5 (v2.1.3.0) - <time datetime="2026-12-21">Updated 21 DEC 2026</time></div>
   <div class="archive-group">
     <select class="archive-select" id="archiveSelect" autocomplete="off" aria-label="Site version">
       <option value="" selected disabled hidden>Site Versions</option>
@@ -173,7 +173,7 @@
                   <button class="mode-btn switch-btn" id="velToggleBtn" aria-pressed="false" style="display:none" title="Adds the lethal projectile's level-target flight time once to the TTK chart and table.">+VEL</button>
                 </div>
               </div>
-              <select id="btkHsSelect" style="display:none;font-size:0.7rem;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:3px;padding:2px 6px;cursor:pointer">
+              <select id="btkHsSelect" aria-label="Headshots counted in the kill" style="display:none;font-size:0.7rem;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:3px;padding:2px 6px;cursor:pointer">
                 <option value="0">0 Headshots</option>
                 <option value="1">1 Headshot</option>
                 <option value="2">2 Headshots</option>
@@ -194,7 +194,7 @@
           <div class="rc-head">
             <div class="ptitle rc-title">
               <button class="panel-toggle" data-collapse="recoil" data-collapse-label="the recoil and spread pattern" type="button" aria-expanded="true"><svg class="panel-toggle-icon" viewBox="0 0 10 10" aria-hidden="true"><polyline points="2,3.75 5,6.75 8,3.75"/></svg></button>
-              Recoil &amp; Spread Pattern (Simulated<span id="rcShotsField">, <input id="rcShotCountInput" class="rc-shot-num" type="text" inputmode="numeric" value="20" size="2" aria-label="Number of shots to simulate" title="Number of shots to simulate"> Shots</span>)
+              Recoil &amp; Spread Pattern&nbsp;<span>(Simulated<span id="rcShotsField">, <input id="rcShotCountInput" class="rc-shot-num" type="text" inputmode="numeric" value="20" size="2" aria-label="Number of shots to simulate" title="Number of shots to simulate"> Shots</span>)</span>
               <button class="rc-loadout-btn" id="rcLoadoutBtn" type="button" aria-controls="loadoutPanel" aria-expanded="false" title="Show or hide the weapon and attachment panel beside the plot"><svg class="rc-loadout-icon" viewBox="0 0 12 10" aria-hidden="true"><rect x="1" y="1" width="10" height="8" rx="1.2"/><line x1="4.6" y1="1" x2="4.6" y2="9"/></svg><span id="rcLoadoutBtnText">Modify Loadout</span></button></div>
             <div class="rc-groups">
               <div class="rc-group">

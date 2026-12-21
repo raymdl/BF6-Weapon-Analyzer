@@ -73,8 +73,9 @@ or two optics of one zoom, stay separate. One the new weapon cannot take goes
 back to that weapon's default until a
 weapon that can take it is chosen again. Changing a locked attachment locks it at
 the new choice. Locked rows take a gold edge; a dashed edge, with a line naming
-the locked choice, means the weapon cannot take it and the row shows its default
-instead. A one-time note explains this the first time a lock goes on. The locks
+the locked choice, means the row shows something else: either the weapon cannot take
+the locked choice ("not on this weapon") or the loadout, opened from a link for
+example, has another one ("not in this loadout"). A one-time note explains this the first time a lock goes on. The locks
 are remembered per slot in browser storage.
 
 Saved Loadouts, above the weapon type filter, live in browser storage, not in links.
@@ -82,8 +83,9 @@ Save opens a name field in the row, suggesting "Loadout 1", "Loadout 2" and so o
 per weapon (Enter or Save keeps it, Escape cancels; a name already used for that
 weapon is overwritten). The menu lists them grouped by weapon and loads one into
 that slot, clearing its locks; each entry's ✕ deletes it at once, with an Undo link for a few seconds. A saved loadout is
-stored as the same compact tokens a share link uses, so it keeps resolving as
-the catalog grows.
+stored as the same compact tokens a share link uses, with the chosen fire mode, so it
+keeps resolving as the catalog grows. A loadout saved without a fire mode opens in the
+weapon's default one.
 
 Select **+ Add Weapon** to add Weapon 2, then Weapon 3 and Weapon 4, each an
 independent loadout; the button stays greyed out at four weapons and on the Firing
@@ -399,7 +401,8 @@ The zoom slider overrides it, separately for ADS and hipfire. Off the sight's ow
 that zoom is. The zoom read-out turns gold with an asterisk when the zoom
 is one the sight cannot show; a variable optic's whole range counts as its own.
 Reset, or choosing another sight, returns the zoom to the sight. Display resolution/FOV preferences
-are saved locally when browser storage is available.
+are saved locally when browser storage is available. The resolution starts as this
+screen's, or as 1920 × 1080 on a phone or tablet.
 
 Aim at chest or head, or Ctrl+click the plot to place a custom aim point and fire a
 new sample. Shift+drag pans the target view, Shift+scroll zooms and Ctrl+scroll steps
@@ -426,6 +429,8 @@ Soldier Target geometry, distance and zoom, and fires only the first weapon.
 Mouse movement against the recoil cancels it, as in the game: after a string you
 pulled down against, only the kick you did not counter recovers, so the view
 settles back on the aim point instead of below it.
+
+The range needs a mouse; on a phone or tablet without one the plot says so.
 
 Click the plot to capture the mouse; the crosshair starts under the cursor and
 the click itself does not fire. Hold the left button to fire a full-auto weapon,
