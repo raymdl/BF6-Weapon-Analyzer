@@ -8968,6 +8968,18 @@
       "summary": "The loadout menu lists do. A weapon is offered when the open slot lists (EquipmentSlot_Primary_Assault_Loadout1, _Engineer, _Recon, _Support, or EquipmentSlot_Secondary) import its Equipment_<weapon>. The Mk 1 Mod 0 is absent on 2.1.1.0, 2.1.2.0 and 2.1.2.5 and present on 2.1.3.0, its release; the NSW4 is absent on 2.1.1.0 and present on 2.1.2.0, its release. On 2.1.3.0 the five lists hold exactly the 69 site weapons. No kill-switch row names a whole weapon. The _ClassLock lists named the Mk 1 Mod 0 from 2.1.1.0 on and are no signal.",
       "reopenWhen": "A weapon is in the open lists but not playable, or is playable while absent from them.",
       "refs": []
+    },
+    "L4138": {
+      "id": "L4138",
+      "title": "Which stored value says whether other players see a laser",
+      "status": "finding",
+      "date": "2026-12-21",
+      "receipts": [
+        "frosty-2026-12-21-L4138-laser-visibility.json"
+      ],
+      "summary": "The third-person beam effect. Each laser effect object names its own beam in Field_3ebc21d9 (..._1P) and the beam others see in Field_b2ec59f7 (..._3P). The second is empty on 5 mW Red, 50 mW Violet and the red light and laser combination and filled on the other five, which is the site laserVisible value on all eight and agrees with the in-game descriptions that state it. A combination device holds a second effect for its flashlight, which others do see.",
+      "reopenWhen": "A laser is seen in game against its stored value.",
+      "refs": []
     }
   }
 }
