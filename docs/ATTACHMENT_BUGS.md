@@ -71,6 +71,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 37 | Unstoppable Force weapon package | Z84M | Visual error | When aiming down sights the gun and arms move out of view and nothing is drawn while aiming, the optic included. Started with update 2.1.3.0. Suspected cause: the update added a short iron sight for this package that is fitted even when an optic is used. The PW5A3 Broadsword package has the same rule and is a candidate, not checked. | Not modelled |
 | 38 | Low-Profile Stubby with the CQB Sights | PW7A2 | Visual error | When aiming, the soldier's left hand stands in front of the folded iron sight and covers the front post, so the sight cannot be used. | Not modelled |
 | 39 | Weapon packages (loadout menu) | All weapons | Suspected game error | A package chosen for a weapon is forgotten when another weapon is equipped: the first weapon goes back to the package whose attachments were last edited. Started with update 2.1.3.0. Suspected cause: the update rewired the menu's Equip handlers, and choosing a package no longer saves it as the weapon's active package. | Not modelled |
+| 40 | Bipod; Classic Grip Pod and QD Grip Pod, deployed | Bipod: L115. Grip pods: L115, Interdictor | Suspected game error | These use the mounted recoil reduction of the automatic weapons and DMRs. The other bolt-action rifles use a stronger bolt-action version. Recoil kept when mounted: about 54% (bipod) and 61% (grip pods), against about 16%. Source files only; not recorded in game. | Matches source data: the smaller reduction in the Mounted stance (marked †) |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -752,6 +753,26 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   lost save step itself is not seen. Detail: [Frosty
   note](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/UI_TEXT.md#weapon-package-choice-not-saved-on-equip-18-december-2026).
 - **Site.** Not modelled.
+
+### 40. L115 bipod and L115 and Interdictor grip pods use the automatic-weapon recoil reduction
+
+- **Status.** Suspected game error.
+- **What happens.** Recoil kept with the attachment deployed (Mounted stance):
+
+  | Attachment | Affected rifles | Other bolt-action rifles |
+  |---|---|---|
+  | Bipod | L115: about 54% | M2010 ESR, SV-98, PSR, Mini Scout, Interdictor, ELR-40: about 16% |
+  | Classic Grip Pod, QD Grip Pod | L115, Interdictor: about 61% | M2010 ESR, SV-98, PSR, Mini Scout: about 16%; ELR-40: about 10% |
+
+- **Cause.** The affected attachments bind only the packages of automatic weapons and DMRs:
+  `GRM_BipodDeployed_BTM_P50` (10 recoil steps) and `GRM_GrippodDeployed_BTM_P30` (8). The others bind
+  `GRM_BipodDeployed_Bolt_BTM_P50` (30 steps); the ELR-40 grip pods bind it as well as the 8-step
+  package. Detail: [Frosty
+  note](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/WEAPONS.md#mounted-and-deployed-recoil-2110-23-october-2026).
+- **Evidence.** Source files only (2.1.3.0). That the smaller reduction is a mistake is an inference from
+  the other rifles.
+- **Site.** The Mounted stance uses the steps the files give; the affected attachments are marked †.
+- **What would close it.** A patch that binds the bolt-action package on these attachments.
 
 ## Description errors
 

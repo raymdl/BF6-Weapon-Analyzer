@@ -489,7 +489,7 @@ binds in each gun-sway file (2.1.1.0 raw):
 
 | Field | Source | Values |
 |---|---|---|
-| `recoilTierMod` | `GRM_BipodDeployed_BTM_P50`, `GRM_GrippodDeployed_BTM_P30`, `GRM_BipodDeployed_Bolt_BTM_P50` | +10 bipod, +8 grip pod, +30 bolt-action, added to the ADS and hip amount exponents (`recoilV × mult^tier`). The grip pods' always-on +2 stays, so a deployed grip pod on an automatic weapon totals +10, the same as the bipod. The PSR, M2010 ESR, SV-98 and Mini Scout grip pods bind the bolt package (+30); the ELR-40 binds both (+38); the Interdictor and L115 only the grip pod one (+8). |
+| `recoilTierMod` | `GRM_BipodDeployed_BTM_P50`, `GRM_GrippodDeployed_BTM_P30`, `GRM_BipodDeployed_Bolt_BTM_P50` | +10 bipod, +8 grip pod, +30 bolt-action (the L115 bipod binds the +10 one, [bug 40](ATTACHMENT_BUGS.md#40-l115-bipod-and-l115-and-interdictor-grip-pods-use-the-automatic-weapon-recoil-reduction)), added to the ADS and hip amount exponents (`recoilV × mult^tier`). The grip pods' always-on +2 stays, so a deployed grip pod on an automatic weapon totals +10, the same as the bipod. The PSR, M2010 ESR, SV-98 and Mini Scout grip pods bind the bolt package (+30); the ELR-40 binds both (+38); the Interdictor and L115 only the grip pod one (+8). |
 | `adsSpreadK` | `GBM_Increase_ADS_{30..50}_BTM_Bipod` (identical operands) | 1/3: ADS per-shot increase and both recovery offsets × k, firing coefficient × k^−1.5, the Light-barrel rule. Not bound on Mk 24, EF88, Z84M, VSSM (bug 25), BROD 3 grip pods, the DMRs and the bolt-actions, which keep their standing bloom. |
 | `hipSpreadTierMod` | `GDM_Array_HipDispersion_BTM_P20` | −2 in the catalog sign (two source steps better), stacked on the build's hip step. Not bound for the bipod on the four bug-25 weapons. |
 

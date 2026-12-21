@@ -7244,7 +7244,11 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0
+          "deployTimeTierShift": 0,
+          "deployed": {
+            "recoilTierMod": 10,
+            "hipSpreadTierMod": -2
+          }
         },
         "m2010esr": {
           "adsTimeTierMod": 0,
@@ -37143,6 +37147,36 @@
         "Hipfire Spread"
       ],
       "note": "The mounted hipfire spread benefit isn't applied; only the recoil reduction is."
+    },
+    {
+      "ref": "40",
+      "slot": "grip",
+      "attachments": [
+        "bipod_sr"
+      ],
+      "weapons": [
+        "l115"
+      ],
+      "metrics": [
+        "ADS Recoil/Shot"
+      ],
+      "note": "Its mounted recoil reduction is the smaller one automatic weapons and DMRs get, not the bolt-action one."
+    },
+    {
+      "ref": "40",
+      "slot": "grip",
+      "attachments": [
+        "classic_grip_pod_sr",
+        "qd_grip_pod_sr"
+      ],
+      "weapons": [
+        "l115",
+        "interdictor"
+      ],
+      "metrics": [
+        "ADS Recoil/Shot"
+      ],
+      "note": "Its mounted recoil reduction is the smaller one automatic weapons and DMRs get, not the bolt-action one."
     }
   ]
 }
