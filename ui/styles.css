@@ -479,6 +479,7 @@ body.rc-plot-expanded{overflow:hidden}
 .rc-target-controls{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;padding:3px 9px;min-height:26px;color:#8fa0a0;font-size:.58rem;line-height:1}
 .rc-target-controls[hidden]{display:none}
 .rc-target-group{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.rc-target-group[hidden]{display:none}
 .rc-target-controls input{height:21px;background:var(--bg3);border:1px solid var(--border);border-radius:3px;color:var(--text);font:inherit;outline:none;padding:2px 5px 2px 3px;text-align:right}
 .rc-target-controls input[type=number]{appearance:textfield;-moz-appearance:textfield}
 .rc-target-controls input[type=number]::-webkit-inner-spin-button,.rc-target-controls input[type=number]::-webkit-outer-spin-button{margin:0;-webkit-appearance:none}
