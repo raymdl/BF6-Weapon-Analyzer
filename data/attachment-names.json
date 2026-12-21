@@ -2602,7 +2602,7 @@
         "45_fast": "45rnd Fast Mag",
         "50_rnd": "50rnd Magazine",
         "60_rnd": "60rnd Drum Mag",
-        "60_fast": "60rnd Magazine",
+        "60_agil": "60rnd Magazine",
         "100_rnd": "100rnd Drum Mag"
       },
       "ergo": {
@@ -3755,7 +3755,7 @@
         "slugs": "Slugs"
       },
       "mag": {
-        "7_rnd": "7 Shell Dual Tubes"
+        "14_rnd": "7 Shell Dual Tubes"
       }
     },
     "p18": {

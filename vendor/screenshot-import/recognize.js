@@ -460,8 +460,8 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     // O and 0 compare equal: the text reader often reads "SCOPE" as "SC0PE" (no two labels of a weapon differ only so)
     const normL = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0'), labels = data.labels ?? {};
     const labelOf = (sl, id) => normL(labels[`${wid}|${sl}|${id}`] ?? '');
-    // the panel's MAG against the id's count or the label's (DB-12 "7_rnd" is labelled "14 RND": two 7-shell tubes)
-    const magOk = (sl, i) => magn(i) === pmag || parseInt(labelOf(sl, i)) === pmag;
+    // the panel's MAG against the id's count
+    const magOk = (sl, i) => magn(i) === pmag;
     const known = new Set((CHOICES[wid] || []).map(([sl, id]) => labelOf(sl, id)).filter(Boolean));
     tiles.forEach((t, ti) => {
       const [x, y, bw, bh] = t.box;

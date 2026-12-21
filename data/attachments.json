@@ -33173,9 +33173,9 @@
     "db12": {
       "defAds": 4,
       "defAms": 7,
-      "def": "7_rnd",
+      "def": "14_rnd",
       "mags": {
-        "7_rnd": {
+        "14_rnd": {
           "name": "14 Rnd",
           "pts": 5,
           "mag": 14,
@@ -33584,7 +33584,7 @@
           "deployTimeTierShift": -1,
           "movingAdsSpreadTierMod": 0
         },
-        "60_fast": {
+        "60_agil": {
           "name": "60 Agil",
           "pts": 10,
           "mag": 60,

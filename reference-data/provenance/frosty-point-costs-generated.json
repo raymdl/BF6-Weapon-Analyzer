@@ -1,7 +1,7 @@
 {
   "generatedBy": "scripts/frosty-point-costs.py",
   "field": "Attachment_* Field_6ee865a5",
-  "mapping": "frosty-point-cost-mapping-2026-12-08.json",
+  "mapping": "frosty-point-cost-mapping-2026-12-21.json",
   "deviations": [],
   "problems": [],
   "sourceHashes": {
@@ -6164,7 +6164,7 @@
     {"weapon": "db12", "slot": "light", "id": "ads_taclight", "cost": 5, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_RGT_ModuleMk3"]},
     {"weapon": "db12", "slot": "light", "id": "flashlight", "cost": 10, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_RGT_TLMissionLight"]},
     {"weapon": "db12", "slot": "light", "id": "hip_taclight", "cost": 15, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_RGT_SF300"]},
-    {"weapon": "db12", "slot": "mag", "id": "7_rnd", "cost": 5, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_MAG_Regular"]},
+    {"weapon": "db12", "slot": "mag", "id": "14_rnd", "cost": 5, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_MAG_Regular"]},
     {"weapon": "db12", "slot": "muzzle", "id": "cqb_supp", "cost": 30, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_MZL_ThiccBoi12Suppressor"]},
     {"weapon": "db12", "slot": "muzzle", "id": "flash_hider", "cost": 10, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_MZL_FlashHiderDP12"]},
     {"weapon": "db12", "slot": "sight", "id": "1p86_lpvo", "cost": 20, "records": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_SCP_1P86"]},
@@ -6999,7 +6999,7 @@
     {"weapon": "kts100", "slot": "mag", "id": "45_fast", "cost": 10, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Compact3"]},
     {"weapon": "kts100", "slot": "mag", "id": "45_rnd", "cost": 5, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Compact1"]},
     {"weapon": "kts100", "slot": "mag", "id": "50_rnd", "cost": 5, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Compact2"]},
-    {"weapon": "kts100", "slot": "mag", "id": "60_fast", "cost": 10, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Fast"]},
+    {"weapon": "kts100", "slot": "mag", "id": "60_agil", "cost": 10, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Fast"]},
     {"weapon": "kts100", "slot": "mag", "id": "60_rnd", "cost": 5, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Regular"]},
     {"weapon": "kts100", "slot": "muzzle", "id": "comp_brake", "cost": 20, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MZL_TionMB58x24"]},
     {"weapon": "kts100", "slot": "muzzle", "id": "compensator", "cost": 10, "records": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MZL_M4QDMAMS"]},

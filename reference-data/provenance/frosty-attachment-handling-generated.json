@@ -1,7 +1,7 @@
 {
   "generatedBy": "scripts/frosty-attachment-handling.py",
-  "mapping": "frosty-handling-mapping-2026-12-08.json",
-  "mappingSha256": "3a9ae0b028a11cbaa842362e876444c933f2323d6068727a62893ea8a42a7897",
+  "mapping": "frosty-handling-mapping-2026-12-21.json",
+  "mappingSha256": "f460b29a72af7b64efbfe2ce283f98d424701d72f77656ee2741cddd058f67b6",
   "additionalIdentities": "frosty-handling-mapping-followup.json",
   "additionalIdentitiesSha256": "823879d7eafafd20a789d652a568d2db34133e23911a9eb262d74ce09cb79d3d",
   "baseIndices": [
@@ -147,31 +147,31 @@
   ],
   "notOwned": {
     "grip per weapon.adsRecoilTierMod": {
-      "owner": "hand (recoil packages)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 6
     },
     "grip per weapon.deployed": {
-      "owner": "hand (bipod packages)",
-      "entries": 56
+      "owner": "frosty-catalog-values.py",
+      "entries": 35
     },
     "grip per weapon.hipRecoilTierMod": {
-      "owner": "hand (recoil packages)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 6
     },
     "grip shared.adsRecoilTierMod": {
-      "owner": "hand (recoil packages)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 48
     },
     "grip shared.deployed": {
-      "owner": "hand (bipod packages)",
+      "owner": "frosty-catalog-values.py",
       "entries": 7
     },
     "grip shared.hipRecoilTierMod": {
-      "owner": "hand (recoil packages)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 37
     },
     "grip shared.hipSpreadTierMod": {
-      "owner": "hand (Canted Vertical hip step)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 1
     },
     "grip shared.id": {
@@ -195,27 +195,27 @@
       "entries": 2
     },
     "grip shared.weaponSwayMult": {
-      "owner": "hand (Actuated Module sway)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 1
     },
     "laser shared.hipSpreadFiringDecCoefMult": {
-      "owner": "hand (combo lights)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 2
     },
     "laser shared.hipSpreadFiringDecOffsetMult": {
-      "owner": "hand (combo lights)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 2
     },
     "laser shared.hipSpreadIdleDecOffsetMult": {
-      "owner": "hand (combo lights)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 2
     },
     "laser shared.hipSpreadIncMult": {
-      "owner": "hand (combo lights)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 2
     },
     "laser shared.hipSpreadNotFiringDecOffsetMult": {
-      "owner": "hand (combo lights)",
+      "owner": "frosty-attachment-effects.py",
       "entries": 2
     },
     "laser shared.id": {
@@ -243,7 +243,7 @@
       "entries": 2
     },
     "mag.mag": {
-      "owner": "hand (capacity)",
+      "owner": "frosty-catalog-values.py",
       "entries": 323
     },
     "mag.name": {
@@ -251,7 +251,7 @@
       "entries": 323
     },
     "mag.projectileOverride": {
-      "owner": "hand (ballistics)",
+      "owner": "frosty-catalog-values.py",
       "entries": 1
     },
     "mag.pts": {
@@ -5204,7 +5204,7 @@
     {"weapon": "db12", "slot": "laser", "attachment": "50mw_violet", "sourceAttachments": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_TOP_ANPEQ16B.xml"], "source": {"hipSpreadTierMod": 0, "movingAdsSpreadTierMod": 1}, "deferred": {}, "operands": {"movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_TOP_P10.xml#8bdd7c97-bc59-4f6c-938e-16c9cbf2456a": 1}}, "fields": {"hipSpreadTierMod": 0, "movingAdsSpreadTierMod": 1}},
     {"weapon": "db12", "slot": "laser", "attachment": "5mw_green", "sourceAttachments": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_TOP_LA-23.xml"], "source": {"hipSpreadTierMod": -2, "movingAdsSpreadTierMod": 0}, "deferred": {}, "operands": {"hipSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/HipDispersion/GDM_Array_HipDispersion_TOP_P20.xml#02451d97-0981-42cb-ab25-ea2dc9a7e62c": 2}}, "fields": {"hipSpreadTierMod": -2, "movingAdsSpreadTierMod": 0}},
     {"weapon": "db12", "slot": "laser", "attachment": "5mw_red", "sourceAttachments": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_TOP_Perst4.xml"], "source": {"hipSpreadTierMod": -1, "movingAdsSpreadTierMod": 0}, "deferred": {}, "operands": {"hipSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/HipDispersion/GDM_Array_HipDispersion_TOP_P10.xml#56fcd931-e4fc-4f1b-b4f3-f7352beda193": 1}}, "fields": {"hipSpreadTierMod": -1, "movingAdsSpreadTierMod": 0}},
-    {"weapon": "db12", "slot": "mag", "attachment": "7_rnd", "sourceAttachments": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_MAG_Regular.xml"], "source": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 0, "reloadSpeedTier": 0}, "deferred": {}, "operands": {"deployTimeTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Deploy_P05.xml#1955c72d-e5a2-448a-8444-9181cd095ee4": 1}, "sprintRecoveryTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Sprint_P05.xml#b66c5803-07dd-46d4-901b-1a97928885ca": 1}}, "fields": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 0, "reloadSpeedTier": 0}},
+    {"weapon": "db12", "slot": "mag", "attachment": "14_rnd", "sourceAttachments": ["Common/Hardware/Weapons/Shotgun/DP12/Attachment_DP12_MAG_Regular.xml"], "source": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 0, "reloadSpeedTier": 0}, "deferred": {}, "operands": {"deployTimeTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Deploy_P05.xml#1955c72d-e5a2-448a-8444-9181cd095ee4": 1}, "sprintRecoveryTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Sprint_P05.xml#b66c5803-07dd-46d4-901b-1a97928885ca": 1}}, "fields": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 0, "reloadSpeedTier": 0}},
     {"weapon": "drsiar", "slot": "grip", "attachment": "6h64_vert", "sourceAttachments": ["Common/Hardware/Weapons/MG/M27IAR/Attachment_M27IAR_BTM_6Ch64_Vertical.xml"], "source": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 1, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": -1}, "deferred": {}, "operands": {"adsMoveSpeedTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/ADSMoveSpeed/WME_ADSMoveSpeed_M05.xml#20eae443-52ef-4b08-9b5b-313446a00033": -1}, "movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_BTM_M10.xml#87f5c4cb-3113-450d-8ad9-7c686fa0175f": -1}}, "fields": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 1, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0}},
     {"weapon": "drsiar", "slot": "grip", "attachment": "actuated_module", "sourceAttachments": ["Common/Hardware/Weapons/MG/M27IAR/Attachment_M27IAR_BTM_ACEModule.xml"], "source": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": 0}, "deferred": {}, "operands": {}, "fields": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0}},
     {"weapon": "drsiar", "slot": "grip", "attachment": "adj_angled", "sourceAttachments": ["Common/Hardware/Weapons/MG/M27IAR/Attachment_M27IAR_BTM_HFGA.xml"], "source": {"adsTimeTierMod": 1, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": -1}, "deferred": {}, "operands": {"adsFov": {"Common/Hardware/Weapons/_WeaponModifiers/ADSTime/WME_ADSTime_FOV_P10.xml#fa6ff00e-afd6-414e-b767-22cdd98fb096": 1}, "adsAnimation": {"Common/Hardware/Weapons/_WeaponModifiers/ADSTime/WME_ADSTime_Anim_P10.xml#c157bb27-c8f5-4771-a55e-32eac1033174": 1}, "deployTimeTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Deploy_P05.xml#1955c72d-e5a2-448a-8444-9181cd095ee4": 1}, "sprintRecoveryTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Sprint_P05.xml#b66c5803-07dd-46d4-901b-1a97928885ca": 1}, "movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_BTM_M10.xml#87f5c4cb-3113-450d-8ad9-7c686fa0175f": -1}}, "fields": {"adsTimeTierMod": 1, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1}},
@@ -5462,7 +5462,7 @@
     {"weapon": "kts100", "slot": "mag", "attachment": "45_fast", "sourceAttachments": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Compact3.xml"], "source": {"adsTimeTierShift": -1, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 1, "weaponSwayMult": 0.6666667, "reloadSpeedTier": 0, "reloadSpeedMult": 1.063}, "deferred": {}, "operands": {"reload": {"Common/Hardware/Weapons/_WeaponModifiers/ReloadSpeed/WME_ReloadSpeedSmall_P05.xml#774247bf-d99b-468d-bfb0-59ca2bceb467": 1.063}, "adsAnimation": {"Common/Hardware/Weapons/_WeaponModifiers/ADSTime/WME_ADSTime_Anim_P10.xml#c157bb27-c8f5-4771-a55e-32eac1033174": 1}, "adsFov": {"Common/Hardware/Weapons/_WeaponModifiers/ADSTime/WME_ADSTime_FOV_P10.xml#fa6ff00e-afd6-414e-b767-22cdd98fb096": 1}, "sway": {"Common/Hardware/Weapons/_WeaponModifiers/Sway/WME_WSway_P05.xml#a76bf3ea-eeab-40d4-b461-f6be73f445d7": 0.6666667, "Common/Hardware/Weapons/_WeaponModifiers/Sway/WME_CSway_P05.xml#5332816a-2233-4750-991e-02667a0da366": 0.6666667}, "deployTimeTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Deploy_P05.xml#1955c72d-e5a2-448a-8444-9181cd095ee4": 1}, "sprintRecoveryTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Sprint_P05.xml#b66c5803-07dd-46d4-901b-1a97928885ca": 1}, "movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_MAG_P10.xml#29129748-58a1-47cc-8307-02118ea4cb43": 1}}, "fields": {"adsTimeTierShift": -1, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 1, "weaponSwayMult": 0.6666667, "reloadSpeedTier": 0, "reloadSpeedMult": 1.063}},
     {"weapon": "kts100", "slot": "mag", "attachment": "45_rnd", "sourceAttachments": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Compact1.xml"], "source": {"adsTimeTierShift": -1, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 1, "weaponSwayMult": 0.6666667, "reloadSpeedTier": 0}, "deferred": {}, "operands": {"adsAnimation": {"Common/Hardware/Weapons/_WeaponModifiers/ADSTime/WME_ADSTime_Anim_P10.xml#c157bb27-c8f5-4771-a55e-32eac1033174": 1}, "adsFov": {"Common/Hardware/Weapons/_WeaponModifiers/ADSTime/WME_ADSTime_FOV_P10.xml#fa6ff00e-afd6-414e-b767-22cdd98fb096": 1}, "deployTimeTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Deploy_P05.xml#1955c72d-e5a2-448a-8444-9181cd095ee4": 1}, "sprintRecoveryTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Sprint_P05.xml#b66c5803-07dd-46d4-901b-1a97928885ca": 1}, "sway": {"Common/Hardware/Weapons/_WeaponModifiers/Sway/WME_WSway_P05.xml#a76bf3ea-eeab-40d4-b461-f6be73f445d7": 0.6666667, "Common/Hardware/Weapons/_WeaponModifiers/Sway/WME_CSway_P05.xml#5332816a-2233-4750-991e-02667a0da366": 0.6666667}, "movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_MAG_P10.xml#29129748-58a1-47cc-8307-02118ea4cb43": 1}}, "fields": {"adsTimeTierShift": -1, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 1, "weaponSwayMult": 0.6666667, "reloadSpeedTier": 0}},
     {"weapon": "kts100", "slot": "mag", "attachment": "50_rnd", "sourceAttachments": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Compact2.xml"], "source": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 1, "weaponSwayMult": 0.6666667, "reloadSpeedTier": 0}, "deferred": {}, "operands": {"deployTimeTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Deploy_P05.xml#1955c72d-e5a2-448a-8444-9181cd095ee4": 1}, "sprintRecoveryTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Sprint_P05.xml#b66c5803-07dd-46d4-901b-1a97928885ca": 1}, "sway": {"Common/Hardware/Weapons/_WeaponModifiers/Sway/WME_WSway_P05.xml#a76bf3ea-eeab-40d4-b461-f6be73f445d7": 0.6666667, "Common/Hardware/Weapons/_WeaponModifiers/Sway/WME_CSway_P05.xml#5332816a-2233-4750-991e-02667a0da366": 0.6666667}, "movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_MAG_P10.xml#29129748-58a1-47cc-8307-02118ea4cb43": 1}}, "fields": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 1, "weaponSwayMult": 0.6666667, "reloadSpeedTier": 0}},
-    {"weapon": "kts100", "slot": "mag", "attachment": "60_fast", "sourceAttachments": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Fast.xml"], "source": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": 1, "reloadSpeedTier": 0}, "deferred": {}, "operands": {"movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_MAG_P10.xml#29129748-58a1-47cc-8307-02118ea4cb43": 1}}, "fields": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": 1, "reloadSpeedTier": 0}},
+    {"weapon": "kts100", "slot": "mag", "attachment": "60_agil", "sourceAttachments": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Fast.xml"], "source": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": 1, "reloadSpeedTier": 0}, "deferred": {}, "operands": {"movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_MAG_P10.xml#29129748-58a1-47cc-8307-02118ea4cb43": 1}}, "fields": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": 1, "reloadSpeedTier": 0}},
     {"weapon": "kts100", "slot": "mag", "attachment": "60_rnd", "sourceAttachments": ["Common/Hardware/Weapons/MG/Ultimax/Attachment_Ultimax_MAG_Regular.xml"], "source": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 0, "reloadSpeedTier": 0}, "deferred": {}, "operands": {"deployTimeTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Deploy_P05.xml#1955c72d-e5a2-448a-8444-9181cd095ee4": 1}, "sprintRecoveryTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/Draw/WME_Draw_Sprint_P05.xml#b66c5803-07dd-46d4-901b-1a97928885ca": 1}}, "fields": {"adsTimeTierShift": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": -1, "deployTimeTierShift": -1, "movingAdsSpreadTierMod": 0, "reloadSpeedTier": 0}},
     {"weapon": "kv9", "slot": "grip", "attachment": "6h64_vert", "sourceAttachments": ["Common/Hardware/Weapons/SMG/Vector/Attachment_Vector_BTM_6Ch64_Vertical.xml"], "source": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 1, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": -1}, "deferred": {}, "operands": {"adsMoveSpeedTierShift": {"Common/Hardware/Weapons/_WeaponModifiers/ADSMoveSpeed/WME_ADSMoveSpeed_M05.xml#20eae443-52ef-4b08-9b5b-313446a00033": -1}, "movingAdsSpreadTierMod": {"Common/Hardware/weapons/_WeaponModifiers/ADSMoveDispersion/GDM_Array_ADSMoveDispersion_BTM_M10.xml#87f5c4cb-3113-450d-8ad9-7c686fa0175f": -1}}, "fields": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 1, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0}},
     {"weapon": "kv9", "slot": "grip", "attachment": "actuated_module", "sourceAttachments": ["Common/Hardware/Weapons/SMG/Vector/Attachment_Vector_BTM_ACEModule.xml"], "source": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0, "movingAdsSpreadTierMod": 0}, "deferred": {}, "operands": {}, "fields": {"adsTimeTierMod": 0, "adsMoveSpeedTierShift": 0, "sprintRecoveryTierShift": 0, "deployTimeTierShift": 0}},
