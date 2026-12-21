@@ -8956,6 +8956,18 @@
       "summary": "On the build of each record, the site's drag model with a 6 s lifetime predicts 1,943 m for the M2010 ESR against the creator's 1,935 m record, and 1,255 m on 2.1.1.0 against his ~1,245 m; without the lifetime it would allow about 2,906 m, so the records support TimeToLive as an enforced limit in seconds.",
       "reopenWhen": "A loadout-stated in-game shot lands beyond the model's lifetime reach for its build, or a shot-to-hit timing at a known long distance disagrees with the model.",
       "refs": []
+    },
+    "L4137": {
+      "id": "L4137",
+      "title": "Which stored value separates a released weapon from one that is only in the files",
+      "status": "finding",
+      "date": "2026-12-21",
+      "receipts": [
+        "frosty-2026-12-21-L4137-weapon-release-lists.json"
+      ],
+      "summary": "The loadout menu lists do. A weapon is offered when the open slot lists (EquipmentSlot_Primary_Assault_Loadout1, _Engineer, _Recon, _Support, or EquipmentSlot_Secondary) import its Equipment_<weapon>. The Mk 1 Mod 0 is absent on 2.1.1.0, 2.1.2.0 and 2.1.2.5 and present on 2.1.3.0, its release; the NSW4 is absent on 2.1.1.0 and present on 2.1.2.0, its release. On 2.1.3.0 the five lists hold exactly the 69 site weapons. No kill-switch row names a whole weapon. The _ClassLock lists named the Mk 1 Mod 0 from 2.1.1.0 on and are no signal.",
+      "reopenWhen": "A weapon is in the open lists but not playable, or is playable while absent from them.",
+      "refs": []
     }
   }
 }

@@ -16,6 +16,9 @@ A record is offered when (docs/GAME_UPDATE_GUIDE.md, "Availability of new conten
              is true on the DRS-IAR Heavy Barrel, which has no row in 2.1.1.0 or 2.1.2.0 and
              was in the in-game menu on 28 Jul 2026, attachment-audit screenshot 14)
   equipment  Equipment_<W> Field_6d390b97 or Field_844f8184 imports the record
+A whole weapon is released when the loadout menu lists it: an open slot list (Common/Gameplay/Loadouts/
+EquipmentSlot_Primary_* without the _ClassLock ones, and EquipmentSlot_Secondary) imports its Equipment_<W>. A released
+weapon missing from the site, or a site weapon in no list, is a problem and fails --check.
 The modifier-package condition of the guide is not applied: the WB list has no id join (the
 10 November trace matched it by name and it decides nothing the four above do not).
 
@@ -284,20 +287,20 @@ def site_lists(catalog, ammo):
     return out
 
 
-def release_signal(files, internal_names):
-    """Weapon (lower internal name) -> (GRX_Weapons rows, loot rows) naming it."""
-    grx = next((k for k in files.routes if k.endswith('/gameremixer/grx_weapons')), None)
-    loot = next((k for k in files.routes if k.endswith('/loot/mutatordatabase_loot')), None)
-    names = {}
-    for key in (grx, loot):
-        names[key] = [o.get(NAME) for o in (files.get(key)['objects'] if key else []) if isinstance(o.get(NAME), str)]
-    out = {}
-    for w in internal_names:
-        g = re.compile(r'^(gs_)?' + re.escape(w) + r'(_wb)?\.', re.I)
-        l = re.compile(r'weapon_[a-z0-9]+_[a-z0-9]*' + re.escape(w) + r'($|[._ ])', re.I)
-        out[w] = (sum(1 for n in names[grx] if g.match(n)), sum(1 for n in names[loot] if l.search(n)),
-                  grx is not None, loot is not None)
-    return out
+def released_weapons(files):
+    """Internal names (lower) of the weapons the loadout menu lists: every Equipment_<W> an open slot list imports.
+
+    The *_ClassLock lists are left out: they named the Mk 1 Mod 0 three builds before its release."""
+    lists = [k for k in files.routes if k.startswith(('common/gameplay/loadouts/equipmentslot_primary', 'common/gameplay/loadouts/equipmentslot_secondary'))
+             and not k.endswith('_classlock')]
+    out = set()
+    for key in lists:
+        objects = files.get(key)['objects']
+        for guid in imports_under(objects, objects):
+            name = PurePosixPath((files.path(guid) or '').lower()).name
+            if name.startswith('equipment_'):
+                out.add(name[len('equipment_'):])
+    return out, lists
 
 
 def main():
@@ -464,22 +467,22 @@ def main():
         if r['status'] != 'applied':
             print(f'DEVIATION {r["status"]}: {r["overrideId"]} {r["weapon"]} {r["slot"]} {r["id"]} (files: {r["source"]}, reviewed: {r["reviewedSource"]})')
     print(f'deviations: {Counter(r["status"] for r in report)}')
-    for p in problems:
-        print(f'PROBLEM {p}')
 
     # Firearms only: weapon folders with an Equipment_<W> and a <W>_WB file (melee has no WB file).
-    signal = release_signal(files, sorted({PurePosixPath(k).name[len('equipment_'):]
-                                           for k in files.routes if k.startswith('common/hardware/weapons/')
-                                           and PurePosixPath(k).name.startswith('equipment_')
-                                           and f'{PurePosixPath(k).parent}/{PurePosixPath(k).name[10:]}_wb' in files.routes}))
-    site_internal = {v: k for k, v in internal.items()}
-    # Not a gate: a whole weapon has no stored on/off flag (docs/GAME_UPDATE_REFERENCE.md, "Availability of new content").
-    print('release signal: GRX_Weapons rows (<W>_WB.* / GS_<W>.*) and loot rows (Weapon_<class>_*<W>*), for weapons')
-    print('not on the site and site weapons with no GRX_Weapons row (none = not released):')
-    for w, (g, l, has_g, has_l) in sorted(signal.items()):
-        if w not in site_internal or not g:
-            print(f'  {w}{" (site " + site_internal[w] + ")" if w in site_internal else ""}: GRX_Weapons {g}, loot {l}'
-                  f' -> {"released" if g else "not released"}' + ('' if has_g and has_l else ' [registry not in capture]'))
+    guns = {PurePosixPath(k).name[len('equipment_'):] for k in files.routes if k.startswith('common/hardware/weapons/')
+            and PurePosixPath(k).name.startswith('equipment_')
+            and f'{PurePosixPath(k).parent}/{PurePosixPath(k).name[10:]}_wb' in files.routes}
+    released, lists = released_weapons(files)
+    on_site = {v.lower(): k for k, v in internal.items()}
+    if not released:
+        problems.append('no EquipmentSlot_Primary_* or EquipmentSlot_Secondary list in the capture: release state not checked')
+    else:
+        problems += [f'{w}: released (in the loadout menu lists) but not on the site' for w in sorted(released & guns - set(on_site))]
+        problems += [f'{on_site[w]}: on the site but in no loadout menu list' for w in sorted(set(on_site) - released)]
+    print(f'released weapons: {len(released & guns)} in {len(lists)} loadout menu lists; in the files but not released: '
+          f'{", ".join(sorted(guns - released)) or "none"}')
+    for p in problems:
+        print(f'PROBLEM {p}')
 
     if args.report_out:
         args.report_out.write_text(json.dumps({
@@ -487,7 +490,7 @@ def main():
             'differences': [dict(zip(('finding', 'weapon', 'slot', 'id', 'source', 'site', 'detail'), d)) for d in diffs],
             'deviations': report, 'problems': problems,
             'records': {w: verdicts[w] for w in sorted(verdicts)},
-            'releaseSignal': {w: {'grxWeapons': s[0], 'loot': s[1]} for w, s in sorted(signal.items())},
+            'released': sorted(released),
         }, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     failed = problems or any((d[1], d[2], d[3]) not in covered for d in diffs) or any(r['status'] != 'applied' for r in report)
     if args.check and failed:

@@ -70,7 +70,7 @@ section with neither a check nor a written reason for having none fails the run.
 | Step | Script | Owns |
 |---|---|---|
 | tooltips, optic-tooltips | `frosty-attachment-tooltips.py`, `optic-tooltips.py` | `attachment-tooltips.json`, `attachment-names.json` |
-| availability | `frosty-availability.py` (only checks) | What each weapon offers: `WEAPON_ATTS`, `WEAPON_ERGO`, `WEAPON_ACCESSORY`, `WEAPON_MAG` and `WEAPON_AMMO` lists |
+| availability | `frosty-availability.py` (only checks) | Which weapons are released; what each weapon offers: `WEAPON_ATTS`, `WEAPON_ERGO`, `WEAPON_ACCESSORY`, `WEAPON_MAG` and `WEAPON_AMMO` lists |
 | compatibility | `frosty-attachment-compatibility.py` | Shared rails and attachment dependencies |
 | individual-optics | `frosty-individual-optics.py` | Optics in `SIGHTS`, each weapon's sight list, accessory prerequisites |
 | point-costs | `frosty-point-costs.py` | Every `pts`, magazine and ammunition cost |
@@ -92,7 +92,9 @@ agree and `UNUSED` when it matches nothing; each is reviewed, not silenced.
 `reference-data/provenance/` (`frosty-point-cost-mapping-*`, `frosty-handling-mapping-*`,
 `frosty-weapon-identities-*`, `frosty-optic-render-fov-*`, `frosty-optic-names-*`; the newest is
 read, `scripts/identity_files.py`). A new attachment, optic or weapon needs its row in a new dated copy
-first; an entry without a row, or a row without an entry, stops the run.
+first; an entry without a row, or a row without an entry, stops the run. For a new weapon,
+`scripts/frosty-new-weapon-lists.py` writes the lists and the rows
+([steps](docs/GAME_UPDATE_NEW_CONTENT.md#adding-a-new-weapon)).
 
 Rules the scripts rely on:
 

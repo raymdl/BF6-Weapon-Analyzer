@@ -767,9 +767,13 @@ no client update. Limits:
   follows the record, the list and the kill switch: the map clause fails on ergonomics known
   to be offered (Match Trigger on the M4A1 and RPKM). Do not count an item from kill-switch
   rows alone.
-- **A whole weapon** has no stored on/off flag: an unreleased weapon passes all five
-  conditions (the NSW4 in 2.1.1.0). Released weapons have `GRX_Weapons` rows and loot rows;
-  an unreleased one has none (the Mk 1 Mod 0 in 2.1.2.0).
+- **A whole weapon** is released when the loadout menu lists it: an open slot list
+  (`Common/Gameplay/Loadouts/EquipmentSlot_Primary_*` or `EquipmentSlot_Secondary`) imports its
+  `Equipment_<weapon>`. An unreleased weapon can pass all five conditions above and is in none
+  (the NSW4 in 2.1.1.0; the Mk 1 Mod 0 until 2.1.3.0). The `_ClassLock` lists do not count.
+  `frosty-availability.py` prints the weapons in the files but not released, and fails on a
+  released weapon the site lacks. The files cannot show a weapon the server holds back after
+  the update that lists it, so check a new weapon against EA's announcement.
 
 ## Stage 8 — Known-issue lists
 

@@ -18,11 +18,24 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    dated `frosty-weapon-identities-*.json` (the research scripts and update readers read it too), then create its record with
    `python scripts/frosty-weapons.py <RAW> --strings <strings> --write --add <site id>` (`<RAW>`: the
    [raw mode](../MAINTENANCE.md#raw-mode) arguments): every
-   field of `data/weapons.json` the game holds, and its role tags. The rosters (attachments,
-   magazines and ammunition offered) are entered by hand from the availability report, with a row
-   per choice in new dated mapping files. `frosty-check-all.py --write` then fills the values:
-   costs, effects, handling, magazines, projectiles, hit zones, collateral, Precision table and texts.
-   Settle everything it still reports.
+   field of `data/weapons.json` the game holds, and its role tags. Then list what it offers:
+
+   ```bash
+   python scripts/frosty-new-weapon-lists.py <RAW> --strings <strings> --self-test
+   python scripts/frosty-new-weapon-lists.py <RAW> --strings <strings> --weapon <site id> [--answers <file>] [--write]
+   ```
+
+   The self-test treats every current weapon as new and must report 0 wrong. The second command
+   matches each attachment, magazine and ammunition record that is offered to a site choice
+   (magazines by their card label, "20 FAST" being `20_fast`), prints what it left out and why
+   (kill switch on, no ability branch, not in the equipment list), and prints a QUESTION for each
+   record it cannot settle. Get the operator's answer to each question and put it in the answers file. `--write` fills the lists
+   and adds the rows to dated mapping files; it refuses while a question is open or while the
+   weapon is [not released](GAME_UPDATE_REFERENCE.md#availability-of-new-content).
+   `frosty-check-all.py --write` then fills the values: costs, effects, handling, magazines,
+   projectiles, hit zones, collateral, Precision table, names and texts. Settle everything it still
+   reports. New attachments on existing weapons are only reported by the availability step; add those
+   by hand, with their mapping rows.
 
    **The update readers are the independent check**, one worker each, all reading raw files through
    `scripts/frosty-ebx-decode.py`: A, weapon records; B, ammunition, ballistics, hit zones, damage

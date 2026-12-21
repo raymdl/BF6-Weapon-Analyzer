@@ -238,10 +238,11 @@ def build_steps(build, research, raw, strings, out):
     optics = str(newest("frosty-individual-optics"))
     optics_out = str(PROVENANCE / f"frosty-individual-optics-{datetime.date.today().isoformat()}.json")
     return {
+        "availability": Step("frosty-availability.py", [*raw, *strings, "--report-out", av]),
+        "compatibility": Step("frosty-attachment-compatibility.py", [*raw, "--report-out", cp], write=[], after=["tooltips", "individual-optics"]),
+        # After compatibility: a new weapon has no grip, laser or light text until its slots are written.
         "tooltips": Step("frosty-attachment-tooltips.py", ["Common/Hardware/Weapons", t, *raw, *strings, "--optic-mapping-json", om],
                          write=["--names-out", "data/attachment-names.json"]),
-        "availability": Step("frosty-availability.py", [*raw, *strings, "--report-out", av]),
-        "compatibility": Step("frosty-attachment-compatibility.py", [*raw, "--report-out", cp], write=[], after=["individual-optics"]),
         "individual-optics": Step("frosty-individual-optics.py",
                                   ["--optic-mapping", om, "--compatibility", cp, "--availability", av],
                                   needs=("tooltips", "availability", "compatibility"),
@@ -249,12 +250,13 @@ def build_steps(build, research, raw, strings, out):
         "optic-tooltips": Step("optic-tooltips.py", ["--tooltips", t, "--mapping", om, "--individual", optics],
                                needs=("tooltips", "individual-optics"), write=["--out", "data/attachment-tooltips.json"]),
         "point-costs": Step("frosty-point-costs.py", raw, write=[]),
+        # Before handling: a grip's deployed values create the per-weapon entry that handling completes.
+        "catalog-values": Step("frosty-catalog-values.py", raw, write=["--write"]),
         "effects": Step("frosty-attachment-effects.py", raw, write=["--write"], after=["handling"]),
         "handling": Step("frosty-attachment-handling.py", raw, write=[]),
         "barrel-ads": Step("frosty-barrel-ads.py", raw, write=[]),
         "weapons": Step("frosty-weapons.py", [*raw, *strings], write=["--write"]),
         "ammo": Step("frosty-ammo.py", raw, write=["--write", "--lifetimes-out", "data/projectile-lifetimes.json"]),
-        "catalog-values": Step("frosty-catalog-values.py", raw, write=["--write"]),
         "material-grids": Step(research / "scripts/frosty-material-grid-read.py", ["--build", str(build), "--site", str(ROOT)],
                                write=["--write"]),
         # The screenshot importer's lookup files, made from the site data the steps above wrote.
