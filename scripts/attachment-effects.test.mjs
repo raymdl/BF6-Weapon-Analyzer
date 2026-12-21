@@ -131,8 +131,11 @@ test('recovered handling identities and source base coordinates preserve current
 });
 
 test('sniper brakes use per-weapon Frosty amount steps in ADS and hip', () => {
-  const source = read('../reference-data/provenance/frosty-sniper-brakes-generated.json');
-  for (const row of source.rows) {
+  const rows = attachments.MUZZLES.flatMap(m => Object.entries(m.weaponOverrides ?? {})
+    .filter(([, fields]) => fields.adsRecoilTierMod !== undefined)
+    .map(([id, fields]) => ({ weapon: id, muzzle: m.id, fields })));
+  assert.ok(rows.length > 0);
+  for (const row of rows) {
     const w = weapon(row.weapon);
     const result = build(w, { muzzle: row.muzzle, grip: 'none', ergo: 'none', ammo: 'standard', laser: 'none' });
     assert.equal(result.recoilV, +(w.recoilV * (balance.RECOIL_MULT[w.id] ?? 0.94) ** row.fields.adsRecoilTierMod).toFixed(3));

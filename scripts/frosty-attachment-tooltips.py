@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from identity_files import newest
+
 
 REPO = Path(__file__).resolve().parent.parent
 # The dated evidence files live in the research repository and the reviewed
@@ -114,9 +116,9 @@ def source_graph(export, include_optics=False, identities=None):
     return {row.get("sourceKey") or row["attachmentXml"]: row for row in rows}, hashes, issues
 
 
-IDENTITY_MAPPING = REPO / "reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json"
-WEAPON_MAPPING = REPO / "reference-data/provenance/frosty-handling-mapping-2026-12-08.json"
-FOLLOWUP = REPO / "reference-data/provenance/frosty-attachment-identity-followup-2026-12-08.json"
+IDENTITY_MAPPING = newest("frosty-point-cost-mapping")
+WEAPON_MAPPING = newest("frosty-handling-mapping")
+FOLLOWUP = newest("frosty-attachment-identity-followup")
 DESCRIPTOR_FOLDERS = ("Common/UI/Static/Metadata/Attachments", "Common/Hardware/Weapons")
 
 
@@ -1019,7 +1021,7 @@ them (data/attachment-names.json), and --check compares that committed file too.
                           "unnamed": unnamed, "byWeapon": names}
         if args.names_out:
             args.names_out.parent.mkdir(parents=True, exist_ok=True)
-            args.names_out.write_text(json.dumps(names_document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            args.names_out.write_text(json.dumps(names_document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"in-game names: {names_document['named']} named, unnamed {unnamed}")
         committed = read_json(args.names_site) if args.names_site.exists() else {}
         leaf = lambda d: {(w, s, i): n for w, slots in d.get("byWeapon", {}).items()

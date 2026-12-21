@@ -1,8 +1,8 @@
 # Game update: new weapons, sight drawings and screenshot import data
 
-Three parts of Stage 9 of the [game update guide](GAME_UPDATE_GUIDE.md), kept apart because
-most updates need none of them. Stage and section references are to the guide unless a
-section here is named. Read a section only when its condition holds:
+Three parts of Stage 9 of the [game update runbook](GAME_UPDATE_GUIDE.md), kept apart because
+most updates need none of them. Stage and section references are to the
+[reference](GAME_UPDATE_REFERENCE.md) unless a section here is named. Read a section only when its condition holds:
 
 | Section | Applies when |
 |---|---|
@@ -14,21 +14,29 @@ section here is named. Read a section only when its condition holds:
 
 Finish the Stage 2 descriptor check and the Stage 7 availability census first.
 
-1. **Split the site data into three parts**, one worker each, all reading raw files through
-   `scripts/frosty-ebx-decode.py`: A, weapon records (fire rate, magazine, reloads, velocity,
-   recoil and spread tables, fire modes, role tags, description, Precision table); B,
-   ammunition, ballistics, hit zones, damage curves, collateral; C, attachments, magazines,
-   optic categories, tooltips, dependencies. The readers are in the research repo under
+1. **What the commands create, and what they need.** Give the weapon an identity row in a new
+   dated `frosty-weapon-identities-*.json` (the research scripts and update readers read it too), then create its record with
+   `python scripts/frosty-weapons.py <RAW> --strings <strings> --write --add <site id>` (`<RAW>`: the
+   [raw mode](../MAINTENANCE.md#raw-mode) arguments): every
+   field of `data/weapons.json` the game holds, and its role tags. The rosters (attachments,
+   magazines and ammunition offered) are entered by hand from the availability report, with a row
+   per choice in new dated mapping files. `frosty-check-all.py --write` then fills the values:
+   costs, effects, handling, magazines, projectiles, hit zones, collateral, Precision table and texts.
+   Settle everything it still reports.
+
+   **The update readers are the independent check**, one worker each, all reading raw files through
+   `scripts/frosty-ebx-decode.py`: A, weapon records; B, ammunition, ballistics, hit zones, damage
+   curves, collateral; C, attachments, magazines, optic categories, tooltips, dependencies. The readers are in the research repo under
    `scripts/update-readers/` (see its README): set the build label and a new working folder in
    `settings.json`, run `regnames.py`, then the parts.
 2. **Each part proves its method first:** it reproduces the site's values for every existing
    weapon from the new files and names the cause of every mismatch. A method that cannot
    reproduce the roster is not used.
-3. **Parts write proposals, not site files:** fragments keyed by target file and JSON path,
+3. **Parts write proposals, not site files,** and the proposals are compared with what the commands
+   wrote; a difference is settled in the raw file. Proposals are fragments keyed by target file and JSON path,
    with the route and field of each value, plus what was not found.
 4. **The main session checks the proposals against the files**, resolves cross-part
-   dependencies (magazine ids, reload exceptions), and integrates from a backup of the data
-   files so the integration can be re-run.
+   dependencies (magazine ids, reload exceptions), and integrates.
 5. **Site defaults:** basic barrel, standard ammunition, regular magazine, nothing else,
    whatever the in-game default is.
    **Class-keyed site rules.** A new weapon can be built on another class's template. Compare
@@ -175,53 +183,39 @@ icon, a changed icon or a changed point cost is read as another attachment or le
 refresh them on every update that adds, removes or renames a weapon or attachment, changes a
 point cost, or changes what a weapon offers, not only for new content. Like the sight drawings,
 this never blocks the rest of Stage 9. It runs after the site data and the new site-to-game
-mapping file (step 1) are final.
+mapping file are final.
 
-1. **Inputs from the new build** (the icon script takes each as an argument; the defaults are
-   the 2.1.2.0 paths):
-   - `--atlases`: the attachment icon atlases (pages, `sprites.json`, `ad-refs.json`; the
-     2.1.2.0 set is `reports\attachment-icon-atlases-2026-11-20` in the datamining folder),
-     captured again when the update adds attachments or the comparison shows a changed atlas.
-     This is part of the unattended run, not a held item (2.1.3.0 held it and left 63 choices
-     without an icon). The capture needs no screenshots: copy the `scripts` folder of the
-     latest atlas set into a new dated folder under the open build's `reports\`, change the
-     build and multiplayer-copies paths, list the page routes from the catalog, then run
-     `export_textures.py` (one guarded FrostyCmd run), `mp_textures.py`, `decode_all.py` and
-     `decode_ad.py`. The 2.1.3.0 set is `builds\2.1.3.0\reports\attachment-icon-atlases-2026-12-08`
-     (137 pages). `decode_ad.py` must also read `capture\collection-fresh-cache` (2.1.3.0:
-     descriptors moved to `Shared` were only there, and 99 choices lost their icon without it);
-   - `--capture`: the build's capture folder, for the optics' AAM records;
-   - `--mapping`: the new `frosty-site-attachment-mapping-<date>.json` (step 1, research repo);
-     the data script reads the latest one itself, with the latest
-     `frosty-attachment-descriptions-<date>.json`, for the tile labels (set `BF6_RESEARCH` when
-     the research checkout is not beside this one), so both must be the new build's;
-   - `--optics`: the current `reference-data/provenance/frosty-individual-optics-<date>.json`;
-   - the site's `data/` as committed.
-2. **Rebuild, in this order:**
+1. **Inputs.** `window` (Stage 2) exported the new build's icon atlas pages into
+   `builds\<build>\reports\attachment-icon-atlases-<date>`; decoding them is still by hand and needs no
+   Frosty. Copy the `scripts` folder of the latest finished set
+   (`builds\2.1.3.0\reports\attachment-icon-atlases-2026-12-08`, 137 pages) into it, change the build and
+   multiplayer-copies paths, and run `mp_textures.py`, `decode_all.py` and `decode_ad.py` (not
+   `export_textures.py`: `window` did that). `decode_ad.py` must also read `capture\collection-fresh-cache`;
+   without it choices whose descriptors moved to `Shared` lose their icon. The set is finished when it holds
+   `pages`, `sprites.json` and `ad-refs.json`; until then the importer check fails. This is part of the
+   unattended run, not a held item.
+
+   Both scripts take the newest attachment mapping and descriptions files from the research
+   repo, so both files must be the new build's ([mapping](GAME_UPDATE_REFERENCE.md#site-to-game-mapping)).
+2. **Rebuild:** `frosty-check-all.py --write` compares both files with the site data and the build and
+   rewrites them when they differ. By hand, in this order (the data script alone leaves the sight labels out):
 
    ```bash
    node scripts/build-screenshot-import-data.mjs
-   python scripts/build-screenshot-import-icons.py --atlases "<atlas folder>" --capture "<capture folder>" --mapping "<mapping file>" --optics "<optics file>"
+   python scripts/build-screenshot-import-icons.py --build "<datamining>/builds/<build>"
    ```
 
    The first writes `import-data.json` from the site data the way the loadout sidebar lists it
    (`availableAttachments` and its points in `sim/loadout.js`), so the importer offers exactly
    what the site offers, Optic Accessory choices included. It also writes each choice's tile
    label, the short name a hovered tile shows ("CRYO", "20 FAST"): the attachment's `AD_*` asset
-   from the mapping's `uiLink.assets`, and that asset's label from the descriptions file. On
-   2.1.2.5 every choice but sights and optic accessories has one (3,396). It also writes each
-   weapon's rails and the slots on them (`mounts`, from the `mount` of each slot in
-   `data/attachments.json`), which the reader uses for empty-slot labels; it stops if a weapon
-   offers a grip, laser or light on a slot with no `mount` (rerun
-   `frosty-attachment-compatibility.py`). The second decodes the AAM records
-   for the optics and the optic accessories (cached in
-   `.local-archive/screenshot-import-build/`; delete that folder when the capture changes) and
-   writes `icon-features.json` for those choices. It also adds the optics' tile labels ("Sight
-   1.50x", "Variable 1-4x", "Thermal Hybrid", from each optic's `AD_*` asset in the same
-   descriptions file) to `import-data.json`; on 2.1.2.5 all 2,098 optic choices have one. So
-   run both scripts, in this order: the data script alone leaves the sight labels out. Optic
-   accessories stay unlabelled (the site's Secondary Optic choice covers several). Read the
-   counts each prints.
+   from the mapping's `uiLink.assets`, and that asset's label from the descriptions file. It also
+   writes each weapon's rails and the slots on them (`mounts`), which the reader uses for
+   empty-slot labels; it stops if a weapon offers a grip, laser or light on a slot with no `mount`.
+   The second decodes the AAM records for the optics and the optic accessories (cached per build in
+   `.local-archive/screenshot-import-build/`), writes `icon-features.json`, and adds the optics'
+   tile labels to `import-data.json`. Optic accessories stay unlabelled (the site's Secondary Optic
+   choice covers several). Read the counts each prints.
 3. **Check coverage.** The icon script ends with every site choice that has no icon. On 2.1.2.0
    that is one: the M1014 8 Rnd magazine. A choice without an icon is still offered by cost and
    checked by the stat panel, but a new weapon or attachment in that list needs a look at its

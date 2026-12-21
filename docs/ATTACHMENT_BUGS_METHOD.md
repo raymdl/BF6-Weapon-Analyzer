@@ -18,7 +18,7 @@ effect consistently with the game design.
 
 ## Multi-package scan candidates
 
-`python scripts/frosty-multi-package-scan.py --root <Frosty-export-root>` lists
+`python scripts/frosty-multi-package-scan.py --build <build>` (research repo) lists
 attachment actions that select more than one modifier package. The 1.4.2.5 export
 has 15 hits: three sniper Slim Angled actions (entry 1), six M121 A2/M45A1 ammo
 actions (entry 2), and the items below. PSR and SV-98 select only W05, so the scan

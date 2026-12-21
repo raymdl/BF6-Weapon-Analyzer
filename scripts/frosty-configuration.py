@@ -275,7 +275,7 @@ def main():
     spec.loader.exec_module(raw_tree)
     parser.add_argument("--root", type=Path, help="Frosty XML export root")
     raw_tree.add_raw_arguments(parser)
-    parser.add_argument("--build-label", default="1.4.2.5 (user supplied label)",
+    parser.add_argument("--build-label", required=True,
                         help="Text recorded as sourceBuild in the summary")
     parser.add_argument("--site", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--out", required=True, type=Path)

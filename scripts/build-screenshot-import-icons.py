@@ -21,18 +21,27 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+from identity_files import newest
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / 'vendor/screenshot-import'
-BUILD = Path(r'C:\Users\royal\Documents\BF6 Datamining\builds\2.1.2.0')
+last = lambda folder, pattern: next(iter(sorted(folder.glob(pattern), reverse=True)), None)
 ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-ap.add_argument('--atlases', type=Path, default=BUILD / 'reports/attachment-icon-atlases-2026-11-20')
-ap.add_argument('--capture', type=Path, default=BUILD / 'capture')
-ap.add_argument('--mapping', type=Path, default=Path(r'C:\Users\royal\Documents\BF6 Frosty Research\reference-data\provenance\frosty-site-attachment-mapping-2026-11-19.json'))
+ap.add_argument('--build', type=Path, required=True, help='<datamining>/builds/<build>: its newest icon atlas export and its capture')
+ap.add_argument('--research', type=Path, default=REPO.parent / 'BF6 Frosty Research', help='default: the sibling checkout')
+ap.add_argument('--check', action='store_true', help='write nothing; exit 1 when the committed files differ')
+ap.add_argument('--atlases', type=Path, default=None, help='default: the newest reports/attachment-icon-atlases-* of the build')
+ap.add_argument('--mapping', type=Path, default=None, help='attachment mapping file (default: the newest in the research repo)')
 ap.add_argument('--descriptions', type=Path, default=None, help='attachment descriptions file (default: the newest in the research repo)')
-ap.add_argument('--optics', type=Path, default=REPO / 'reference-data/provenance/frosty-individual-optics-2026-11-10.json')
+ap.add_argument('--optics', type=Path, default=newest('frosty-individual-optics'))
 ap.add_argument('--work', type=Path, default=REPO / '.local-archive/screenshot-import-build', help='decode cache (not committed)')
 args = ap.parse_args()
+args.capture = args.build / 'capture'
+RESEARCH = args.research / 'reference-data/provenance'
+args.mapping = args.mapping or last(RESEARCH, 'frosty-site-attachment-mapping-*.json')
+args.atlases = args.atlases or last(args.build / 'reports', 'attachment-icon-atlases-*')
+if not args.atlases: sys.exit(f'{args.build} has no reports/attachment-icon-atlases-* export')
+args.work = args.work / args.build.name   # a decode belongs to one build
 N = 64
 
 data = json.loads((OUT / 'import-data.json').read_text(encoding='utf-8'))
@@ -190,7 +199,11 @@ for e in lib:
     if k not in keys: keys[k] = len(out_sprites); out_sprites.append(features(*k))
     entries.append([e['weapon'], e['slot'], e['id'], e['pts'], keys[k]])
 s = json.dumps({'n': N, 'sprites': out_sprites, 'entries': entries}, separators=(',', ':'))
-(OUT / 'icon-features.json').write_text(s)
+stale = []
+def put(name, text):
+    if args.check: stale.extend([name] if (OUT / name).read_text(encoding='utf-8') != text else [])
+    else: (OUT / name).write_text(text, encoding='utf-8')
+put('icon-features.json', s)
 print(len(out_sprites), 'sprites', len(entries), 'entries', len(s) // 1024, 'KB raw', len(gzip.compress(s.encode())) // 1024, 'KB gzip')
 
 # --- sight tile labels into import-data.json (other slots' labels come from the data script)
@@ -200,7 +213,7 @@ if desc.name.split('descriptions-')[-1] != Path(args.mapping).name.split('mappin
 adlabel = {a['asset'].lower(): a['label']['text'] for a in json.loads(desc.read_text(encoding='utf-8'))['attachments'] if (a.get('label') or {}).get('text')}
 sight_labels = {f"{e['weapon']}|sight|{e['id']}": adlabel[e['path'].lower()] for e in lib if e['slot'] == 'sight' and e['path'].lower() in adlabel}
 data['labels'] = {k: v for k, v in data.get('labels', {}).items() if k.split('|')[1] != 'sight'} | sight_labels
-(OUT / 'import-data.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+put('import-data.json', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 nsight = sum(1 for k in site if k[1] == 'sight')
 print(f'{len(sight_labels)} of {nsight} sights labelled from {desc.name}')
 
@@ -209,3 +222,4 @@ missing = sorted(set(site) - {(e['weapon'], e['slot'], e['id']) for e in lib})
 print(len(missing), 'site choices without an icon (read by cost and the stat panel only):')
 for slot, n in collections.Counter(k[1] for k in missing).most_common(): print(f'  {slot}: {n}')
 for k in missing[:40]: print('  ', '|'.join(k))
+if stale: sys.exit(f'differ from the committed files: {", ".join(stale)}')

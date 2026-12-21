@@ -107,6 +107,12 @@ guides and new dated evidence rather than rewriting old results into apparent
 predictions of the current model. Frozen published site versions are separate:
 `v1.4.3.1/`, `v1.3.3.0/`, `v1.3.1.0/`, and `v1.2.3.0/` remain in their existing locations.
 
+## Game updates
+
+| Record | Status / current reference |
+|---|---|
+| [Game update guide, 21 December 2026](GAME_UPDATE_GUIDE_2026-12-21.md) | Superseded by the [game update runbook](../GAME_UPDATE_GUIDE.md) and [reference](../GAME_UPDATE_REFERENCE.md). Holds the incidents behind the rules and the XML-route appendix. |
+
 ## Weapon Attributes — 21 September 2026
 
 | Record | Status / current reference |

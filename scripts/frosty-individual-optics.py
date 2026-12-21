@@ -15,19 +15,24 @@ import json
 from pathlib import Path
 import re
 
+from identity_files import newest
+
 REPO = Path(__file__).resolve().parents[1]
 PROVENANCE = REPO / 'reference-data/provenance'
 # Copied unchanged from the research repository (reference-data/provenance).
-DEFAULT_NAMES = PROVENANCE / 'frosty-optic-render-fov-2026-09-16.json'
+DEFAULT_NAMES = newest('frosty-optic-render-fov')
 LEGACY = ('std_optic', 'var_low', 'var_high', 'thermal', 'therm_hyb')
-OUTPUT = PROVENANCE / 'frosty-individual-optics-2026-11-10.json'
+OUTPUT = newest('frosty-individual-optics')
 GENERATOR = 'frosty-individual-optics'
+REPORT_KEYS = ('optics', 'weapons', 'accessoryPrerequisites', 'counts', 'notOffered', 'deviations')
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
 # (file, section, fields); fields None = the whole section.
 COVERS = [
-    ('data/attachments.json', 'SIGHTS', None),
+    ('data/attachments.json', 'SIGHTS[]', ['name', 'category', 'pts', 'magnification', 'magnificationRange', 'legacy',
+                                           'weaponOverrides']),
     ('data/attachments.json', 'WEAPON_ATTS[]', ['sight', 'dependencies (Optic Accessory rules)']),
 ]
+NOT_COVERED = [('data/attachments.json', 'SIGHTS[]', ['noEffect'], 'grey menu mark; the menus do not use it for sights')]
 # Optic Accessory record families (Attachment_*_SCA_<family>), as frosty-attachment-compatibility.py groups them.
 ACCESSORY_FAMILIES = {
     'CantedIronSights': 'canted_irons', 'AGCoating': 'ag_coating',
@@ -227,7 +232,9 @@ report's optic lists differ from the committed ones.""", formatter_class=argpars
             weaponSwayMultByWeapon={}))
         if entry['name'] != row['second']['inGameName']:
             raise ValueError(f'{variant_id}: two names')
-        entry['weaponSwayMultByWeapon'][weapon] = iron['weaponSwayMultByWeapon'][weapon]
+        # The effects step checks the values; a new weapon has none until that step writes it.
+        if weapon in iron['weaponSwayMultByWeapon']:
+            entry['weaponSwayMultByWeapon'][weapon] = iron['weaponSwayMultByWeapon'][weapon]
     for legacy in ordered[1:]:
         legacy['legacy'] = True
     sight_entries = []
@@ -370,7 +377,7 @@ report's optic lists differ from the committed ones.""", formatter_class=argpars
         stale = False
         if args.report_out.exists():
             kept = json.loads(args.report_out.read_text(encoding='utf-8'))
-            for key in ('optics', 'weapons', 'accessoryPrerequisites', 'counts', 'notOffered', 'deviations'):
+            for key in REPORT_KEYS:
                 if kept.get(key) != report[key]:
                     print(f'REPORT {args.report_out.name} {key} differs')
                     stale = True
@@ -382,7 +389,11 @@ report's optic lists differ from the committed ones.""", formatter_class=argpars
         return
     newline = '\r\n' if '\r\n' in original_bytes else '\n'
     args.out.write_text(output, encoding='utf-8', newline=newline)
-    args.report_out.write_text(report_text, encoding='utf-8', newline='\n')
+    kept = json.loads(OUTPUT.read_text(encoding='utf-8'))
+    if args.report_out != OUTPUT and all(kept.get(key) == report[key] for key in REPORT_KEYS):
+        print(f'{OUTPUT.name} already holds this report: no new dated copy written')
+    else:
+        args.report_out.write_text(report_text, encoding='utf-8', newline='\n')
     if failed_deviation:
         raise SystemExit(1)
 

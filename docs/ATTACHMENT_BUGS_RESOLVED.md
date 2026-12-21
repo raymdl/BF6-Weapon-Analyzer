@@ -118,7 +118,7 @@ Resolved in 2.1.2.0 for the M121 A2: its three ammo selectors lost the FMJ step.
   `WME_Penetration_P05`, +1 penetration step). The control weapons L110 and GGH-22,
   and every other LMG and sidearm, select only the ammo's own package. Hollow Point
   and Frangible therefore keep Standard collateral instead of the lower value.
-- **Site and game panels (before 2.1.3.0).** `scripts/frosty-collateral.py` includes the extra step.
+- **Site and game panels (before 2.1.3.0).** The collateral check includes the extra step.
   The attachment audit screenshots (26 July 2026, before 2.1.1.0) agree:
 
   | Ammo | M121 A2 panel / site | L110 panel / site | M45A1 panel / site | GGH-22 panel / site |

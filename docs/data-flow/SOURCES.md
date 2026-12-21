@@ -1,6 +1,6 @@
 # Sources, ingestion and promotion
 
-[Atlas](README.md) · [Ownership register](REGISTER.md) · [Source policy](../DATA_SOURCES.md) · [Game update guide](../GAME_UPDATE_GUIDE.md)
+[Atlas](README.md) · [Ownership register](REGISTER.md) · [Source policy](../DATA_SOURCES.md) · [Game update runbook](../GAME_UPDATE_GUIDE.md)
 
 Checked against [`71f3d25`](https://github.com/raymdl/BF6-Weapon-Analyzer/tree/71f3d25) on 30 October 2026. Frosty research tooling moved to the [BF6-Frosty-Research](https://github.com/raymdl/BF6-Frosty-Research) repo on 29 September 2026. Commands for `scripts/frosty-*.py` files that are not in this repo run from a checkout of that repo (beside this one; see its README).
 
@@ -58,7 +58,7 @@ weapons from 2.1.1.0. The M45A1 keeps the reviewed 75 m discontinuity. See the
 hotfixes checked through 22 October 2026. A build named on a single value
 (`sourceBuild`, "first read in" in `damageSource`, a build in an evidence file
 name) is the build that value was first read from. File-level labels follow the same rule: `generatedFrom` in `hit_zones.json`,
-`ballistics.json`, `weapon_attributes.json` and `weapon-role-tags.json` is the build
+`ballistics.json` and `weapon_attributes.json` is the build
 whose files produced the values. The last build each file section was checked
 against is in [`data-status.json`](../../data/provenance/data-status.json)
 (`verifiedThrough`), written only by `frosty-check-all.py --stamp`.
@@ -80,7 +80,7 @@ wrong installed client.
 
 A hotfix joins the open build only when the type layouts are identical and no
 gameplay asset changed. Otherwise the open build is sealed and a new build starts.
-Details: [Game update guide › Build snapshots](../GAME_UPDATE_GUIDE.md#build-snapshots).
+Details: [Game update reference › Build snapshots](../GAME_UPDATE_REFERENCE.md#build-snapshots).
 
 ## When the game updates
 
@@ -115,7 +115,7 @@ flowchart TB
     classDef ev fill:#f7f7f7,stroke:#858585,color:#333333,stroke-dasharray:3 3
 ```
 
-The steps follow stages 0–9 of the [Game update guide](../GAME_UPDATE_GUIDE.md).
+The steps follow stages 0–9 of the [game update runbook](../GAME_UPDATE_GUIDE.md).
 The 1.4.3.0 run is the worked example
 ([update plan](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/archive/FROSTY_1.4.3.0_UPDATE_PLAN.md));
 the 2.1.1.0 run has its own [checklist](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/updates/2.1.1.0-checklist.md).
@@ -172,7 +172,7 @@ diff before committing; running a generator is not a second approval.
 flowchart LR
     X["SRC · current XML operands"]:::src
     I["CUR · retained identity/mapping audits"]:::cur
-    A["GEN · barrel ADS, handling,<br/>sniper brakes, Linear Comp/burst"]:::gen
+    A["GEN · barrel ADS, handling,<br/>Linear Comp/burst"]:::gen
     C["GEN · root slots + equipment dependencies"]:::gen
     F["CUR + GEN · attachments.json<br/>only the generator-owned fields"]:::cur
     E["EVID · per-selection provenance,<br/>input hashes and coverage reports"]:::ev
@@ -194,8 +194,8 @@ flowchart LR
 
 Commands and flags for every generator are in
 [Maintenance](../../MAINTENANCE.md#regenerate-attachment-modifiers). Counts below
-come from each generator's committed report. The barrel ADS, handling and sniper
-brake reports date from 13–14 September 2026 and cover the 63 weapons of that
+come from each generator's committed report. The barrel ADS and handling
+reports date from 13–14 September 2026 and cover the 63 weapons of that
 time; the four Season 5 weapons' values were read from raw 2.1.1.0 files in the
 update commit (`016013a`). The compatibility report was last regenerated from 2.1.3.0
 on 8 December 2026.
@@ -204,7 +204,6 @@ on 8 December 2026.
 |---|---|---|
 | [frosty-barrel-ads.py](../../scripts/frosty-barrel-ads.py) | Current XML; reviewed barrel route/weapon identities. | `BARRELS[].adsTimeTierModByWeapon`; `frosty-barrel-ads-generated.json`. 234 rows on 63 weapons. The WB route is not added to a separate GS route. |
 | [frosty-attachment-handling.py](../../scripts/frosty-attachment-handling.py) | Current XML plus reviewed identity and handling follow-up mappings. | Grip/laser per-weapon `frostyModifiers`, magazine fields and scoped base coordinates; handling report. 1,487 selections. |
-| [frosty-sniper-brakes.py](../../scripts/frosty-sniper-brakes.py) | Current XML and weapon/muzzle identity joins. | Muzzle `weaponOverrides` for source amount steps; `frosty-sniper-brakes-generated.json`. 16 pairs. |
 | [frosty-assumption-review.py](../../scripts/frosty-assumption-review.py) | Current XML, identity audits, SDK type evidence and nested fire-mode selectors. | Linear Comp/burst source fields and report. Changes live attachments only in apply mode. |
 | [frosty-attachment-compatibility.py](../../scripts/frosty-attachment-compatibility.py) | Root-listed ability branches, equipment dependency IDs, reviewed site choices. | `WEAPON_ATTS.slots`, `dependencies`, compatibility evidence. 1,523 mount choices; 309 dependency entries, which become 25 grip/ergo rules on five weapons and 127 accessory (Optic Accessory) rules on 60 weapons. |
 | [frosty-individual-optics.py](../../scripts/frosty-individual-optics.py) | Optic category mapping, the compatibility report and the research repo's optic names; no Frosty export. | The individual optics in `SIGHTS` (legacy categories kept, hidden, at their positions), each weapon's `WEAPON_ATTS[id].sight` list and the optic prerequisites of accessory rules; [evidence](../../reference-data/provenance/frosty-individual-optics-2026-10-21.json). |
@@ -216,54 +215,37 @@ catalogs, offered availability and display order are not regenerated.
 
 ```mermaid
 flowchart TB
-    X["SRC · current XML + raw material grids<br/>and SharedTypeDescriptors"]:::src
-    ID["CUR · weapon/ammo identities<br/>and reviewed grid interpretation · A05"]:::cur
-    H["GEN · frosty-hit-zones.py"]:::gen
-    HD["GEN · data/hit_zones.json<br/>explicit base + ammo multipliers"]:::gen
-    HT["EVID · dated hit-zone attachment trace<br/>selection joins and source hashes"]:::ev
-    B["GEN · frosty-ballistics.py<br/>verify trace hashes and selection coverage"]:::gen
-    BD["GEN · data/ballistics.json<br/>projectiles + base/ammo lookup"]:::gen
-    CT["EVID · retained compiled global trace"]:::ev
-    CP["CUR · operator-confirmed final<br/>collateral index clamp · A11"]:::cur
-    CG["GEN · frosty-collateral.py"]:::gen
-    CD["GEN · balance_tables.json<br/>COLLATERAL_MULT_OVERRIDE only"]:::gen
+    X["SRC · raw weapon, ammunition<br/>and projectile files"]:::src
+    M["SRC · two raw material grids<br/>and SharedTypeDescriptors"]:::src
+    A["GEN · frosty-ammo.py"]:::gen
+    H["GEN · frosty-material-grid-read.py<br/>through frosty-hit-zones.py"]:::gen
+    AD["GEN · data/ammo.json, data/ballistics.json,<br/>data/projectile-lifetimes.json"]:::gen
+    HD["GEN · data/hit_zones.json and<br/>COLLATERAL_MULT_OVERRIDE"]:::gen
+    CP["CUR · grid interpretation (A05) and<br/>final collateral index clamp (A11)"]:::cur
+    X --> A
+    A --> AD
     X --> H
-    ID --> H
+    M --> H
+    CP -.-> H
     H --> HD
-    H --> HT
-    HT --> B
-    X --> B
-    B --> BD
-    CT --> CG
-    CP -.-> CG
-    CG --> CD
     classDef src fill:#e8efff,stroke:#4463a6,color:#16284c
     classDef cur fill:#fff1d9,stroke:#9c6b17,color:#492f08
     classDef gen fill:#dcf4ef,stroke:#27806c,color:#123f35
-    classDef ev fill:#f7f7f7,stroke:#858585,color:#333333,stroke-dasharray:3 3
 ```
 
 [`frosty-hit-zones.py`](../../scripts/frosty-hit-zones.py) selects protection index
 and projectile material through the attachment graph, then reads the raw material
-grids ([frosty-raw-assets.ps1](../../scripts/frosty-raw-assets.ps1) exports them).
-Grid names are stripped, so the head/limb interpretation rests on cross-checks
-against panel values (A05). The 63 launch weapons' multipliers were generated from
-the 1.4.3.0 trace; the Mk 24, ELR-40, Z84M and RSPR were read from 2.1.1.0 raw
-files. `source.generatedFrom` (1.4.3.0) names the trace's build, and `source.generatedNote`
-records the later reads. The generator writes `generatedFrom` from its `--build-label`
-argument (default 1.4.2.5) and has no note, so a rerun needs the label
-given and the note restored.
+grids. Grid names are stripped, so the head/limb interpretation rests on cross-checks
+against panel values (A05). The research repo's
+[`frosty-material-grid-read.py`](https://github.com/raymdl/BF6-Frosty-Research/blob/main/scripts/frosty-material-grid-read.py)
+runs it and compares the result with the site; it also reads the ten-row collateral table
+from the same grids and applies each weapon's base row plus the ammunition's and magazine's
+steps, clamped once to rows 0–9. Both are the `material-grids` step of
+[`frosty-check-all.py`](../../scripts/frosty-check-all.py).
 
-[`frosty-ballistics.py`](../../scripts/frosty-ballistics.py) uses the current
-hit-zone trace to resolve projectile GUIDs, checks its source hashes and reads
-gravity/drag from current XML. It never substitutes a generic projectile. Both
-generated files cover all weapon/ammo selections.
-
-[`frosty-collateral.py`](../../scripts/frosty-collateral.py) reads the retained
-[global compiled trace](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-global-compiled-trace-2026-09-13.json),
-not fresh XML. It applies base plus shifts, clamps once to source rows 0–9 and
-writes the complete per-weapon/ammo map. A new build needs a refreshed trace as
-well as a rerun.
+[`frosty-ammo.py`](../../scripts/frosty-ammo.py) resolves the projectile of every weapon and
+ammunition choice and reads gravity and drag from its `PD_*` file and registry rows. It never
+substitutes a generic projectile.
 
 ## Weapon Attributes inputs
 
@@ -278,7 +260,7 @@ assembled from three reference files named in its `provenance` field:
 [Precision tables](../../reference-data/provenance/frosty-precision-tables-1.4.3.0-2026-09-21.json),
 [shotgun hipfire trace](../../reference-data/provenance/composite-shotgun-hipfire-2026-09-21.json)
 and [Mobility source trace](../../reference-data/provenance/composite-mobility-source-trace-2026-09-21.json).
-No production generator writes it. One row differs from the 1.4.3.0 tables: the Interdictor keyed row holds the 2.1.1.0 value of 100 instead of 1 (operator decision, 23 October 2026; `docs/ATTACHMENT_BUGS.md` entry 22). The research checkers
+[`frosty-catalog-values.py`](../../scripts/frosty-catalog-values.py) compares the tables and shotgun angles with the build and writes changes. One row differs from the 1.4.3.0 tables: the Interdictor keyed row holds the 2.1.1.0 value of 100 instead of 1 (operator decision, 23 October 2026; `docs/ATTACHMENT_BUGS.md` entry 22). The research checkers
 [`frosty-composite-check.mjs`](../../scripts/frosty-composite-check.mjs) and
 [`frosty-precision-check.mjs`](../../scripts/frosty-precision-check.mjs) compare
 the model with captured panels. The calculation is in

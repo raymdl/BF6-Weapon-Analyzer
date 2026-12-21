@@ -29,6 +29,8 @@ import json
 from pathlib import Path
 import sys
 
+from identity_files import newest
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGS = {'muzzle': 'MUZZLES', 'barrel': 'BARRELS', 'grip': 'GRIPS', 'laser': 'LASERS',
             'light': 'LIGHTS', 'ergo': 'ERGOS', 'sight': 'SIGHTS'}
@@ -107,7 +109,7 @@ def main():
     parser.add_argument('--root', type=Path, help='XML export root (or use --raw)')
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
+                        default=newest('frosty-point-cost-mapping'),
                         help='Reviewed point-cost identity rows')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides.json',
                         help='Reviewed deviations; rows with generator "frosty-point-costs" are read')
@@ -253,7 +255,7 @@ def main():
     text = json.dumps(export.mark(report), indent=2)
     rows_text = ',\n    '.join(json.dumps(r) for r in evidence)
     text = text[:-2] + ',\n  "rows": [\n    ' + rows_text + '\n  ]\n}'
-    args.report_out.write_text(text + '\n', encoding='utf-8')
+    args.report_out.write_text(text + '\n', encoding='utf-8', newline='\n')
     if problems:
         sys.exit(1)
 

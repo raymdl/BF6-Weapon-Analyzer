@@ -51,7 +51,7 @@ class Raw:
         k = route.lower()
         if k not in self.cache:
             try:
-                objs = self.dec.Ebx(pathlib.Path(self.held[k]), self.types).decode()["objects"]
+                objs = self.dec.Ebx(pathlib.Path(self.held[k]), self.types, exact_floats=True).decode()["objects"]
             except Exception as e:
                 print("decode failure %s: %r" % (route, e), file=sys.stderr)
                 objs = []

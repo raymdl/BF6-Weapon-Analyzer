@@ -3,9 +3,11 @@
 // iron-sight costs, and the sidebar's display names. Iron sights stay out of the choices: the
 // reader takes them by cost where no optic shares it, and the icon script adds their icons itself.
 // Also each choice's tile label (the short name an in-game tile shows on hover, "CRYO", "20 FAST"), from the research
-// repo's latest attachment mapping and description files (BF6_RESEARCH=<folder>, default the sibling checkout).
+// repo's latest attachment mapping and description files (--research <folder>, default the sibling checkout).
 // Also each weapon's rails and the slots on them (mounts), for the reader's empty-slot labels.
-// Usage: node scripts/build-screenshot-import-data.mjs   (run before scripts/build-screenshot-import-icons.py)
+// Usage: node scripts/build-screenshot-import-data.mjs [--check]   (run before scripts/build-screenshot-import-icons.py)
+// frosty-check-all.py runs both. --check writes nothing and exits 1 when the committed file differs; the sight labels
+// are the icon script's and are left to its own --check.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as L from '../sim/loadout.js';
@@ -25,7 +27,8 @@ function points(w, slot, a) {
 }
 
 // tile labels: site choice -> its AD_* asset (mapping uiLink) -> that asset's label
-const research = process.env.BF6_RESEARCH ?? fileURLToPath(new URL('../BF6 Frosty Research/', root));
+const at = process.argv.indexOf('--research');
+const research = at > 0 ? process.argv[at + 1] : fileURLToPath(new URL('../BF6 Frosty Research/', root));
 const latest = prefix => { const dir = research.replace(/[\/]?$/, '/') + 'reference-data/provenance/';
   const f = readdirSync(dir).filter(n => n.startsWith(prefix) && n.endsWith('.json')).sort().at(-1);
   if (!f) throw new Error(`no ${prefix}*.json in ${dir}`); console.log(`labels from ${f}`); return [f.slice(prefix.length, -5), JSON.parse(readFileSync(dir + f, 'utf8'))]; };
@@ -73,6 +76,16 @@ for (const w of W) {
 }
 
 const file = fileURLToPath(new URL('vendor/screenshot-import/import-data.json', root));
+if (process.argv.includes('--check')) {
+  const kept = JSON.parse(readFileSync(file, 'utf8'));
+  kept.labels = Object.fromEntries(Object.entries(kept.labels).filter(([k]) => k.split('|')[1] !== 'sight'));
+  // compared without order: the file follows the sidebar's order as it was when written, and the reader looks up by key
+  const plain = v => Array.isArray(v) ? v.map(plain).map(x => JSON.stringify(x)).sort()
+    : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, plain(v[k])])) : v;
+  const stale = Object.keys(out).filter(k => JSON.stringify(plain(out[k])) !== JSON.stringify(plain(kept[k])));
+  console.log(stale.length ? `import-data.json is older than the site data: ${stale.join(', ')} differ` : 'import-data.json matches the site data');
+  process.exit(stale.length ? 1 : 0);
+}
 writeFileSync(file, JSON.stringify(out));
 console.log(`${out.weapons.length} weapons, ${Object.values(out.choices).reduce((n, c) => n + c.length, 0)} choices, ${Object.keys(out.labels).length} tile labels -> ${file}`);
 console.log('sight labels: 0 until scripts/build-screenshot-import-icons.py runs (it adds them)');

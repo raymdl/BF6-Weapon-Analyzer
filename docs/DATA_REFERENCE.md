@@ -29,7 +29,7 @@ counts and other integers must be equal to the source.
 | [projectile-lifetimes.json](../data/projectile-lifetimes.json) | Reference only; not loaded by the UI. `projectiles[route].timeToLiveS`: how long each of the 70 `ballistics.json` projectiles stays in flight, in seconds, read from its `PD_*` file (2.1.3.0: 0.5 s pellets, 2 s most bullets, 3 s DMRs, 6 s sniper rifles, 7 s VSSM). `byWeapon[weaponId]`: `base` (the projectile the weapon fires), `ammo[ammoId]` (the projectile with each ammunition, 366 selections) and `magazines[magId]` (a magazine with its own projectile: the ELR-40 Single Shot). Written by `scripts/frosty-ammo.py --lifetimes-out`; its `--check` compares the file. Drag and gravity stay in `ballistics.json`. |
 | [sight-previews.json](../data/sight-previews.json) | Written by `scripts/build-sight-previews.mjs`; loadout UI only. `width` and `height` (280 × 210, the size every drawing is shown at), `optics` (sight ids with a drawing in `assets/sights/optic/<id>.svg`) and `irons[weaponId]` (iron-sight ids with a drawing in `assets/sights/iron/<weaponId>.svg`, or `<weaponId>__<sight id>.svg` for a second iron sight). A sight not listed shows its tooltip without a drawing; the page loads without this file. See [MAINTENANCE.md](../MAINTENANCE.md#regenerate-sight-drawings). |
 | [weapon_attributes.json](../data/weapon_attributes.json) | Runtime `generatedFrom` (the build whose files produced the tables, 1.4.3.0), `generatedNote` (which weapons were read at later builds and what was re-read since) and provenance names; per-weapon Precision `tables` with `base` keys and `rows`, `shotgunDispersion` angles, and `mobilityInputs` exceptions. Consumed by `sim/weapon-attributes.js`; `shotgunDispersion` is also joined onto each shotgun as `pelletDispersion` for the sprays' pellet cone. Contains no screenshot scores. See [the model](WEAPON_ATTRIBUTES_MODEL.md). |
-| [weapon-role-tags.json](../data/weapon-role-tags.json) | Reference only; not loaded by the UI. Frosty role tags for all 69 weapons in three groups (`style`, `range`, `firing`), each `{id, text}` with the English string id. When primary UI records disagree, an in-game panel selects the tag and `panelEvidence` records it (Mini Scout range); otherwise a group is `null` with a `conflicts` entry. `records` lists every source record. |
+| [weapon-role-tags.json](../data/weapon-role-tags.json) | Reference only; not loaded by the UI. Frosty role tags for all 69 weapons in three groups (`style`, `range`, `firing`), each `{id, text}` with the English string id. When primary UI records disagree, an in-game panel selects the tag and `panelEvidence` records it (Mini Scout range); otherwise a group is `null` with a `conflicts` entry. `records` lists every source record. Checked and written by `scripts/frosty-weapons.py`. |
 | [ammo.json](../data/ammo.json) | Ordered `AMMO` catalog and `WEAPON_AMMO` availability, effects, velocity treatments and projectile overrides. |
 | [balance_tables.json](../data/balance_tables.json) | Ordered stat arrays, geometric factors, per-weapon bases and damage-policy maps. |
 | [recoil_decay.json](../data/recoil_decay.json) | `RECOIL_DEC`, `RECOIL_DEC_TEXP`, `RECOIL_DEC_EXP` retained legacy maps. Current simulation requires explicit per-aim groups and does not use these maps as fallbacks. |
@@ -53,6 +53,7 @@ The runtime file contains text and lookups, not raw images or mechanics override
 | `rpm`, `fireMode`, `burstRounds`, `burstRpm`, `burstBurstsPerMinute` | Precise fire timing inputs. Display RPM may be rounded separately. Burst fields describe within/between-burst cadence; DB-12 uses them for its two-round pump cycle. Bolt and single-round pump `rpm` is the effective Frosty manual-cycle rate. |
 | `mag`, `tacRld`, `emptyRld`, `reloadSpeed` | Base ammunition capacity and reload data. `mag` can include a chambered round; selected magazine capacity overrides it. `tacRld` is composed by the reload resolver; for shell-fed shotguns it is one shell with start and end delays. `emptyRld` takes the same reload-speed factors as the tactical reload (none is derived for a magazine with a captured tactical override) and shows in the Tac Reload tooltip; `reloadSpeed` is retained and not multiplied in. |
 | `bulletVel` | Base projectile velocity. There is no stored ADS-time field; ADS time comes only from the indexed ADS table. |
+| `worldSpot`, `minimapSpot` | Base spot-on-fire ranges in metres, in-world and on the minimap, before the muzzle, barrel and ammunition factors. |
 | `recoilV`, `recoilDir`, `recoilVar` | Effective flat ADS amount and legacy direction/variation fields. `recoilV` already includes the base amount exponent. |
 | `recoilIncAds` | Flat ADS per-shot increment. |
 | `recoil.ads`, `recoil.hip` | Raw per-aim recoil groups described below. |
@@ -162,8 +163,8 @@ velocity multiplication. See [attachment composition](ATTACHMENT_MODEL.md).
 ## Generated selection maps
 
 `hit_zones.source.generatedFrom` (1.4.3.0) is the build whose files produced the values;
-`source.generatedNote` lists what was read at later builds. `ballistics.json`,
-`weapon_attributes.json` and `weapon-role-tags.json` carry `generatedFrom` the same way. The
+`source.generatedNote` lists what was read at later builds. `ballistics.json` and
+`weapon_attributes.json` carry `generatedFrom` the same way. The
 build each section was last checked against is kept apart, in
 [data-status.json](../data/provenance/data-status.json) (`verifiedThrough`), and only a passing
 generator check can set it.
@@ -221,8 +222,8 @@ The balance maps `RECOIL_MULT`, `HIP_SPREAD_BASE_INDEX`,
 `HIP_SPREAD_BASE_INDEX_OVERRIDES`, and `COLLATERAL_MULT_OVERRIDE` are keyed lookups,
 not positional ladders. `VELOCITY_LADDER` and `HEALTH_REGEN_DELAY_S` are scalars.
 `COLLATERAL_MULT_OVERRIDE` contains 364 of the 366 supported weapon/ammo pairs,
-generated by `scripts/frosty-collateral.py` from the retained Frosty table trace.
-The generator sums the source base and shifts, clamps to table indices 0..9,
+checked and written by the research repo's `scripts/frosty-material-grid-read.py` from the material grids.
+It sums the source base and shifts, clamps to table indices 0..9,
 and retains source precision. Screenshot comparisons use two decimal places.
 The [ladder guide](STAT_LADDERS.md) and [damage guide](DAMAGE_BALLISTICS.md) explain
 how these participate. `ballistics.projectiles` stores source coefficients, not flight-time arrays.

@@ -56,171 +56,65 @@ Add a test only for a distinct regression not covered more simply.
 
 ## Regenerate attachment modifiers
 
-Use the reviewed Frosty export root with these checks before changing generated
-attachment fields:
+One command compares every value the site takes from the game files with a build, and writes the
+ones that differ:
 
 ```sh
-python scripts/frosty-barrel-ads.py --root <Frosty-export-root> --check
-python scripts/frosty-attachment-handling.py --root <Frosty-export-root> --check
-python scripts/frosty-sniper-brakes.py --root <Frosty-export-root> --check
-python scripts/frosty-assumption-review.py --root <Frosty-export-root> --check
+python scripts/frosty-check-all.py --build "<datamining>/builds/<build>" --research "<BF6 Frosty Research>" [--write] [--stamp]
 ```
 
-For generation, omit `--check` on the first three; replace it with `--apply` on
-the assumption review. Inspect catalog and evidence diffs together. Keep
-per-weapon overrides, source base coordinates and magazine shifts consistent.
-Do not promote unresolved fields or source-only attachment availability.
-The [Frosty attachment notes](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#generated-site-values)
-records accepted mappings and remaining exceptions.
+It gives each script its inputs and order; run a single script by hand only to work on it (its usage
+is at its top, its arguments are in [raw mode](#raw-mode)). Afterwards read `git diff data`. A data
+section with neither a check nor a written reason for having none fails the run.
 
-The handling generator runs from this repository alone (raw mode as above). It owns
-grip and laser per-weapon axes, grip and magazine moving-ADS spread (GS binding
-collection `Field_2ffeb6ac` only), magazine draw/sprint/ADS axes, `weaponSwayMult`,
-`reloadSpeedTier`, `reloadSpeedMult` and `tacRldOverrideMs`, and writes their copies in
-`reload-exceptions.json` `animationOverrides` and `weapon_attributes.json`
-`mobilityInputs`. Identities come from
-`reference-data/provenance/frosty-handling-mapping-*.json`; a new grip, laser or
-magazine needs a row in a new dated copy. Fields it does not own are listed in the
-script (`NOT_OWNED`) and counted in its output; any other key stops the run. A value
-the site keeps different from the files is a row in `data-src/overrides.json`
-(generator `frosty-attachment-handling`, with `field`).
+| Step | Script | Owns |
+|---|---|---|
+| tooltips, optic-tooltips | `frosty-attachment-tooltips.py`, `optic-tooltips.py` | `attachment-tooltips.json`, `attachment-names.json` |
+| availability | `frosty-availability.py` (only checks) | What each weapon offers: `WEAPON_ATTS`, `WEAPON_ERGO`, `WEAPON_ACCESSORY`, `WEAPON_MAG` and `WEAPON_AMMO` lists |
+| compatibility | `frosty-attachment-compatibility.py` | Shared rails and attachment dependencies |
+| individual-optics | `frosty-individual-optics.py` | Optics in `SIGHTS`, each weapon's sight list, accessory prerequisites |
+| point-costs | `frosty-point-costs.py` | Every `pts`, magazine and ammunition cost |
+| handling | `frosty-attachment-handling.py` | Grip, laser and magazine handling, reload speeds, animation times, `mobilityInputs` |
+| effects | `frosty-attachment-effects.py` | Muzzle, barrel, ergonomics, grip, laser, light and sight effects; ADS, movement, draw and sprint ladders |
+| barrel-ads | `frosty-barrel-ads.py` | `BARRELS[].adsTimeTierModByWeapon` |
+| weapons | `frosty-weapons.py` | `weapons.json`, `weapon-role-tags.json`, per-weapon recoil and spread bases |
+| ammo | `frosty-ammo.py` | `ammo.json` effects, `ballistics.json`, `projectile-lifetimes.json` |
+| catalog-values | `frosty-catalog-values.py` | Magazine capacity, defaults and own bullets, deployed bipods, ergonomics fire modes, spread and movement tables, Precision tables, shotgun angles |
+| material-grids | `frosty-material-grid-read.py` (research repo) | `hit_zones.json`, `COLLATERAL_MULT_OVERRIDE` |
+| importer-data, importer-icons | `build-screenshot-import-*` | `vendor/screenshot-import/` lookup files |
 
-Shared rails, attachment dependencies, individual optics and tooltips come from
-four generators that run from the capture and this repository alone. `<RAW>` is
-the raw arguments of the point-cost command below; `<tmp>` is any scratch folder.
-Run them in this order; each `--check` writes no site data and exits 1 on any
-difference from the committed files:
+**Reviewed differences.** A value the site keeps different from the files is a row in the script's own
+`data-src/overrides*.json`, with the reviewed source value, the site value, the reason and the evidence.
+Writers keep it. A row is reported `STALE` when the source moved, `REDUNDANT` when site and source
+agree and `UNUSED` when it matches nothing; each is reviewed, not silenced.
 
-```sh
-python scripts/frosty-attachment-tooltips.py Common/Hardware/Weapons <tmp>/tooltips.json <RAW> --strings <capture>/fs_us_loc.strings.tsv --optic-mapping-json <tmp>/optic-mapping.json --check
-python scripts/frosty-availability.py <RAW> --strings <capture>/fs_us_loc.strings.tsv --report-out <tmp>/availability.json --check
-python scripts/frosty-attachment-compatibility.py <RAW> --report-out <tmp>/compatibility.json --check
-python scripts/frosty-individual-optics.py --optic-mapping <tmp>/optic-mapping.json --compatibility <tmp>/compatibility.json --availability <tmp>/availability.json --report-out reference-data/provenance/frosty-individual-optics-<date>.json --check
-python scripts/optic-tooltips.py --tooltips <tmp>/tooltips.json --mapping <tmp>/optic-mapping.json --individual reference-data/provenance/frosty-individual-optics-<date>.json --check
-python scripts/frosty-point-costs.py <RAW> --check
-```
+**Identities.** Every site choice joins to its game record through dated files in
+`reference-data/provenance/` (`frosty-point-cost-mapping-*`, `frosty-handling-mapping-*`,
+`frosty-weapon-identities-*`, `frosty-optic-render-fov-*`, `frosty-optic-names-*`; the newest is
+read, `scripts/identity_files.py`). A new attachment, optic or weapon needs its row in a new dated copy
+first; an entry without a row, or a row without an entry, stops the run.
 
-To regenerate, drop `--check`: the tooltip generator still writes `<tmp>/tooltips.json`
-(not site data), and with `--names-out data/attachment-names.json` the in-game
-attachment names (its `--check` compares that file too); `python scripts/frosty-ammo.py <RAW> --lifetimes-out data/projectile-lifetimes.json`
-writes the bullet lifetimes and the projectile each weapon and ammunition fires (reference only; its `--check`, run by
-`frosty-check-all.py`, compares that file); compatibility writes `data/attachments.json` (`--out`) and its
-report (default `reference-data/provenance/frosty-attachment-compatibility.json`);
-individual optics writes `data/attachments.json` and the dated report; optic
-tooltips writes the site file with `--out data/attachment-tooltips.json`. Point costs
-run last, because the optics step resets optic `pts`. Identities come from the
-point-cost mapping (`--identity-mapping`) and the handling mapping's weapon list;
-a new attachment needs its row there first. Compatibility reads the Optic Accessory
-prerequisites from the latest committed individual-optics report, so after a new
-optic rerun compatibility once the report is regenerated.
+Rules the scripts rely on:
 
-Individual optics take their in-game names from
-`reference-data/provenance/frosty-optic-render-fov-*.json` and
-`frosty-optic-names-*.json` (a new optic needs a row in a new dated names file), and
-skip a sight the availability report does not offer. A difference the site keeps
-on purpose, or that waits on an in-game check, is a row in
-`data-src/overrides-tooltips.json` (its `generator` names the script, `sourceValue`
-the generated value or state and `siteValue` the site's); each generator reports its
-rows applied, `STALE`, `REDUNDANT` or `UNUSED`, and only applied rows pass `--check`.
+- Point costs run after the optics step, which resets optic `pts`. Barrels, grips, lasers and lights
+  hold one cost for every weapon: a per-weapon source cost there stops the run.
+- Compatibility reads the Optic Accessory prerequisites from the latest committed individual-optics
+  report, so after a new optic run the command twice.
+- New optics are appended to `SIGHTS`, so share-link indices stay stable; each weapon's sight list
+  and each accessory's `requiresAny` list are in display order (low-end magnification, then name).
+- A choice is offered when it has an ability branch, no kill-switch row stored true and an
+  `Equipment_<weapon>` entry ([availability](docs/GAME_UPDATE_REFERENCE.md#availability-of-new-content)).
+  A difference is a decision: change the list by hand or add an override row.
+- Handling reads grip and magazine moving-ADS spread from the GS binding collection
+  `Field_2ffeb6ac` only.
+- `barrelDef` is a site rule (Basic wherever it is offered), not the in-game default.
 
-New optics are appended to `SIGHTS`, so share-link indices stay stable; each
-weapon's sight list and each accessory's `requiresAny` list are in display order
-(low-end magnification, then name).
-Missing or ambiguous offered slot identities stop generation. Dependencies use
-reviewed attachment identities; unsupported source options remain in evidence.
-Keep positional URL tokens stable. Check replacement, empty selection, point
-costs, legacy links, prerequisite changes and weapon switching.
+After any of these, check replacement, empty selection, point costs, legacy links, prerequisite
+changes and weapon switching. Keep positional URL tokens stable.
 
-Point costs (catalogue `pts`, muzzle and ergonomics `weaponOverrides.pts`,
-`sightPoints`, magazine `pts`, `WEAPON_AMMO` costs) come from each attachment
-record's cost. Run it after the optics step, which resets optic `pts`:
-
-```sh
-python scripts/frosty-point-costs.py --raw <capture>/raw ... --descriptors <...> --catalog <...> --check
-```
-
-It joins every site cost entry to its records through
-`reference-data/provenance/frosty-point-cost-mapping-*.json`; an entry without a
-row, or a row without an entry, fails the run. A new attachment needs a row
-(record, and the evidence for the identity) in a new dated copy. A cost the site
-keeps different from the files belongs in `data-src/overrides.json` (generator
-`frosty-point-costs`, with the reviewed source value); a row whose source value
-has moved is reported `STALE`. Barrels, grips, lasers and lights hold one cost
-for every weapon: a per-weapon source cost there stops the run.
-
-Availability lists (`WEAPON_ATTS` slot and sight lists, `WEAPON_ERGO`,
-`WEAPON_ACCESSORY`, `WEAPON_MAG` magazines, `WEAPON_AMMO`) have a checker, not a
-generator: it writes no site data.
-
-```sh
-python scripts/frosty-availability.py --raw <capture>/raw ... --descriptors <...> --catalog <...> --strings <capture>/fs_us_loc.strings.tsv --check
-```
-
-A record is offered when it has an ability branch, no kill-switch row stored true
-and an `Equipment_<weapon>` entry (the guide's "Availability of new content").
-Site entries join to records through the point-cost mapping, so a new attachment
-needs its row there first. The run lists records the files offer that the site
-lacks (with the in-game name where the `AAM_*` map has one), site entries the
-files do not offer (with the failing condition) and site entries with no record,
-and prints the `GRX_Weapons` and loot row counts of weapons not on the site (none:
-not released). Every difference the site keeps on purpose, or that waits on an
-in-game check, is a row in `data-src/overrides-availability.json` (generator
-`frosty-availability`, `sourceValue` the computed state); `--check` exits 0 only
-when every difference has an applied row. Run it on the previous build too: the
-differences between the two runs are the update's availability changes.
-
-Weapon base records (`data/weapons.json`) have a checker too; it writes no site data:
-
-```sh
-python scripts/frosty-weapons.py --raw <capture>/raw ... --descriptors <...> --catalog <...> --strings <capture>/fs_us_loc.strings.tsv --check
-```
-
-It reads each weapon's `_WB`, `GS_`, bullet curve, `GRX_Weapons` rows and UI record
-(identities in `reference-data/provenance/frosty-weapon-identities-*.json`; a new weapon
-needs a row in a new dated copy) and compares every owned field, the attachment-gated
-fire modes (`fireModeAttachments`, through the ergonomics record's ability branch) and the
-per-weapon values in `recoil_decay.json`, `balance_tables.json` and `WEAPON_MAG` base
-indices. Families it cannot read (`cal`, `damageStatus`, `damageSource`, `provenance`)
-are listed in the script as `NOT_OWNED`; any other key stops the run. A value the site
-keeps different from the files is a row in `data-src/overrides-weapons.json` (generator
-`frosty-weapons`, `field` the printed leaf path, kinds `convention`, `observed`,
-`pending-check`, `precision`). Run it on the previous build as well: the differences
-between the two runs are the update's weapon changes.
-
-Attachment effects (recoil, smoothing, spread, sway, handling, velocity and spotting values of
-muzzles, barrels, ergonomics, grips and lights in `data/attachments.json`) and the shared ladders
-(`ADS_SPD_TIERS`, `ADS_MOVE_TIERS`, `DRAW_TIME_TABLES`, `CONSOLE_RECOIL_MULT`) have a checker; it
-writes no site data:
-
-```sh
-python scripts/frosty-attachment-effects.py --raw <capture>/raw ... --descriptors <...> --catalog <...> --check
-```
-
-It joins each choice to its record through the point-cost mapping and adds up the effects the record
-reaches. Ergonomics effects that apply in one fire mode only (Match Trigger, burst and full-auto
-packages) and deployed bipod effects are not read. A value the site keeps different from the files is
-a row in `data-src/overrides-effects.json`. A new effect field on a site entry fails the run until the
-script compares it or lists it in `NOT_READ`.
-
-Ammunition effects (`data/ammo.json`) and projectile values (`data/ballistics.json`)
-have a checker as well; it writes no site data:
-
-```sh
-python scripts/frosty-ammo.py --raw <capture>/raw ... --descriptors <...> --catalog <...> --check
-```
-
-Each site ammunition choice joins to its `Attachment_*_AMO_*` record through the
-point-cost mapping; the record's ability branch gives the selectors, and the effects
-they reach in the `_WB` packages and `GS_` bindings give the recoil, ADS move, hip
-spread, slug ADS spread, regeneration delay, spotting, velocity treatment, pellets and
-projectile swap. The default ammunition comes from the `Equipment_*` default preset;
-every `ballistics.json` projectile is read from its own `PD_*` file (gravity, drag,
-`GRX_Weapons` rows first). Costs and rosters stay with the point-cost and availability
-checks; hit zones and collateral need the material grids or a delegate resource and are
-not read. Families it does not own are `NOT_OWNED` in the script, and effect objects it
-cannot interpret are counted as unread. A value the site keeps different from the files
-is a row in `data-src/overrides-ammo.json` (generator `frosty-ammo`). Run it on the
-previous build too: the differences are the update's ammunition and projectile changes.
+`scripts/frosty-assumption-review.py` (Linear Comp and burst evidence) is a research tool: `--check`
+compares, `--apply` writes. The [Frosty attachment notes](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#generated-site-values)
+record accepted mappings and remaining exceptions.
 
 After reviewing compatibility changes, update the
 [Frosty asset findings](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/DATA_GRAPH.md#slots-and-prerequisites)
@@ -229,10 +123,10 @@ with source hashes, evidence pointers and limits. In the [research repo](https:/
 collection changes, then add `--write` to save them. Preserve earlier findings.
 
 After a game update, list attachment actions that select more than one modifier
-package:
+package (research repo):
 
 ```sh
-python scripts/frosty-multi-package-scan.py --root <Frosty-export-root>
+python scripts/frosty-multi-package-scan.py --build <build>
 ```
 
 Add `--out <file>` for JSON. Each hit is a candidate for a full trace and an
@@ -347,10 +241,10 @@ the key names (`sourceXml`, `xmlSha256`) are unchanged. Add `--known-fields-only
 September 2026, pass the newest dated identity files with `--identity-audit`, `--barrel-mapping`,
 `--optic-mapping` and `--descriptions` (research repo, `reference-data/provenance/*-2026-10-13.json`).
 
-In XML mode, replace the placeholder with your XML export root:
+The configuration comparison still reads an XML export:
 
 ```sh
-python scripts/frosty-configuration.py --root "PATH_TO_EXPORT" --out outputs/frosty/review
+python scripts/frosty-configuration.py --root "PATH_TO_EXPORT" --build-label <build> --out outputs/frosty/review
 python scripts/frosty-configuration.test.py
 ```
 
@@ -360,11 +254,9 @@ The configuration comparison never writes live data. `--include-optics`,
 using them; do not promote generated candidates automatically. The SDK metadata
 PowerShell helper requires `-FrostyDirectory` and `-OutputPath`.
 
-Headshot and limb multipliers are generated from Frosty. After a game update, dump
-the raw level material grids, then regenerate `data/hit_zones.json`. Never open a
-material grid with FrostyCmd `export-ebx` or the Frosty editor: the decoder can
-exhaust memory. If an export fails or stalls, stop leftover `FrostyCmd`/`FrostyEditor`
-processes.
+Never open a material grid with FrostyCmd `export-ebx` or the Frosty editor: the decoder can
+exhaust memory. The two grids the hit zones and collateral values are read from are captured raw
+(`frosty-update-run.py window`, research repo) and read by the `material-grids` step above.
 
 The local FrostyCmd also has `export-strings` (decode a localization language
 asset to `id<TAB>text`) and `scan-string-usage` (find string ids in EBX assets under
@@ -372,36 +264,6 @@ path prefixes, with level assets skipped and a 12 GB stop). FrostyCmd is not par
 this repository; [this patch](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frostycmd-string-tools-2026-09-13.patch)
 adds both commands. See [weapon display names](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/UI_TEXT.md#weapon-names) for
 the procedure.
-
-```sh
-powershell -NoProfile -File scripts/frosty-raw-assets.ps1 -FrostyDirectory "PATH_TO_FROSTY" -GamePath "PATH_TO_GAME" -OutputDirectory outputs/frosty-raw -Routes "game/glaciermp/levels/mp_abbasid/mp_abbasid/materialgrid_win32,game/glaciermp/levels/mp_badlands/mp_badlands/materialgrid_win32"
-python scripts/frosty-hit-zones.py --root "PATH_TO_EXPORT" --descriptors "PATH_TO_FROSTY/SharedTypeDescriptors.ebx" --grid outputs/frosty-raw/game__glaciermp__levels__mp_abbasid__mp_abbasid__materialgrid_win32.ebx --grid outputs/frosty-raw/game__glaciermp__levels__mp_badlands__mp_badlands__materialgrid_win32.ebx
-node scripts/validate-data.mjs
-```
-
-The XML export and the raw grids must come from the same game build. The extractor
-stops on conflicting links or disagreement between grids, but can record a base
-fallback for missing ammo attachments. Review those issues; the current 366 ammo
-selections have no missing-attachment fallback. Review its dated evidence file
-and every changed value before committing `data/hit_zones.json`.
-The extractor writes `source.generatedFrom` from `--build-label` (default 1.4.2.5), so pass the
-build whose files it read, and restore `source.generatedNote` by hand. The build a section was
-last checked against is not in the file: `frosty-check-all.py --stamp` writes it to
-`data/provenance/data-status.json`.
-
-After regenerating hit zones, pass that exact dated trace to the ballistics
-generator. Replace `YYYY-MM-DD` below with the date in the trace filename:
-
-```sh
-python scripts/frosty-ballistics.py --root "PATH_TO_EXPORT" --trace reference-data/provenance/frosty-hit-zones-YYYY-MM-DD.json
-python scripts/frosty-collateral.py
-```
-
-Ballistics checks the trace's XML hashes and ammo roster before writing projectile
-inputs; missing attachments and unresolved SP projectile selections stop generation.
-The collateral tool rebuilds values from the retained compiled-table trace, not
-fresh XML. After a game update, refresh and review that trace first. It sums base
-and ammo index shifts, clamps to the ten-row table, and checks roster coverage.
 
 Distribution exponents and light factors have separate source evidence in the
 [evidence index](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/README.md). Preserve the Interdictor

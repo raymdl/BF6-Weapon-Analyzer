@@ -11,8 +11,9 @@ only on first use, so visitors who never import download none of this (about 45 
 - `import-data.json`: weapons, attachment choices with points, iron-sight costs, names, tile labels (the short name
   a hovered tile shows) and each weapon's rails (`mounts`, for empty-slot labels such as RIGHT ACCESSORY). Built from the site's data, and the labels from the research repo's attachment mapping and
   descriptions, by `node scripts/build-screenshot-import-data.mjs`; the icon script below then adds the optics' labels.
-- `icon-features.json`: the icon library. Built by `python scripts/build-screenshot-import-icons.py` (run the data
-  script first). See "Screenshot import data for new weapons and attachments" in `docs/GAME_UPDATE_GUIDE.md`.
+- `icon-features.json`: the icon library. Built by `python scripts/build-screenshot-import-icons.py --build <build folder>` (run the data
+  script first; `frosty-check-all.py --write` runs both). See "Screenshot import data for new weapons and
+  attachments" in `docs/GAME_UPDATE_NEW_CONTENT.md`.
 
 Third-party files, unchanged:
 

@@ -55,6 +55,8 @@ from pathlib import Path, PurePosixPath
 import struct
 import sys
 
+from identity_files import newest
+
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = 'frosty-ammo'
 F = lambda h: 'Field_' + h
@@ -81,8 +83,8 @@ OWNED = OrderedDict([
 NOT_OWNED = OrderedDict([
     ('AMMO.id', 'join key (point-cost mapping rows)'),
     ('AMMO.name', 'editorial: menu label; several are abbreviations (Sub HP, Range Pen) that are not in-game strings'),
-    ('AMMO.collateralMult', 'fallback per class behind balance_tables COLLATERAL_MULT_OVERRIDE; needs the collateral table '
-                            '(delegate resource or material grid), not ordinary EBX: see frosty-collateral.py'),
+    ('AMMO.collateralMult', 'fallback per class behind balance_tables COLLATERAL_MULT_OVERRIDE; the material-grids check compares the value '
+                            'each weapon ends up with'),
     ('WEAPON_AMMO.ammo', 'roster: frosty-availability.py; costs: frosty-point-costs.py'),
     ('velocityTreatments.displayRounding', 'site display convention'),
     ('velocityTreatments.combinesWith', 'site modelling note'),
@@ -360,21 +362,140 @@ def dyn_key(fw, h):
     return next((k for k, _, hh in fw.DYN if hh == h), 'Field_' + h)
 
 
+def write_values(diffs, covered, reviewed, ammo, ball, catalog, effects, fired, rd, mag_routes):
+    """Put the source value of every difference no deviation row names into ammo and ball. Returns (written, left)."""
+    wrote, left, shared = 0, [], set()
+
+    def short(v):   # the shortest decimal of each float32, as the data stores them
+        if isinstance(v, dict):
+            return {k: short(x) for k, x in v.items()}
+        return [short(x) for x in v] if isinstance(v, list) else rd.fw.f32(v)
+
+    for key, was, now, _ in diffs:
+        w, slot, aid, field = key
+        now = short(now)
+        if key in reviewed:
+            if key not in covered:
+                left.append(f'{key}: its deviation row needs review first')
+            continue
+        head = field.split('.')[0]
+        wa = ammo['WEAPON_AMMO'].get(w, {})
+        if isinstance(now, str) and now.startswith(('factors', '<')) and now != '<absent>' or (head in ('def', 'pellets') and isinstance(now, list)):
+            left.append(f'{key}: source {now!r} is not one value')
+        elif slot == 'projectile':
+            if now is None or now == '<absent>':
+                left.append(f'{key}: no source value')
+                continue
+            ball['projectiles'][aid][field] = now
+            wrote += 1
+        elif slot == 'ballistics':
+            entry = ball['weapons'].setdefault(w, {'base': None, 'ammo': dict(fired[w]['ammo'])})
+            entry.update({'base': now}) if field == 'base' else entry['ammo'].__setitem__(aid, now)
+            wrote += 1
+        elif field == 'def':
+            wa['def'] = now
+            wrote += 1
+        elif head in EFFECT_FIELDS:
+            wrote += 1
+            shared.add((aid, head))
+        elif head == 'velocityTreatments':
+            table = wa.setdefault('velocityTreatments', {})
+            if now is None:
+                table.pop(aid, None)
+            else:
+                row = table.setdefault(aid, {})
+                row[field.split('.')[1]] = 'subsonic-absolute' if now == 'absolute' else now
+                if now == 'subsonic-tier':
+                    row.update({'displayRounding': 'floor'})
+            wrote += 1
+        elif head == 'projectileOverrides':
+            table, leaf = wa.setdefault('projectileOverrides', {}), field.split('.')[1]
+            if now == '<absent>' or now is None:
+                table.get(aid, {}).pop(leaf, None)
+            else:
+                table.setdefault(aid, {})[leaf] = [{'r': r, 'd': d} for r, d in now] if leaf == 'dmg' else now
+            if not table.get(aid):
+                table.pop(aid, None)
+            wrote += 1
+        else:
+            left.append(f'{key}: no writer for this field')
+    # An effect every weapon shares goes in the ammunition catalogue; one only some weapons have goes in their overrides.
+    for aid, field in sorted(shared):
+        held = {w: short(e[aid][field]) for w, e in effects.items() if aid in e and (w, 'ammo', aid, field) not in covered}
+        values = Counter(json.dumps(v, sort_keys=True) for v in held.values())
+        now = json.dumps(catalog[aid].get(field, NEUTRAL[field]), sort_keys=True)
+        common = now if now in values else values.most_common(1)[0][0]
+        if common != now:   # a weapon with a reviewed difference keeps the value it shows today
+            for w in (w for w, e in effects.items() if aid in e and w not in held):
+                ammo['WEAPON_AMMO'][w].setdefault('effectOverrides', {}).setdefault(aid, {}).setdefault(field, json.loads(now))
+        if common != now:
+            catalog[aid][field] = json.loads(common)
+        if catalog[aid].get(field, NEUTRAL[field]) == NEUTRAL[field]:
+            catalog[aid].pop(field, None)
+        for w, v in held.items():
+            table = ammo['WEAPON_AMMO'][w].get('effectOverrides') or {}
+            if json.dumps(v, sort_keys=True) != common:
+                ammo['WEAPON_AMMO'][w].setdefault('effectOverrides', table).setdefault(aid, {})[field] = v
+            elif field in table.get(aid, {}):
+                del table[aid][field]
+                if not table[aid]:
+                    del table[aid]
+    for wa in ammo['WEAPON_AMMO'].values():
+        for name in ('effectOverrides', 'velocityTreatments', 'projectileOverrides'):
+            if name in wa and not wa[name]:
+                del wa[name]
+    # projectiles holds exactly the ones something fires.
+    used = {p for b in ball['weapons'].values() for p in (b['base'], *b['ammo'].values())} | mag_routes
+    for route in sorted(set(ball['projectiles']) - used):
+        del ball['projectiles'][route]
+        wrote += 1
+    for route in sorted(used - set(ball['projectiles'])):
+        p = rd.projectiles[rd.projectile(route)]
+        if 'error' in p:
+            left.append(f'projectile {route}: {p["error"]}')
+        else:
+            ball['projectiles'][route] = {f: short(p[f]) for f in ('gravityMps2', 'dragPerMeter', 'guid')}
+            wrote += 1
+    return wrote, left
+
+
+def lifetimes_of(rd, ball, ammo, fired, mags, problems):
+    """The projectile-lifetimes.json document: the lifetime of each projectile and what each selection fires."""
+    lifetimes = {}
+    for key in ball['projectiles']:
+        p = rd.projectiles.get(rd.proper(key), {})
+        if p.get('timeToLive') is None:
+            problems.append(f'projectile {key}: no TimeToLive read')
+        lifetimes[key] = {'timeToLiveS': p.get('timeToLive')}
+    by_weapon = {}
+    for w in ammo['WEAPON_AMMO']:
+        if w not in fired:
+            continue
+        entry = dict(fired[w])
+        mag = {m: v['projectileOverride']['route'] for m, v in mags.get(w, {}).get('mags', {}).items() if v.get('projectileOverride')}
+        if mag:
+            entry['magazines'] = mag
+        by_weapon[w] = entry
+    return {'source': LIFETIMES_SOURCE, 'note': LIFETIMES_NOTE, 'projectiles': lifetimes, 'byWeapon': by_weapon}
+
+
 def main():
     raw_tree = load('raw_tree', ROOT / 'scripts/frosty-raw-tree.py')
     fw = load('frosty_weapons', ROOT / 'scripts/frosty-weapons.py')
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--identities', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-weapon-identities-2026-12-08.json',
+                        default=newest('frosty-weapon-identities'),
                         help='Reviewed identity rows: site weapon id -> internal name')
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
+                        default=newest('frosty-point-cost-mapping'),
                         help='Reviewed attachment identity rows (slot "ammo": weapon + id -> Attachment_*_AMO_* record)')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-ammo.json',
                         help='Reviewed deviations; rows with generator "frosty-ammo" are read')
     parser.add_argument('--report-out', type=Path, help='Write every source value and difference as JSON')
     parser.add_argument('--check', action='store_true', help='Exit 1 on any difference not covered by an applied deviation row')
+    parser.add_argument('--write', action='store_true',
+                        help='Write the source values over every difference no deviation row names, in data/ammo.json and data/ballistics.json')
     parser.add_argument('--lifetimes-out', type=Path,
                         help='Write the projectile lifetimes and weapon/ammo mapping, e.g. data/projectile-lifetimes.json')
     parser.add_argument('--lifetimes-site', type=Path, default=ROOT / 'data/projectile-lifetimes.json',
@@ -395,8 +516,8 @@ def main():
                if r['slot'] == 'ammo'}
     catalog = {a['id']: a for a in ammo['AMMO']}
 
-    problems, diffs, compared = [], [], set()
-    fired = {}
+    problems, roster, diffs, compared = [], [], [], set()   # roster: projectile rows --write adds or removes
+    fired, effects = {}, defaultdict(dict)
     counts = defaultdict(Counter)
     unread = defaultdict(list)
     evidence = {}
@@ -421,6 +542,9 @@ def main():
         extra = set(wa) - WEAPON_AMMO_KEYS
         if extra:
             problems.append(f'{w}: WEAPON_AMMO keys neither owned nor listed as not owned: {sorted(extra)}')
+        extra = {k for e in (wa.get('effectOverrides') or {}).values() for k in e} - set(EFFECT_FIELDS)
+        if extra:
+            problems.append(f'{w}: effectOverrides fields this check does not read: {sorted(extra)}')
         counts['WEAPON_AMMO.ammo']['stored'] += 1
         if w not in ids:
             problems.append(f'{w}: no identity row')
@@ -468,6 +592,7 @@ def main():
                       'adsMoveSpeedTierShift': -s['adsMove'], 'healthRegenDelayAddS': s['regen'],
                       'worldSpotMult': s['world'], 'minimapSpotMult': s['minimap'], 'hipSpreadTierMod': -s['hipSpread'],
                       'adsSpreadDynOverride': dyn or None}
+            effects[w][aid] = source
             for f in EFFECT_FIELDS:
                 sv = eff.get(f, NEUTRAL[f])
                 if f == 'adsSpreadDynOverride':
@@ -551,34 +676,19 @@ def main():
         for f in ('gravityMps2', 'dragPerMeter', 'guid'):
             check((None, 'projectile', key, f), 'ballistics.projectiles', sp.get(f, '<absent>'), p[f])
         if key not in used and key not in mag_routes:
-            problems.append(f'projectile {key}: referenced by no weapon selection and no magazine projectileOverride')
+            roster.append(f'projectile {key}: referenced by no weapon selection and no magazine projectileOverride')
     for key in sorted(used - set(ball['projectiles'])):
-        problems.append(f'projectile {key}: selected by a weapon but has no projectiles entry')
+        roster.append(f'projectile {key}: selected by a weapon but has no projectiles entry')
     for key in sorted(mag_routes):
         if key not in ball['projectiles']:
-            problems.append(f'magazine projectileOverride route {key} has no projectiles entry')
+            roster.append(f'magazine projectileOverride route {key} has no projectiles entry')
     for f in ('source',):
         if f in ball:
             counts['ballistics.' + f]['stored'] += 1
 
     # Reference file: lifetimes of the ballistics.json projectiles and the projectile each selection fires.
-    lifetimes = {}
-    for key in ball['projectiles']:
-        p = rd.projectiles.get(rd.proper(key), {})
-        if p.get('timeToLive') is None:
-            problems.append(f'projectile {key}: no TimeToLive read')
-        lifetimes[key] = {'timeToLiveS': p.get('timeToLive')}
-    by_weapon = {}
-    for w in ammo['WEAPON_AMMO']:
-        if w not in fired:
-            continue
-        entry = dict(fired[w])
-        mag = {m: v['projectileOverride']['route'] for m, v in mags.get(w, {}).get('mags', {}).items() if v.get('projectileOverride')}
-        if mag:
-            entry['magazines'] = mag
-        by_weapon[w] = entry
-    lifetimes_doc = {'source': LIFETIMES_SOURCE, 'note': LIFETIMES_NOTE, 'projectiles': lifetimes, 'byWeapon': by_weapon}
-    lifetimes_text = json.dumps(lifetimes_doc, indent=2, ensure_ascii=False) + '\n'
+    lifetimes_doc = lifetimes_of(rd, ball, ammo, fired, mags, problems)
+    lifetimes, by_weapon = lifetimes_doc['projectiles'], lifetimes_doc['byWeapon']
     committed = args.lifetimes_site.read_text(encoding='utf-8') if args.lifetimes_site.exists() else None
     lifetimes_differ = committed is None or json.loads(committed) != lifetimes_doc
     if lifetimes_differ:
@@ -640,7 +750,7 @@ def main():
         if r_['status'] != 'applied':
             print(f'DEVIATION {r_["status"]}: {r_["overrideId"]} {r_["key"]} (source {r_["source"]!r}, reviewed {r_["reviewedSource"]!r})')
     print(f'deviations: {dict(Counter(r_["status"] for r_ in report))} by kind {dict(Counter(r_["kind"] for r_ in report))}')
-    for p in problems:
+    for p in problems + roster:
         print(f'PROBLEM {p}')
 
     if args.report_out:
@@ -649,15 +759,31 @@ def main():
             'mapping': args.mapping.name, 'owned': OWNED, 'notOwned': NOT_OWNED,
             'counts': {k: dict(v) for k, v in counts.items()},
             'differences': [{'key': list(d[0]), 'site': d[1], 'source': d[2], 'class': d[3]} for d in diffs],
-            'deviations': report, 'unread': unread, 'problems': problems, 'weapons': evidence,
+            'deviations': report, 'unread': unread, 'problems': problems + roster, 'weapons': evidence,
             'projectiles': rd.projectiles, 'sourceHashes': dict(sorted(files.read.items())),
         }, indent=1, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
+    if args.write:
+        if problems:
+            sys.exit('nothing written: see the PROBLEM lines')
+        wrote, left = write_values(diffs, covered, {(o.get('weapon'), o['slot'], o['id'], o['field']) for o in overrides},
+                                   ammo, ball, catalog, effects, fired, rd, mag_routes)
+        for name, document in (('ammo', ammo), ('ballistics', ball)):
+            path = ROOT / 'data' / f'{name}.json'
+            was, text = path.read_bytes().decode('utf-8'), json.dumps(document, indent=2, ensure_ascii=False) + '\n'
+            if text != was.replace('\r\n', '\n'):
+                path.write_text(text, encoding='utf-8', newline='\r\n' if '\r\n' in was else '\n')
+                print(f'WROTE data/{name}.json')
+        print(f'{wrote} differences written, {len(left)} left')
+        for line in left:
+            print(f'LEFT {line}')
     if args.lifetimes_out:
         if problems:
             sys.exit(f'not writing {args.lifetimes_out}: {len(problems)} problems')
-        args.lifetimes_out.write_text(lifetimes_text, encoding='utf-8')
+        # Built again: --write above may have added or removed projectiles.
+        lifetimes_text = json.dumps(lifetimes_of(rd, ball, ammo, fired, mags, problems), indent=2, ensure_ascii=False) + '\n'
+        args.lifetimes_out.write_text(lifetimes_text, encoding='utf-8', newline='\n')
         print(f'wrote {args.lifetimes_out}')
-    failed = (problems or any(d[0] not in covered for d in diffs) or any(r_['status'] != 'applied' for r_ in report)
+    failed = (problems or roster or any(d[0] not in covered for d in diffs) or any(r_['status'] != 'applied' for r_ in report)
               or (lifetimes_differ and not args.lifetimes_out))
     if args.check and failed:
         sys.exit(1)

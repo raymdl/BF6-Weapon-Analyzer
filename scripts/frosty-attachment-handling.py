@@ -44,6 +44,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from identity_files import newest
+
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = 'frosty-attachment-handling'
 AXES = {
@@ -58,21 +60,23 @@ MAG_EXTRA = ('weaponSwayMult', 'reloadSpeedTier', 'reloadSpeedMult', 'tacRldOver
 NOT_OWNED = {
     'grip shared': {'id': 'catalog', 'name': 'catalog', 'pts': 'frosty-point-costs.py',
                     'adsRecoilTierMod': 'frosty-attachment-effects.py', 'hipRecoilTierMod': 'frosty-attachment-effects.py',
-                    'hipSpreadTierMod': 'frosty-attachment-effects.py', 'deployed': 'hand (bipod packages)',
+                    'hipSpreadTierMod': 'frosty-attachment-effects.py', 'deployed': 'frosty-catalog-values.py',
                     'utilities': 'hand', 'weaponSwayMult': 'frosty-attachment-effects.py',
                     'stanceSway': 'hand (recordings)'},
     'grip per weapon': {'adsRecoilTierMod': 'frosty-attachment-effects.py', 'hipRecoilTierMod': 'frosty-attachment-effects.py',
-                        'deployed': 'hand (bipod packages)'},
+                        'hipSpreadTierMod': 'frosty-attachment-effects.py', 'weaponSwayMult': 'frosty-attachment-effects.py', 'deployed': 'frosty-catalog-values.py'},
     'laser shared': {'id': 'catalog', 'name': 'catalog', 'pts': 'frosty-point-costs.py',
                      'laserVisible': 'hand', 'utilities': 'hand', 'hipSpreadIncMult': 'frosty-attachment-effects.py',
                      'hipSpreadFiringDecCoefMult': 'frosty-attachment-effects.py',
                      'hipSpreadFiringDecOffsetMult': 'frosty-attachment-effects.py',
                      'hipSpreadNotFiringDecOffsetMult': 'frosty-attachment-effects.py',
                      'hipSpreadIdleDecOffsetMult': 'frosty-attachment-effects.py'},
-    'laser per weapon': {},
-    'mag': {'name': 'hand (UI names)', 'pts': 'frosty-point-costs.py', 'mag': 'hand (capacity)',
+    'laser per weapon': dict.fromkeys(('hipSpreadIncMult', 'hipSpreadFiringDecCoefMult', 'hipSpreadFiringDecOffsetMult',
+                                       'hipSpreadNotFiringDecOffsetMult', 'hipSpreadIdleDecOffsetMult'),
+                                      'frosty-attachment-effects.py'),
+    'mag': {'name': 'hand (UI names)', 'pts': 'frosty-point-costs.py', 'mag': 'frosty-catalog-values.py',
             'descriptionMismatch': 'hand (observation)', 'suspectedGameBug': 'hand (observation; checked)',
-            'projectileOverride': 'hand (ballistics)'},
+            'projectileOverride': 'frosty-catalog-values.py'},
 }
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
 # (file, section, fields); fields None = the whole section. NOT_COVERED: (file, section, fields, reason)
@@ -83,14 +87,16 @@ COVERS = [
     ('data/attachments.json', 'WEAPON_MAG[]', [f"mags ({', '.join(AXES['mag'] + MAG_EXTRA)})",
                                                'defAds (m60)', 'defAms (m60, pw7a2)']),
     ('data/reload-exceptions.json', 'animationOverrides[][]', ['tacRldOverrideMs']),
-    ('data/weapon_attributes.json', 'mobilityInputs[]', ['movingAdsGripShifts']),
+    ('data/weapon_attributes.json', 'mobilityInputs[]', ['movingAdsGripShifts', 'animationZoomBaseIndex', 'zoomTransitionBaseIndex']),
+    ('data/attachments.json', 'GRIPS[]', ['adsTimeTierMod']),
+    ('data/attachments.json', 'LASERS[]', ['movingAdsSpreadTierMod']),
+    ('data/balance_tables.json', 'RELOAD_SPEED_MULTIPLIERS', ['the multipliers a magazine uses']),
 ]
-_NOT_OWNED_AT = {'grip shared': ('GRIPS[]', ''), 'grip per weapon': ('GRIPS[]', 'frostyModifiers[].'),
-                 'laser shared': ('LASERS[]', ''), 'laser per weapon': ('LASERS[]', 'frostyModifiers[].'),
-                 'mag': ('WEAPON_MAG[]', 'mags[].')}
-NOT_COVERED = [('data/attachments.json', _NOT_OWNED_AT[label][0], [_NOT_OWNED_AT[label][1] + k], owner)
-               for label, keys in NOT_OWNED.items() for k, owner in keys.items()
-               if k != 'id' and not owner.endswith('.py')]
+NOT_COVERED = [('data/balance_tables.json', 'RELOAD_SPEED_MULTIPLIERS', ['a multiplier no magazine uses'],
+                'nothing in the game files to compare it with; scripts/validate-data.mjs pins the list'),
+               ('data/reload-exceptions.json', 'animationOverrides[][]', ['displayName', 'recordKey'], 'label and join key'),
+               ('data/reload-exceptions.json', 'screenshotExceptions', None, 'reviewed panel readings; none today'),
+               ('data/reload-exceptions.json', 'composedLoadoutEvidence', None, 'recorded in-game timing, evidence only')]
 WB_FIELDS = {
     'Class_016623ac': ('adsAnimation', 'Field_9540bd8e'),
     'Class_104c2294': ('adsFov', 'Field_9540bd8e'),
@@ -134,7 +140,7 @@ def main():
     parser.add_argument('--root', type=Path, help='XML export root (or use --raw)')
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-handling-mapping-2026-12-08.json',
+                        default=newest('frosty-handling-mapping'),
                         help='Reviewed handling identity rows and weapon identities')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides.json',
                         help='Reviewed deviations; rows with generator "frosty-attachment-handling" are read')
@@ -581,7 +587,7 @@ def main():
     text = json.dumps(export.mark(report), indent=2)
     rows_text = ',\n    '.join(json.dumps(r) for r in rows)
     text = text[:-2] + ',\n  "rows": [\n    ' + rows_text + '\n  ]\n}'
-    args.report_out.write_text(text + '\n', encoding='utf-8')
+    args.report_out.write_text(text + '\n', encoding='utf-8', newline='\n')
     if problems:
         sys.exit(1)
 

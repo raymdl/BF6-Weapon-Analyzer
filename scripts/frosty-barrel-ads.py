@@ -9,6 +9,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+from identity_files import newest
+
 ROOT = Path(__file__).resolve().parents[1]
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
 # (file, section, fields); fields None = the whole section.
@@ -23,11 +25,11 @@ def main():
     parser.add_argument('--root', type=Path)
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--barrel-mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-barrel-ads-2026-12-08.json',
+                        default=newest('frosty-barrel-ads'),
                         help='Reviewed barrel identity rows; its "identities" rows add weapons to --identities')
     parser.add_argument('--identities', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-weapon-identities.json',
-                        help='Reviewed weapon identities (research repo reference-data/provenance)')
+                        default=newest('frosty-weapon-identities'),
+                        help='Reviewed weapon identities')
     parser.add_argument('--out', type=Path, default=ROOT / 'data/attachments.json',
                         help='Where to write the regenerated catalog')
     parser.add_argument('--report-out', type=Path,
@@ -112,8 +114,8 @@ def main():
         if json.loads(catalog_path.read_text(encoding='utf-8')) != catalog:
             raise ValueError('Barrel ADS catalog differs from current Frosty XML')
     else:
-        args.out.write_text(output, encoding='utf-8')
-        args.report_out.write_text(json.dumps(export.mark(report), indent=2) + '\n', encoding='utf-8')
+        args.out.write_text(output, encoding='utf-8', newline='\n')
+        args.report_out.write_text(json.dumps(export.mark(report), indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f'{len(evidence)} source attachments, {len(actual)} unique barrel selections generated from current Frosty XML')
 
 

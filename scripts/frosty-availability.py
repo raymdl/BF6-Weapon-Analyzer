@@ -42,6 +42,8 @@ from pathlib import Path, PurePosixPath
 import re
 import sys
 
+from identity_files import newest
+
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = 'frosty-availability'
 # Data sections this check compares, read by frosty-check-all.py --stamp (data/provenance/data-status.json):
@@ -303,7 +305,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
+                        default=newest('frosty-point-cost-mapping'),
                         help='Reviewed identity rows: site (weapon, slot, id) -> Attachment_* records')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-availability.json',
                         help='Reviewed deviations; rows with generator "frosty-availability" are read')
@@ -471,7 +473,7 @@ def main():
                                            and PurePosixPath(k).name.startswith('equipment_')
                                            and f'{PurePosixPath(k).parent}/{PurePosixPath(k).name[10:]}_wb' in files.routes}))
     site_internal = {v: k for k, v in internal.items()}
-    # Not a gate: a whole weapon has no stored on/off flag (GAME_UPDATE_GUIDE.md).
+    # Not a gate: a whole weapon has no stored on/off flag (docs/GAME_UPDATE_REFERENCE.md, "Availability of new content").
     print('release signal: GRX_Weapons rows (<W>_WB.* / GS_<W>.*) and loot rows (Weapon_<class>_*<W>*), for weapons')
     print('not on the site and site weapons with no GRX_Weapons row (none = not released):')
     for w, (g, l, has_g, has_l) in sorted(signal.items()):

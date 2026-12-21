@@ -25,6 +25,10 @@ import json
 from pathlib import Path
 import re
 import struct
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # the research repo loads this file too
+from identity_files import newest
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "Common/GameSetup/Tweakables/GameRemixer/GRX_Weapons.xml"
@@ -225,8 +229,8 @@ def main():
                         help="Raw material-grid EBX stream; repeat for cross-checks between levels")
     parser.add_argument("--descriptors", required=True, type=Path, help="Frosty SharedTypeDescriptors.ebx")
     parser.add_argument("--site", type=Path, default=ROOT)
-    parser.add_argument("--identities", type=Path, default=ROOT / "reference-data/provenance/frosty-weapon-identities.json")
-    parser.add_argument("--build-label", default="1.4.2.5", help="Game build label recorded with the output")
+    parser.add_argument("--identities", type=Path, default=newest("frosty-weapon-identities"))
+    parser.add_argument("--build-label", required=True, help="Game build label recorded with the output")
     parser.add_argument("--out", type=Path, default=ROOT / "data/hit_zones.json")
     parser.add_argument("--evidence", type=Path,
                         default=ROOT / f"reference-data/provenance/frosty-hit-zones-{date.today().isoformat()}.json")

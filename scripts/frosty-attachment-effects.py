@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Check muzzle, barrel, ergonomics, grip and light effects, and the shared stat ladders, against the raw capture.
+"""Check or write muzzle, barrel, ergonomics, grip, laser, light and sight effects, and the shared stat ladders, from the raw capture.
 
 Usage (from the repo root; frosty-check-all.py runs it):
   python scripts/frosty-attachment-effects.py --raw <capture>/raw ... --descriptors <SharedTypeDescriptors.ebx>
-      --catalog <asset-catalog.json> ... --check
+      --catalog <asset-catalog.json> ... --check | --write
 
 Each site choice joins to its Attachment_* record through the point-cost mapping. The record's ability
 branch gives the selectors, and the effects those selectors reach in the weapon's _WB and GS_ files give the
-values. It writes no site data; any difference exits 1.
+values. --check writes nothing and exits 1 on any difference. --write puts the game's values into
+data/attachments.json and data/balance_tables.json: into the attachment when most weapons that offer it changed,
+into the weapon's own entry otherwise. A field the site cannot hold per weapon is printed as LEFT. Nothing is
+written when a record cannot be read, and a weapon with a reviewed difference keeps its value.
 
 Rules:
   - An effect file reached through two selectors counts once (BROD 3 Alloy Vertical, confirmed in game;
     docs/ATTACHMENT_BUGS_METHOD.md). Different effect files add up (tier steps) or multiply (factors).
   - Effects that apply only while deployed (Field_b574fa40) are left out, and so are effect lists that need a
     second selector besides the attachment's (the SP_ and MPDarkness_ files: single-player and one game mode).
+  - A sight's effects hang on its own part files, not only on the shared modifier files, so every selector of a sight
+    is followed. Its sway counts only from a shared WME_ file: the factor each optic part and each weapon's iron
+    sights hold themselves is an optic setting whose use in game is not known (research L94), and the site leaves it out.
   - Site deploy, sprint and hip-spread steps have the opposite sign to the source.
   - A site field that is neither compared nor listed in NOT_READ fails the run.
   - A value the site keeps different on purpose is a row in data-src/overrides-effects.json; a row whose source
@@ -24,6 +30,7 @@ import collections
 import importlib.util
 import json
 from pathlib import Path
+import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,12 +51,12 @@ SLOTS = {
     "grip": ("GRIPS", STEPS[:2] + ["hipSpreadTierMod", "weaponSwayMult"]),
     "light": ("LIGHTS", HIP_SPREAD),
     "laser": ("LASERS", HIP_SPREAD),
+    "sight": ("SIGHTS", ["adsMoveSpeedTierShift", "weaponSwayMult"]),
 }
 # Fields this script does not read: labels and costs, fields other checks own, and effects it cannot interpret.
 NOT_READ = {
     "muzzle": {"id", "name", "pts", "suppressor", "weaponOverrides", "adsSpreadDecayBoost"},
-    "barrel": {"id", "name", "pts", "suppressor", "adsTimeTierModByWeapon", "hipSpreadTierModByWeapon",
-               "adsRecoilTierModByWeapon", "hipRecoilTierModByWeapon"},
+    "barrel": {"id", "name", "pts", "suppressor", "adsTimeTierModByWeapon"},
     # Recoil, spread and fire-mode effects here apply in one fire mode only; the selector condition is not read.
     "ergo": {"id", "name", "pts", "utilities", "weaponOverrides", "semiAuto", "visualRecoil", "recoilDurationAdd",
              "setsFireModeAuto", "setsFireModeBurst", "adsSpreadDynOverride", "hipSpreadDynOverride", "autoRpm",
@@ -58,14 +65,17 @@ NOT_READ = {
              "adsMoveSpeedTierShift", "sprintRecoveryTierShift", "deployTimeTierShift", "movingAdsSpreadTierMod"},
     "light": {"id", "name", "pts", "utilities"},
     "laser": {"id", "name", "pts", "utilities", "laserVisible", "frostyModifiers", "movingAdsSpreadTierMod", "hipSpreadTierMod"},
+    "sight": {"id", "name", "pts", "magnification", "magnificationRange", "category", "noEffect", "legacy", "weaponOverrides"},
 }
 # Data sections this check compares, read by frosty-check-all.py --stamp: (file, section, fields).
 COVERS = [("data/attachments.json", f"{catalog}[]", list(fields)) for catalog, fields in SLOTS.values()] + [
     ("data/attachments.json", "BARRELS[]", ["hipSpreadTierModByWeapon", "adsRecoilTierModByWeapon", "hipRecoilTierModByWeapon"]),
+    ("data/attachments.json", "SIGHTS[]", ["weaponSwayMultByWeapon"]),
     ("data/attachments.json", "GRIPS[]", ["frostyModifiers[].adsRecoilTierMod", "frostyModifiers[].hipRecoilTierMod"]),
     ("data/attachments.json", "MUZZLES[]", ["weaponOverrides (recoil, smoothing, hip spread and sway fields)"]),
     ("data/balance_tables.json", "ADS_SPD_TIERS", None), ("data/balance_tables.json", "ADS_MOVE_TIERS", None),
     ("data/balance_tables.json", "DRAW_TIME_TABLES", None), ("data/balance_tables.json", "CONSOLE_RECOIL_MULT", None),
+    ("data/balance_tables.json", "VELOCITY_LADDER", None),
 ]
 # Recovery fields hold the factor in one of two places; only the recovery coefficient uses the second.
 SPREAD_FIELDS = [("Inc", "Field_0084b1d1", "Field_5695ee1c"), ("FiringDecCoef", "Field_2ca8533e", "Field_98a799ba"),
@@ -89,8 +99,9 @@ def defaults():
     return values
 
 
-def record_effects(R, wc, record, weapon_files):
-    """Every effect object the attachment record reaches, once per effect file object."""
+def record_effects(R, wc, record, weapon_files, every_selector=False):
+    """Every effect object the attachment record reaches, once per effect file object. every_selector: follow the
+    selectors of the part's own files too, not only those of the shared modifier files."""
     folder = record.rsplit("/", 1)[0].lower() + "/"
     if folder not in weapon_files:
         names = [k for k in R.held if k.startswith(folder) and "/" not in k[len(folder):]]
@@ -124,7 +135,7 @@ def record_effects(R, wc, record, weapon_files):
                 _, act = R.deref(action, objs)
                 for unlock in (act or {}).get("Field_7e54e22c") or []:
                     selector = R.imp(unlock)
-                    if not selector or not selector[0] or "/_weaponmodifiers/" not in selector[0].lower():
+                    if not selector or not selector[0] or not (every_selector or "/_weaponmodifiers/" in selector[0].lower()):
                         continue
                     for route, modifier in modifiers.get(selector[1], []):
                         if len(modifier.get("Field_819acc98") or []) > 1:
@@ -139,7 +150,7 @@ def record_effects(R, wc, record, weapon_files):
     return found
 
 
-def values_of(effects):
+def values_of(effects, ladder, slot=None):
     v = defaults()
     for (route, _), o in effects.items():
         kind, name = o["$class"], route.rsplit("/", 1)[-1].lower()
@@ -171,7 +182,9 @@ def values_of(effects):
             v["sprintRecoveryTierShift"] -= o["Field_9540bd8e"]
         elif kind == "Class_4aac041b":
             v["deployTimeTierShift"] -= o["Field_9540bd8e"]
-        elif kind == "Class_2fea847d":                   # weapon sway; camera sway is not shown
+        elif kind == "Class_303a33cc":
+            v["adsMoveSpeedTierShift"] -= o["Field_c427eabf"]
+        elif kind == "Class_2fea847d" and (slot != "sight" or name.startswith("wme_")):   # camera sway is not shown
             v["weaponSwayMult"] *= o["Field_90fd0310"]
         elif kind == "Class_3e93759b":
             v["velMult"] *= o["Field_6a5c4efd"]
@@ -180,7 +193,7 @@ def values_of(effects):
         elif kind == "Class_0045e7fa":
             v["worldSpotMult"] *= o["Field_6f8d5f40"]
             v["minimapSpotMult"] *= o["Field_d98b0371"]
-    v["velTierMod"] = {0.8: -1, 1: 0, 1.25: 1}.get(round(v["velMult"], 6), "unknown velocity step")
+    v["velTierMod"] = {ladder: -1, 1: 0, round(1 / ladder, 6): 1}.get(round(v["velMult"], 6), "unknown velocity step")
     return v
 
 
@@ -193,14 +206,57 @@ def site_value(entry, weapon, field, neutral):
     return by_weapon.get(weapon, entry.get(field, neutral))
 
 
+# Where the site model reads a weapon's own value from (sim/applyAttachments.js, sim/loadout.js).
+OWN = {"muzzle": "weaponOverrides", "ergo": "weaponOverrides", "grip": "frostyModifiers", "laser": "frostyModifiers"}
+OWN_FIELD = {"barrel": {"hipSpreadTierMod", "adsRecoilTierMod", "hipRecoilTierMod"}, "sight": {"weaponSwayMult"}}
+NO_SHARED = {("sight", "weaponSwayMult")}      # the site model reads only the weapon's own value
+
+
+def shortest(value):
+    """The shortest decimal that is the same 32-bit float, as the site stores the game's numbers."""
+    if not isinstance(value, float):
+        return value
+    single = struct.unpack("<f", struct.pack("<f", value))[0]
+    text = next(f"{single:.{n}g}" for n in range(6, 10) if struct.pack("<f", float(f"{single:.{n}g}")) == struct.pack("<f", single))
+    return int(float(text)) if float(text).is_integer() else float(text)
+
+
+def write_effects(entries, read, different, neutral, kept):
+    """Write the values of `different` {(slot, id, field): weapons}. read: {(slot, id, field): {weapon: source}}.
+    kept: the same shape, the site values of the weapons with a reviewed difference, which must not move.
+    Returns the ones the site has no place for."""
+    left = []
+    for (slot, item, field), weapons in different.items():
+        entry, sources = entries[slot][item], read[slot, item, field]
+        shared, count = collections.Counter(shortest(v) for v in sources.values()).most_common(1)[0]
+        if len(weapons) * 2 > len(sources) and count * 2 > len(sources) and not isinstance(shared, str) \
+                and (slot, field) not in NO_SHARED:
+            if shared is None:
+                entry.pop(field, None)
+            else:
+                entry[field] = shared
+        for weapon, source in {**sources, **kept.get((slot, item, field), {})}.items():
+            if equal(site_value(entry, weapon, field, neutral[field]), source):
+                continue
+            if source is None or isinstance(source, str):
+                left.append(f"{weapon} {slot} {item} {field}: source {source}")
+            elif slot in OWN:
+                entry.setdefault(OWN[slot], {}).setdefault(weapon, {})[field] = shortest(source)
+            elif field in OWN_FIELD.get(slot, ()):
+                entry.setdefault(field + "ByWeapon", {})[weapon] = shortest(source)
+            else:
+                left.append(f"{weapon} {slot} {item} {field}: the site holds one value for all weapons, wanted {source}")
+    return left
+
+
 def equal(a, b, tolerance=1e-5):
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         return abs(a - b) <= tolerance
     return a == b
 
 
-def check_tables(R, tables):
-    """Differences between balance_tables.json and the shared array files."""
+def check_tables(R, tables, write=False):
+    """Differences between balance_tables.json and the shared array files. write: put the game's rows in `tables`."""
     def load(suffix):
         found = [k for k in R.held if k.endswith(suffix)]
         if len(found) != 1:
@@ -225,8 +281,17 @@ def check_tables(R, tables):
         ("CONSOLE_RECOIL_MULT", [tables["CONSOLE_RECOIL_MULT"]] * 2, [console[key]["Field_b7e27231"][0]["Field_bbbfe9cc"] for _, key in AIM]),
     ]
     cells = sum(len(site_row) for _, site_row, _ in rows)
-    return cells, [f"{name}: site {a} source {b}" for name, a, b in rows
-                   if len(a) != len(b) or not all(equal(x, y, 1e-3 if max(b) > 10 else 1e-5) for x, y in zip(a, b))]
+    different = [(name, a, b) for name, a, b in rows
+                 if len(a) != len(b) or not all(equal(x, y, 1e-3 if max(b) > 10 else 1e-5) for x, y in zip(a, b))]
+    problems = [f"{name}: site {a} source {b}" for name, a, b in different]
+    for name, a, b in different if write else []:
+        if name != "CONSOLE_RECOIL_MULT":
+            # `a` is the site's own list; a cell that already agrees keeps its digits.
+            tolerance = 1e-3 if max(b) > 10 else 1e-5
+            a[:] = [shortest(y) if i >= len(a) or not equal(a[i], y, tolerance) else a[i] for i, y in enumerate(b)]
+        elif equal(b[0], b[1]):
+            tables[name] = shortest(b[0])
+    return cells, problems
 
 
 def main():
@@ -236,15 +301,18 @@ def main():
     ap.add_argument("--catalog", type=Path, action="append", required=True)
     ap.add_argument("--site", type=Path, default=ROOT, help="folder holding data/ (default: this repository)")
     ap.add_argument("--overrides", type=Path, default=ROOT / "data-src/overrides-effects.json")
-    ap.add_argument("--check", action="store_true", help="accepted for frosty-check-all.py; the script only checks")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--write", action="store_true")
     a = ap.parse_args()
     wc = load_module(ROOT / "scripts/frosty-attachment-wiring-check.py", "wiring")
     R = wc.Raw(a.raw, a.descriptors, a.catalog[0])
     for catalog in a.catalog[1:]:                        # the first catalog that lists a GUID decides it
         for row in json.loads(catalog.read_text(encoding="utf-8"))["assets"]:
             R.byguid.setdefault(str(row["guid"]).lower(), row["path"])
-    data = json.loads((a.site / "data/attachments.json").read_text(encoding="utf-8"))
-    tables = json.loads((a.site / "data/balance_tables.json").read_text(encoding="utf-8"))
+    paths = [a.site / "data/attachments.json", a.site / "data/balance_tables.json"]
+    texts = [p.read_bytes().decode("utf-8") for p in paths]
+    data, tables = map(json.loads, texts)
     mapping = json.loads(sorted((ROOT / "reference-data/provenance").glob(MAPPING))[-1].read_text(encoding="utf-8-sig"))
 
     problems, equal_count, weapon_files = [], collections.Counter(), {}
@@ -253,38 +321,45 @@ def main():
         for entry in data[catalog]:
             own = {k for holder in ("weaponOverrides", "frostyModifiers") for o in (entry.get(holder) or {}).values()
                    if isinstance(o, dict) for k in o}
-            for key in sorted((set(entry) | own) - set(fields) - NOT_READ[slot]):
+            by_weapon = {f"{field}ByWeapon" for field in OWN_FIELD.get(slot, ())}
+            for key in sorted((set(entry) | own) - set(fields) - by_weapon - NOT_READ[slot]):
                 problems.append(f"{slot} {entry['id']}: field {key} is neither compared nor listed in NOT_READ")
     neutral = defaults()
     overrides = {(o["weapon"], o["slot"], o["id"], o["field"]): o
                  for o in json.loads(a.overrides.read_text(encoding="utf-8"))["overrides"]}
-    used = set()
+    used, read, different, reviewed = set(), collections.defaultdict(dict), collections.defaultdict(set), collections.defaultdict(dict)
+    unreadable = 0
     for row in mapping["rows"]:
         slot = row["slot"]
         if slot not in SLOTS or row["id"] == "none":
             continue
         for record in row["records"]:
             try:
-                source = values_of(record_effects(R, wc, record, weapon_files))
+                source = values_of(record_effects(R, wc, record, weapon_files, slot == "sight"), tables["VELOCITY_LADDER"], slot)
             except (KeyError, ValueError) as error:
                 problems.append(f"{row['weapon']} {slot} {row['id']}: {error!r}")
+                unreadable += 1
                 continue
             for field in SLOTS[slot][1]:
                 site = site_value(entries[slot][row["id"]], row["weapon"], field, neutral[field])
                 key = (row["weapon"], slot, row["id"], field)
                 if key in overrides:
                     used.add(key)
+                    reviewed[slot, row["id"], field][row["weapon"]] = site
                     kept = overrides[key]
                     if equal(site, source[field]):
                         problems.append(f"REDUNDANT override {kept['overrideId']}")
                     elif not equal(source[field], kept["sourceValue"]) or not equal(site, kept["siteValue"]):
                         problems.append(f"STALE override {kept['overrideId']}: site {site} source {source[field]}")
-                elif equal(site, source[field]):
+                    continue
+                read[slot, row["id"], field][row["weapon"]] = source[field]
+                if equal(site, source[field]):
                     equal_count[slot] += 1
                 else:
+                    different[slot, row["id"], field].add(row["weapon"])
                     problems.append(f"{row['weapon']} {slot} {row['id']} {field}: site {site} source {source[field]} ({record.rsplit('/', 1)[-1]})")
     problems += [f"UNUSED override {o['overrideId']}" for key, o in overrides.items() if key not in used]
-    cells, table_problems = check_tables(R, tables)
+    cells, table_problems = check_tables(R, tables, a.write)
     problems += table_problems
     for line in problems:
         print("DIFFERENT", line)
@@ -292,7 +367,20 @@ def main():
           f"{len(used)} reviewed differences; {len(problems)} problems")
     if not sum(equal_count.values()):
         sys.exit("nothing was compared")
-    sys.exit(1 if problems else 0)
+    if not a.write:
+        sys.exit(1 if problems else 0)
+    if unreadable:
+        sys.exit(f"nothing written: {unreadable} records could not be read")
+    left = write_effects(entries, read, different, neutral, reviewed)
+    for line in left:
+        print("LEFT", line)
+    for path, text, value in zip(paths, texts, (data, tables)):
+        new = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+        if new != text.replace("\r\n", "\n"):
+            path.write_text(new, encoding="utf-8", newline="\r\n" if "\r\n" in text else "\n")
+            print("WROTE", path.name)
+    # The other problems (an override to review, a field no rule reads) are for the check that follows.
+    sys.exit(1 if left else 0)
 
 
 if __name__ == "__main__":

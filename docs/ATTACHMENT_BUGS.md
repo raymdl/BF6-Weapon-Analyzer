@@ -374,7 +374,7 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   change weapon behaviour.
 - **Site.** Shows 100, the 2.1.1.0 keyed row value and the value every other bolt-action rifle shows (operator decision, 22 October 2026). The site table in `data/weapon_attributes.json` is from 1.4.3.0, where the keyed row was 1; that one row holds the 2.1.1.0 value of 100 (23 October 2026). The fallback row stays 0.5.
 
-- **On every new build** (moved here from the update guide's Stage 6, 8 December 2026): read the
+- **On every new build** (part of Stage 8 of an update): read the
   Interdictor's Precision table in the raw files. An unchanged table needs no in-game reading.
   Only when its keyed or fallback row changed, put the Precision panel reading on
   [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md). When a reading comes back:

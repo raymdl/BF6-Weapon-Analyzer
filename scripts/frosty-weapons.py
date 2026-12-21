@@ -1,4 +1,6 @@
-"""Check the weapon base records (data/weapons.json) against the raw capture (a checker: it writes no site data).
+"""Check or write the weapon base records (data/weapons.json) and role tags from the raw capture.
+
+--check writes nothing. --write puts the game's values in; --add <site id> also creates a new weapon's record.
 
 Field readers are ported from the research repo's update reader part A (scripts/update-readers/A/extract.py,
 uimeta.py; README.md there), with three corrections: floats are read exactly (that reader rounded every float32
@@ -37,8 +39,11 @@ import importlib.util
 import json
 import math
 from pathlib import Path, PurePosixPath
+import re
 import struct
 import sys
+
+from identity_files import newest
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = 'frosty-weapons'
@@ -65,6 +70,8 @@ OWNED = OrderedDict([
     ('emptyRld', 'ReloadInfoArray[1] ReloadTimeBulletsLeft / ReloadSpeed (sole [0] entry on revolvers)'),
     ('reloadSpeed', 'ReloadInfoArray[0] ReloadSpeed Field_1c533b56'),
     ('bulletVel', 'Shot InitialSpeed.z Field_0bf4f62b.Field_32a99b9c'),
+    ('worldSpot', 'WB in-world spot-on-fire base range Field_9918e670, metres'),
+    ('minimapSpot', 'WB minimap spot-on-fire base range Field_31022dc5, metres'),
     ('pellets', 'Shot Field_db0fcea2 where above 1'),
     ('recoilV', 'GS ADS RecoilAmount x RecoilAmountMultiplier ^ exponent'),
     ('recoilDir', 'GS ADS RecoilDirection'),
@@ -96,9 +103,11 @@ RELATED_SECTIONS = [
     ('data/balance_tables.json', 'HIP_SPREAD_TABLE[]', ['hipStand (rows a weapon uses)']),
     ('data/balance_tables.json', 'MOVING_ACC_TIERS (rows a weapon uses)', None),
     ('data/attachments.json', 'WEAPON_MAG[]', ['defAds', 'defAms', 'sprintRecoveryBaseIndex', 'deployBaseIndex']),
+    ('data/weapon-role-tags.json', 'weapons', None),
 ]
 COVERS = [('data/weapons.json', '[]', list(OWNED)), *RELATED_SECTIONS]
-NOT_COVERED = [('data/weapons.json', '[]', [k], why) for k, why in NOT_OWNED.items()]
+NOT_COVERED = [('data/weapons.json', '[]', [k], why) for k, why in NOT_OWNED.items()] + [
+    ('data/weapon-role-tags.json', 'tagGroups', None, 'names of the three tag columns')]
 
 ZOOM, UNZOOM = F('6b84de87'), F('7b609515')
 STAT, MOVE, JUMP, MJS = F('0a160c57'), F('e2ae7c09'), F('a059dd20'), F('447d6d51')
@@ -306,6 +315,25 @@ def array_rows(files, ref, objects):
     return None
 
 
+def only(objs, h):
+    """The value of a field stored once in a file (searched at any depth)."""
+    found = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if F(h) in x:
+                found.append(unbox(x[F(h)]))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(objs)
+    if len(found) != 1:
+        raise ValueError(f'{F(h)} is stored {len(found)} times, expected once')
+    return found[0]
+
+
 def read_weapon(files, registry, internal):
     """Source values of one weapon (part A extract.raw, exact floats)."""
     wbr, gsr = weapon_routes(files, internal)
@@ -340,6 +368,7 @@ def read_weapon(files, registry, internal):
         out['reload'].append(entry)
     out['mag'] = g('mag', ammo[F('7f22bfb4')], P + 'Ammo.MagazineCapacity')
     out['bulletVel'] = g('vel', shot[F('0bf4f62b')][F('32a99b9c')], P + 'Shot.InitialSpeed.z')
+    out['worldSpot'], out['minimapSpot'] = only(wobjs, '9918e670'), only(wobjs, '31022dc5')
     out['pellets'] = shot[F('db0fcea2')]
     pr, pg = files.imp(shot[F('808dd66c')])
     out['bulletRoute'] = pr
@@ -528,6 +557,7 @@ def record(r, gates):
         w['emptyRld'] = div32(r1['timeBulletsLeft'], r1['speed'])
     w['reloadSpeed'] = f32(r0['speed'])
     w['bulletVel'] = f32(r['bulletVel'])
+    w['worldSpot'], w['minimapSpot'] = f32(r['worldSpot']), f32(r['minimapSpot'])
     if r['pellets'] and r['pellets'] > 1:
         w['pellets'] = r['pellets']
     ra = r['recoil']['ads']
@@ -604,6 +634,52 @@ def related(r, decay, balance, mags, sid):
     return rows
 
 
+# Where related() values live, for --write: label -> (file, setter). A value of None removes the row.
+def put_related(label, sid, r, value, decay, balance, mags):
+    def put(table, key):
+        table.pop(key, None) if value is None else table.__setitem__(key, value)
+    name = label.split(' ', 1)[1]
+    if name in ('RECOIL_DEC', 'RECOIL_DEC_TEXP', 'RECOIL_DEC_EXP'):
+        put(decay[name], sid)
+    elif name in ('RECOIL_MULT', 'HIP_SPREAD_BASE_INDEX'):
+        put(balance[name], sid)
+    elif name == 'HIP_SPREAD_TABLE[index].hipStand' and value is not None and 0 <= r['hipIndex'] < len(balance['HIP_SPREAD_TABLE']):
+        balance['HIP_SPREAD_TABLE'][r['hipIndex']]['hipStand'] = value
+    elif name == 'MOVING_ACC_TIERS[adsMoveIndex]' and value is not None and 0 <= r['adsMoveIndex'] < len(balance['MOVING_ACC_TIERS']):
+        balance['MOVING_ACC_TIERS'][r['adsMoveIndex']] = value
+    elif name.startswith('WEAPON_MAG.') and sid in mags and not isinstance(value, list):
+        put(mags[sid], name.split('.', 1)[1])
+    else:
+        return False
+    return True
+
+
+def merged(site, source, path, keep, derived=False):
+    """source in the site's key order, with the site's own value on every leaf that is equal or kept by a deviation row."""
+    if isinstance(site, dict) and isinstance(source, dict):
+        kept = lambda p: any(k == p or k.startswith((p + '.', p + '[')) for k in keep)
+        out = OrderedDict((k, merged(v, source[k], f'{path}.{k}', keep) if k in source else v)
+                          for k, v in site.items() if k in source or kept(f'{path}.{k}'))
+        out.update((k, v) for k, v in source.items() if k not in site and not kept(f'{path}.{k}'))
+        return out
+    if isinstance(site, list) and isinstance(source, list) and len(site) == len(source):
+        return [merged(a, b, f'{path}[{i}]', keep) for i, (a, b) in enumerate(zip(site, source))]
+    return site if path in keep or compare(site, source, derived) == 'equal' else source
+
+
+def place(weapon, key, value, order):
+    """Set weapon[key]; a new key goes after the last key that precedes it in the usual record order."""
+    if key in weapon:
+        weapon[key] = value
+        return
+    before = set(order[:order.index(key)]) if key in order else set(weapon)
+    items = list(weapon.items())
+    at = max([i for i, (k, _) in enumerate(items) if k in before], default=-1) + 1
+    items.insert(at, (key, value))
+    weapon.clear()
+    weapon.update(items)
+
+
 class Strings:
     def __init__(self, path):
         self.table = {}
@@ -642,22 +718,58 @@ def ui_text(files, strings, rec, field):
     return '%08X' % (v & 0xFFFFFFFF), strings.get(v)
 
 
+def role_tag_rows(files, strings, ui, records, site):
+    """(key, site value, source value) for a weapon's weapon-role-tags.json entry: the tags of each UI record, and the
+    three shown. The primary records that hold tags give those, else the others (a weapon's tags can move to a
+    season's file, which leaves the old record empty); where they disagree the site's recorded panel reading (panelEvidence) picks."""
+    names, read = ('style', 'range', 'firing'), []
+    for x in records:
+        held = ui.get(x['guid'].lower())
+        tags = []
+        for ref in (held[1].get(F('8c7f991f')) or []) if held else []:
+            _, so = files.deref(ref, held[2])
+            v = (so or {}).get(F('3d34898a'))
+            tags.append({'id': '%08X' % (v & 0xFFFFFFFF), 'text': strings.get(v)} if v is not None else None)
+        read.append((x, tags))
+    tagged = [(x, dict(zip(names, tags))) for x, tags in read if tags]
+    primary = [tags for x, tags in tagged if x.get('primary')] or [tags for _, tags in tagged]
+    order = {r['guid'].lower(): i for i, r in enumerate((site or {}).get('records', []))}
+    read.sort(key=lambda r: order.get(r[0]['guid'].lower(), 99))
+    made = [{**x, 'tags': [t and t['text'] for t in tags]} for x, tags in read]
+    if not primary:
+        return [('weapon-role-tags.json selected', site and {k: site[k] for k in names}, None)]
+    if site is None:
+        return [('weapon-role-tags.json entry', None, {**primary[0], 'records': made})]
+    shown = {k: site[k] for k in names}
+    agreed = all(p == primary[0] for p in primary)
+    picked = primary[0] if agreed or not site.get('panelEvidence') else next((p for p in primary if p == shown), primary[0])
+    return [('weapon-role-tags.json records', site['records'], made),
+            ('weapon-role-tags.json selected', shown, picked)]
+
+
 def main():
     raw_tree = load_raw_tree()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     raw_tree.add_raw_arguments(parser)
     parser.add_argument('--identities', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-weapon-identities-2026-12-08.json',
+                        default=newest('frosty-weapon-identities'),
                         help='Reviewed identity rows: site weapon id -> internal name, UI record')
     parser.add_argument('--mapping', type=Path,
-                        default=ROOT / 'reference-data/provenance/frosty-point-cost-mapping-2026-12-08.json',
+                        default=newest('frosty-point-cost-mapping'),
                         help='Reviewed attachment identity rows (ergonomics record -> site id, for gated fire modes)')
     parser.add_argument('--overrides', type=Path, default=ROOT / 'data-src/overrides-weapons.json',
                         help='Reviewed deviations; rows with generator "frosty-weapons" are read')
     parser.add_argument('--strings', type=Path, help='fs_us_loc.strings.tsv of the build (names and descriptions)')
     parser.add_argument('--report-out', type=Path, help='Write every source value and difference as JSON')
     parser.add_argument('--check', action='store_true', help='Exit 1 on any difference not covered by an applied deviation row')
+    parser.add_argument('--write', action='store_true',
+                        help='Write the source values over every difference no deviation row names, in weapons.json, '
+                             'recoil_decay.json, balance_tables.json and attachments.json WEAPON_MAG')
+    parser.add_argument('--add', action='append', default=[], metavar='SITE_ID',
+                        help='With --write: append a weapon that has an identity row and no record yet')
     args = parser.parse_args()
+    if args.add and not args.write:
+        parser.error('--add needs --write')
     if not args.raw:
         parser.error('raw mode only: give --raw, --descriptors and --catalog')
     if not args.strings:
@@ -667,10 +779,10 @@ def main():
     strings = Strings(args.strings)
     registry = Registry(files)
 
-    site = json.loads((ROOT / 'data/weapons.json').read_text(encoding='utf-8'))
-    decay = json.loads((ROOT / 'data/recoil_decay.json').read_text(encoding='utf-8'))
-    balance = json.loads((ROOT / 'data/balance_tables.json').read_text(encoding='utf-8'))
-    mags = json.loads((ROOT / 'data/attachments.json').read_text(encoding='utf-8'))['WEAPON_MAG']
+    files_out = {name: (ROOT / 'data' / f'{name}.json').read_bytes()
+                 for name in ('weapons', 'recoil_decay', 'balance_tables', 'attachments', 'weapon-role-tags')}
+    site, decay, balance, attachments, role_tags = documents = [json.loads(t.decode('utf-8')) for t in files_out.values()]
+    mags = attachments['WEAPON_MAG']
     ids = {r['siteId']: r for r in json.loads(args.identities.read_text(encoding='utf-8'))['weapons']}
     mapping = json.loads(args.mapping.read_text(encoding='utf-8'))['rows']
     ergo_of = {}
@@ -679,6 +791,16 @@ def main():
             for rec in row['records']:
                 ergo_of[(row['weapon'], rec.lower())] = row['id']
     ui = ui_records(files)
+    # The usual key order of a record; a field new to the data goes after the one before it in OWNED.
+    order = list(OrderedDict.fromkeys(k for w in sorted(site, key=len, reverse=True) for k in w))
+    owned = list(OWNED)
+    for i, k in enumerate(owned):
+        if k not in order:
+            order.insert(order.index(owned[i - 1]) + 1, k)
+    for sid in args.add:
+        if any(w['id'] == sid for w in site) or sid not in ids:
+            parser.error(f'--add {sid}: ' + ('no identity row' if sid not in ids else 'already in weapons.json'))
+        site.append({'id': sid, 'name': sid})
 
     problems, raws, gens, gate_report = [], {}, {}, {}
     for w in site:
@@ -734,6 +856,7 @@ def main():
         rec = next((ui[x['guid'].lower()] for x in recs if x.get('guid', '').lower() in ui), None)
         if rec is None:
             unread[sid] += ['name', 'description']
+            gen.update({f: '<string: no UI record of this weapon is held>' for f in ('name', 'description')})
         else:
             for field, h in (('name', 'fd698f51'), ('description', '490f0dd0')):
                 sidh, text = ui_text(files, strings, rec, h)
@@ -783,6 +906,12 @@ def main():
             counts[key]['equal'] += c == 'equal'
             if c != 'equal':
                 diffs.append((sid, key, a, b, c))
+        for key, was, now in role_tag_rows(files, strings, ui, recs, role_tags['weapons'].get(sid)):
+            compared.add((sid, key))
+            counts[key]['leaves'] += 1
+            counts[key]['equal'] += was == now
+            if was != now:
+                diffs.append((sid, key, was, now, 'differs'))
         for family, why in NOT_OWNED.items():
             if family in w:
                 counts[family]['stored'] += 1
@@ -846,6 +975,56 @@ def main():
             'modeGates': gate_report, 'generated': gens,
             'sourceHashes': dict(sorted(files.read.items())),
         }, indent=1, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
+    if args.write:
+        if problems:
+            sys.exit('nothing written: see the PROBLEM lines')
+        reviewed = defaultdict(set)
+        for o in overrides:
+            reviewed[o['weapon']].add(o['field'])
+        left, wrote = [], 0
+        by_id = {w['id']: w for w in site}
+        for sid, path, was, now, _ in diffs:
+            family = re.split(r'[.\[<]', path)[0]
+            if path in reviewed[sid]:
+                if (sid, path) not in covered:
+                    left.append(f'{sid} {path}: its deviation row needs review first')
+            elif path.startswith('weapon-role-tags.json'):
+                if now is not None:
+                    row = role_tags['weapons'].setdefault(sid, {})
+                    row.update(records=now) if path.endswith('records') else row.update(now)
+                    wrote += 1
+                else:
+                    left.append(f'{sid} {path}: source {now!r}')
+            elif '.json ' in path:
+                if put_related(path, sid, raws[sid], now, decay, balance, mags):
+                    wrote += 1
+                else:
+                    left.append(f'{sid} {path}: source {now!r} has no place in the site file')
+            elif '<' in path or isinstance(now, str) and now.startswith('<string'):
+                left.append(f'{sid} {path}: {now}')
+            elif family == 'dmg':
+                place(by_id[sid], 'dmg', [{'r': a, 'd': b, 'source': 'Frosty'} for a, b in gens[sid]['dmg']], order)
+                wrote += 1
+            elif family not in gens[sid]:
+                if not any(f == family or f.startswith((family + '.', family + '[')) for f in reviewed[sid]):
+                    by_id[sid].pop(family, None)
+                    wrote += 1
+            else:
+                derived = family == 'recoilV' or (family == 'rpm' and gens[sid].get('fireMode') in ('bolt', 'pump'))
+                old = by_id[sid].get(family)
+                place(by_id[sid], family, merged(old, gens[sid][family], family, reviewed[sid], derived) if family in by_id[sid] else gens[sid][family], order)
+                wrote += 1
+        for (name, was), document in zip(files_out.items(), documents):
+            text = json.dumps(document, indent=2, ensure_ascii=False) + '\n'
+            if text != was.decode('utf-8').replace('\r\n', '\n'):
+                (ROOT / 'data' / f'{name}.json').write_text(text, encoding='utf-8', newline='\r\n' if b'\r\n' in was else '\n')
+                print(f'WROTE data/{name}.json')
+        print(f'{wrote} differences written, {len(left)} left')
+        for line in left:
+            print(f'LEFT {line}')
+        for sid in args.add:
+            print(f'ADDED {sid}: write by hand {", ".join(k for k in NOT_OWNED if k != "fixedZero")}, then the attachment steps')
+        return
     failed = problems or any((d[0], d[1]) not in covered for d in diffs) or any(r_['status'] != 'applied' for r_ in report)
     if args.check and failed:
         sys.exit(1)
