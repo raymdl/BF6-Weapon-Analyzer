@@ -138,8 +138,10 @@ for (const weapon of weapons) {
       fail(`${weapon.id}: ${key} must be numeric or null`);
     }
   }
-  if (!Number.isFinite(weapon.reloadSpeed) || weapon.reloadSpeed <= 0) {
-    fail(`${weapon.id}: reloadSpeed must be a finite positive number`);
+  for (const key of ['reloadSpeed', 'mag', 'bulletVel', 'worldSpot', 'minimapSpot']) {
+    if (!Number.isFinite(weapon[key]) || weapon[key] <= 0) {
+      fail(`${weapon.id}: ${key} must be a finite positive number`);
+    }
   }
   const adsRecoil = weapon.recoil?.ads;
   if (adsRecoil) {
@@ -318,6 +320,10 @@ for (const [weaponId, weaponAtts] of Object.entries(attachments.WEAPON_ATTS)) {
   }
   if (weaponAtts.barrelDef && weaponAtts.barrel && !weaponAtts.barrel.includes(weaponAtts.barrelDef)) {
     fail(`${weaponId}: barrelDef ${weaponAtts.barrelDef} is not in its barrel list`);
+  }
+  // Site rule: weapons start on the same barrel, so their stats compare directly.
+  if (weaponAtts.barrel?.includes('basic') && weaponAtts.barrelDef !== 'basic') {
+    fail(`${weaponId}: barrelDef must be basic, which it offers`);
   }
 }
 

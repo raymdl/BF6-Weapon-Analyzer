@@ -551,16 +551,10 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
   // ── Spot-on-fire ranges ───────────────────────────────────────────────────────
   // Source factors reproduce the existing 54/150 m base-range model, including
   // suppressor + subsonic (150 * 0.14 * 0.4285714, approximately 9 m).
-  // M45A1 and vz. 61 are subsonic by default (1.3.3.0): their WB files store
-  // 27 / 64.285713 and the stat screen shows 27 m / 64 m (Frosty L4001, L4008).
-  // The NSW4 Devgru_WB (2.1.2.0) stores the same pair; its default FMJ adds no spotting factor.
-  // The M433, SGX, L110 and P18 stored 75 in-world from 2.1.1.0 to 2.1.2.5 (entry 17); 2.1.3.0 stores 54 again.
-  // The Mk 1 Mod 0 MRGGS_WB (2.1.3.0) stores 100 in-world and 100 minimap; not seen in game.
-  const [worldSpotBase, minimapSpotBase] = (w.id === 'm45a1' || w.id === 'vz61' || w.id === 'nsw4') ? [27, 64.285713]
-    : w.id === 'mk1mod0' ? [100, 100]
-    : [54, 150];
-  const worldSpot = +(worldSpotBase * (muz.worldSpotMult ?? 1) * (bar.worldSpotMult ?? 1) * (ammoType.worldSpotMult ?? 1)).toFixed(6);
-  const minimapSpot = +(minimapSpotBase * (muz.minimapSpotMult ?? 1) * (bar.minimapSpotMult ?? 1) * (ammoType.minimapSpotMult ?? 1)).toFixed(6);
+  // The base ranges are per weapon (weapons.json worldSpot, minimapSpot). M45A1 and vz. 61 are
+  // subsonic by default: the stat screen shows their 27 m / 64 m (Frosty L4001, L4008).
+  const worldSpot = +(w.worldSpot * (muz.worldSpotMult ?? 1) * (bar.worldSpotMult ?? 1) * (ammoType.worldSpotMult ?? 1)).toFixed(6);
+  const minimapSpot = +(w.minimapSpot * (muz.minimapSpotMult ?? 1) * (bar.minimapSpotMult ?? 1) * (ammoType.minimapSpotMult ?? 1)).toFixed(6);
 
   // ── Enemy health regeneration delay ───────────────────────────────────────────
   // Time before a hit enemy starts regenerating. The global baseline is the
