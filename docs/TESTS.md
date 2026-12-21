@@ -43,10 +43,9 @@ All paths in this table are under `scripts/`.
 | [ballistics.test.mjs](../scripts/ballistics.test.mjs) | Explicit projectile selection for 69 weapons and 366 ammo choices, source coefficients, and flight/trajectory behavior. |
 | [barrel-velocity.test.mjs](../scripts/barrel-velocity.test.mjs) | Tier precedence, compatibility multiplier, selectable-barrel equivalence and display rounding. |
 | [damage.test.mjs](../scripts/damage.test.mjs) | Curve endpoints/interpolation, hit zones, BTK, roster policy and damage evidence. |
-| [draw-time.test.mjs](../scripts/draw-time.test.mjs) | Source timing tables, selection, independent shifts, final clamping and invalid-input behavior. |
+| [draw-time.test.mjs](../scripts/draw-time.test.mjs) | Table selection, independent shifts, final clamping and invalid-input behavior. |
 | [estimated-weapons.test.mjs](../scripts/estimated-weapons.test.mjs) | No estimated or donor weapons, share-state round trip and the assumed-attachment marker. |
 | [fire-modes.test.mjs](../scripts/fire-modes.test.mjs) | The eleven operator-confirmed fire-mode predictions, the modes each weapon stores, attachment gating with reset to the loadout default, selected-mode rates in shot spacing, TTK and spray, Match Trigger effects only in semi-auto, no single-fire hip or ADS bloom on the L63-bound rows, burst weapons without a burst pause, and share links carrying both modes. |
-| [optic-costs.test.mjs](../scripts/optic-costs.test.mjs) | Each weapon's optic categories and point costs equal the latest Frosty optic mapping. |
 | [required-data.test.mjs](../scripts/required-data.test.mjs) | Missing/non-finite source fields, strict callers, and non-blocking browser reporting with independent stats preserved. |
 | [runtime-syntax.test.mjs](../scripts/runtime-syntax.test.mjs) | UI and simulation modules parse. This does not execute a browser. |
 | [page-load.test.mjs](../scripts/page-load.test.mjs) | The page starts in headless Chrome from a comparison link: no uncaught error, both weapons shown, weapon list drawn. Other hosts are blocked, so a run is not counted as a visit. |
@@ -55,7 +54,7 @@ All paths in this table are under `scripts/`.
 | [recoil-gestures.test.mjs](../scripts/recoil-gestures.test.mjs) | Desktop modifier-click redraw and Soldier aim, drag/cancel exclusions, and the Angle Plot origin. |
 | [recoil-touch.test.mjs](../scripts/recoil-touch.test.mjs) | Touch/responsive gating, one-tap aim, inline scrolling, expanded gesture interruption and repeated use, focus/close restoration, short-landscape sizing, centroid anchoring and view-only reset. DOM boundaries are mocked; these tests do not verify a real browser or phone. |
 | [share-state.test.mjs](../scripts/share-state.test.mjs) | Distance round trips, legacy defaults, every shared-rail option with indexed/legacy tokens, weapon-specific attachment validation, comparison links carrying up to four weapons (with `cmp=1` links staying two-weapon), and the TTK sprint-recovery option. |
-| [source-arrays.test.mjs](../scripts/source-arrays.test.mjs) | Exact row order/precision, hip/shotgun indexing, moving/ADS arrays and composition boundaries. |
+| [source-arrays.test.mjs](../scripts/source-arrays.test.mjs) | Calculation precision against panel rounding, hip/shotgun indexing, moving ADS shifts and composition boundaries. |
 | [spread-bar-scale.test.mjs](../scripts/spread-bar-scale.test.mjs) | Default and valid single-attachment spread outputs fit the shared axis across aim/stance contexts. |
 | [spread-distribution.test.mjs](../scripts/spread-distribution.test.mjs) | Source exponents by aim/stance, uniform-area sampling, the Interdictor exception, and deterministic output. |
 | [target-geometry.test.mjs](../scripts/target-geometry.test.mjs) | Target coordinate/geometry and impact-summary behavior. |

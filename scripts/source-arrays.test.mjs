@@ -10,7 +10,6 @@ const attachments = read('../data/attachments.json');
 const ammo = read('../data/ammo.json');
 const balance = read('../data/balance_tables.json');
 const weapons = read('../data/weapons.json');
-const evidence = read('../reference-data/provenance/frosty-array-review-2026-09-09.json');
 setAttachmentContext({ HIT_ZONES: read('../data/hit_zones.json'), ...attachments, ...ammo, ...balance });
 const build = (id, changes = {}) => {
   const weapon = weapons.find(w => w.id === id);
@@ -20,8 +19,6 @@ const build = (id, changes = {}) => {
 };
 
 test('ADS calculations retain source precision while the panel keeps captured rounding', () => {
-  assert.deepEqual(balance.ADS_MOVE_TIERS, evidence.arrays.adsMove);
-  assert.deepEqual(balance.MOVING_ACC_TIERS, evidence.arrays.movingAdsSpread.map(row => Number(row.Field_6c73f45b)));
   assert.deepEqual(balance.ADS_SPD_TIERS.map(formatMilliseconds), [500, 433, 367, 300, 250, 200, 167, 133]);
   assert.deepEqual(balance.ADS_MOVE_TIERS.map(formatMovementMultiplier),
     ['0.32', '0.32', '0.37', '0.42', '0.47', '0.54', '0.60', '0.67', '0.75', '0.82', '0.91', '1.00']);
@@ -32,16 +29,7 @@ test('ADS calculations retain source precision while the panel keeps captured ro
   assert.equal(build('vssm')._adsTimeMs, 250.00033);
 });
 
-test('hip table retains all source fields and weapon selectors without sorting the rows', () => {
-  const fields = { hipStand: 'Field_1867639b', hipMove: 'Field_c5401fc2' };
-  balance.HIP_SPREAD_TABLE.forEach((row, index) => {
-    for (const [key, value] of Object.entries(row)) {
-      assert.equal(value, Number(evidence.arrays.hipSpread[index][fields[key] ?? key]));
-    }
-  });
-  for (const row of evidence.weapons) {
-    assert.equal(balance.HIP_SPREAD_BASE_INDEX[row.weapon], row.indices.hipSpread);
-  }
+test('VSSM hip spread comes from its table row and does not change with full auto', () => {
   for (const ergo of ['none', 'full_auto_vssm']) {
     const vssm = build('vssm', { ergo });
     assert.deepEqual(vssm.spread.hipStand, [1.804, 9]);

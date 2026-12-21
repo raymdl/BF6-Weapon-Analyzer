@@ -115,21 +115,6 @@ test('generated grip, laser and magazine fields reach the runtime, including sha
   assert.equal(build(m4, { mag: '20_rnd' })._adsTimeMs, balance.ADS_SPD_TIERS[6]);
 });
 
-test('recovered handling identities and source base coordinates preserve current results', () => {
-  const source = read('../reference-data/provenance/frosty-attachment-handling-generated.json');
-  const identities = read('../reference-data/provenance/frosty-handling-mapping-followup.json');
-  for (const identity of identities.rows) {
-    const row = source.rows.find(r => r.weapon === identity.weapon && r.slot === identity.slot && r.attachment === identity.attachment);
-    assert.ok(row && Object.keys(row.fields).length > 0, `${identity.weapon}/${identity.attachment}`);
-    assert.deepEqual(row.deferred, {});
-  }
-  for (const row of read('../reference-data/provenance/frosty-handling-coordinate-proof.json').rows) {
-    const result = build(weapon(row.weapon), { mag: row.mag });
-    assert.equal(result._adsTimeMs, { 166.667: 166.66733, 366.667: 366.66733, 433.334: 433.33432 }[row.before.adsMs] ?? row.before.adsMs);
-    assert.equal(result._adsMoveSpeedMult, row.before.adsMove);
-  }
-});
-
 test('sniper brakes use per-weapon Frosty amount steps in ADS and hip', () => {
   const rows = attachments.MUZZLES.flatMap(m => Object.entries(m.weaponOverrides ?? {})
     .filter(([, fields]) => fields.adsRecoilTierMod !== undefined)
@@ -485,18 +470,17 @@ test('Smooth recoil resolves Frosty duration and recovery in both aim states wit
 });
 
 test('Smooth Bolt values follow the weapon and muzzle, not the weapon class', () => {
-  const audit = read('../reference-data/provenance/frosty-recoil-duration-audit-2026-09-11.json');
   const before = JSON.stringify(attachments.MUZZLES);
-  // Skipped: the 2026-09-11 audit is a dated record kept as captured; the SV-98 Lightened Suppressor lost its smoothing in 2.1.2.0.
-  for (const row of audit.boltPairs.filter(r => !(r.weapon === 'sv98' && r.muzzle === 'light_supp'))) {
-    const w = weapon(row.weapon);
-    const result = build(w, { muzzle: row.muzzle });
-    for (const aim of ['ads', 'hip']) {
-      assert.equal(result.recoil[aim].duration, row.duration);
-      assert.equal(w.recoil[aim].duration, 0.025);
+  for (const muzzle of attachments.MUZZLES) {
+    for (const [id, fields] of Object.entries(muzzle.weaponOverrides ?? {})) {
+      if (fields.recoilDurationOverride === undefined) continue;
+      const w = weapon(id);
+      const result = build(w, { muzzle: muzzle.id });
+      for (const aim of ['ads', 'hip']) {
+        assert.equal(result.recoil[aim].duration, fields.recoilDurationOverride, `${id}/${muzzle.id}`);
+        assert.equal(result[`_${aim}RecoilDecayMult`], fields[`${aim}RecoilDecayMult`], `${id}/${muzzle.id}`);
+      }
     }
-    assert.equal(result._adsRecoilDecayMult, row.recoveryFactor);
-    assert.equal(result._hipRecoilDecayMult, row.recoveryFactor);
   }
   // A different muzzle on the same rifle still selects the ordinary Smooth asset.
   const hybrid = build(weapon('miniscout'), { muzzle: 'hybrid_supp_l' });

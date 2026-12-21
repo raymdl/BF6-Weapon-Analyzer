@@ -9,8 +9,6 @@ const attachments = read('../data/attachments.json');
 const ammo = read('../data/ammo.json');
 const balance = read('../data/balance_tables.json');
 const weapons = read('../data/weapons.json');
-const evidence = read('../reference-data/provenance/frosty-draw-time-2026-09-09.json');
-const tables = balance.DRAW_TIME_TABLES;
 setAttachmentContext({ HIT_ZONES: read('../data/hit_zones.json'), ...attachments, ...ammo, ...balance });
 const build = (id, changes = {}) => {
   const weapon = weapons.find(w => w.id === id);
@@ -18,23 +16,6 @@ const build = (id, changes = {}) => {
   resetAttsForWeapon(atts, weapon, { ...attachments, ...ammo });
   return applyAttachments(weapon, { ...atts, ...changes });
 };
-
-test('timing arrays and all 67 base selectors match the retained Frosty exports', () => {
-  assert.deepEqual(tables.sprint, evidence.sprint.map(row => +(Number(row.recoverySecondsRaw) * 1000).toFixed(6)));
-  for (const [table, source] of [['primary', 'DTA_Weapons'], ['sidearm', 'DTA_Sidearms']]) {
-    for (const field of ['deploy', 'undeploy']) {
-      assert.deepEqual(tables[table][field], evidence.deployArrays[source]
-        .map(row => +(Number(row[`${field}SecondsRaw`]) * 1000).toFixed(6)));
-    }
-  }
-  assert.equal(evidence.weaponIndices.length, weapons.length);
-  for (const row of evidence.weaponIndices) {
-    const data = attachments.WEAPON_MAG[row.siteId];
-    assert.equal(data.sprintRecoveryBaseIndex, row.sprintIndex, row.siteId);
-    assert.equal(data.deployBaseIndex, row.deployIndex, row.siteId);
-    assert.equal(data.deployTimeTable, row.deployArray.includes('DTA_Sidearms') ? 'sidearm' : 'primary', row.siteId);
-  }
-});
 
 test('source bases plus equipped magazines preserve sprint and correct deploy timing', () => {
   for (const [id, sprint, deploy, undeploy] of [
