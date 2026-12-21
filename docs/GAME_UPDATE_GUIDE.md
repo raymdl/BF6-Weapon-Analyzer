@@ -121,8 +121,9 @@ previous build as control.
 
 1. `python scripts/frosty-update-run.py lists --old-build <old> --new-build <new> --run <run folder>`
    (`<R>`). A control marked UNEXPECTED, or an unclaimed file in the ledger, is fixed first.
-2. **Read [Stage 7 in the reference](GAME_UPDATE_REFERENCE.md#stage-7--assigning-rows)**, then assign
-   every row of every list: a checklist row, noise (with its kind), or out of scope.
+2. **Read [Stage 7 in the reference](GAME_UPDATE_REFERENCE.md#stage-7--assigning-rows)**, then judge
+   every line of the run folder's `to-read.md`: a checklist row, noise (with its kind), or out of scope.
+   It holds new content as one line per item, what players gained and lost, and the changes no script explains.
 3. Write the checklist's change rows from the changed files, with the reach of each change.
 4. Save the patch notes, number every line, and attach each to a row, to "announced, nothing
    stored" or to out of scope.
@@ -136,7 +137,8 @@ validated again, and every contradiction between files and notes is settled by a
 ## Stage 8 — Known issues
 
 1. Recheck every entry of [ATTACHMENT_BUGS.md](ATTACHMENT_BUGS.md) from the bug-rules output of
-   Stage 3, and the [other lists](GAME_UPDATE_REFERENCE.md#stage-8--known-issue-lists). Record the
+   Stage 3, change the list where the build differs, and run the script again with `--expect-match`
+   until it exits 0. Entries it calls manual need someone in the game. Then recheck the [other lists](GAME_UPDATE_REFERENCE.md#stage-8--known-issue-lists). Record the
    result, "no change" included, at the top of [ATTACHMENT_BUGS_RECHECKS.md](ATTACHMENT_BUGS_RECHECKS.md).
 2. Read `update-extras` (written in Stage 3) for the report's "What else changed" section.
 3. If the vehicle archetypes changed, follow
@@ -179,9 +181,9 @@ An item goes on IN_GAME_CHECKS.md only by the
    [test rule](GAME_UPDATE_REFERENCE.md#when-a-game-change-breaks-a-test). Update the header date,
    the page description, the provenance of changed weapons and `data/provenance/live-baseline.json`. Look at the changed values in the
    local site.
-6. **Checklist checks.** Write `<version>-site-checks.json` from the result column, not from the
-   site data, and run `python -I scripts/checklist-site-check.py docs/updates/<version>-checklist.md --site "<A>"`
-   (`<R>`). Mark every site value that is computed or inferred. Record the site commit and the results.
+6. **What no script compares.** Read against the raw file every changed line in a section that
+   `data/provenance/data-status.json` lists with no checks (labels, written bug notes). In the checklist, mark
+   every site value that is computed or inferred, and record the site commit and the results.
 
 **Done when** the gate prints PASS (`<R>`):
 

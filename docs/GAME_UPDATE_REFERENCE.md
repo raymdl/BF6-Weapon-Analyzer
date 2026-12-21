@@ -164,8 +164,8 @@ Change rows are created in Stage 7 from the scripted change lists. Each has: the
 (in-game names), the change-list rows it covers, file and field, "from", "to", the
 patch-note line it carries (a label, or blank), **result** (what the files hold) and
 **site** (applied, not applicable, or not applied with the reason). "Confirmed" in the
-result column does not mean the site has the change; every applied row gets checks in
-`<version>-site-checks.json` (Stage 9, step 6). Working files stay in the run folders.
+result column does not mean the site has the change: `frosty-check-all.py` compares the site
+data with the files (Stage 9). Working files stay in the run folders.
 
 **What a good baseline looks like:** baseline, graph bodies and sight files captured; failures only routes absent from the catalog
 (compare with the last capture's); a sample of raw files re-hashed against
@@ -428,8 +428,8 @@ new. Captures and scripts are never cut; worker time is.
 
 - **Always run:** every capture (Stages 0 to 2) and every maintained script that needs no
   worker: the Stage 7 change lists and sight list with their controls, the multi-package scan,
-  the visual recoil census, `frosty-bug-rules.py`, the vehicle archetype comparison,
-  `frosty-check-all.py` and `checklist-site-check.py`. They are cheap, and they are what shows
+  the visual recoil census, `frosty-bug-rules.py`, the vehicle archetype comparison
+  and `frosty-check-all.py`. They are cheap, and they are what shows
   that nothing else changed.
 - **A worker step runs only when its inputs changed.** Its inputs are the files it reads;
   "changed" means a route of that family in the changed-route list, or a catalog addition or
@@ -598,8 +598,8 @@ python scripts/frosty-update-run.py lists --old-build <old> --new-build <new> --
 ```
 
 That one command runs the three lists and the sight list below, the weapon, equipment and
-sight controls on the saved 2.1.1.0 to 2.1.2.0 pair (the registry diff has none), the first
-assignment of the weapon rows, a generic diff of the other gameplay files and the route
+sight controls on the saved 2.1.1.0 to 2.1.2.0 pair (the registry diff has none), the sorting
+of all four lists into `to-read.md`, a generic diff of the other gameplay files and the route
 ledger, and writes `lists-counts.json` and `lists-summary.md`. A control that fails, or whose
 row count is not the stored one (4,105 weapon rows, 140 sight rows), is marked UNEXPECTED
 there. After changing any list script, run
@@ -642,28 +642,28 @@ there. After changing any list script, run
 
 Then:
 
-1. **Assign every row** to exactly one of: a checklist row; noise, with its category (offset,
-   index shift, string-id re-pairing, graph re-bake, layout field at its default); or out of
-   scope (REDSEC, vehicles, gadgets, record only). Keep the assignment in the run folder, one
-   file per list (row key, assignment). The checklist records each list's total and the
-   unassigned count.
+1. **Assign every line of `to-read.md`** to exactly one of: a checklist row; noise, with its
+   category; or out of scope (REDSEC, vehicles, gadgets, record only). Keep the assignment in the
+   run folder (`assign-groups.tsv`: list, group, assignment, reason; the group names are those of
+   `assign-start.tsv`). The checklist records each list's row total and the unassigned count.
 
-   **Weapon rows start from `assign-start.tsv`**, which `lists` writes
-   (`frosty-update-assign.py`): the noise that needs no decoded file is settled (layout
-   defaults, graph re-bakes, offsets, index shifts) and every other row sits in a group of
-   the same field moving the same way on a family of files, so the reader names and judges
-   groups. The build's new layout fields go in `docs/updates/<build>-assign-rules.json`
-   (research repo): the key paths that appear on every object of a class with one value.
-   Still the reader's: string-id re-pairing, weapon names, reach and out-of-scope rows, which
-   need decoded files.
+   **`lists` has already sorted every row** (`frosty-update-assign.py`, which describes each rule).
+   `assign-start.tsv` gives each of the four lists' rows a group and an assignment:
+   - **New content** is one line per new weapon or attachment, with its row counts and stored kill
+     switches. New means no released weapon had it on offer in the old build, by the site's own
+     availability conditions. A weapon in the files that no loadout menu list imports yet is a line
+     marked not released. Outside a new weapon's own files only pure additions count as new content,
+     so a changed or removed value of something players have always stays in the reading list.
+   - **Gained and lost** lists every attachment that became available or unavailable on a weapon that
+     was already out.
+   - **Noise** a rule explains is settled: layout defaults, graph re-bakes, offsets, index shifts,
+     moved name pointers and registry bindings, lens files whose decoded values are equal.
+   - **Everything else** is one line per change, however many weapons or fields carry it.
 
-   **The registry, equipment and sight lists start from the last run's rule scripts**
-   (`J-reg\assign.py`, `S-sight\assign.py` under
-   `reports\weapon-analyzer-research\2026-12-08-update-2130`, `J-equip\assign.py` under
-   `2026-11-10-update-2120-post`): copy, repoint, take out the groups particular to that
-   build, run on the new list. Read the rows no rule matched plus a sample of each matched
-   group, and name the new run's scripts in the checklist. Those run folders are not cleaned
-   of these scripts until the rules are maintained ones.
+   Judge the lines, not the rows, and open rows only where a line needs it. The build's new layout
+   fields go in `docs/updates/<build>-assign-rules.json` (research repo): the key paths that appear on
+   every object of a class with one value. On 2.1.2.5 to 2.1.3.0 this leaves 342 lines for 5,463 rows.
+   A line that repeats on the next update and always gets the same answer is a rule for the script.
 
    **The route ledger accounts for files, as the lists account for rows.** `lists` runs
    `frosty-update-ledger.py`: every changed, added and removed file ends as decoded (a reader
@@ -795,10 +795,14 @@ For each entry in [ATTACHMENT_BUGS.md](ATTACHMENT_BUGS.md):
    than recording the entry as unverified.
 4. Re-run the multi-package scan and the relative-to-default comparison. One script does this
    for every file-decidable entry across all weapons: in the Frosty Research repo run
-   `python scripts/frosty-bug-rules.py <build>\capture\collection\raw --out <result>.json`
-   (`--only 2,4` limits it to some entries). For each entry it lists the weapons affected now,
-   the newly affected and the no-longer-affected ones against the entry's listed weapons, and
-   marks in-game-only parts "manual". Treat any newly or no-longer affected weapon as a
+   `python scripts/frosty-bug-rules.py --build <build> --out <result>.json`
+   (`--only 2,4` limits it to some entries). It reads the open entries and their weapons from the status
+   table of ATTACHMENT_BUGS.md, so that table is the only list to keep. For each entry it lists the
+   weapons affected now, the newly affected and the no-longer-affected ones, reports a resolved entry
+   that is back, and marks the entries only the game can show "manual" with the reason. An open entry
+   with neither a rule nor such a reason is an error: write one of the two with the entry. Stage 3 runs
+   it on the old build with `--expect-match`; UNEXPECTED there means the bug list was already out of
+   date before the update. Treat any newly or no-longer affected weapon as a
    candidate for step 5; save the result under `reference-data/provenance/`. The same run
    writes an `offerChecks` section: it checks that every site choice (attachments and sights)
    is listed in the weapon's `Equipment_*` file and has a live ability branch, and that nothing
@@ -945,7 +949,7 @@ is marked `status: historical` with a note, and a new patch-notes page becomes a
 explicit decision.
 
 **The gate** (`frosty-update-gate.py`) prints PASS only when all of these hold: the data validation,
-every site check, the checklist site check, the records check, no empty checklist cell, and a mapping
+every site check, the records check, no empty checklist cell, and a mapping
 file that holds what the current generator writes. A run with `--skip` prints INCOMPLETE.
 
 ### Site-to-game mapping
@@ -987,7 +991,7 @@ Run this on every new build, after Stage 9 and before the final report, sized by
 stage of the run, not something the operator has to start.
 
 1. **Who.** One fresh Fable 5.2 worker (brief K; Opus 5.5 until 7 December 2026) that has seen none of the run's reasoning. It
-   gets the checklist, the change lists with their assignments, `<version>-site-checks.json`,
+   gets the checklist, the change lists with their assignments (`assign-start.tsv`, `assign-groups.tsv`),
    a copy of the site data, the site diff (`git diff <commit before the update>..HEAD` on the
    Analyzer) and the raw indexes. It writes a findings file in the run folder and edits
    nothing. It may hand the assignment rows to its own worker and confirms that
@@ -1035,7 +1039,7 @@ workers and keep the decisions in the main session. Briefs:
 |---|---|---|
 | A fixed script on fixed inputs with a mechanical output | Haiku 5.5 (`haiku-worker` or `haiku-reader`, Medium) | Strings diff, list rechecks, running a maintained script and reporting its counts |
 | Decode and compare with a known method | Sonnet 5.5 | Parts A, B and C, registry review, generators, bug-entry judging, attachment graph diff, Stage 6 scans |
-| Designs its own method, or its answer can be "nothing else changed" | Opus 5.5, or two independent Sonnet 5.5 workers compared | Assigning the change-list rows, reader blind-spot checks |
+| Designs its own method, or its answer can be "nothing else changed" | Opus 5.5, or two independent Sonnet 5.5 workers compared | Judging `to-read.md`, reader blind-spot checks |
 | Availability census | Sonnet 5.5, not Haiku | It must notice when its own rule is wrong (the DRS-IAR Synthetic Tip) |
 | Site integration | Opus 5.5 (the main session) | Stage 9 |
 
@@ -1050,7 +1054,7 @@ weapon are separate steps and commits.
 | The day before, once the notes are out | Locate the fields the notes point at in the files already held, and the same field on other items | B | Sonnet |
 | While the Stage 1 capture runs | Turn the notes into the watchlist: one line per item with the asset home it points at | A | Haiku |
 | Stage 6 | One consistency scan per worker, with the previous build as control | E | Sonnet |
-| Stage 7 | Assign every row of one change list to a checklist row, noise or out of scope (one worker per list) | J | Opus, or two Sonnet compared |
+| Stage 7 | Assign every line of `to-read.md` to a checklist row, noise or out of scope | J | Opus, or two Sonnet compared |
 | Stage 7, watchlist pass | For each note line, find the rows that carry it and compare EA's values with the stored ones | G | Sonnet |
 | Stage 7, new content | Availability census of every added attachment, ammunition choice, weapon and gadget | H | Sonnet |
 | Stage 8 | One known-issue list per worker | F | Haiku to match, Sonnet to judge |
