@@ -81,12 +81,12 @@ The game must be closed.
      ```bash
      python scripts/frosty-update-run.py hotfix --check "<Stage 1 check folder>" --label <label> --label-source "<text>" --why "<text>"
      ```
-   - **New build:** seal the old build, create the new folder and its `BUILD.json`, make the run folder and
-     start the [update record](GAME_UPDATE_REFERENCE.md#the-update-record). Compressing and verifying the
-     old build waits until the operator can play.
+   - **New build:** keep the game closed and run the command below. It creates the new build with its
+     `BUILD.json`, the run folder and the [update record](GAME_UPDATE_REFERENCE.md#the-update-record), in
+     seconds. `--why` is the decision. Then go straight to Stage 2.
 
      ```bash
-     python scripts/frosty-update-record.py new --build <new> --old-build <old> --check "<Stage 1 check folder>" --run "<run folder>"
+     python scripts/frosty-update-run.py newbuild --check "<Stage 1 check folder>" --label <new> --label-source "<text>" --why "<text>" --patch-notes "<address>"
      ```
 
 **Done when** the client, the comparison counts, the watched values and the decision are recorded
@@ -97,7 +97,7 @@ in `BUILD.json`, and `guard` passes on the build in use.
 1. `python scripts/frosty-update-run.py window --build <new> --check "<Stage 1 check folder>"`
    (`<R>`). When it prints **`YOU CAN PLAY NOW`** and step 2 needs nothing, tell the operator at once. If it reports a job
    not done, keep the game closed, fix the cause and run it again: it does only what is missing, and moves what an
-   unfinished job left to `<datamining>\reports\interrupted`.
+   unfinished job left to `<datamining>\reports\interrupted`. After the message it records and seals the old build.
 2. **Before that message is passed on, check for new weapons** (a new `AAM_*` map in the catalog
    comparison). For each, capture the descriptors its name list points to that the build does not
    hold, then take the multiplayer copies again

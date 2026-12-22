@@ -49,7 +49,8 @@ each stage must read. The incidents behind the rules are in the
 | `sealed` | No longer installed | Read-only. Compare new builds against it; never write to it (`guard` stops exports into it). NTFS compression after sealing is allowed (file bytes do not change). |
 
 A build stays open while it is installed, so later investigations can add new Frosty paths.
-It is sealed when the game updates, before the first export from the new client. A client
+After an update nothing is exported into it: `guard` stops on the new client. `window` seals it once the
+new build is captured. A client
 hotfix is not always a new data build: [the decision](#hotfix-or-new-build) says which. (The 16 September 2026 hotfix
 of 1.4.3.0 changed 2 of 467,208 catalog assets, a store UI button group and
 `Systems/Gameplay/DataVersion`; a raw capture on 29 September confirmed only `DataVersion`
@@ -253,39 +254,22 @@ fails.
     after a release, stating in `labelSource` that EA has not confirmed it; otherwise
     `<build> hotfix <date>`.
 - **New build** (layouts differ, or assets were added, removed or changed in gameplay
-  data): `record <old build>` (it adds the step 3 capture), `seal <old build>`, compress it
-  with `compact /c /s:"builds\<old build>" /exe:lzx /i /q` (bytes, read-only flags and
-  manifest hashes are kept; 1.4.2.5 went from 2.85 GB to 0.71 GB), and `verify <old build>`.
-  Create `builds\<new build>\` with a `BUILD.json` like this, copy the runtime descriptors
-  into `capture\toolchain\`, and `record <new build>`:
-
-  ```json
-  {
-    "build": "<label>",
-    "label": "Update <label>",
-    "state": "open",
-    "labelSource": "User supplied; not embedded in the game files.",
-    "clients": [{
-      "label": "<label>",
-      "exeSha256": "<bf6.exe SHA-256>",
-      "exeFileVersion": "<file version>",
-      "descriptorsFile": "capture/toolchain/SharedTypeDescriptors.ebx",
-      "descriptorsSha256": "<SHA-256>",
-      "frostyArchiveHead": <gameHead of the check capture's capture-identity.json>,
-      "sdkVersion": <its sdkVersion>
-    }]
-  }
-  ```
+  data): run `frosty-update-run.py newbuild` with the game still closed. It creates `builds\<label>\` with the
+  descriptors the check read and a `BUILD.json` whose client entry comes from the check folder's files, then
+  the run folder and the update record. It stops when the installed `bf6.exe` is not the one that was checked,
+  when a game file is newer than the check, or when the folder exists for another client. The old build stays
+  open until `window` has printed that the operator can play; `window` then records and seals it. Afterwards
+  compress it with `compact /c /s:"builds\<old build>" /exe:lzx /i /q` (bytes, read-only flags and manifest
+  hashes are kept; 1.4.2.5 went from 2.85 GB to 0.71 GB) and `verify` it.
 
   For a new build, list which cited raw assets changed: a receipt at the previous build
-  does not carry forward. Keep the game closed and go straight to Stage 2: compressing
-  and verifying the sealed build can wait until its capture window is over.
+  does not carry forward.
 - A result that fits neither is held (Running unattended, item 4).
 
 ### The update record
 
 `docs/updates/<version>.md` in the research repo is the one page of an update: results, decisions and final
-report. `frosty-update-record.py new` writes it once the decision is a new build (a hotfix has only its row in
+report. `newbuild` creates it (a hotfix has only its row in
 that folder's README); add the update to the README index.
 
 - **Filled by the script, never by hand:** the two builds, every scripted step with its result and time, and
@@ -306,16 +290,14 @@ in the run folder.
 
 ## Stage 2 — What `window` does
 
-**One command, one window.** The game is closed only while Frosty works. With the new build's
-folder and `BUILD.json` in place, from the research repo:
+**One command, one window.** The game is closed only while Frosty works. After `newbuild`, from the
+research repo:
 
 ```bash
 python scripts/frosty-update-run.py window --build <new build> --check "<Stage 1 check folder>"
 ```
 
-`BUILD.json` must give the new client its `frostyArchiveHead` and `sdkVersion`, read from the
-check folder's `collection\capture-identity.json` (`gameHead`, `sdkVersion`): `window` stops when
-they differ from the check capture, and `buildpaths.py` stops on a newest client with no Head.
+`window` stops when the newest client's `frostyArchiveHead` in `BUILD.json` is not the Head of the check capture.
 
 It copies the Stage 1 capture in as `capture\collection` with `routes-extended.txt` as
 `capture\raw-routes.txt`, and puts that capture's catalog, which comes from a rebuilt cache, in
@@ -330,12 +312,10 @@ build no longer has is printed as "not dumped": a renamed or removed sight model
 failure); the attachment icon atlas pages; and the two material grids the hit zones are read
 from (raw capture). Then it prints **`YOU CAN PLAY NOW`**: tell the
 operator, since everything after it reads saved files. After that it writes the text catalog
-files and runs `record` and `verify`. `--dry-run` prints the plan. If it reports a job not
+files, runs `record` and `verify`, and records and seals the old build. `--dry-run` prints the plan. If it reports a job not
 done, the game stays closed: fix the cause and run `window` again, which does only the jobs
-whose output is not there yet. First real use is the update after 2.1.3.0. Until then: the
-copy step has never run; the catalog-only pass was run once on 2.1.3.0; and the site checks
-pass on a scratch build of the shape `window` makes (one collection, a loaded-cache catalog,
-a `collection-fresh-cache` holding only the rebuilt-cache catalog).
+whose output is not there yet. A full run on 2.1.3.0 into a scratch build took 7 minutes and gave the
+same files as the real build (21 December 2026).
 
 What a file must match to be captured is one maintained file, `scripts/update-route-rules.json`:
 the gameplay and hardware trees, the UI metadata, persistence, the material-grid curve data,
