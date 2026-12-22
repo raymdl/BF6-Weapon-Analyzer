@@ -3740,22 +3740,23 @@ function renderAttachmentStats(loadouts) {
   const hasEstimatedEffect = (fields, records, weapon) => (fields ?? []).some(field => records.some(att =>
     Loadout.isAssumedField(att, field, weapon.id)));
   // Source steps shown beside each attachment's contribution in the breakdown.
+  // A tier step's third entry is +1 when a positive step improves the stat, −1 when it worsens it.
   const stepFieldsForMetric = {
-    'ADS Time': [['adsTimeTierMod', 'tier'], ['adsTimeTierShift', 'tier']],
-    'ADS Move Speed': [['adsMoveSpeedTierShift', 'tier']],
-    'Sprint Recovery': [['sprintRecoveryTierShift', 'tier']],
-    'Deploy Speed': [['deployTimeTierShift', 'tier']],
-    'Holster Speed': [['deployTimeTierShift', 'tier']],
-    'Bullet Vel': [['velTierMod', 'tier']],
+    'ADS Time': [['adsTimeTierMod', 'tier', 1], ['adsTimeTierShift', 'tier', -1]],
+    'ADS Move Speed': [['adsMoveSpeedTierShift', 'tier', -1]],
+    'Sprint Recovery': [['sprintRecoveryTierShift', 'tier', -1]],
+    'Deploy Speed': [['deployTimeTierShift', 'tier', -1]],
+    'Holster Speed': [['deployTimeTierShift', 'tier', -1]],
+    'Bullet Vel': [['velTierMod', 'tier', 1]],
     'Tac Reload': [['reloadSpeedTier', 'reloadTier'], ['reloadSpeedMult', 'mult']],
-    'ADS Recoil/Shot': [['adsRecoilTierMod', 'tier']],
-    'ADS Recoil Variation': [['adsRecoilVariationTierMod', 'tier']],
+    'ADS Recoil/Shot': [['adsRecoilTierMod', 'tier', 1]],
+    'ADS Recoil Variation': [['adsRecoilVariationTierMod', 'tier', 1]],
     'Recoil Recovery': [['adsRecoilDecayMult', 'mult']],
     'Spread Inc/Shot': [['adsSpreadIncMult', 'mult']],
     'Hip Spread/Shot': [['hipSpreadIncMult', 'mult']],
     'ADS Spread Recovery': [['adsSpreadDecayBoost', 'pct']],
-    'Mov Spread': [['movingAdsSpreadTierMod', 'tier']],
-    'Hipfire Spread': [['hipSpreadTierMod', 'tier']],
+    'Mov Spread': [['movingAdsSpreadTierMod', 'tier', 1]],
+    'Hipfire Spread': [['hipSpreadTierMod', 'tier', -1]],
     '3D Spot': [['worldSpotMult', 'mult']],
     'Minimap Spot': [['minimapSpotMult', 'mult']],
     'Weapon Sway': [['weaponSwayMult', 'mult']],
@@ -3769,40 +3770,28 @@ function renderAttachmentStats(loadouts) {
     'Rechamber in ADS': 'Cycle the bolt without leaving ADS.',
   };
   const plainName = rec => Loadout.attDisplayName({ ...rec, assumed: false, assumedFields: {} });
-  // Source steps as numbers: tiers add, multipliers and reload speeds multiply,
-  // percentage boosts add.
-  const stepParts = (rec, lbl, weapon) => (stepFieldsForMetric[lbl] ?? []).map(([field, kind]) => {
+  // Source steps as numbers: tiers add (positive is better), multipliers and reload
+  // speeds multiply, percentage boosts add.
+  const stepParts = (rec, lbl, weapon) => (stepFieldsForMetric[lbl] ?? []).map(([field, kind, sign]) => {
     const v = rec?.[field] ?? rec?.[`${field}ByWeapon`]?.[weapon.id];
     if (!Number.isFinite(v)) return null;
-    if (kind === 'tier') return v ? { kind, v: Math.abs(v) } : null;
+    if (kind === 'tier') return v ? { kind, v: v * sign } : null;
     if (kind === 'reloadTier') return v ? { kind: 'speed', v: _balance.RELOAD_SPEED_MULTIPLIERS[v] } : null;
     if (kind === 'pct') return v ? { kind, v } : null;
     if (lbl === 'Tac Reload') return v !== 1 ? { kind: 'speed', v } : null;
     return v !== 1 ? { kind, v } : null;
   }).filter(Boolean);
-  const stepString = parts => parts.map(({ kind, v }) => (kind === 'tier' ? `${v} tier${v === 1 ? '' : 's'}`
+  const stepString = parts => parts.map(({ kind, v }) => (kind === 'tier' ? `${Math.abs(v)} tier${Math.abs(v) === 1 ? '' : 's'}`
     : kind === 'pct' ? `${v >= 0 ? '+' : '−'}${+(Math.abs(v) * 100).toFixed(1)}%`
       : `×${+v.toFixed(3)}${kind === 'speed' ? ' speed' : ''}`)).join(', ');
-  // The net row's step: signed tier total (a row's sign follows whether it helps),
-  // product of factors, sum of boosts.
+  // The net row's step: tier total, product of factors, sum of boosts.
   const netStep = rows => {
     const byKind = {};
-    for (const r of rows) for (const part of r.parts) {
-      const acc = byKind[part.kind];
-      if (part.kind === 'tier') byKind.tier = (acc ?? 0) + part.v * (r.better ? 1 : -1);
-      else if (part.kind === 'pct') byKind.pct = (acc ?? 0) + part.v;
-      else byKind[part.kind] = (acc ?? 1) * part.v;
+    for (const { kind, v } of rows.flatMap(row => row.parts)) {
+      byKind[kind] = kind === 'tier' || kind === 'pct' ? (byKind[kind] ?? 0) + v : (byKind[kind] ?? 1) * v;
     }
     // Cancelling steps still show (0 tiers, ×1) so the net explains itself.
-    return stepString(Object.entries(byKind).map(([kind, v]) => ({ kind, v: kind === 'tier' ? Math.abs(v) : v })));
-  };
-  // Why the rows do not add up to the net. Multiplied factors need no note:
-  // the steps show them. Uneven or clamped tier ladders and overrides do.
-  const combineNote = lbl => {
-    const kinds = new Set((stepFieldsForMetric[lbl] ?? []).map(([, kind]) => kind));
-    if (kinds.has('mult')) return null;
-    if (kinds.has('tier')) return 'Tier steps differ in size and the ladder has fixed ends, so the rows do not add up to the net.';
-    return 'These attachments interact, so the rows do not add up to the net.';
+    return stepString(Object.entries(byKind).map(([kind, v]) => ({ kind, v })));
   };
   const bloomScaleNote = {
     'Spread Inc/Shot': k => `Bloom recovery is scaled to match, so ADS bloom stays at ×${k} or less throughout a burst and clears no slower.`,
@@ -3826,7 +3815,8 @@ function renderAttachmentStats(loadouts) {
     return `<div class="att-chip" tabindex="0" aria-label="${aria}"><div class="att-chip-lbl">${label}</div><div class="att-chip-val" style="color:${color}">${value}</div>`
       + `<div class="rc-tt att-tt"><div class="att-tt-desc">${escAttr(desc)}</div>${body}</div></div>`;
   };
-  let html = '<div class="ptitle" style="margin-bottom:9px">Attachment Effects</div>';
+  const anyClass = loadouts.some(x => x.weapon && x.atts?.soldier);
+  let html = `<div class="ptitle" style="margin-bottom:9px">Attachment${anyClass ? ' / Class' : ''} Effects</div>`;
   let rendered = false;
   loadouts.filter(x => x.weapon).forEach(({ weapon, atts, build, colClass }) => {
     // Baseline is the bare weapon, so default sights, barrels and magazines show their effects.
@@ -3838,12 +3828,22 @@ function renderAttachmentStats(loadouts) {
     const cur = withProjectile(curWeapon, atts.ammo ?? defaults.ammo);
     bloomScale.ads = cur._adsSpreadFiringDecOffsetMult ?? 1;
     bloomScale.hip = cur._hipSpreadFiringDecOffsetMult ?? 1;
+    // Mounted, a bipod or grip pod adds its deployed effects to its own row. Steady Aim is left
+    // out of these builds: it has a row of its own.
+    const measured = (w, ammo) => withProjectile(cur._deployed ? applyDeployedState({ ...w, _mountedRecoilTierMod: 0 }) : w, ammo);
+    const withDeployed = record => {
+      const deployed = cur._deployed && record?.deployed;
+      return deployed ? { ...record,
+        adsRecoilTierMod: (record.adsRecoilTierMod ?? 0) + (deployed.recoilTierMod ?? 0),
+        adsSpreadIncMult: (record.adsSpreadIncMult ?? 1) * (deployed.adsSpreadK ?? 1),
+        hipSpreadTierMod: (record.hipSpreadTierMod ?? 0) + (deployed.hipSpreadTierMod ?? 0) } : record;
+    };
     const contributions = attachmentContributions(weapon, atts, defaults).map(c => ({
       ...c,
+      record: withDeployed(c.record),
       name: plainName(c.record),
-      // Pair each build with its own ammunition so projectile drag compares like with like.
-      build: withProjectile(c.build, c.mode === 'solo' && c.slot !== 'ammo' ? defaults.ammo : atts.ammo ?? defaults.ammo),
-      base: withProjectile(c.base, c.mode === 'solo' || c.slot === 'ammo' ? defaults.ammo : atts.ammo ?? defaults.ammo),
+      build: measured(c.build, c.ammo ?? defaults.ammo),
+      base: measured(c.base, c.baseAmmo ?? defaults.ammo),
     }));
     const selectedAttachments = selectedAttachmentRecords(weapon, atts);
     const bugs = Loadout.selectedGameBugs(atts, LOADOUT_DATA, weapon);
@@ -3851,23 +3851,20 @@ function renderAttachmentStats(loadouts) {
     const bugMark = lbl => bugMetrics.has(lbl) ? `${Loadout.GAME_BUG_MARK}` : '';
     const rowMarks = (c, lbl, fields) => `${(fields ?? []).some(f => Loadout.isAssumedField(c.record, f, weapon.id)) ? '*' : ''}`
       + `${bugs.some(b => b.slot === c.slot && b.attachments.includes(c.record?.id) && b.metrics.includes(lbl)) ? `${Loadout.GAME_BUG_MARK}` : ''}`;
-    // Rows for one numeric stat: each attachment's own change, then the net.
-    const breakdown = (m, valueOf, fmt, net, extra = []) => {
-      const rows = contributions.map(c => {
-        const a = valueOf(c.base), b = valueOf(c.build);
-        if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
-        const d = b - a;
-        if (Math.abs(d) < 0.0005) return null;
-        return { d, slot: c.slot, name: escAttr(c.name) + rowMarks(c, m.lbl, estimatedFieldsForMetric[m.lbl]),
-          value: fmt(d), color: colorFor(m, d), parts: stepParts(c.record, m.lbl, weapon),
-          better: (m.higherBetter && d > 0) || (m.lowerBetter && d < 0) };
-      }).filter(Boolean).concat(extra);
-      rows.forEach(r => { r.step = stepString(r.parts); });
-      const footer = [];
-      const sum = rows.reduce((t, r) => t + r.d, 0);
-      const note = rows.length > 1 && Math.abs(sum - net) > Math.max(0.5 * 10 ** -m.dec, 0.0005) && combineNote(m.lbl);
-      if (note) footer.push({ note });
-      if (rows.length > 1) footer.push({ name: `Net ${m.displayLabel ?? m.lbl}`, total: true, step: netStep(rows), value: Math.abs(net) < 0.0005 ? fmt(0).replace(/^[+-]?/, '±') : fmt(net), color: colorFor(m, net) });
+    // Rows for one numeric stat: what each part changes on top of the rows above it, then the
+    // net. `before` and `after` hold rows that are not attachments.
+    const breakdown = (m, valueOf, fmt, net, { before = [], after = [] } = {}) => {
+      const amount = d => (Math.abs(d) < 0.0005 ? fmt(0).replace(/^[+-]?/, '±') : fmt(d));
+      const change = c => (Number.isFinite(valueOf(c.base)) ? (valueOf(c.build) ?? NaN) - valueOf(c.base) : NaN);
+      const all = [...before, ...contributions.map(c => ({ d: change(c),
+        name: escAttr(c.name) + rowMarks(c, m.lbl, estimatedFieldsForMetric[m.lbl]),
+        parts: stepParts(c.record, m.lbl, weapon) })), ...after].filter(row => Number.isFinite(row.d));
+      // A step with no room left on its ladder shows as ±0 beside the steps that used it up.
+      const rows = all.some(row => Math.abs(row.d) >= 0.0005)
+        ? all.filter(row => Math.abs(row.d) >= 0.0005 || row.parts.length) : [];
+      rows.forEach(row => { row.step = stepString(row.parts); row.value = amount(row.d); row.color = colorFor(m, row.d); });
+      const footer = rows.length > 1
+        ? [{ name: `Net ${m.displayLabel ?? m.lbl}`, total: true, step: netStep(rows), value: amount(net), color: colorFor(m, net) }] : [];
       return { rows, footer };
     };
     const chips = [];
@@ -3876,18 +3873,16 @@ function renderAttachmentStats(loadouts) {
       let curVal = m.val(cur);
       // Console input scales recoil per shot on top of the attachments, so it
       // shows as its own row in the recoil breakdown.
-      const extra = [];
+      const after = [];
       // Steady Aim's mounted recoil tiers, once the Mounted stance has applied them.
       if (m.lbl === 'ADS Recoil/Shot' && cur._deployed && cur._mountedRecoilTierMod && Number.isFinite(curVal)) {
         const d = curVal * (1 - Math.pow(RECOIL_MULT[weapon.id], -cur._mountedRecoilTierMod));
-        extra.push({ d, name: 'Steady Aim', value: signed(+d.toFixed(3), m.unit, m.dec), color: colorFor(m, d),
-          parts: [{ kind: 'tier', v: cur._mountedRecoilTierMod }], better: true });
+        after.push({ d, name: 'Steady Aim', parts: [{ kind: 'tier', v: cur._mountedRecoilTierMod }] });
       }
       if (m.lbl === 'ADS Recoil/Shot' && state.recoil.platform === 'console' && Number.isFinite(curVal)) {
         const d = curVal * (CONSOLE_RECOIL_MULT - 1);
         curVal += d;
-        extra.push({ d, name: 'Console', value: signed(+d.toFixed(3), m.unit, m.dec), color: colorFor(m, d),
-          parts: [{ kind: 'mult', v: CONSOLE_RECOIL_MULT }], better: d < 0 });
+        after.push({ d, name: 'Console', parts: [{ kind: 'mult', v: CONSOLE_RECOIL_MULT }] });
       }
       if (!Number.isFinite(baseVal) || !Number.isFinite(curVal)) {
         chips.push(`<div class="att-chip"><div class="att-chip-lbl">${m.displayLabel ?? m.lbl}</div><div class="att-chip-val" title="Data unavailable">—</div></div>`);
@@ -3895,7 +3890,7 @@ function renderAttachmentStats(loadouts) {
       }
       const delta = +(curVal - baseVal).toFixed(Math.max(m.dec, 3));
       const fmt = d => signed(+d.toFixed(Math.max(m.dec, 3)), m.unit, m.dec);
-      const { rows, footer } = breakdown(m, m.val, fmt, delta, extra);
+      const { rows, footer } = breakdown(m, m.val, fmt, delta, { after });
       const scaleNote = bloomScaleNote[m.lbl];
       const scale = /^Hip/.test(m.lbl) ? bloomScale.hip : bloomScale.ads;
       if (scaleNote && rows.length && Math.abs(scale - 1) > 0.0005) {
@@ -3917,29 +3912,17 @@ function renderAttachmentStats(loadouts) {
         color: colorFor(m, delta), desc: m.tooltip ?? m.lbl, rows, footer }));
     });
     const swayMetric = { lbl: 'Weapon Sway', lowerBetter: true, dec: 1 };
-    // Sniper rifles carry a sway penalty that the Recon trait cancels. Both show
-    // as their own rows, and the attachment rows are measured without them.
-    const classSway = w => (w._swayPenalty ?? 1) * (w._classSwayMult ?? 1);
-    const ownSway = w => (w._weaponSwayMult ?? 1) / classSway(w);
-    const swayRatio = (cur._weaponSwayMult ?? 1) / ownSway(base);
-    const swayPenalty = cur._swayPenalty ?? 1, swayTrait = cur._classSwayMult ?? 1;
-    const classSwayRows = [];
-    if (swayPenalty !== 1) {
-      classSwayRows.push({ d: (swayPenalty - 1) * 100, name: 'Sniper rifle sway penalty', value: signed((swayPenalty - 1) * 100, '%', 1),
-        color: colorFor(swayMetric, 1), parts: [{ kind: 'mult', v: swayPenalty }], better: false });
-      if (swayTrait !== 1) {
-        const d = swayPenalty * (swayTrait - 1) * 100;
-        classSwayRows.push({ d, name: escAttr(cur._classTrait.name), value: signed(d, '%', 1),
-          color: colorFor(swayMetric, d), parts: [{ kind: 'mult', v: swayTrait }], better: d < 0 });
-      }
-    }
+    // Sniper rifles carry a sway penalty that the Recon trait cancels. It has a row of its own.
+    const swayPenalty = cur._swayPenalty ?? 1;
+    const swayPct = w => (w._weaponSwayMult ?? 1) * 100 / ((base._weaponSwayMult ?? 1) / swayPenalty);
     // Mounting (with or without a bipod or grip pod) stops all sway, whatever the
     // attachments add: measured on the M433, 26 Oct 2026. Its row takes the net to −100%.
     const mounted = state.recoil.stance === 'mount';
-    const swayVal = mounted ? -100 : (swayRatio - 1) * 100;
-    const swayExtra = classSwayRows.concat(mounted ? [{ d: -swayRatio * 100, name: 'Mounted', value: signed(-swayRatio * 100, '%', 1),
-      color: colorFor(swayMetric, -1), parts: [{ kind: 'mult', v: 0 }], better: true }] : []);
-    const sway = breakdown(swayMetric, w => ownSway(w) * 100, d => signed(d, '%', 1), swayVal, swayExtra);
+    const swayVal = mounted ? -100 : swayPct(cur) - 100;
+    const sway = breakdown(swayMetric, swayPct, d => signed(d, '%', 1), swayVal, {
+      before: swayPenalty !== 1 ? [{ d: (swayPenalty - 1) * 100, name: 'Sniper rifle sway penalty', parts: [{ kind: 'mult', v: swayPenalty }] }] : [],
+      after: mounted ? [{ d: -swayPct(cur), name: 'Mounted', parts: [{ kind: 'mult', v: 0 }] }] : [],
+    });
     if (Math.abs(swayVal) >= 0.05 || sway.rows.length) {
       const label = `Weapon Sway${hasEstimatedEffect(['weaponSwayMult'], selectedAttachments, weapon) ? '*' : ''}${bugMark('Weapon Sway')}`;
       chips.push(chipHtml({ label, value: Math.abs(swayVal) < 0.05 ? '±0%' : signed(swayVal, '%', 1),
@@ -3999,7 +3982,7 @@ function renderAttachmentStats(loadouts) {
     const bugNotes = bugs.map(bug => `<div class="att-bug-note">${Loadout.GAME_BUG_MARK} <b>${escAttr(bug.attachmentName)}:</b> ${bug.suspected ? 'Likely bugged. ' : 'Bugged. '}${escAttr(bug.note)}</div>`).join('');
     html += `<div class="att-block"><div class="att-name ${colClass}">${weaponDisplayLabel(weapon)}</div>${chips.length ? `<div class="att-grid">${chips.join('')}</div>` : ''}${bugNotes}</div>`;
   });
-  if (!rendered) html += '<div class="att-empty">No attachment stat changes</div>';
+  if (!rendered) html += `<div class="att-empty">No attachment${anyClass ? ' or class' : ''} stat changes</div>`;
   el.innerHTML = html;
 }
 

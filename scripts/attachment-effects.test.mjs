@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { applyAttachments, applyDeployedState, setAttachmentContext } from '../sim/applyAttachments.js';
+import { applyAttachments, applyDeployedState, attachmentContributions, setAttachmentContext } from '../sim/applyAttachments.js';
 import { availableAttachments, computeAttPts, getAttPts, resetAttsForWeapon } from '../sim/loadout.js';
 import { createShareCodec } from '../sim/share-state.js';
 import { setSimContext, simulateSpread, shotIntervalAfter, selectedRecoilAmountFor, spreadRecoveries, applySpreadRecovery } from '../sim/core.js';
@@ -31,6 +31,22 @@ test('L115 QD Grip Pod worsens moving ADS spread like other bolt-action pods (2.
       assert.ok(pod.spread.adsMove[0] > base.spread.adsMove[0]);
       assert.ok(pod._adsTimeMs < base._adsTimeMs);
     }
+  }
+});
+
+test('breakdown rows run from the bare weapon to the full build, each on top of the one before', () => {
+  const cases = [
+    // LMG Proficiency and the Basic barrel both speed up ADS, on a ladder of uneven steps.
+    ['drsiar', { barrel: 'basic', soldier: { cls: 'support', path: 'combat-medic' } }],
+    ['m2010esr', { soldier: { cls: 'recon', path: 'sniper' }, laser: '50mw_violet', grip: 'qd_grip_pod_sr' }],
+  ];
+  for (const [id, changes] of cases) {
+    const w = weapon(id), atts = loadout(w, changes);
+    const steps = attachmentContributions(w, atts, defaults(w));
+    steps.forEach((step, i) => assert.equal(step.base, i ? steps[i - 1].build : step.base));
+    assert.deepEqual(steps.at(-1).build, applyAttachments(w, atts));
+    assert.equal(steps[0].slot, 'class');
+    assert.equal(steps[0].base._resolved.barrel.id, 'none');
   }
 });
 

@@ -144,11 +144,14 @@ no barrel, the default ammunition, and the default magazine without its handling
 shifts. The default barrel and magazine therefore show their own effects, such as
 Basic's faster ADS time and the standard magazine's faster draw. A chip stays at
 ±0 when two attachments cancel each other.
-Hover or tap a chip to see each attachment's own contribution with its tier step
-or multiplier, and the net when more than one attachment contributes.
-Multiplied factors show their × step. When tier steps of different sizes keep
-the rows from adding up to the net, the breakdown says so. A stat whose contributions cancel shows
-±0 in grey. Favorable indicators follow each stat's direction: higher damage/velocity,
+Hover or tap a chip to see what each part changes, with its tier step or multiplier,
+and the net when more than one part contributes. Each row is measured on top of the rows
+above it, so the rows add up to the net (give or take the last rounded digit): the first
+ADS time tier may save 67 ms and the second 50 ms. A step beyond the last tier shows ±0. A
+stat whose contributions cancel shows ±0 in grey.
+
+With a soldier class selected, the panel is headed Attachment / Class Effects and the class's
+weapon trait has its own row. Favorable indicators follow each stat's direction: higher damage/velocity,
 or lower reload time/dispersion. They apply to individual stats only.
 
 **Weapon Sway** shows the percentage change from sight, muzzle, barrel and magazine

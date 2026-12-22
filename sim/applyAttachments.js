@@ -324,53 +324,52 @@ export function applyBareWeapon(w, defaultAtts) {
 }
 
 /**
- * Each selected attachment's own effect, for the attachment effects breakdown:
- * the bare weapon with only that attachment added. A choice that depends on
- * another selection (normalization would drop it on its own) is measured by
- * removing it from the full build instead. Returns [{ slot, mode, record, build, base }];
- * the contribution to a stat is stat(build) - stat(base).
+ * What each selected attachment changes, for the attachment effects breakdown.
+ * Starting from the bare weapon, the soldier class's weapon trait and then the
+ * attachments go on one at a time, each measured on top of those before it, so
+ * the changes add up to the full build. That matters for tier ladders (uneven
+ * steps, fixed ends) and for factors. A choice that needs another selection goes
+ * on after it, and the magazine goes last because every build has one.
+ * Returns [{ slot, record, base, build, baseAmmo, ammo }]; the contribution to a
+ * stat is stat(build) - stat(base).
  */
 export function attachmentContributions(w, atts, defaultAtts) {
   if (!w || !atts) return [];
   atts = normalizeAttachments(atts, w, _ctx);
   // The selected fire mode travels with every measurement, so an effect that
   // only semi-automatic fire carries shows as that attachment's own.
-  const modeAtts = atts.fireMode ? { fireMode: atts.fireMode } : {};
-  const bareAtts = { ...defaultAtts, ...modeAtts, sight: 'none', barrel: 'none' };
-  const bare = applyBareWeapon(w, { ...defaultAtts, ...modeAtts });
-  const full = applyAttachments(w, atts);
-  const picks = [];
-  if (atts.sight && atts.sight !== 'none') picks.push(['sight', { sight: atts.sight }, { sight: 'none' }]);
-  for (const slot of ['muzzle', 'barrel', 'ergo']) {
-    if (atts[slot] && atts[slot] !== 'none') picks.push([slot, { [slot]: atts[slot] }, { [slot]: 'none' }]);
-  }
-  if (atts.ammo && atts.ammo !== defaultAtts.ammo) picks.push(['ammo', { ammo: atts.ammo }, { ammo: defaultAtts.ammo }]);
-  if (atts.rail) picks.push([atts.rail.type, { rail: atts.rail }, { rail: null }]);
-  for (const slot of ['grip', 'laser', 'light']) {
-    if (atts[slot] && atts[slot] !== 'none') picks.push([slot, { [slot]: atts[slot] }, { [slot]: 'none' }]);
-  }
+  let on = { ...defaultAtts, ...(atts.fireMode ? { fireMode: atts.fireMode } : {}), sight: 'none', barrel: 'none' };
+  let build = applyAttachments(w, on, { neutralMagazine: true });
+  const resolved = applyAttachments(w, atts)._resolved;
   const out = [];
-  // The soldier class's signature weapon trait, measured on the bare weapon. It
-  // is left out of the other rows' solo builds; `without` rows keep it on both sides.
+  const put = (slot, record, next, options) => {
+    const base = build;
+    build = applyAttachments(w, next, options);
+    out.push({ slot, record, base, build, baseAmmo: on.ammo, ammo: next.ammo });
+    on = next;
+  };
   const { soldier, weaponTrait } = soldierEffects(atts.soldier, w.cls, _ctx.SOLDIER_EFFECTS);
-  if (weaponTrait) {
-    out.push({ slot: 'class', mode: 'solo', record: weaponTrait,
-      build: applyAttachments(w, { ...bareAtts, soldier }, { neutralMagazine: true }), base: bare });
+  if (weaponTrait) put('class', weaponTrait, { ...on, soldier }, { neutralMagazine: true });
+
+  const picks = [];
+  if (atts.sight && atts.sight !== 'none') picks.push(['sight', { sight: atts.sight }]);
+  for (const slot of ['muzzle', 'barrel', 'ergo']) {
+    if (atts[slot] && atts[slot] !== 'none') picks.push([slot, { [slot]: atts[slot] }]);
   }
-  for (const [slot, only, without] of picks) {
-    const soloAtts = { ...bareAtts, ...only };
-    const normalized = normalizeAttachments(soloAtts, w, _ctx);
-    const kept = Object.entries(only).every(([k, v]) => JSON.stringify(normalized[k]) === JSON.stringify(v));
-    const record = full._resolved[slot];
-    out.push(kept
-      ? { slot, mode: 'solo', record, build: applyAttachments(w, soloAtts, { neutralMagazine: true }), base: bare }
-      : { slot, mode: 'without', record, build: full, base: applyAttachments(w, { ...atts, ...without }) });
+  if (atts.ammo && atts.ammo !== defaultAtts.ammo) picks.push(['ammo', { ammo: atts.ammo }]);
+  if (atts.rail) picks.push([atts.rail.type, { rail: atts.rail }]);
+  for (const slot of ['grip', 'laser', 'light']) {
+    if (atts[slot] && atts[slot] !== 'none') picks.push([slot, { [slot]: atts[slot] }]);
   }
-  // The magazine is always present: measure the selected one against the
-  // default magazine without its handling shifts.
-  if (atts.mag) {
-    out.push({ slot: 'mag', mode: 'solo', record: full._resolved.mag, build: applyAttachments(w, { ...bareAtts, mag: atts.mag }), base: bare });
+  const fits = ([, only]) => {
+    const normalized = normalizeAttachments({ ...on, ...only }, w, _ctx);
+    return Object.entries(only).every(([k, v]) => JSON.stringify(normalized[k]) === JSON.stringify(v));
+  };
+  while (picks.length) {
+    const [[slot, only]] = picks.splice(Math.max(0, picks.findIndex(fits)), 1);
+    put(slot, resolved[slot], { ...on, ...only }, { neutralMagazine: true });
   }
+  put('mag', resolved.mag, atts);
   return out;
 }
 
@@ -704,10 +703,8 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
     _worldSpot:              worldSpot,
     _minimapSpot:            minimapSpot,
     _weaponSwayMult:         weaponSwayMult,
-    // The class factors inside `_weaponSwayMult`, so a breakdown can show them apart.
+    // The sniper penalty inside `_weaponSwayMult`, so a breakdown can show it apart.
     _swayPenalty:            swayPenalty,
-    _classSwayMult:          classTrait?.weaponSwayMult ?? 1,
-    _classTrait:             classTrait,
     _mountedRecoilTierMod:   mountedRecoilTierMod,
     _visualRecoil:           ergoData.visualRecoil ?? 0,
     _laserVisible:           las.laserVisible ?? null,
