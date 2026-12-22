@@ -10,7 +10,7 @@ a written reason for having none. A game update is "run this on the new build an
 (docs/GAME_UPDATE_GUIDE.md).
 
 --write runs the checks, then the writer of every step whose check failed, in STEPS order, then the checks
-again. The rosters (availability) have no writer: a difference there is a decision (a new choice, a removed
+again; what still fails is written once more. The rosters (availability) have no writer: a difference there is a decision (a new choice, a removed
 one) and is listed for one. Reviewed differences in data-src/overrides*.json are kept by the writers. Read
 `git diff data` afterwards: it is the update's value changes. --write-all runs every writer, changed or not.
 
@@ -239,7 +239,7 @@ def build_steps(build, research, raw, strings, out):
     optics_out = str(PROVENANCE / f"frosty-individual-optics-{datetime.date.today().isoformat()}.json")
     return {
         "availability": Step("frosty-availability.py", [*raw, *strings, "--report-out", av]),
-        "compatibility": Step("frosty-attachment-compatibility.py", [*raw, "--report-out", cp], write=[], after=["tooltips", "individual-optics"]),
+        "compatibility": Step("frosty-attachment-compatibility.py", [*raw, "--report-out", cp], write=[], after=["tooltips", "individual-optics", "importer-data"]),
         # After compatibility: a new weapon has no grip, laser or light text until its slots are written.
         "tooltips": Step("frosty-attachment-tooltips.py", ["Common/Hardware/Weapons", t, *raw, *strings, "--optic-mapping-json", om],
                          write=["--names-out", "data/attachment-names.json"]),
@@ -331,18 +331,22 @@ def main():
     codes, wrote = check(steps, out, args.jobs), set()
     if args.write_all or (args.write and any(codes.values())):
         # One at a time and in order: several steps own parts of the same file.
-        due = {n for n in steps if args.write_all or codes[n]}
-        for name in steps:
+        due, tag = {n for n in steps if args.write_all or codes[n]}, "-write"
+        while due:
+            for name in steps:
+                steps = build_steps(args.build.resolve(), args.research.resolve(), raw, strings, out)
+                if name not in due or steps[name].write is None:
+                    continue
+                code, log = run_step(name, steps[name], out, steps[name].write, tag=tag)
+                print(f"{'wrote' if code == 0 else 'NOT ALL WRITTEN'} {name:18} exit {code}  {log}", flush=True)
+                if code == 0:
+                    wrote.add(name)
+                due.update(steps[name].after)   # also after exit 1: a writer that leaves a decision has written the rest
             steps = build_steps(args.build.resolve(), args.research.resolve(), raw, strings, out)
-            if name not in due or steps[name].write is None:
-                continue
-            code, log = run_step(name, steps[name], out, steps[name].write, tag="-write")
-            print(f"{'wrote' if code == 0 else 'NOT ALL WRITTEN'} {name:18} exit {code}  {log}", flush=True)
-            if code == 0:
-                wrote.add(name)
-            due.update(steps[name].after)   # also after exit 1: a writer that leaves a decision has written the rest
-        steps = build_steps(args.build.resolve(), args.research.resolve(), raw, strings, out)
-        codes = check(steps, out, args.jobs)
+            codes = check(steps, out, args.jobs)
+            # Steps read what later steps write (a new weapon's accessory rules need its sights), so what still
+            # fails is written once more.
+            due, tag = {n for n in steps if codes[n] and steps[n].write is not None and tag == "-write"}, "-write-2"
         for name in (n for n, c in codes.items() if c and steps[n].write is None):
             print(f"{name}: no writer; each difference in its log is a decision (site data by hand, or a reviewed override)")
     failed = [n for n in steps if codes[n]]

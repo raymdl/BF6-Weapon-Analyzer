@@ -126,6 +126,12 @@ report's optic lists differ from the committed ones.""", formatter_class=argpars
     if args.availability:
         verdicts = {w: {source_key(path): v for path, v in records.items()}
                     for w, records in json.loads(args.availability.read_text(encoding='utf-8'))['records'].items()}
+        # A sight whose label the files leave open would silently drop out of every list below.
+        unsettled = [u['source'] for u in mapping.get('unresolvedSources') or []
+                     if verdicts.get(u['weapon'], {}).get(source_key(u['source']), {}).get('offered')]
+        if unsettled:
+            raise ValueError(f'Offered sights whose UI record is not settled: {unsettled}. Choose the record in '
+                             'opticLinkReviews of the newest frosty-attachment-identity-followup file')
     deviation_status = {}
     not_listed = []
     sights = {s['id']: s for s in catalog['SIGHTS']}

@@ -200,17 +200,9 @@ def main():
     check, files = Check(weapons_script.f32), {}
 
     # --- values of one attachment choice
-    folders, defaults, by_record = {}, {}, {}
+    folders, by_record = {}, {}
     for row in mapping:
         folders.setdefault(row["weapon"], row["records"][0].rsplit("/", 1)[0].lower() + "/")
-    for weapon, folder in folders.items():
-        ids = []
-        for route in (k for k in R.held if k.startswith(folder + "equipment_") and "/" not in k[len(folder):]):
-            for preset in R.load(route)[0][0].get(F("6780584d")) or []:
-                if preset.get(F("b656da95")):
-                    ids += [x.get(F("c1ad37da")) for x in preset.get(F("6bf3cb97")) or []] or \
-                           [(x.get(F("5bed6412")) or {}).get(F("c1ad37da")) for x in preset.get(F("3538f6ad")) or []]
-        defaults[weapon] = set(ids)
 
     def modified(slot, choice, weapon):
         """The catalogue entry with the weapon's own values over it."""
@@ -269,7 +261,9 @@ def main():
                 check.problems.append(f"{where}: {error!r}")
                 continue
             if slot == "mag":
-                if R.load(record)[0][0].get(F("de6f63b3")) in defaults[weapon]:
+                # Site rule: every weapon starts on its regular magazine, so weapons compare evenly,
+                # whatever magazine the game's own preset equips.
+                if re.search(r"_mag_regular(\.xml)?$", record, re.I):
                     found_default[weapon].add(choice)
                 magazine(check, R, data, weapons, names, weapon, choice, where, objects)
             elif slot == "grip":

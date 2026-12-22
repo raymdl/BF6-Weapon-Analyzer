@@ -286,7 +286,13 @@ def write_effects(entries, read, different, neutral, kept):
             if source is None or isinstance(source, str):
                 left.append(f"{weapon} {slot} {item} {field}: source {source}")
             elif slot in OWN:
-                entry.setdefault(OWN[slot], {}).setdefault(weapon, {})[field] = shortest(source)
+                own = entry.setdefault(OWN[slot], {}).setdefault(weapon, {})
+                if equal(site_value({**entry, OWN[slot]: {}}, weapon, field, neutral[field]), source):
+                    own.pop(field, None)   # the shared value is right again: no leftover of its own
+                    if not own:
+                        del entry[OWN[slot]][weapon]
+                else:
+                    own[field] = shortest(source)
             elif field in OWN_FIELD.get(slot, ()):
                 entry.setdefault(field + "ByWeapon", {})[weapon] = shortest(source)
             else:

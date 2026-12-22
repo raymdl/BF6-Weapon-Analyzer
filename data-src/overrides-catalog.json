@@ -1,26 +1,5 @@
 {
   "schemaVersion": 1,
   "scope": "Reviewed deviations of the values scripts/frosty-catalog-values.py reads. Key: family and where, as the checker prints them. sourceValue is the game's value the row was reviewed against, siteValue the committed value. Kinds as in overrides-weapons.json; pending-check = the site looks wrong by the files and waits for a decision.",
-  "overrides": [
-    {
-      "overrideId": "CV-0002",
-      "kind": "convention",
-      "family": "default magazine",
-      "where": "z84m",
-      "sourceValue": "100_fast",
-      "siteValue": "100_rnd",
-      "reason": "Site rule: every weapon starts on its regular 5-point magazine, so weapons compare evenly. The game's default preset (Equipment_PKM) holds the fast box. Operator, 21 December 2026.",
-      "since": "2.1.3.0"
-    },
-    {
-      "overrideId": "CV-0003",
-      "kind": "convention",
-      "family": "default magazine",
-      "where": "mk1mod0",
-      "sourceValue": "20_rnd",
-      "siteValue": "10_rnd",
-      "reason": "Site rule: every weapon starts on its regular 5-point magazine, so weapons compare evenly. The game's default preset (Equipment_MRGGS) holds the 20-round magazine. Operator, 21 December 2026.",
-      "since": "2.1.3.0"
-    }
-  ]
+  "overrides": []
 }

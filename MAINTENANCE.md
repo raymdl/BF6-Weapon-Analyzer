@@ -27,8 +27,9 @@ Start with [file ownership and field contracts](docs/DATA_REFERENCE.md).
 `balance_tables.json` own selectable effects and shared policies. Generated
 `hit_zones.json` and `ballistics.json` resolve weapon/ammo selections to source
 multipliers and projectile records. Ballistics requires an explicit selection;
-there is no global coefficient fallback. `COLLATERAL_MULT_OVERRIDE` contains all
-supported weapon/ammo collateral values generated from the retained source table.
+there is no global coefficient fallback. `COLLATERAL_MULT_OVERRIDE` holds a weapon's own
+collateral values; without one the ammunition's value for the weapon class applies
+(`ammo.json`, `collateralMult`).
 
 Preserve exact curve points and source decimals. Do not replace exact damage
 curves with rounded panel observations. Record source version/path/GUID, field,

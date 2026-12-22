@@ -96,7 +96,8 @@ in `BUILD.json`, and `guard` passes on the build in use.
 
 1. `python scripts/frosty-update-run.py window --build <new> --check "<Stage 1 check folder>"`
    (`<R>`). When it prints **`YOU CAN PLAY NOW`** and step 2 needs nothing, tell the operator at once. If it reports a job
-   not done, keep the game closed, fix the cause and run it again: it does only what is missing.
+   not done, keep the game closed, fix the cause and run it again: it does only what is missing, and moves what an
+   unfinished job left to `<datamining>\reports\interrupted`.
 2. **Before that message is passed on, check for new weapons** (a new `AAM_*` map in the catalog
    comparison). For each, capture the descriptors its name list points to that the build does not
    hold, then take the multiplayer copies again

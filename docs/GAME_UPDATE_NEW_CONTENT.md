@@ -18,7 +18,8 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    dated `frosty-weapon-identities-*.json` (the research scripts and update readers read it too), then create its record with
    `python scripts/frosty-weapons.py <RAW> --strings <strings> --write --add <site id>` (`<RAW>`: the
    [raw mode](../MAINTENANCE.md#raw-mode) arguments): every
-   field of `data/weapons.json` the game holds, and its role tags. Then list what it offers:
+   field of `data/weapons.json` the game holds, and its role tags. It ends with the fields to write by
+   hand (`cal`, `damageStatus`, `damageSource`, `provenance`). Then list what it offers:
 
    ```bash
    python scripts/frosty-new-weapon-lists.py <RAW> --strings <strings> --self-test
@@ -34,7 +35,8 @@ Finish the Stage 2 descriptor check and the Stage 7 availability census first.
    weapon is [not released](GAME_UPDATE_REFERENCE.md#availability-of-new-content).
    `frosty-check-all.py --write` then fills the values: costs, effects, handling, magazines,
    projectiles, hit zones, collateral, Precision table, names and texts. Settle everything it still
-   reports. New attachments on existing weapons are only reported by the availability step: add the
+   reports. When it stops on an offered sight whose UI record is not settled, add an `opticLinkReviews` row
+   (pattern: `frosty-attachment-identity-followup-2026-12-08.json`) and run it again. New attachments on existing weapons are only reported by the availability step: add the
    id to the weapon's list, and its record name to `data-src/attachment-identities.json` when that
    does not know it yet.
 

@@ -643,11 +643,12 @@ Then:
    compared old and new), opened only (a reader opened an added file or listed a removed one;
    judging new content is the new-weapon work of Stage 9), out of scope by class
    (`scripts/update-scope-rules.json`), hash-listed under a written acknowledgement, or
-   unclaimed. Any unclaimed file fails the command, and a file a reader failed to decode is
-   unclaimed whatever its class. A changed file the old capture did not hold has no old copy
+   unclaimed. `lists` counts the unclaimed files, and the update record stays open while there is one;
+   a file a reader failed to decode is unclaimed whatever its class. A changed file the old capture did not hold has no old copy
    to compare and is listed as such. Read each
    unclaimed group; then give it a reader, or acknowledge it in
-   `docs/updates/<build>-route-acks.json` with what was and was not done with it. An
+   `docs/updates/<build>-route-acks.json` with what was and was not done with it. Groups whose answer is
+   the same on every update are already acknowledged in `scripts/update-standing-acks.json`. An
    acknowledgement is a record that nobody decoded those files, so it says why that is
    acceptable. The second diff's rows (`sem-changes-other.tsv`) are read only for
    files in scope; nothing assigns them.
