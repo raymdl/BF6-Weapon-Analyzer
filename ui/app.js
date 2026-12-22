@@ -3685,6 +3685,7 @@ function renderAttachmentStats(loadouts) {
     { lbl: 'Bullet Drag',         val: w => w._projectileModel?.dragPerMeter, unit: '/m', dec: 4, lowerBetter: true, tooltip: 'Projectile drag. Lower keeps the bullet faster at range, with less travel time and drop.' },
     { lbl: 'Mag Size',            val: w => w.mag,                           unit: '',    dec: 0, higherBetter: true, tooltip: 'Rounds per magazine.' },
     { lbl: 'Tac Reload',          val: w => w.tacRld,                        unit: 's',   dec: 3, lowerBetter:  true, tooltip: 'Reload time with rounds left in the magazine.' },
+    { lbl: 'Rechamber Time', fireMode: 'bolt', val: w => 60000 / w.rpm,      unit: 'ms',  dec: 0, lowerBetter:  true, tooltip: 'Time to cycle the bolt between shots. Less gives a higher fire rate.' },
     { lbl: 'ADS Recoil/Shot',     val: w => w.recoilV,                       unit: '°',   dec: 2, lowerBetter:  true, tooltip: 'Vertical recoil per shot while ADS. Lower is easier to control.' },
     { lbl: 'ADS Recoil Variation', val: w => w.recoilVar,                    unit: '°',   dec: 1, lowerBetter:  true, tooltip: 'Horizontal randomness of each shot\'s recoil while ADS. Lower is more predictable.' },
     { lbl: 'Recoil Recovery',     val: adsRecoilDecay,                     unit: '×',   dec: 2, higherBetter: true, tooltip: 'Recoil recovery multiplier while ADS: how quickly your aim settles back after each kick.' },
@@ -3869,6 +3870,7 @@ function renderAttachmentStats(loadouts) {
     };
     const chips = [];
     metrics.forEach(m => {
+      if (m.fireMode && m.fireMode !== weapon.fireMode) return;
       const baseVal = m.val(base);
       let curVal = m.val(cur);
       // Console input scales recoil per shot on top of the attachments, so it

@@ -208,7 +208,7 @@ research outputs and frozen site copies are excluded. Scalar maps follow the tab
 | `MOVING_ACC_TIERS[]` | Seven source-ordered moving-ADS minima. | Index lookup. |
 | `ADS_SPD_TIERS[]` | Eight source-ordered ADS-in durations. | Index lookup, milliseconds. |
 | `ADS_MOVE_TIERS[]` | Twelve source-ordered movement fractions, including repeated rows. | Index lookup; round only on display. |
-| `SOLDIER_EFFECTS` | `sniperSwayPenalty` factor, one field set per soldier class id, and `steadyAim.mountedRecoilTierMod`. | Class weapon traits and the Steady Aim perk ([soldier-classes.js](../sim/soldier-classes.js)); signs as in the attachment catalog. |
+| `SOLDIER_EFFECTS` | `sniperSwayPenalty` factor, one field set per soldier class id, and `steadyAim.mountedRecoilTierMod`. `recon.rpmByWeapon` is each bolt-action rifle's fire rate with Recon's faster bolt, which replaces the weapon's `rpm`. | Class weapon traits and the Steady Aim perk ([soldier-classes.js](../sim/soldier-classes.js)); signs as in the attachment catalog. |
 | `DRAW_TIME_TABLES.sprint[]` | Twelve source-ordered durations. | Sprint recovery, milliseconds. |
 | `DRAW_TIME_TABLES.primary.deploy[]`, `.undeploy[]` | Twelve entries each, common selected coordinate. | Primary draw/holster timing. |
 | `DRAW_TIME_TABLES.sidearm.deploy[]`, `.undeploy[]` | Fifteen entries each, including repeated early rows. | Sidearm-table draw/holster timing. |

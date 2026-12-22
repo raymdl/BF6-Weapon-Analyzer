@@ -723,7 +723,9 @@ export function applyAttachments(w, atts, { neutralMagazine = false } = {}) {
     _hipSpreadTierMod:       hipSpreadTierMod,
     _healthRegenDelayS:      healthRegenDelayS,
     rpm:         fireMode === 'auto' && autoRpm ? autoRpm
-      : fireMode === 'burst' && burstRpm ? burstRpm : w.rpm,
+      : fireMode === 'burst' && burstRpm ? burstRpm
+        // Recon cycles each bolt-action rifle faster.
+        : classTrait?.rpmByWeapon?.[w.id] ?? w.rpm,
     autoRpm,
     fireMode,
     burstRounds,

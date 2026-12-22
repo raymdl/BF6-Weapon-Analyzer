@@ -25,7 +25,8 @@ Rules:
   - A laser is visible to others when its effect names a laser beam for other players (Field_b2ec59f7) besides the
     one for its own user (Field_3ebc21d9). A light and laser combo holds a second effect for the flashlight.
   - A soldier class number is what the class's own selector reaches in the weapon files (SOLDIER). The effect must
-    be the same on every weapon of the class's type and on no other weapon, or the run stops for a look.
+    be the same on every weapon of the class's type and on no other weapon, or the run stops for a look. Recon's
+    faster bolt is the exception: each bolt-action rifle stores its own speed, so the rate is kept per weapon.
   - A site field that is neither compared nor listed in NOT_READ fails the run.
   - A value the site keeps different on purpose is a row in data-src/overrides-effects.json; a row whose source
     value moved (STALE), now equals the site (REDUNDANT) or names no compared value (UNUSED) fails the run.
@@ -97,10 +98,11 @@ SWAY_PENALTY = IN_ROUND + "weapontraits/recon/wpm_swaypenalty"
 TRAIT_FIELDS = ("sprintRecoveryTierShift", "deployTimeTierShift", "hipSpreadTierMod", "adsTimeTierMod", "weaponSwayMult")
 # Effect kinds a class selector reaches that the site shows no number for.
 SOLDIER_NOT_SHOWN = {
-    "Class_28d25398": "camera sway", "Class_d2f4fec8": "a flag without a number", "Class_582cbe36": "Recon: faster bolt cycle",
+    "Class_28d25398": "camera sway", "Class_d2f4fec8": "a flag without a number",
     "Class_bfd4f199": "Steady Aim: weapon motion", "Class_83584c75": "Steady Aim: weapon motion", "Class_daaa7328": "Steady Aim: weapon motion",
 }
-SOLDIER_READ = {"Class_bb838ff6", "Class_743a3ce0", "Class_03db7a68", "Class_4aac041b", "Class_2fea847d"}   # by values_of
+FIRE_OVERRIDE = "Class_582cbe36"        # replaces fire-rate and bolt values of the weapon; read by cycle_rpm
+SOLDIER_READ = {FIRE_OVERRIDE, "Class_bb838ff6", "Class_743a3ce0", "Class_03db7a68", "Class_4aac041b", "Class_2fea847d"}   # by values_of
 # Recovery fields hold the factor in one of two places; only the recovery coefficient uses the second.
 SPREAD_FIELDS = [("Inc", "Field_0084b1d1", "Field_5695ee1c"), ("FiringDecCoef", "Field_2ca8533e", "Field_98a799ba"),
                  ("FiringDecOffset", "Field_1b9eef5d", "Field_5695ee1c"), ("NotFiringDecOffset", "Field_4d3f0635", "Field_5695ee1c"),
@@ -345,11 +347,25 @@ def check_tables(R, tables, write=False):
     return cells, problems
 
 
+def cycle_rpm(wb_objs, override):
+    """Shots per minute of a bolt-action weapon under a class's fire override: the arithmetic of a weapon's own rate in
+    frosty-weapons.py (bolt time / bolt speed + delay + the single-fire interval). -1 keeps the weapon's own value."""
+    logic = next(o for o in wb_objs if o["$class"] == "Class_35259f6b")["Field_f8822efa"]
+    own = {**logic, **logic["Field_eebe0fd8"]}
+    if logic["Field_16e6fa59"] != 1:
+        raise ValueError("a fire override on a weapon that is not bolt-action")
+    # Automatic and burst rates, two factors and a second delay: no class changes them, and the site would not read them.
+    if [override[f"Field_{k}"] for k in ("14c4a054", "5bd8006c", "9e0fcbc7", "681db7bb", "19b2eed9")] != [-1, -1, 1, 1, -1]:
+        raise ValueError("a fire override changes a value the site does not read")
+    rate, delay, time, speed = (shortest(own[k] if override[k] == -1 else override[k]) for k in ("Field_be31b12d", "Field_caf2ace0", "Field_a1abbce8", "Field_1c57216a"))
+    return 60.0 / (time / speed + delay + 60.0 / rate)
+
+
 def soldier_effects(R, wc, weapon_types, folders, weapon_files, ladder):
     """({SOLDIER_EFFECTS key: values}, problems) from the weapon files."""
     neutral, problems = defaults(), []
 
-    def numbers(key, found):
+    def numbers(key, found, wb_objs):
         """The site's fields for one weapon's effects under one selector."""
         for (route, _), o in found.items():
             if o["$class"] not in SOLDIER_READ and o["$class"] not in SOLDIER_NOT_SHOWN and o["$class"] not in ADS_TIME:
@@ -369,11 +385,15 @@ def soldier_effects(R, wc, weapon_types, folders, weapon_files, ladder):
         changed = {field: value for field, value in v.items() if value != neutral[field]}
         if set(changed) - set(TRAIT_FIELDS):
             raise ValueError(f"SOLDIER_EFFECTS {key}: the site model does not read {sorted(set(changed) - set(TRAIT_FIELDS))}")
-        return {field: shortest(changed[field]) for field in TRAIT_FIELDS if field in changed}
+        fields = {field: shortest(changed[field]) for field in TRAIT_FIELDS if field in changed}
+        rpm = {cycle_rpm(wb_objs, o) for o in found.values() if o["$class"] == FIRE_OVERRIDE}
+        if len(rpm) > 1:
+            raise ValueError(f"SOLDIER_EFFECTS {key}: more than one fire override")
+        return {**fields, **({"rpm": rpm.pop()} if rpm else {})}
 
     result = {}
     files = {weapon: weapon_file(R, wc, folders[weapon], weapon_files) for weapon in weapon_types}
-    sway = {}
+    sway, rpm_by_weapon = {}, {}
     for weapon, (wb_objs, *_) in files.items():
         sway[weapon] = 1
         if SWAY_PENALTY in {route.lower() for route in R.imports(wb_objs)}:
@@ -386,11 +406,17 @@ def soldier_effects(R, wc, weapon_types, folders, weapon_files, ladder):
     for key, (weapon_type, route) in SOLDIER.items():
         selector = R.load(route)[0][0]["$guid"].lower()
         try:
-            values = {weapon: numbers(key, selector_effects(R, files[weapon], selector, f"{weapon} {key}", 2 if key == "steadyAim" else 1))
+            values = {weapon: numbers(key, selector_effects(R, files[weapon], selector, f"{weapon} {key}", 2 if key == "steadyAim" else 1),
+                                      files[weapon][0])
                       for weapon in weapon_types}
         except ValueError as error:
             problems.append(str(error))
             continue
+        # Each rifle stores its own faster bolt, so the resulting rate is kept per weapon.
+        own_rpm = {weapon: v.pop("rpm") for weapon, v in values.items() if "rpm" in v}
+        if own_rpm and set(own_rpm) != {w for w, t in weapon_types.items() if t == weapon_type}:
+            problems.append(f"SOLDIER_EFFECTS {key}: the fire override is not on every {weapon_type} and only there: {', '.join(sorted(own_rpm))}")
+        rpm_by_weapon[key] = own_rpm
         rows.append((key, weapon_type, values, {}))
     for key, weapon_type, values, nothing in rows:
         own = [v for w, v in values.items() if weapon_type in (None, weapon_types[w])]
@@ -398,7 +424,8 @@ def soldier_effects(R, wc, weapon_types, folders, weapon_files, ladder):
         if odd:
             problems.append(f"SOLDIER_EFFECTS {key}: not the same on every {weapon_type or 'weapon'} and only there: {', '.join(odd)}")
         else:
-            result[key] = shortest(own[0]) if key == "sniperSwayPenalty" else own[0]
+            result[key] = shortest(own[0]) if key == "sniperSwayPenalty" else \
+                {**own[0], **({"rpmByWeapon": rpm_by_weapon[key]} if rpm_by_weapon[key] else {})}
     return result, problems
 
 

@@ -946,7 +946,16 @@
       "adsTimeTierMod": 1
     },
     "recon": {
-      "weaponSwayMult": 0.4444444
+      "weaponSwayMult": 0.4444444,
+      "rpmByWeapon": {
+        "m2010esr": 47.999969359933594,
+        "sv98": 41.86042617628284,
+        "psr": 42.35291128023148,
+        "miniscout": 51.428510791787346,
+        "l115": 50.611193733857924,
+        "interdictor": 35.92812541679202,
+        "elr40": 39.13041776932687
+      }
     },
     "steadyAim": {
       "mountedRecoilTierMod": 3

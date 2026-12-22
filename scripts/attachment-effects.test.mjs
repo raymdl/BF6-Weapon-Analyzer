@@ -50,6 +50,12 @@ test('breakdown rows run from the bare weapon to the full build, each on top of 
   }
 });
 
+test('Recon cycles a bolt-action rifle faster and changes no other weapon', () => {
+  const recon = { soldier: { cls: 'recon', path: 'sniper' } };
+  assert.ok(build(weapon('m2010esr'), recon).rpm > weapon('m2010esr').rpm);
+  assert.equal(build(weapon('svdm'), recon).rpm, weapon('svdm').rpm);
+});
+
 test('screenshot-backed sidearm brakes retain their name with source-specific cost and sway', () => {
   for (const id of ['p18', 'es57', 'm45a1', 'ggh22', 'vz61']) {
     const w = weapon(id);

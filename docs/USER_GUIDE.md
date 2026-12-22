@@ -151,7 +151,8 @@ ADS time tier may save 67 ms and the second 50 ms. A step beyond the last tier s
 stat whose contributions cancel shows ±0 in grey.
 
 With a soldier class selected, the panel is headed Attachment / Class Effects and the class's
-weapon trait has its own row. Favorable indicators follow each stat's direction: higher damage/velocity,
+weapon trait has its own row. **Rechamber Time** is Recon's faster bolt on the bolt-action
+rifles; it also raises their fire rate and shortens time to kill. Favorable indicators follow each stat's direction: higher damage/velocity,
 or lower reload time/dispersion. They apply to individual stats only.
 
 **Weapon Sway** shows the percentage change from sight, muzzle, barrel and magazine
