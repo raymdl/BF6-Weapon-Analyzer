@@ -56,9 +56,9 @@ It is the fixture they replay.
 
 ## Deferred until one real update has exercised steps 1 to 5
 
-- The Stage 6 scan scripts as maintained scripts with stored baselines, and merging Stage 6
-  with the Stage 8 bug list into one defect pass.
-- A scripted availability census, and a kill-switch state census in place of the diff.
+- Merging Stage 6 with the Stage 8 bug list into one defect pass. The Stage 6 scans and the game-logic
+  comparison are maintained scripts since 21 December 2026 (`frosty-update-scans.py`, `frosty-graph-diff.py`).
+- A kill-switch state census in place of the diff.
 - Splitting the guide into a runbook and a reference: done on 21 December 2026
   ([runbook](../GAME_UPDATE_GUIDE.md), [reference](../GAME_UPDATE_REFERENCE.md)), before a real update had
   run Stages 0 and 2, at the operator's request.

@@ -72,6 +72,7 @@ affected stat and adds a one-line footnote; the detail stays in this file.
 | 38 | Low-Profile Stubby with the CQB Sights | PW7A2 | Visual error | When aiming, the soldier's left hand stands in front of the folded iron sight and covers the front post, so the sight cannot be used. | Not modelled |
 | 39 | Weapon packages (loadout menu) | All weapons | Suspected game error | A package chosen for a weapon is forgotten when another weapon is equipped: the first weapon goes back to the package whose attachments were last edited. Started with update 2.1.3.0. Suspected cause: the update rewired the menu's Equip handlers, and choosing a package no longer saves it as the weapon's active package. | Not modelled |
 | 40 | Bipod; Classic Grip Pod and QD Grip Pod, deployed | Bipod: L115. Grip pods: L115, Interdictor | Suspected game error | These use the mounted recoil reduction of the automatic weapons and DMRs. The other bolt-action rifles use a stronger bolt-action version. Recoil kept when mounted: about 54% (bipod) and 61% (grip pods), against about 16%. Source files only; not recorded in game. | Matches source data: the smaller reduction in the Mounted stance (marked †) |
+| 41 | Frangible | Mk 24 | Suspected game error | Costs 20 points; every other weapon's Frangible costs 15 since update 2.1.2.0. EA's notes for that update say the Mk 24 cost was corrected, but it did not change. | Matches source data: cost 20 |
 
 Entry 5 was removed on 14 October 2026 (see
 [rejected findings](ATTACHMENT_BUGS_METHOD.md#review-method-and-rejected-findings)); numbers are not reused.
@@ -288,7 +289,7 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   offer Hollow Point the cost is 15 (34 weapons) or 20 (18 weapons).
 - **Frosty data.** `Attachment_MRGGA_AMO_HollowPoint` point cost `Field_6ee865a5` is 5. The
   Mk 24's other ammunition costs follow the usual pattern: Standard 5, Penetration 5,
-  Lightweight 10, Frangible 20.
+  Lightweight 10. Frangible is [entry 41](#41-mk-24-frangible-still-costs-20-points).
 - **Headshot multiplier (not counted as a bug).** `MRGGA_WB` uses protection index 12, which
   no other weapon uses. It gives a base headshot multiplier of 1.57, and 1.80 with Hollow
   Point. The other rifle-calibre weapons use index 11: 1.40 base and 1.57 with Hollow Point.
@@ -774,6 +775,17 @@ is not evidence about GRT-BC firing, because every burst weapon shows it.
   the other rifles.
 - **Site.** The Mounted stance uses the steps the files give; the affected attachments are marked †.
 - **What would close it.** A patch that binds the bolt-action package on these attachments.
+
+### 41. Mk 24 Frangible still costs 20 points
+
+- **Status.** Suspected game error.
+- **What happens.** Frangible costs 20 points on the Mk 24 and 15 on every other weapon that offers it.
+- **Cause.** Every weapon's Frangible cost 20 until update 2.1.2.0 lowered it to 15. That update's notes also
+  say "MK24: Corrected the attachment point cost for the Frangible ammunition attachment", but the stored
+  cost of `Attachment_MRGGA_AMO_Frangible` has been 20 in every build from 2.1.1.0 to 2.1.3.0. The note may
+  mean Hollow Point, whose cost is the odd one on this weapon ([entry 18](#18-mk-24-hollow-point-costs-5-points)).
+- **Site.** The site uses cost 20, from the game files. The menu showed 20 on 9 November 2026, before that
+  update; it has not been checked since.
 
 ## Description errors
 

@@ -67,15 +67,14 @@ pre-update baseline when both hold: `guard` passes (the installed client is the 
 capture was taken on), and no file in the game folder is newer than the capture's
 `asset-catalog.json` apart from the anti-cheat launcher files (`EAAntiCheat*`, `preloader*`)
 and the EA app's `InstallLog.txt` files under `__Installer` (written by a repair; ten on
-4 December 2026), which hold no game data. Then skip steps 1 to 4, write the two facts in the checklist, and do
-the runbook's steps 2 and 3, then `record` and `verify`. Graph bodies, sight files and multiplayer copies each need a folder taken on
+4 December 2026), which hold no game data. That is the normal case: `window` (a new build) and `hotfix` (a
+hotfix client) both leave the client they record as a full baseline. Graph bodies, sight files and multiplayer copies each need a folder taken on
 that same client: capture any that is missing.
 
 **One command.** From the research repo, `python scripts/frosty-update-run.py stage0` makes
 that check and stops when no baseline is needed. Otherwise (or with `--force`) it runs steps
-1 to 4, the multiplayer copies, `record` and `verify` in order, and prints what is left to do
-by hand: the rebuilt-cache follow-up capture, the `preUpdateCapture` entry, the gate checks
-the checklist and the known differences. `--dry-run` prints every command and copy and changes nothing. The steps
+1 to 4, the multiplayer copies, the client's `preUpdateCapture` entry, `record` and `verify` in order.
+`--dry-run` prints every command and copy and changes nothing. The steps
 below are what it runs; use them directly when it fails.
 
 1. **Baseline capture.** Capture the full catalog and the raw EBX for every watched route,
@@ -138,34 +137,7 @@ below are what it runs; use them directly when it fails.
    Record the executable hash and version, the Frosty archive Head and the SDK version in
    `BUILD.json`.
 5. **Keep the lists.** Reusing the route list and the IDs file on the next build is what makes
-   raw hashes directly comparable. When a hotfix client is added to the open build, capture
-   the watched routes again on that client; otherwise the next comparison mixes two updates.
-
-### The checklist
-
-Write `docs/updates/<version>-checklist.md` in the research repo and add it
-to that folder's README index:
-- identity and baseline paths, and decisions made for this update;
-- a run-order table with one row for every stage (0 to 3 and 6 to 10; Stage 6 one row
-  per scan, Stage 9 one row per step) and these columns: a tick; the step; the guide
-  stage; that update's paths and result; **cost** (wall-clock time, plus the model and
-  tokens of any worker); **found** (what the step changed or caught: site changes,
-  findings, corrections; `0` is a result and is written, not left blank). A stage that
-  does not apply says why. Cost and found are how the next review of this guide decides
-  which steps earn their place: the outcome section lists every step that found 0 on this
-  build and on the one before as a candidate to cut or narrow;
-- the patch-note watchlist (brief A: one line per note item with the asset home it points
-  at) and, the day before, the located "from" values (brief B). These locate fields; they
-  do not define the rows;
-- empty sections for change rows (Stage 7), "announced, nothing stored", "Decisions made
-  during the run", "Held for the operator" and the outcome.
-
-Change rows are created in Stage 7 from the scripted change lists. Each has: the change
-(in-game names), the change-list rows it covers, file and field, "from", "to", the
-patch-note line it carries (a label, or blank), **result** (what the files hold) and
-**site** (applied, not applicable, or not applied with the reason). "Confirmed" in the
-result column does not mean the site has the change: `frosty-check-all.py` compares the site
-data with the files (Stage 9). Working files stay in the run folders.
+   raw hashes directly comparable.
 
 **What a good baseline looks like:** baseline, graph bodies and sight files captured; failures only routes absent from the catalog
 (compare with the last capture's); a sample of raw files re-hashed against
@@ -259,17 +231,14 @@ fails.
 
 - **Hotfix** (identical layouts; no added or removed assets; no gameplay-relevant change in
   the catalog or raw hashes; the hotfix check exits 0, or every path and row it lists is
-  explained in the client entry as `hotfixCheck`): copy the runtime descriptors into the
-  open build's `capture\toolchain\` under a dated name, add the entry `client-check`
-  printed to `BUILD.json` `clients` with a `label`, `labelSource`, `catalogCheck`,
-  `rawCheck`, `hotfixCheck` and the check capture's `frostyArchiveHead` (without it no
-  script can tell the hotfix client's folders from the earlier client's, and
-  `buildpaths.py` stops), then `record` and `verify`. Take new multiplayer copies
-  (`frosty-mp-copies.py`) on the hotfix client: the build is read as of its newest client,
-  and copies dated before that client's first capture are left out. Changes only in UI or store
-  assets and `Systems/Gameplay/DataVersion` are the known non-gameplay pattern. Receipts at
-  the previous Head carry forward. Run Stage 8 if the hotfix's notes list fixes; the run
-  then ends with the report.
+  explained): run `frosty-update-run.py hotfix` with the game still closed. It writes the client's `BUILD.json`
+  entry from the check folder's files (`--why` becomes the explanation in `hotfixCheck`), adopts the check
+  capture as `capture\pre-update-<Head>-<date>`, takes what a baseline needs besides (loaded-cache catalog,
+  graph bodies, sight files when their condition holds, toolchain, strings, multiplayer copies), then records and
+  verifies. It stops when the layouts differ, when the installed `bf6.exe` is not the one that was checked, or
+  when a game file is newer than the check. Run it again after a failure: it does only what is missing.
+  Changes only in UI or store assets and `Systems/Gameplay/DataVersion` are the known non-gameplay pattern.
+  Receipts at the previous Head carry forward. Run Stage 8 if the hotfix's notes list fixes.
   - **Mode and level files** (hotfix check group `modes-levels`: `Gamemodes/` and
     `_Layers_Gameplay/`) are out of site scope, and no route list holds the level layers, so
     only their catalog record shows a change. Explain each in `hotfixCheck` by capturing the
@@ -312,6 +281,28 @@ fails.
   does not carry forward. Keep the game closed and go straight to Stage 2: compressing
   and verifying the sealed build can wait until its capture window is over.
 - A result that fits neither is held (Running unattended, item 4).
+
+### The update record
+
+`docs/updates/<version>.md` in the research repo is the one page of an update: results, decisions and final
+report. `frosty-update-record.py new` writes it once the decision is a new build (a hotfix has only its row in
+that folder's README); add the update to the README index.
+
+- **Filled by the script, never by hand:** the two builds, every scripted step with its result and time, and
+  the counts of the change lists, scans and game logic. `fill` rewrites these blocks from the check folder, the
+  run folder and `BUILD.json`.
+- **Written by hand:** what the update means in plain English; the decision; the steps a person or worker did,
+  with **cost** (time, plus a worker's model and tokens) and **found** (what the step changed or caught; `0` is a
+  result); the change rows; the outcome of every patch-note line; decisions, held items, tests and commits. A
+  step that found 0 on this update and the one before is a candidate to cut.
+- **Change rows** come from the change lists in Stage 7. Each has the change in in-game names, file and field,
+  "from", "to", the number of weapons reached, the **result** (how it was confirmed) and **site** (applied, not
+  applicable, or not applied with the reason). A confirmed result does not mean the site has the change:
+  `frosty-check-all.py` compares the site data with the files (Stage 9).
+
+`check` fails while a part is unwritten, a cell is empty, a note line stands in no row or in two, a line of
+`to-read.md` is unjudged, a step failed, or a filled block is out of date. The gate runs it. Working files stay
+in the run folder.
 
 ## Stage 2 — What `window` does
 
@@ -428,24 +419,19 @@ new. Captures and scripts are never cut; worker time is.
 
 - **Always run:** every capture (Stages 0 to 2) and every maintained script that needs no
   worker: the Stage 7 change lists and sight list with their controls, the multi-package scan,
-  the visual recoil census, `frosty-bug-rules.py`, the vehicle archetype comparison
-  and `frosty-check-all.py`. They are cheap, and they are what shows
+  the visual recoil census, the consistency scans, the game-logic comparison, `frosty-bug-rules.py`, the vehicle
+  archetype comparison and `frosty-check-all.py`. They are cheap, and they are what shows
   that nothing else changed.
 - **A worker step runs only when its inputs changed.** Its inputs are the files it reads;
   "changed" means a route of that family in the changed-route list, or a catalog addition or
-  removal in it. With none, no worker is launched and the run-order row reads "inputs
+  removal in it. With none, no worker is launched and the record's step row reads "inputs
   unchanged: <family>, <n> files identical by raw SHA-256; the <previous build> result
   stands". This holds only when the previous build's result is recorded and the step's method
   has not changed since; otherwise run it.
 
   | Worker step | Runs when any of these changed |
   |---|---|
-  | Stage 7, graph-body diff | A graph source's resource id (`Field_aa4fa860.$resourceRef`) |
-  | Stage 6, ladder, paired-field and flag/value checks | `_WeaponModifiers/CameraRecoil/GCR_*` |
-  | Stage 6, index bounds and fallback rows | A weapon, magazine, ammunition or bullet file, or the material-grid curve data |
-  | Stage 6, relative-to-default comparison | An attachment or magazine record, or its modifier package |
-  | Stage 6, description-versus-effect comparison | An attachment record, a modifier package, an `AD_*` descriptor, or the strings table |
-  | Stage 6, string-reference and text comparison | A UI metadata file, or the strings table |
+  | Stage 6, judging the scans and changed graphs | The scripts flag something new; nothing new, nothing to judge |
   | Stage 8, judging a known-issue entry | An asset behind the entry, or a note line that matches it |
   | Stage 9, new weapon, sight drawings, screenshot import data | As each section says |
 
@@ -462,7 +448,7 @@ run shows they are wrong.
 
 ## Decoding and diffing rules
 
-Not a stage: no run-order row. These rules govern every decode and diff in Stages 6 to 9, and
+Not a stage. These rules govern every decode and diff in Stages 6 to 9, and
 their two checks are part of the Stage 7 gate. (They were Stages 4 and 5 until 25 November
 2026; older checklists and notes cite those numbers.)
 
@@ -525,61 +511,48 @@ changed; noise categories re-read for stat changes.
 
 ## Stage 6 — Scans
 
-Diffing finds what changed; these scans find what is wrong, including defects sitting in the
-data for builds. Run every scan whose inputs changed (Stage 3, "Scale the run to what
-changed"), each with the previous build as a control, and give every scan a run-order row,
-run or not.
+Diffing finds what changed; these scans find what is wrong, including defects that have been in the
+data for several builds. `stage3` runs them on both builds, so the old build is the control. A flag that is new
+is a candidate to judge, not a defect.
 
-- **Ladder checks.** Families that encode one value per magnification, tier or level: recover
-  the intended ladder from the single-purpose members, then check every multi-member asset
-  against it. The 34 `GCR_*` camera-recoil assets form a strictly increasing ladder from -0.5
-  at 1.00x to 0.762266 at 10.00x; the check found the SU-230 LPVO's 1x state at 10 in 1.4.2.5
-  (fixed in 1.4.3.0). Apply the same shape to any other per-tier family before trusting it.
-- **Paired-field disagreement.** Where two fields are set together (`Field_7f1bb9d4` /
-  `Field_9532eb28` in the camera-recoil blocks), a member where they disagree is a candidate
-  defect (this isolated the SU-230).
-- **Flag and value mismatch.** Where a value is gated by a flag (`Field_bbbfe9cc` by
-  `Field_bbffe8bc`): flag `True` with a value outside the family's band; paired fields with
-  different flags; a non-zero value on a `False` flag (inert, but an unfinished edit).
-- **Index bounds and fallback rows.** Several stats are a row into a shared table: base row
-  plus steps from attachments, magazine and ammunition. For every weapon, add up each offered
-  loadout and list every combination outside the table (collateral rows 0 to 9, protection
-  0 to 14). Known: ELR-40 Single Shot with Standard (10) and Tungsten (12); the M121 A2
-  Tungsten row 10 went in 2.1.2.0 (ATTACHMENT_BUGS_RESOLVED entry 20; past the last row the panel shows
-  x0.00 while damage holds at the last row). Run it again for every new weapon and every new
-  ammunition or magazine step. For tables chosen by keyed
-  rows with a fallback row (Precision), list each weapon whose fallback differs from its
-  class; the Interdictor's 0.5 against 100 is the known case (entry 22). The site shows 100
-  for the Interdictor from its keyed row, which differs from its 1.4.3.0 source; nothing in `sim/` names it. On every new build check
-  its Precision table in the raw files; what to do with the result is in bug entry 22
-  ([ATTACHMENT_BUGS.md](ATTACHMENT_BUGS.md)).
+`frosty-update-scans.py` writes `update-scans.md` (about 40 seconds; `--selftest` replays 2.1.2.5 to 2.1.3.0 and
+requires that update's findings). It holds every scan below that names no script of its own.
+
+- **Camera-recoil ladder.** The `GCR_*` files hold one value per magnification, rising from -0.5 at 1.00x to
+  0.762266 at 10.00x. The scan flags a step that is not on that ladder, does not match the magnification in the
+  file's name, differs between its two paired fields, or is switched off while holding a value. It is the shape
+  that found the SU-230 LPVO's 1x state at the 10x value in 1.4.2.5 (fixed in 1.4.3.0).
+- **Index bounds and fallback rows.** Several stats are a row into a shared table: base row plus steps from
+  attachments, magazine and ammunition. The scan adds up every offered loadout and lists each outside the table
+  (collateral rows 0 to 9, protection 0 to 14). Past the last row the panel shows x0.00 while damage holds at
+  the last row. For Precision tables it lists each weapon whose fallback row differs from its class or is
+  missing: known are the Interdictor's 0.5 against 100
+  ([ATTACHMENT_BUGS.md](ATTACHMENT_BUGS.md) entry 22, which says what to do with it), and the SOR-300SC and
+  DB-12, which have none.
 - **Multi-package selection.** `python scripts/frosty-multi-package-scan.py --build <build>` in the research repo
   (`stage3` runs it). One
   action normally selects one shared `U_WPM_*` package; several can mean an incomplete
   selector assignment (it found ATTACHMENT_BUGS entries 1 and 2). Each hit is a candidate for
   a trace and an in-game check, not a confirmed bug.
-- **Relative-to-default comparison.** Compare each option with its weapon's **default**
-  option, never with zero (default Regular magazines usually carry draw -1). Redoing the
-  magazine review this way produced entry 10 and reclassified 128 magazines as a consistent
-  design pattern.
-- **Description-versus-effect comparison.** Group attachments by identical description text
-  plus resolved modifier set; flag groups whose text claims an effect the modifiers do not
-  apply, or the reverse. This produced most of the bug list (14 September: seven read-only
-  batches over 333 groups, 107 candidates, each checked against site data, Frosty and in-game
-  review). Rubric traps: a `+1` tier modifier can be a benefit; an effect the site does not
-  model (bipod deployment, match triggers, speedloader tubes) is not a missing effect.
-- **String-reference and text comparison.** Compare string references by role and field path
-  in each UI metadata asset, resolve each build's ids against its own strings table, and
-  compare the text: a stable id can change wording and an unchanged set can hide reassigned
-  label and description roles. Resolve a disappeared id against the **old** table. A generator that
-  reads an old description file cannot verify new wording by reproducing its old output. To
-  tie a changed string to its attachment, search the `AD_*` raw files for the id's
-  little-endian bytes.
-
+- **Relative-to-default comparison.** Each magazine, ammunition and barrel against its weapon's **default**
+  option, never against zero: default Regular magazines usually carry draw -1. A text that fails against the
+  default on a whole family of weapons is a design pattern, not a bug.
+- **Description-versus-effect comparison.** The text against the effects the attachment stores: a claimed effect
+  that is not there, or a stored one the text leaves out. Traps when judging: a `+1` tier can be a benefit; an
+  effect the site does not model (bipod deployment, match triggers, speedloader tubes) is not missing; hundreds of
+  flags are old and stand on every build, so only "New" and "Gone" are read.
+- **Changed names and descriptions.** Every text that now reads differently, resolved through each build's own
+  strings table; weapon skins are only counted. To tie a string to its attachment by hand, search the `AD_*` raw
+  files for the id's little-endian bytes.
+- **Game logic.** `frosty-graph-diff.py` compares the compiled expression graphs (spotting, health
+  regeneration, traits, movement), most of which are re-baked in every update without a change. It writes
+  `graph-diff.md` and a diff per changed graph; operations it cannot name show as hashes. `NOT READ` means a body
+  was not captured or its layout is unknown while its bytes differ: capture it, or say in the record that it was
+  not compared. `--selftest` replays 2.1.2.5 to 2.1.3.0.
 - **Visual recoil census.** `python scripts/frosty-visual-recoil-census.py` in the research repo
   (arguments in its `docs/frosty/TOOLS.md`), with `--compare reference-data/frosty/visual-recoil-census.json`.
   It covers kick-animation modifiers and camera recoil, which the site does not model, so a
-  change is recorded in the checklist and reported, not applied. Replace the baseline with the
+  change is recorded in the update record, not applied. Replace the baseline with the
   new output. An object added or removed with no value change is usually new content or a
   renamed folder.
 
@@ -629,7 +602,7 @@ there. After changing any list script, run
   2.1.1.0 to 2.1.2.0 indexes the `eye` section must list `dpf_wepatt_midzoom_pac25` (the
   PA-SL 2.50x) as added on 64 weapons and the Devgru iron-sight change 122.8 to 127.1; two
   exports of one build give no rows. Assign each row like any other: a
-  changed reticle, colour, size, mesh or eye point of a sight the site draws is a checklist
+  changed reticle, colour, size, mesh or eye point of a sight the site draws is a change
   row whose site action is a redraw (Stage 9, "Sight drawings"); an added sight is new
   content; a `file` row with no `lens` row and no mesh or texture change is noise (another
   material of the same attachment).
@@ -642,10 +615,10 @@ there. After changing any list script, run
 
 Then:
 
-1. **Assign every line of `to-read.md`** to exactly one of: a checklist row; noise, with its
+1. **Assign every line of `to-read.md`** to exactly one of: a change row; noise, with its
    category; or out of scope (REDSEC, vehicles, gadgets, record only). Keep the assignment in the
    run folder (`assign-groups.tsv`: list, group, assignment, reason; the group names are those of
-   `assign-start.tsv`). The checklist records each list's row total and the unassigned count.
+   `assign-start.tsv`, new-content items included). The record's counts and its check read that file.
 
    **`lists` has already sorted every row** (`frosty-update-assign.py`, which describes each rule).
    `assign-start.tsv` gives each of the four lists' rows a group and an assignment:
@@ -678,21 +651,49 @@ Then:
    acknowledgement is a record that nobody decoded those files, so it says why that is
    acceptable. The second diff's rows (`sem-changes-other.tsv`) are read only for
    files in scope; nothing assigns them.
-2. **Create the checklist rows from the changed rows.** Group rows that are one change (the
+2. **Create the change rows from the changed rows.** Group rows that are one change (the
    same field on several weapons, a package with its bindings). For every change, read the
    same field on every other weapon and count the reach (Stage 9, "Reach of a shared
    package"): the count is what separates a deliberate change from an error.
-3. **Attach the patch notes as labels** to the rows that carry them. A row no note explains is
-   a finding in its own right (unannounced so far: the SU-230 camera-recoil fix, the PiP
-   setting binding, the 2.1.2.0 PA-SL 2.50x sight and L115 QD Grip Pod penalty).
-4. **Read the notes once as a watchlist.** First save the full text of the notes in the
-   research repo (`reference-data/patch-notes/<version>-notes.md`, with the URL and the date
-   read) and number every line, gameplay or not. Each numbered line must end up attached to a
-   row, listed as "announced, nothing stored", or listed as out of scope with the reason; the
-   count of unaccounted lines is recorded and must be 0. List every note line with no row attached as
-   "announced, nothing stored". Check the wording against what was found ("incorrect impact
-   visual effects" matched only muzzle-flash changes in 1.4.3.0: say so rather than force a
-   match).
+3. **Read the patch notes against the rows** (below). A row that neither these notes nor an
+   earlier update's explain is a finding in its own right (unannounced so far: the SU-230
+   camera-recoil fix, the PiP setting binding, the 2.1.2.0 PA-SL 2.50x sight).
+
+### Reading the patch notes
+
+Once, after the change rows exist, in one sitting:
+
+1. Save the full text as `reference-data/patch-notes/<version>-notes.md` (research repo) with the URL, the date
+   read and every line numbered, gameplay or not.
+2. In the record's "Patch notes" table, give each weapon, attachment and soldier line its own row with the change
+   row it belongs to, or "nothing stored" (see the next paragraph). Check the wording against what was found:
+   "incorrect impact visual effects" matched only muzzle-flash changes in 1.4.3.0, so say so rather than force a match.
+3. Set the rest aside by subject, one row per subject with all its line numbers (vehicles, gadgets, maps and
+   modes, interface, audio). In 2.1.3.0 that was 106 of 139 lines. "Out of scope" means not compared, not
+   "nothing changed".
+
+The record's check fails while a line stands in no row or in two.
+
+**Notes and files can be an update apart, in either direction,** and the later side does not repeat it:
+
+- *Announced first.* The 2.1.2.0 notes tuned the SVDM's and M39 EMR's recoil recovery; the files changed in 2.1.3.0,
+  whose notes say nothing about it.
+- *Changed first.* The 2.1.3.0 notes announced the L115 QD Grip Pod's moving-aim penalty, the sniper rifles' Slim
+  Angled Grip fix and the NSW4 Single-Port Brake fix; all three were in the 2.1.2.0 files.
+
+So an announced weapon, attachment or soldier change that the files do not show goes in the research repo's
+`reference-data/patch-notes/announced-not-in-files.md`, with a pattern that names the file it would land in. `fill`
+searches every later update for the waiting ones, in the change lists, the game logic and every other changed file,
+whether or not the site uses it, and lists the hits in the record. Read
+each hit, then set the line's Status (`arrived <update> <row>`), or its Checked column if it is something else. The
+record's check fails until that is done, and while a "nothing stored" line is missing from the file.
+
+Before a line is called "nothing stored", search for the item in the
+[resolved bugs](ATTACHMENT_BUGS_RESOLVED.md) and the earlier records (`docs/updates/`), and compare the older builds'
+files. Look past the files the site uses: launcher, gadget, soldier, camera, sound and animation files change without
+a row in the change lists (compare like with like: a rebuilt-cache catalog lists files that a loaded-cache one does not).
+If the change is there already, the outcome is "early", with the update and row, and that older row gets the note it lacked. A change is
+"unannounced" only when neither this update's notes nor a waiting line explains it.
 
 **A contradiction needs a second, different method.** When the files disagree with a note (a
 line with nothing stored, or a stored change that differs), the row stays "unresolved" until an
@@ -715,7 +716,7 @@ reports "no change". Exceptions: a registry row no file is bound to (the `PB_C4`
 the file value stands; and a removed registry row, after which the file value applies again
 (the IGLA rows, 2.1.1.0).
 
-**Known homes** for locating the field a note points at (brief B, the watchlist pass). The
+**Known homes** for locating the field a note points at. The
 weapon blueprint is often not where a balance change lives.
 
 | Patch note says | Look in |
@@ -838,7 +839,7 @@ forward (hotfixes with no gameplay change excepted). Three inputs were skipped i
 because they were not re-read: optic field-of-view assets (entry 11), reload timing entries
 (entry 15), and the selector graph (still built from the 1.4.3.0 export, so missing later
 attachments). Re-read them from the new raw files, or record them as out of scope in the
-checklist and the report.
+update record.
 
 Report the outcome as three lists: resolved, still present, needs in-game recheck.
 
@@ -852,7 +853,7 @@ It needs no Frosty. It lists the player-facing files outside weapons whose catal
 changed, by folder group, every such file that shrank (a file that shrank lost something;
 2.1.3.0: the kill feed entry cell, 258 bytes, when the bot marker stopped showing), and the
 attachment menu records that share one key set with different in-game names. It also lists kill-switch rows added, removed or flipped, which
-covers the non-weapon rows the availability census does not read. The final report gets a "What else changed" section from
+covers the non-weapon rows the change lists do not read. The record's plain-English part takes from
 it: the shrunken interface and soldier files a player would notice, each with what the files
 can and cannot say. Where the old build holds a copy of a shrunken file, diff it; where it
 does not, capture the new copy and add its folder to the next-update route list (Stage 2,
@@ -939,7 +940,7 @@ confirmed in the game's own code.
 weapons it reaches from the `Attachment_*` records and the equipment lists, not from one worker's rows.
 
 **What was not read.** A site value that is computed or inferred from other weapons' rows says so in its
-checklist row, with the inputs that were read on this build.
+change row, with the inputs that were read on this build.
 
 **Labels and source records.** Verified-through labels and the footer build come from `--stamp`, never
 from a hand edit. Set `lastVerified` in `live-baseline.json` to the new build once the comparison is
@@ -949,7 +950,7 @@ is marked `status: historical` with a note, and a new patch-notes page becomes a
 explicit decision.
 
 **The gate** (`frosty-update-gate.py`) prints PASS only when all of these hold: the data validation,
-every site check, the records check, no empty checklist cell, and a mapping
+every site check, the records check, a complete update record, and a mapping
 file that holds what the current generator writes. A run with `--skip` prints INCOMPLETE.
 
 ### Site-to-game mapping
@@ -990,14 +991,14 @@ Run this on every new build, after Stage 9 and before the final report, sized by
 stage of the run, not something the operator has to start.
 
 1. **Who.** One fresh Fable 5.2 worker (brief K; Opus 5.5 until 7 December 2026) that has seen none of the run's reasoning. It
-   gets the checklist, the change lists with their assignments (`assign-start.tsv`, `assign-groups.tsv`),
+   gets the update record, the change lists with their assignments (`assign-start.tsv`, `assign-groups.tsv`),
    a copy of the site data, the site diff (`git diff <commit before the update>..HEAD` on the
    Analyzer) and the raw indexes. It writes a findings file in the run folder and edits
    nothing. It may hand the assignment rows to its own worker and confirms that
-   worker's findings itself. Before the hand-off, fill every result cell and run-order row of
-   the checklist; an empty cell comes back as a finding.
+   worker's findings itself. Before the hand-off, `fill` must list nothing open but the review and the
+   plain-English part.
 2. **What it checks.**
-   - **Applied rows:** for every applied checklist row, read the value again from the new
+   - **Applied rows:** for every applied change row, read the value again from the new
      build's raw file and compare it with the site data copy, every stored copy of the value
      (hip and ADS, each ammunition type), using the site diff to see what changed. It does not
      trust the Result column or the site checks, which were written by the run.
@@ -1016,13 +1017,13 @@ stage of the run, not something the operator has to start.
      `ui/` code for another copy or override of the same fact.
    - **Contradictions:** every row where the files and the notes disagree has a second method
      recorded (Stage 7), and the site follows the files.
-   - **Tests and labels:** the report's list of tests removed, updated or skipped equals the
+   - **Tests and labels:** the record's list of tests removed, updated or skipped equals the
      diff of `scripts/*.test.*`; the header date and build labels are updated.
 3. **Controls.** Plant one wrong site value and one real change filed as noise in the copies
    the worker is given; a review that reports neither is rerun.
 4. **After it.** The main session fixes each finding or records why it stands, reruns the
    Stage 9 checks if the site changed, and records the findings count and the fixes in
-   the run-order row. **A fix to a generator or reader is not done until everything it wrote
+   the record's step row. **A fix to a generator or reader is not done until everything it wrote
    is regenerated**: its dated mapping and provenance files, and whatever reads those.
 
 ## Workers
@@ -1037,9 +1038,8 @@ workers and keep the decisions in the main session. Briefs:
 | Task type | Model | Examples |
 |---|---|---|
 | A fixed script on fixed inputs with a mechanical output | Haiku 5.5 (`haiku-worker` or `haiku-reader`, Medium) | Strings diff, list rechecks, running a maintained script and reporting its counts |
-| Decode and compare with a known method | Sonnet 5.5 | Parts A, B and C, registry review, generators, bug-entry judging, attachment graph diff, Stage 6 scans |
+| Decode and compare with a known method | Sonnet 5.5 | Parts A, B and C, registry review, generators, bug-entry judging |
 | Designs its own method, or its answer can be "nothing else changed" | Opus 5.5, or two independent Sonnet 5.5 workers compared | Judging `to-read.md`, reader blind-spot checks |
-| Availability census | Sonnet 5.5, not Haiku | It must notice when its own rule is wrong (the DRS-IAR Synthetic Tip) |
 | Site integration | Opus 5.5 (the main session) | Stage 9 |
 
 A wrong "nothing found" is the costly failure, and an independent second pass catches more
@@ -1050,17 +1050,12 @@ weapon are separate steps and commits.
 
 | When | Worker task | Brief | Model |
 |---|---|---|---|
-| The day before, once the notes are out | Locate the fields the notes point at in the files already held, and the same field on other items | B | Sonnet |
-| While the Stage 1 capture runs | Turn the notes into the watchlist: one line per item with the asset home it points at | A | Haiku |
-| Stage 6 | One consistency scan per worker, with the previous build as control | E | Sonnet |
-| Stage 7 | Assign every line of `to-read.md` to a checklist row, noise or out of scope | J | Opus, or two Sonnet compared |
-| Stage 7, watchlist pass | For each note line, find the rows that carry it and compare EA's values with the stored ones | G | Sonnet |
-| Stage 7, new content | Availability census of every added attachment, ammunition choice, weapon and gadget | H | Sonnet |
+| Stage 7 | Assign every line of `to-read.md` to a change row, noise or out of scope | J | Opus, or two Sonnet compared |
 | Stage 8 | One known-issue list per worker | F | Haiku to match, Sonnet to judge |
 | Stage 9, new weapons | One worker per part (A, B, C): reproduce the roster, then propose | I | Sonnet |
 | Stage 10 | Independent review of the finished update, with two planted errors as controls | K | Fable |
 
-Launch independent workers together; Stages 6 and 8 can start as soon as the changed-route
+Launch independent workers together; Stage 8 can start as soon as the changed-route
 list exists.
 
 **Not delegated:** any Frosty run, the Stage 1 decision, `seal`, `record`, `BUILD.json`,
@@ -1069,10 +1064,10 @@ integration. Check every worker result against the files before recording it, wh
 model (about one Haiku run in four had a disclosed rule slip in the 7 October 2026 tests,
 which covered bounded read-only tasks only).
 
-**Controls.** Every diff or availability worker runs an addition and a removal control: a
+**Controls.** The scripts carry their own. A worker that diffs or judges availability itself runs an addition and a removal control: a
 known change on the previous build pair that its method must find. The permanent removal
 control is the DRS-IAR Synthetic Tip (Stage 7). A failed control means the step is redone with
-a corrected rule or a stronger model before the stage is ticked; pointing at another worker's
+a corrected rule or a stronger model; pointing at another worker's
 partial result does not cover it.
 
 **Reconcile before reporting.** List every place where worker reports disagree (counts,
@@ -1088,9 +1083,9 @@ new document per investigation.
 
 **Lessons do not go into these pages on update day.** No edits to the runbook, this reference, the
 skill or the worker briefs during a run or on the day of one; a script fix needed to finish the run
-is allowed and recorded in the checklist. The rule is against turning each incident into a
+is allowed and recorded in the update record. The rule is against turning each incident into a
 rule the day it happens; a planned review of the whole procedure may change these files on
-any day (operator, 8 December 2026). A lesson is written in the report's "After the
+any day (operator, 8 December 2026). A lesson is written in the record's "After the
 run" section and reviewed later in a batch. When it is adopted it becomes, in this order: a
 check in a script that fails the run, with a control on a saved build pair; a line in
 reference material; a line here only when neither is possible
@@ -1103,13 +1098,10 @@ research the operator asks for.
 
 Where things are recorded:
 
-- **The update's own report, `docs/updates/<version>-report.md` (research repo).** The run
-  writes it as its final report. Anything done after the run closes goes in an "After the
-  run" section at its end, added by the session that does the work: follow-up findings with
-  their lead links, corrections to the report, each lesson with the guide rule it became,
-  and what waits on the operator (in-game looks and decisions). The run's own sections are
-  not rewritten; a correction is stated in the new section. This is the one place to read an
-  update's results, issues and lessons together (first used for 2.1.3.0).
+- **The update record.** Anything done after the run closes goes in its "After the run" section, added by the
+  session that does the work: follow-up findings with their lead links, corrections, each lesson with the rule it
+  became, and what waits on the operator. The run's own parts are not rewritten; a correction is stated in that
+  section. Updates up to 2.1.3.0 have a checklist and a report instead.
 
 - **[`docs/frosty/`](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/README.md)**: new field meanings in the
   [field map](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/FIELD_MAP.md), asset links in the [data graph](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/DATA_GRAPH.md),

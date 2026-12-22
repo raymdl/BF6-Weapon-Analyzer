@@ -131,8 +131,8 @@ this step never blocks the rest of Stage 9, and it runs after the weapon or opti
    change the build paths. The optic scripts are in 2.1.2.5's `optic-redraw-2026-12-07` and still
    read meshes and kept inputs from the sealed 2.1.2.0 folders. The iron-sight scripts are in
    2.1.3.0's `iron-redraw-2026-12-17`, which holds its own inputs; its `README.txt` lists the
-   steps for adding or redrawing a sight. Record what had to change in the checklist's
-   "Decisions made during the run".
+   steps for adding or redrawing a sight. Record what had to change in the update
+   record's "Decisions made during the run".
 3. **Draw** by the recipe in the research repo's
    [sight drawings](https://github.com/raymdl/BF6-Frosty-Research/blob/main/docs/frosty/ATTACHMENTS.md#sight-drawings-2120-17-november-2026)
    section. Each recipe needs FrostyCmd exports of meshes (and for an optic its shader state
