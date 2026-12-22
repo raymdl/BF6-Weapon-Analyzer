@@ -144,10 +144,13 @@ no barrel, the default ammunition, and the default magazine without its handling
 shifts. The default barrel and magazine therefore show their own effects, such as
 Basic's faster ADS time and the standard magazine's faster draw. A chip stays at
 ±0 when two attachments cancel each other.
-Hover or tap a chip to see what each part changes, with its tier step or multiplier,
-and the net when more than one part contributes. Each row is measured on top of the rows
+Hover or tap a chip to see the bare weapon's value (Base), what each part changes with its
+tier step or multiplier, the net change when more than one part contributes, and the value
+with this loadout (Final). Weapon Sway is a percentage of the bare weapon's, and the two
+Spread Recovery chips show changes only. Each row is measured on top of the rows
 above it, so the rows add up to the net (give or take the last rounded digit): the first
-ADS time tier may save 67 ms and the second 50 ms. A step beyond the last tier shows ±0. A
+ADS time tier may save 67 ms and the second 50 ms. A + tier helps and a − tier hurts, whichever
+way the stat itself moves. A step beyond the last tier shows ±0. A
 stat whose contributions cancel shows ±0 in grey.
 
 With a soldier class selected, the panel is headed Attachment / Class Effects and the class's
