@@ -17,8 +17,8 @@ and the time-based simulation, but does not remove damage or BTK.
 ## Build and compare loadouts
 
 Select a class and weapon in the loadout panel, then select attachments, ammunition,
-magazine, and ergonomics. Before any weapon is chosen, the page offers **Or try an
-example: M433 vs AK4D**, which opens that comparison. Menus are filtered to the weapon's supported selections.
+magazine, and ergonomics. Before any weapon is chosen, the page names its
+main panels, links this guide and offers **Or try an example: M433 vs AK4D**, which opens that comparison. Menus are filtered to the weapon's supported selections.
 A shared rail has one menu labeled **Laser / Light** or **Grip / Laser / Light**.
 Select one device for that rail; selecting another replaces it. Separate controls
 for the same rail are hidden. Combo laser/light devices count as one attachment. A new weapon resets its build to

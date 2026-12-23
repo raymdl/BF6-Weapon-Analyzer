@@ -213,7 +213,13 @@ body:not(.is-popout){max-width:1700px;width:100%;margin:0 auto;background:var(--
 .main::-webkit-scrollbar-thumb{background:var(--border)}
 .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:6px;text-align:center}
 .empty-t{font-size:1rem;color:var(--text)}
-.empty-what{font-size:.7rem;color:var(--muted);margin-top:4px}
+.empty-what{display:grid;grid-template-columns:auto auto;gap:5px 14px;margin:12px 0 6px;font-size:.7rem;text-align:left}
+.empty-what dt{color:var(--text)}
+.empty-what dd{margin:0}
+.empty-more{font-size:.7rem}
+.empty-more a{color:inherit;text-decoration:underline}
+.empty-tip-touch{display:none}
+@media (hover:none){.empty-tip-hover{display:none}.empty-tip-touch{display:inline}}
 .empty-hint-narrow{display:none}
 .empty-hint-narrow b{color:var(--accent2);font-weight:600}
 .att-placeholder{font-size:.68rem;color:var(--muted);padding:2px 0 4px}
@@ -901,6 +907,8 @@ body.rc-plot-expanded{overflow:hidden}
 .wbtn.p1.p2{background:rgba(130,100,180,.13);border-left-color:var(--accent2);color:var(--accent2)}
 /* Footer */
 .footer{font-size:0.65rem;color:var(--muted);padding:5px 14px;border-top:1px solid var(--border);background:var(--bg2);flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* The credits and links need about 1336px on one line; the smaller text keeps a 1280px window to one row. */
+@media (min-width:1260px) and (max-width:1340px){.footer{font-size:0.61rem}}
 
 /* The three-column recoil layout reserves 240 + 375 + 375 plus two 14px gaps —
    1018px of track that never shrinks. Narrower than that it kept its size and

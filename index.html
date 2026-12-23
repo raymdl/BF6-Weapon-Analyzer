@@ -134,7 +134,13 @@
       <div class="empty-t">Select a weapon to begin</div>
       <div class="empty-hint-wide">Choose a type and weapon from the sidebar</div>
       <div class="empty-hint-narrow">Tap <b>Loadout</b> above to choose a type and weapon</div>
-      <div class="empty-what">Damage and time-to-kill by range &nbsp;·&nbsp; Simulated recoil and spread &nbsp;·&nbsp; Every attachment's effect</div>
+      <dl class="empty-what">
+        <dt>Overview</dt><dd>Core stats and in-game ratings</dd>
+        <dt>Comparison Chart</dt><dd>Damage, bullets to kill and time to kill by range</dd>
+        <dt>Recoil &amp; Spread</dt><dd>Simulated spray, as a plot or on a soldier target</dd>
+        <dt>Attachment Effects</dt><dd>What your attachments change, stat by stat</dd>
+      </dl>
+      <div class="empty-more"><span class="empty-tip-hover">Hover a stat or control for an explanation</span><span class="empty-tip-touch">Tap a stat, or hold a control, for an explanation</span> &nbsp;·&nbsp; <a href="https://github.com/raymdl/BF6-Weapon-Analyzer/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">User guide</a></div>
       <button class="empty-example" id="emptyExampleBtn" type="button">Or try an example: M433 vs AK4D</button>
     </div>
     <div id="statsArea" style="display:none">
@@ -339,7 +345,7 @@
     </div>
   </main>
 </div>
-<div class="footer"><span>Data: <span id="footer-data-status">Frosty v2.1.3.0 (reviewed 21 DEC 2026)</span> &nbsp;·&nbsp; Baseline: <a href="https://sym.gg" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">sym.gg</a> v1.4.2.0 (18 AUG 2026) &nbsp;·&nbsp; Spread decay model: <a href="https://www.youtube.com/@Dr.SmileyHenry" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Dr. Smiley Henry</a> &nbsp;·&nbsp; Spray pattern reference: <a href="https://www.youtube.com/@TheXclusiveAce" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TheXclusiveAce</a> &nbsp;·&nbsp; Weapon data: <a href="https://www.youtube.com/@SORROW_Main" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SORROW</a> &nbsp;·&nbsp; Data Validation: <a href="https://www.reddit.com/user/SheetOnMyFace/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SheetOnMyFace</a></span><span>Discord: Raymdl &nbsp;·&nbsp; <a href="https://github.com/raymdl/BF6-Weapon-Analyzer" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">GitHub</a> &nbsp;·&nbsp; <a href="https://www.reddit.com/user/lanixal/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Reddit</a></span></div>
+<div class="footer"><span>Data: <span id="footer-data-status">Frosty v2.1.3.0 (reviewed 21 DEC 2026)</span> &nbsp;·&nbsp; Baseline: <a href="https://sym.gg" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">sym.gg</a> v1.4.2.0 (18 AUG 2026) &nbsp;·&nbsp; Spread decay model: <a href="https://www.youtube.com/@Dr.SmileyHenry" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Dr. Smiley Henry</a> &nbsp;·&nbsp; Spray pattern reference: <a href="https://www.youtube.com/@TheXclusiveAce" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TheXclusiveAce</a> &nbsp;·&nbsp; Weapon data: <a href="https://www.youtube.com/@SORROW_Main" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SORROW</a> &nbsp;·&nbsp; Data Validation: <a href="https://www.reddit.com/user/SheetOnMyFace/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SheetOnMyFace</a></span><span><a href="https://github.com/raymdl/BF6-Weapon-Analyzer/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">User guide</a> &nbsp;·&nbsp; Discord: Raymdl &nbsp;·&nbsp; <a href="https://github.com/raymdl/BF6-Weapon-Analyzer" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">GitHub</a> &nbsp;·&nbsp; <a href="https://www.reddit.com/user/lanixal/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Reddit</a></span></div>
 
 <dialog class="rc-expanded-plot" id="rcExpandedPlot" aria-labelledby="rcExpandedPlotTitle">
   <div class="rc-expanded-header"><span id="rcExpandedPlotTitle">Recoil / Spread Plot</span><button class="rc-touch-btn" id="rcCloseExpandedPlot" type="button">Close</button></div>
