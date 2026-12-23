@@ -6485,15 +6485,15 @@
     },
     "L3325": {
       "id": "L3325",
-      "title": "Stored carriers of the hit-quality factor and the anti-air factor 2: source search exhausted",
+      "title": "Stored carriers of the hit-quality factor and the anti-air factor 2",
       "status": "exhausted",
-      "statusNote": "Candidates recorded; mechanism cannot be read from saved data.",
-      "date": "2026-10-09",
+      "date": "2026-12-23",
       "receipts": [
-        "frosty-2026-10-09-L3325-vehicle-damage-factor-candidates.json"
+        "frosty-2026-10-09-L3325-vehicle-damage-factor-candidates.json",
+        "frosty-2026-12-23-L4141-vehicle-thresholds-and-damage-candidates.json"
       ],
-      "summary": "Dead end for source-only research. Every projectile stores 0.75, every grid cell stores 2, and only the three mobile anti-air rounds store a flag of 1 where other rounds store 2. These equal the untraced factors of L3322 and L3323, but the first two never vary and the flag is unnamed, so stored data cannot show how the game uses them. 36 raw-offset checks matched.",
-      "reopenWhen": "An in-game reading per hit direction, a build in which one of these values changes together with an official figure, or a name for Field_84b71f89.",
+      "summary": "None of the four candidate fields is a damage factor by name: Field_7fa53094 is DamageProtectionThreshold, Field_be8c8762 is HitReactionWeaponType, Field_84b71f89 fits StopTrailEffectOnUnspawnFrameDelay and Field_58d24a64 fits MaxAttachableInclination. Both factors stay untraced.",
+      "reopenWhen": "Damage readings per hit direction, or a consumer of HitTypeAngles and DamageModifierCurve is read.",
       "refs": []
     },
     "L3326": {
@@ -6680,14 +6680,14 @@
     },
     "L3340": {
       "id": "L3340",
-      "title": "Stored blast falloff curves: six curve files give the shape of blast damage with distance for the frag grenade, C-4, the Glaive and vehicle shells",
+      "title": "Stored blast falloff curves",
       "status": "finding",
-      "statusNote": "Curve points and users read; axes named by three value agreements; point modes not interpreted.",
-      "date": "2026-10-09",
+      "date": "2026-12-23",
       "receipts": [
-        "frosty-2026-10-09-L3340-blast-falloff-curves.json"
+        "frosty-2026-10-09-L3340-blast-falloff-curves.json",
+        "frosty-2026-12-23-L4142-embedded-blast-curves.json"
       ],
-      "summary": "Six stored curve files give blast damage as a fraction of full damage against distance as a fraction of the blast radius. 18 explosion objects import one through Field_0839b22b: the frag grenade, C-4, the Glaive, and the vehicle shells and missiles EA gave a 20 percent minimum (their curves end at 0.2). The 25 percent vehicle curve times the 5 m radius gives EA's HEAT-MP-T lethal radius of 1.25 m. Launcher rockets, mines, bombs and 40 mm grenades have no curve. 106 raw-offset checks matched.",
+      "summary": "Six curve files, plus curves stored inside the explosion for launchers, 40 mm grenades, the mortar and thrown grenades (L4142).",
       "reopenWhen": "An in-game blast reading at a measured distance, or a decoded meaning for the point modes and tangents.",
       "refs": []
     },
@@ -6771,14 +6771,14 @@
     },
     "L3347": {
       "id": "L3347",
-      "title": "Vehicle disabled (critical health) thresholds are stored on the vehicle root: two fields named by the CB90's registry rows",
+      "title": "Vehicle disabled (critical health) thresholds are stored on the vehicle root",
       "status": "finding",
-      "statusNote": "Fields named as a pair by registry agreement; order within the pair inferred.",
-      "date": "2026-10-09",
+      "date": "2026-12-23",
       "receipts": [
-        "frosty-2026-10-09-L3347-vehicle-disabled-thresholds.json"
+        "frosty-2026-10-09-L3347-vehicle-disabled-thresholds.json",
+        "frosty-2026-12-23-L4141-vehicle-thresholds-and-damage-candidates.json"
       ],
-      "summary": "Two fields on the vehicle root, Field_1a7c18f1 and Field_6497ebc7, are the disabled-state thresholds, named by the CB90 whose registry rows DisabledDamageThreshold and ClearDisabledDamageThreshold hold the same 400. Tanks store 200 and 400, armoured transports and attack helicopters 200 and 300, the UH60 250 and 500. Which of the two is the entry threshold is not stored. 114 raw-offset checks matched.",
+      "summary": "The disabled pair is Field_fcca922b and Field_1a7c18f1, equal on 51 of 52 vehicle roots; Field_6497ebc7 is LowHealthThreshold, a separate inherited field (L4141).",
       "reopenWhen": "An in-game reading of the health at which the critical state starts and ends.",
       "refs": []
     },
@@ -8284,13 +8284,14 @@
     "L4078": {
       "id": "L4078",
       "title": "Census: ricochet and cover penetration",
-      "status": "exhausted",
-      "date": "2026-10-30",
+      "status": "finding",
+      "date": "2026-12-23",
       "receipts": [
-        "frosty-2026-10-30-L4078-ricochet-penetration-census.json"
+        "frosty-2026-10-30-L4078-ricochet-penetration-census.json",
+        "frosty-2026-12-23-L4140-surface-penetration-flags.json"
       ],
-      "summary": "On 2.1.1.0 the M4A1 grid collateral control reproduces (0.750001), ricochet has no string, registry row, descriptor name or listing input, and the unnamed grid classes 6aa794ef/7d765f18/d4177d69 (25/150/1,655 Abbasid objects) offer no control-qualified wall-penetration lead.",
-      "reopenWhen": "A registry row or descriptor names a Class_d4177d69/Class_7d765f18 field, an asset names grid target material IDs, or an expression graph/delegate takes a penetration-, cover- or ricochet-named input.",
+      "summary": "Class_7d765f18 is MaterialRelationPenetrationData with one flag, NeverPenetrate, and Class_d4177d69 is MaterialRelationDamageData. L4140 reads the flag per surface. Bullet classes hold no ricochet value that has been read.",
+      "reopenWhen": "An in-game penetration test, or the ricochet fields of the bullet class are named.",
       "refs": []
     },
     "L4079": {
@@ -8979,6 +8980,102 @@
       ],
       "summary": "The third-person beam effect. Each laser effect object names its own beam in Field_3ebc21d9 (..._1P) and the beam others see in Field_b2ec59f7 (..._3P). The second is empty on 5 mW Red, 50 mW Violet and the red light and laser combination and filled on the other five, which is the site laserVisible value on all eight and agrees with the in-game descriptions that state it. A combination device holds a second effect for its flashlight, which others do see.",
       "reopenWhen": "A laser is seen in game against its stored value.",
+      "refs": []
+    },
+    "L4139": {
+      "id": "L4139",
+      "title": "Field, type and enum names from 12 older Frostbite games",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4139-cross-game-field-names.json"
+      ],
+      "summary": "33,674 BF6 hashes have a likely name: 13,847 of 36,647 field hashes, the rest types and enum members. A type keeps its GUID between Frostbite games and a name hash depends only on the name, so shared types name fields by table order and enum members by value. Every rule was scored on held-out names. Names are hypotheses and do not show how the game uses a value.",
+      "reopenWhen": "A newer Frostbite game with readable names is available (skate. stores each name beside its hash in RFL2 EBX), or the BF6 name-hash seed is found.",
+      "refs": []
+    },
+    "L4140": {
+      "id": "L4140",
+      "title": "Which surfaces the material grid says bullets never penetrate",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4140-surface-penetration-flags.json"
+      ],
+      "summary": "The grid stores a NeverPenetrate flag per bullet and surface material. 34 surface materials carry it for every infantry bullet read, including rock and asphalt, sandbags, cinder block and plaster; cardboard, chain-link with tarp, curtains, bottles and corrugated sheet do not. Weapon and ammunition make no difference on world surfaces. No flag is not proof that a bullet passes.",
+      "reopenWhen": "A firing-range or live test shoots a target behind a flagged and an unflagged surface, or the thickness rule is found in the physics material properties.",
+      "refs": []
+    },
+    "L4141": {
+      "id": "L4141",
+      "title": "Vehicle health thresholds and lock-on fields named",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4141-vehicle-thresholds-and-damage-candidates.json"
+      ],
+      "summary": "A vehicle stores DisabledDamageThreshold (Field_fcca922b) and ClearDisabledDamageThreshold (Field_1a7c18f1), equal on 51 of 52 roots, and a separate inherited LowHealthThreshold (Field_6497ebc7). Tanks store 200, 200 and 400 (Abrams, Leopard). The IGLA and Stinger value raised to 1500 in 2.1.3.0 is CheckVisibilityLength of the locking controller.",
+      "reopenWhen": "An in-game reading of the health at which a tank enters the critical state (400 or 200).",
+      "refs": []
+    },
+    "L4142": {
+      "id": "L4142",
+      "title": "Blast damage steps stored inside the explosion: RPG, launchers, M320, mortar, grenades",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4142-embedded-blast-curves.json"
+      ],
+      "summary": "An explosion can hold its falloff curve itself (Field_0df20cb3 BlastDamageFalloffCurve) or import a file (Field_0839b22b), and Field_1e37503e UseBlastDamageFalloffCurve switches it on. The RPG, MBT LAW, Glaive, Panzerfaust 3, Stinger, IGLA, M320 HE and Thermobaric, mortar HE, anti-tank grenade and mini frag all use a stored curve in steps.",
+      "reopenWhen": "A measured blast reading disagrees with a step, or the Glaive is tested at 2 m (it stores two curves).",
+      "refs": []
+    },
+    "L4143": {
+      "id": "L4143",
+      "title": "Underbarrel launchers in play: M320 HE, Smoke, Thermobaric and M26 Dragon's Breath",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4143-underbarrel-launcher-profile.json"
+      ],
+      "summary": "The M320 fires at 63 m/s with no drag and almost no drop for the first quarter second, arms after 0.02 s, reloads in 2.28 s and stores 1 loaded and 2 magazines with a 30 s refill delay and 0 passive refill. The M26 option fires 12 Dragon's Breath pellets of 5 to 2.5 damage, 5 in the magazine and 10 spare.",
+      "reopenWhen": "A range or drop reading for the M320, or the burn damage of the M26 is decoded.",
+      "refs": []
+    },
+    "L4144": {
+      "id": "L4144",
+      "title": "Score rules of Conquest, Domination and King of the Hill, read from the round graphs",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4144-mode-score-rules.json"
+      ],
+      "summary": "Conquest: each bleed tick costs the team with fewer flags as many tickets as the leading team holds flags; level flags cost nothing. The tick is 5 s, moved between 2 and 8 s by comparing flag losses with twice the deaths. King of the Hill pays 1 point per 1 s tick to the holder while uncontested. Domination ticks every 4 s and adds a per-team count, read as flags held.",
+      "reopenWhen": "A match recording disagrees with a tick size or interval, or a server playlist value is found.",
+      "refs": []
+    },
+    "L4145": {
+      "id": "L4145",
+      "title": "Breakthrough attacker tickets per map and sector, and the sector clock",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4145-breakthrough-tickets.json"
+      ],
+      "summary": "Attackers start with the first sector's SectorValue (200 to 275 by map). Taking a sector adds a stored value (50 to 250), never above the starting count. Each map's Gameplay file stores the values. The sector clock is 20 minutes in Breakthrough.",
+      "reopenWhen": "A match shows a different start or a gain that does not fit, or a map's Gameplay file changes.",
+      "refs": []
+    },
+    "L4146": {
+      "id": "L4146",
+      "title": "Round clocks of Rush and Sabotage, and the Escalation stalemate timer",
+      "status": "finding",
+      "date": "2026-12-23",
+      "receipts": [
+        "frosty-2026-12-23-L4146-round-clocks-stalemate.json"
+      ],
+      "summary": "Rush sectors last 15 minutes and Sabotage rounds 6 minutes (both stored numbers are multiplied by 60); Sabotage overtime is 15.4 seconds. Escalation's stalemate timer is 180 s in the first phase, 120 s at the start of later ones, then 60 s, 10 s shorter each time it runs out, 30 s at least.",
+      "reopenWhen": "A match shows a different clock, or the effect of the stalemate timer is wanted.",
       "refs": []
     }
   }
