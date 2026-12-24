@@ -29,6 +29,10 @@ data/check_all.sh
 # In-game sight screenshots (about 150 MB) used to check the sight drawings.
 /reference-data/Optics/
 
+# Sounds extracted from the game, for listening and comparison only. Game audio is
+# never published and nothing on the site uses it.
+/reference-data/Game Sounds/
+
 # Third-party datamined bundle kept for research only. Nothing in it is
 # authoritative for this site; see its README for what was and was not taken.
 /reference-data/companion-datamined/
