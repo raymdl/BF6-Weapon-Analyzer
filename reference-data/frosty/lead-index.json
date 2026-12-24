@@ -7187,15 +7187,15 @@
     },
     "L3379": {
       "id": "L3379",
-      "title": "Fire damage is stored as staged affectors: the incendiary grenade holds stages 2 / 0, 15 / 2.5, 10 / 7, 5 / 10 on a 0.1 interval; field names are hashes",
+      "title": "Fire damage is stored as staged affectors: ticks and damage per tick",
       "status": "finding",
-      "statusNote": "Stage values located and read; field meanings are candidates.",
-      "date": "2026-10-09",
+      "date": "2026-12-24",
       "receipts": [
-        "frosty-2026-10-09-L3379-fire-damage-affector-stages.json"
+        "frosty-2026-10-09-L3379-fire-damage-affector-stages.json",
+        "frosty-2026-12-24-L4147-fire-damage-per-tick.json"
       ],
-      "summary": "Fire damage is stored in six affector files as staged lists rather than as blast damage. The incendiary grenade holds stages 15, 10 and 5 with floats 2.5, 7 and 10 on a 0.1 interval; the airburst incendiary holds 10 / 15 on a 0.3 interval and the thermobaric grenade 8 / 2 and 5 / 1.5 on 0.4. The fields are unnamed, so whether these are damage per second by fire age is a candidate that needs one in-game reading. 58 raw-offset checks matched.",
-      "reopenWhen": "An in-game reading of health lost per second in incendiary fire.",
+      "summary": "Six affector files hold fire damage as staged lists. L4147 reads each stage as a tick count and a damage per tick.",
+      "reopenWhen": "A measured health reading in fire.",
       "refs": []
     },
     "L3380": {
@@ -9076,6 +9076,174 @@
       ],
       "summary": "Rush sectors last 15 minutes and Sabotage rounds 6 minutes (both stored numbers are multiplied by 60); Sabotage overtime is 15.4 seconds. Escalation's stalemate timer is 180 s in the first phase, 120 s at the start of later ones, then 60 s, 10 s shorter each time it runs out, 30 s at least.",
       "reopenWhen": "A match shows a different clock, or the effect of the stalemate timer is wanted.",
+      "refs": []
+    },
+    "L4147": {
+      "id": "L4147",
+      "title": "Fire damage is a tick count and a damage per tick: incendiary, thermobaric, airburst and Dragon's Breath",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4147-fire-damage-per-tick.json"
+      ],
+      "summary": "Each burn step holds a number of ticks (Field_5a3e0df7 Ticks) and a damage per tick (Field_5cc15360, unnamed). The incendiary grenade kills a full-health soldier in 2.6 s (rank 0) or 3.2 s (rank 1), in line with the operator's recollection of about 2.5 s; the per-second reading needs 11.7 to 15.2 s. Thermobaric fire adds about 17, Dragon's Breath burning 23 within 15 m and 8 to 20 m.",
+      "reopenWhen": "A measured health reading in fire, or the damage after leaving an incendiary fire.",
+      "refs": []
+    },
+    "L4148": {
+      "id": "L4148",
+      "title": "M320 HE range test: the stored flight holds, the blast steps do not",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4148-m320-he-range-test.json"
+      ],
+      "summary": "Two operator firing-range clips (23 aimed, 20 hip shots at 15, 25, 50 and 100 m dummies). Launch at 63 m/s with the delayed gravity curve predicts 13 aimed ground impacts to a constant 0.19 s delay (standard deviation 0.011 s). Hip blasts land up to about 1.2 degrees off line. Direct hits show 142 or 146; near blasts 120, 100, 51, 33 and 20, where the stored steps are 120, 90, 66, 32 and 13.",
+      "reopenWhen": "A stored source for blast damage of 100, 51 and 20 is found, or blasts are recorded at measured distances.",
+      "refs": []
+    },
+    "L4149": {
+      "id": "L4149",
+      "title": "No stored source for the M320 HE splash damage seen in game",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4149-m320-he-splash-source.json"
+      ],
+      "summary": "The range numbers 100, 51 and 20 (L4148) do not come from cluster bomblets, the registry, an older or campaign curve, one scaling factor, or any other explosion's curve. A search of 43,805 captured files found no curve with the implied fractions. The installed game is the captured client. A value set outside the captured files is possible but not shown.",
+      "reopenWhen": "Near misses with a second explosive are recorded, or a new build changes the M320 HE curve.",
+      "refs": []
+    },
+    "L4150": {
+      "id": "L4150",
+      "title": "M320 HE splash: body-part multiplier and kill-cap readings tested",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4150-m320-he-body-part-check.json"
+      ],
+      "summary": "Operator's idea, 24 December 2026. The blast stores a value of 1 for chest and abdomen and none for head or limbs, so no body-part multiplier is stored for it. A factor of about 1.57 on the stored steps would give 142, 51 and 20, but random numbers fit as well about 11% of the time. The kill numbers 100 and 33 may be the health the dummy had left and not blast steps; not shown.",
+      "reopenWhen": "RPG-7V2 near misses are recorded: plain stored steps (70, 56, 42, 28, 14) against about 1.57 times them (110, 88, 66, 44, 22).",
+      "refs": []
+    },
+    "L4151": {
+      "id": "L4151",
+      "title": "Launcher splash in game is 1.57 times the stored steps, stopping at 100",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4151-rpg-splash-range-test.json"
+      ],
+      "summary": "RPG-7V2 firing-range clips. All 11 non-kill splash numbers are 88, 66, 44 or 22, which is 1.57 times the stored 56, 42, 28 and 14. All 10 splash kills show 100, where 70 x 1.57 is 109.9. The M320 HE's 51 and 20 fit the same factor. Direct RPG hits show 126. The factor's source is not known: the files store 1 for blasts on soldiers.",
+      "reopenWhen": "Non-kill splash numbers are recorded for an explosive that is not a launcher (frag grenade, C-4), or on a player instead of a range dummy.",
+      "refs": []
+    },
+    "L4152": {
+      "id": "L4152",
+      "title": "Incendiary grenade fire measured: stored damage per tick, ticks every 0.133 s",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4152-incendiary-self-damage-clip.json"
+      ],
+      "summary": "The operator stood in their own incendiary fire from full health. The health bar drops in 15 steps of 2.5 and then 9 steps of 7, the stored steps of rank 0. Ticks come every 0.133 s and not the stored 0.1 s. Death came about 3.4 s after the first flames and 3.1 s after the first damage.",
+      "reopenWhen": "Another fire, or the same fire on a live match server, is recorded.",
+      "refs": []
+    },
+    "L4153": {
+      "id": "L4153",
+      "title": "Launcher splash factor 1.57 against the bullet body-part lists",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4153-splash-factor-head-list-check.json"
+      ],
+      "summary": "Operator's idea, 24 December 2026. 1.57 is in the bullet headshot list, but no stored link to the launchers' blasts was found: the RPG-7V2 fire setting picks no entry (index -1) and the blast cells hold no such list. Also from the operator: the targets in the clips of L4148 and L4151 were bots on a custom Portal server, which take damage as players do, not range dummies.",
+      "reopenWhen": "The use of Field_7fa53094 (2 on explosives, 1 on bullets, 0 on fire) is traced, or non-kill splash of a grenade or C-4 is recorded.",
+      "refs": []
+    },
+    "L4154": {
+      "id": "L4154",
+      "title": "Explosive splash is stored damage times 1.5625, held to the target's remaining health but never below the stored value",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4154-frag-splash-factor.json"
+      ],
+      "summary": "Frag grenade clip on Portal bots. Non-kill numbers are only 94, 62 and 31: stored 60, 40 and 20 times 1.5625 (1.25 x 1.25). Together with the RPG-7V2 and M320 HE numbers the factor is 1.5625, not 1.57. Kills show the larger of the stored damage and the health left, which explains the frag's 81, 40 and 20 and the M320 HE's 120 and 33. The factor's source is not found.",
+      "reopenWhen": "The source of 1.5625 is traced, or an explosive that does not follow the rule is recorded.",
+      "refs": []
+    },
+    "L4155": {
+      "id": "L4155",
+      "title": "C-4 follows the splash rule of L4154",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4155-c4-splash-factor.json"
+      ],
+      "summary": "C-4 clip on Portal bots. Non-kill numbers are 63 (one 64) and 31, predicted from the stored 40 and 20 steps before the clip was read. Kills on hurt bots show the stored 41 and 20. The operator's server is set up to match normal multiplayer, so the 1.5625 is normal game behaviour.",
+      "reopenWhen": "The source of 1.5625 is traced, or an explosive that does not follow the rule is recorded.",
+      "refs": []
+    },
+    "L4156": {
+      "id": "L4156",
+      "title": "A tank is destroyed after about 1000 damage, not its stored 1200; C-4 does 350 anywhere",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4156-tank-destroyed-after-1000-damage.json"
+      ],
+      "summary": "Operator answers, 24 December 2026: C-4 does 350 to a tank wherever it is placed and three destroy it. With the answers of 1 October 2026 (two rear RPGs destroy a tank, one side plus one rear do not) the damage needed is above 875 and at most 1000. The stored root health of 1200 (EA 1.3.1.0 also says 1200) is not the damage needed. The splash factor 1.5625 does not apply to tanks.",
+      "reopenWhen": "The cause is traced, or a kill count on an IFV separates the two candidate causes.",
+      "refs": []
+    },
+    "L4157": {
+      "id": "L4157",
+      "title": "A rear RPG after a side RPG did 625, not 500, and did not kill",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4157-rpg-second-hit-625.json"
+      ],
+      "summary": "Operator test: one side RPG then one rear RPG showed 375 then 625, no kill. 625 is 1.25 times the 500 of a rear hit. A vehicle therefore survived 1000 shown damage, so the total that destroys a tank (L4156) is not settled if this was a tank.",
+      "reopenWhen": "The vehicle is named, or the number shown by a second rear RPG or a second and third C-4 is reported.",
+      "refs": []
+    },
+    "L4158": {
+      "id": "L4158",
+      "title": "Rear hits do 2.5 times within 4 degrees of square; tanks have 1200 health and IFVs and anti-air 1000, all confirmed in game",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4158-rear-hit-250-percent.json"
+      ],
+      "summary": "RPG clip on five armoured vehicles. A square rear hit shows 625 (250 x 2.5) and an ordinary rear hit 500 (250 x 2). A kill shows the health left, and the numbers on each vehicle add up to 1200 for the Abrams and Leopard and 1000 for the Bradley, CV90 and Gepard. It answers L4157: the 625 there was a square rear hit, not extra damage on a later hit. It replaces the 1000-damage reading of L4156.",
+      "reopenWhen": "A clip shows three C-4 destroying a full-health tank.",
+      "refs": []
+    },
+    "L4159": {
+      "id": "L4159",
+      "title": "C-4 on eleven vehicles in game: stored damage and health confirmed; the patrol boat takes 350",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4159-c4-on-eleven-vehicles.json"
+      ],
+      "summary": "C-4 does 350 to IFVs, anti-air, armoured transports and the CB90 boat, 450 to the Flyer and 850 to the quad and dirt bike, as stored. Totals are 1000 health, or 800 for the JLTV and Marauder. The CB90 figure was unknown before. No tank is in the clip.",
+      "reopenWhen": "C-4 is counted on a full-health tank, or a second golf cart shows a number other than 1000.",
+      "refs": []
+    },
+    "L4160": {
+      "id": "L4160",
+      "title": "A tank takes four C-4: 350 + 350 + 350 + 150 = 1200 on the Leopard and the Abrams",
+      "status": "finding",
+      "date": "2026-12-24",
+      "receipts": [
+        "frosty-2026-12-24-L4160-c4-on-tanks.json"
+      ],
+      "summary": "Clip of C-4 on a Leopard and an Abrams: four charges each, 1200 health. Both burn after the third with 150 left. This settles the three-charge report of L4156. The operator also reports 350 to helicopters and 1000 in one charge to jets, matching the stored 350 and 1500 against 1000 health.",
+      "reopenWhen": "A clip shows a tank destroyed by other than four C-4, or a helicopter count that does not match its stored health.",
       "refs": []
     }
   }
