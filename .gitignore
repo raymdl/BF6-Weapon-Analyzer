@@ -39,7 +39,9 @@ data/check_all.sh
 
 # Local prototypes, such as the first-person firing range. Not scratch: each is the only copy
 # and has its own git history, so do not delete this folder in a cleanup.
-/prototypes/
+/prototypes/*
+# The one published page: built by fps-range-prototype/tools/share.mjs, without game files.
+!/prototypes/firing-range/
 
 # Generated analysis and scratch output.
 /externalreports/
