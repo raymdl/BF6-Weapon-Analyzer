@@ -474,18 +474,23 @@ Weapon 1 fires, so the compare weapons are put aside while the range is up and
 come back on the other views; share links still carry them. The impact table
 names Weapon 1 alone.
 
-Enter your mouse **DPI**, the in-game **Soldier Mouse Sensitivity** and the
-**Uniform Infantry Aiming coefficient** (default 178%) under the plot. These
+Enter your mouse **DPI**, the in-game **Infantry Mouse Aim Sensitivity** and the
+**Zoom Sensitivity Coefficient** of Uniform Infantry Aiming (default 178%) under the plot. These
 are saved locally, like the display settings, and never written to shared links.
 The read-out shows the hipfire cm/360 and the degrees of view rotation per mouse
-count for the current aim state and zoom. Hipfire uses the Battlefield 6 yaw
-constant (sensitivity × 0.0017362342283 + 0.002314981532 degrees per count), which
-reproduces the in-game settings panel's 360° mouse distances at sensitivity 15, 24
-and 55 for 800, 1,600 and 3,200 DPI to the displayed decimal (24 October 2026).
-The ADS scaling uses the community
-monitor-distance formula for the FOV and the plot's magnification; it has not been
-confirmed against BF6 source values. The browser requests raw mouse input where it
-can; otherwise operating-system pointer acceleration applies. Pointer capture
+count for the current aim state and zoom. Hipfire uses 0.00173605 × (sensitivity + 4/3)
+degrees per count, worked out from the 360° mouse distances in the game's own settings
+panel. It reproduces all 54 distances read there, at nine sensitivities from 3 to 100 for
+800, 1,600 and 3,200 DPI, to the displayed decimal.
+
+The ADS scaling assumes Uniform Infantry Aiming is on. It matches monitor distance for the
+FOV and the plot's magnification, with the coefficient counted from the vertical field of
+view (178% is the side edge of a 16:9 screen): ADS / hipfire = atan(c × t / zoom) / atan(c × t),
+where c is the coefficient / 100 and t is tan(FOV / 2) × 9/16. It fits rough ruler
+measurements of 180° turns in game at 1x, 1.75x, 3x and 4x. Higher zooms have not been
+measured, and neither have screens that are not 16:9.
+
+The browser requests raw mouse input where it can; otherwise operating-system pointer acceleration applies. Pointer capture
 needs a mouse and a desktop browser, so the view is not usable on touch devices.
 
 ## Share, capture, and pop out

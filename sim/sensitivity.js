@@ -1,22 +1,22 @@
 /**
  * sim/sensitivity.js — Mouse input to view-angle conversion for the Firing Range.
  *
- * Hipfire yaw per mouse count came from the Battlefield 6 entry of the KovaaK's
- * sensitivity converter (https://kovaaks.com/kovaaks/sens-converter, bundled game
- * table, read 21 Oct 2026) and is confirmed by the game's own settings panel: its
- * "mouse movement distances for 360 degree rotation" at sensitivity 15, 24 and 55
- * for 800, 1,600 and 3,200 DPI all reproduce to the displayed decimal
- * (reference-data/provenance/ingame-mouse-sensitivity-2026-10-24.json).
+ * Hipfire yaw per mouse count is worked out from the game's own settings panel, its
+ * "mouse movement distances for 360 degree rotation" at nine sensitivities from 3 to
+ * 100 for 800, 1,600 and 3,200 DPI. All 54 distances reproduce to the displayed decimal
+ * (reference-data/provenance/ingame-mouse-sensitivity-2026-12-24.json, with the fit).
  *
- * The aimed-sensitivity rule is the Frostbite monitor-distance match that the
- * community has documented since Battlefield 1 (the "Uniform Soldier Aiming"
- * coefficient). It has not been confirmed against BF6 source values, so the site
- * labels it as a community formula.
+ * The aimed rule is a monitor-distance match: the coefficient is a share of half the
+ * screen's height, so 178% is the side edge of a 16:9 screen. The rule is not stored in
+ * the game's files. It fits rough ruler measurements of 180-degree turns in game at 1x,
+ * 1.75x, 3x and 4x (same file, "aimedTurns"); higher zooms have not been measured.
  */
 
-/** Degrees of yaw per mouse count at in-game sensitivity 1, and the slider floor. */
-export const BF6_YAW_PER_SENS = 0.0017362342283;
-export const BF6_YAW_OFFSET = 0.002314981532;
+/** Degrees of yaw per mouse count for each step of in-game sensitivity, and the slider floor. The panel's
+ *  rounding leaves 0.00173589 to 0.00173620; this is the middle. The floor is 4/3 of a step: the game
+ *  stores a step as 0.00075 and adds 0.001. */
+export const BF6_YAW_PER_SENS = 0.00173605;
+export const BF6_YAW_OFFSET = BF6_YAW_PER_SENS * 4 / 3;
 /** Battlefield's default Uniform Soldier Aiming coefficient, in percent. */
 export const DEFAULT_ZOOM_COEFFICIENT = 178;
 
@@ -41,13 +41,14 @@ export function zoomedFovDeg(hFovDeg, magnification) {
 }
 
 /**
- * Aimed-to-hipfire sensitivity ratio under monitor-distance matching. A
+ * Aimed-to-hipfire sensitivity ratio under monitor-distance matching. `hFovDeg` is
+ * horizontal at 16:9 and the coefficient counts from the vertical field, hence 9/16. A
  * coefficient of 0 degenerates to the plain zoom ratio of the two fields.
  */
 export function adsSensitivityRatio(hFovDeg, magnification, coefficientPct = DEFAULT_ZOOM_COEFFICIENT) {
   const hip = clampPositive(hFovDeg, 103) * Math.PI / 360;
   const zoomed = zoomedFovDeg(hFovDeg, magnification) * Math.PI / 360;
-  const c = Number.isFinite(coefficientPct) && coefficientPct > 0 ? coefficientPct / 100 : 0;
+  const c = Number.isFinite(coefficientPct) && coefficientPct > 0 ? coefficientPct / 100 * 9 / 16 : 0;
   if (c === 0) return Math.tan(zoomed) / Math.tan(hip);
   return Math.atan(c * Math.tan(zoomed)) / Math.atan(c * Math.tan(hip));
 }

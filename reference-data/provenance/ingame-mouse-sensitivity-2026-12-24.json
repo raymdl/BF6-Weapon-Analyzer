@@ -1,0 +1,54 @@
+{
+  "source": "In-game Settings > Mouse & Keyboard > Infantry Mouse Aim Sensitivity, panel text \"Mouse movement distances for 360 degree rotation\"",
+  "capturedBy": "operator screenshots",
+  "receivedOn": "2026-12-24",
+  "build": "2.1.3.0",
+  "unit": "mouse travel for one full hipfire turn, as the panel prints it (one decimal)",
+  "panel": [
+    { "sensitivity": 3, "dpi": 800, "inches": 59.8, "cm": 151.9 },
+    { "sensitivity": 3, "dpi": 1600, "inches": 29.9, "cm": 76.0 },
+    { "sensitivity": 3, "dpi": 3200, "inches": 15.0, "cm": 38.0 },
+    { "sensitivity": 10, "dpi": 800, "inches": 22.9, "cm": 58.1 },
+    { "sensitivity": 10, "dpi": 1600, "inches": 11.4, "cm": 29.0 },
+    { "sensitivity": 10, "dpi": 3200, "inches": 5.7, "cm": 14.5 },
+    { "sensitivity": 15, "dpi": 800, "inches": 15.9, "cm": 40.3 },
+    { "sensitivity": 15, "dpi": 1600, "inches": 7.9, "cm": 20.2 },
+    { "sensitivity": 15, "dpi": 3200, "inches": 4.0, "cm": 10.1 },
+    { "sensitivity": 25, "dpi": 800, "inches": 9.8, "cm": 25.0 },
+    { "sensitivity": 25, "dpi": 1600, "inches": 4.9, "cm": 12.5 },
+    { "sensitivity": 25, "dpi": 3200, "inches": 2.5, "cm": 6.3 },
+    { "sensitivity": 40, "dpi": 800, "inches": 6.3, "cm": 15.9 },
+    { "sensitivity": 40, "dpi": 1600, "inches": 3.1, "cm": 8.0 },
+    { "sensitivity": 40, "dpi": 3200, "inches": 1.6, "cm": 4.0 },
+    { "sensitivity": 60, "dpi": 800, "inches": 4.2, "cm": 10.7 },
+    { "sensitivity": 60, "dpi": 1600, "inches": 2.1, "cm": 5.4 },
+    { "sensitivity": 60, "dpi": 3200, "inches": 1.1, "cm": 2.7 },
+    { "sensitivity": 100, "dpi": 800, "inches": 2.6, "cm": 6.5 },
+    { "sensitivity": 100, "dpi": 1600, "inches": 1.3, "cm": 3.2 },
+    { "sensitivity": 100, "dpi": 3200, "inches": 0.6, "cm": 1.6 }
+  ],
+  "fit": {
+    "method": "Each printed distance allows a small range of degrees per count (plus or minus 0.05 of its unit). The line degrees per count = slope x sensitivity + offset must pass through every range. Solved exactly from these 21 rows; the nine rows of ingame-mouse-sensitivity-2026-10-24.json do not narrow it further.",
+    "freeFit": { "slope": [0.00173547, 0.00173626], "offset": [0.0023134, 0.0023183], "offsetOverSlope": [1.3324, 1.3358] },
+    "storedOption": "The game stores the option in steps of 0.00075 (Frosty lead L4101). An added 0.001 gives offset / slope = 4/3, inside the range the panel allows. The 0.001 is inferred, not found in a file.",
+    "slopeWithRatio": [0.00173589, 0.00173620],
+    "used": "slope 0.00173605 (middle of the range, at most 0.01% from either end), offset = slope x 4/3",
+    "result": "all 54 distances of both captures reproduce to the displayed decimal"
+  },
+  "aimedTurns": {
+    "source": "operator, in game with a ruler and a 180 judged by eye, reported 2026-12-24",
+    "settings": "1,200 DPI, sensitivity 25, Uniform Infantry Aiming coefficient 178; the field of view was not reported",
+    "unit": "cm of mouse travel for 180 degrees, approximate",
+    "measured": { "hip": "matches the prototype (8.3)", "1x": "matches the prototype (8.3)", "1.75x": "about 12", "3x": "19 to 20", "4x": "about 25" },
+    "candidatesAt103Fov": {
+      "coefficient on the vertical field": { "1.75x": 12.0, "3x": 18.9, "4x": 24.6 },
+      "coefficient on the horizontal field": { "1.75x": 10.6, "3x": 15.0, "4x": 18.8 },
+      "1 / magnification": { "1.75x": 14.6, "3x": 25.0, "4x": 33.3 },
+      "1 / square root of magnification": { "1.75x": 11.0, "3x": 14.4, "4x": 16.7 }
+    },
+    "result": "only the vertical-field rule fits: aimed / hipfire = atan(c tan(v/2) / zoom) / atan(c tan(v/2)), c = coefficient / 100, v = vertical field of view"
+  },
+  "module": "sim/sensitivity.js",
+  "test": "scripts/live-fire.test.mjs, 'hipfire cm/360 reproduces the in-game settings panel distances'",
+  "note": "The panel covers hipfire only; the aimed rule rests on the hand-measured turns."
+}

@@ -110,23 +110,26 @@ test('spread and recoil settle after the trigger is released', () => {
   assert.ok(Math.abs(live.currentSpread() - spreadBounds(w)[0]) < 1e-6);
 });
 
-test('sensitivity conversion follows the published hipfire yaw and the zoom ratio', () => {
+test('aimed sensitivity follows the zoom ratio', () => {
   const hip = hipfireDegreesPerCount(20);
-  assert.ok(Math.abs(hip - (20 * 0.0017362342283 + 0.002314981532)) < 1e-15);
   assert.ok(Math.abs(cmPer360(hip, 800) - 360 / (hip * 800) * 2.54) < 1e-9);
   assert.ok(Math.abs(adsSensitivityRatio(103, 1, 133) - 1) < 1e-12, '1x aim equals hipfire');
   assert.ok(adsSensitivityRatio(103, 4, 133) < adsSensitivityRatio(103, 2, 133), 'more zoom turns slower');
+  // 180-degree turns measured in game at 1,200 DPI, sensitivity 25, coefficient 178: about 25 cm at 4x, 19 to 20 cm at 3x
+  const turn = magnification => cmPer360(degreesPerCount({ sens: 25, magnification }), 1200) / 2;
+  assert.ok(Math.abs(turn(4) - 25) < 1.5 && Math.abs(turn(3) - 19.5) < 1.5, `${turn(3)} and ${turn(4)} cm`);
   assert.equal(degreesPerCount({ sens: 20, aim: 'hip', magnification: 4 }), hip);
   assert.ok(degreesPerCount({ sens: 20, aim: 'ads', hFovDeg: 103, magnification: 2.5 }) < hip);
 });
 
 test('hipfire cm/360 reproduces the in-game settings panel distances', () => {
-  // Infantry Mouse Aim Sensitivity panel, 24 October 2026: cm for 800 / 1,600 / 3,200 DPI
-  // (reference-data/provenance/ingame-mouse-sensitivity-2026-10-24.json). The panel prints one decimal.
-  const panel = { 15: [40.3, 20.2, 10.1], 24: [26.0, 13.0, 6.5], 55: [11.7, 5.8, 2.9] };
+  // Infantry Mouse Aim Sensitivity panel: cm for 800 / 1,600 / 3,200 DPI, printed to one decimal
+  // (reference-data/provenance/ingame-mouse-sensitivity-2026-12-24.json and -2026-10-24.json).
+  const panel = { 3: [151.9, 76.0, 38.0], 10: [58.1, 29.0, 14.5], 15: [40.3, 20.2, 10.1], 24: [26.0, 13.0, 6.5], 25: [25.0, 12.5, 6.3],
+    40: [15.9, 8.0, 4.0], 55: [11.7, 5.8, 2.9], 60: [10.7, 5.4, 2.7], 100: [6.5, 3.2, 1.6] };
   for (const [sens, cms] of Object.entries(panel)) {
     const hip = hipfireDegreesPerCount(+sens);
-    [800, 1600, 3200].forEach((dpi, i) => assert.ok(Math.abs(cmPer360(hip, dpi) - cms[i]) <= 0.05, `${sens} at ${dpi} DPI`));
+    [800, 1600, 3200].forEach((dpi, i) => assert.equal(cmPer360(hip, dpi).toFixed(1), cms[i].toFixed(1), `${sens} at ${dpi} DPI`));
   }
 });
 

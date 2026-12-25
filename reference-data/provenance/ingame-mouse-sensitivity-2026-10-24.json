@@ -16,10 +16,10 @@
     { "sensitivity": 55, "dpi": 3200, "inches": 1.2, "cm": 2.9 }
   ],
   "siteCheck": {
-    "formula": "degrees per count = sensitivity x 0.0017362342283 + 0.002314981532; cm/360 = 360 / (degrees per count x DPI) x 2.54",
+    "formula": "fitted together with the 24 December readings: see ingame-mouse-sensitivity-2026-12-24.json",
     "module": "sim/sensitivity.js",
-    "result": "all nine distances reproduce to the panel's displayed decimal (largest difference 0.045 cm at sensitivity 15 / 1,600 DPI and 55 / 1,600 DPI)",
+    "result": "all nine distances reproduce to the panel's displayed decimal",
     "test": "scripts/live-fire.test.mjs, 'hipfire cm/360 reproduces the in-game settings panel distances'"
   },
-  "note": "The constant was first taken from the KovaaK's sensitivity converter's Battlefield 6 entry (read 21 October 2026); this panel is the game's own statement of the same conversion. The ADS scaling rule (Uniform Infantry Aiming coefficient) is not covered by the panel and stays a community formula."
+  "note": "The ADS scaling rule (Uniform Infantry Aiming coefficient) is not covered by the panel; see aimedTurns in ingame-mouse-sensitivity-2026-12-24.json."
 }
