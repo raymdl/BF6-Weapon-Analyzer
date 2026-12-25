@@ -1,0 +1,40 @@
+{
+  "title": "How the M44 is carried while running",
+  "date": "2026-12-25",
+  "game": "Battlefield 6 firing range; build not read from the clip",
+  "clip": {
+    "file": "Battlefield 6 2026.12.25 - 13.25.01.17.mp4",
+    "sha256": "53feb0b12984f3915ce7de08632f72e66945aa685a6622f6a8db01a66ce4a97f",
+    "bytes": 8716046,
+    "width": 2560,
+    "height": 1440,
+    "fps": 59.987,
+    "seconds": 6.601
+  },
+  "method": "Read by eye from frames in full stride. Positions are shares of the picture, x from the left and y from the top.",
+  "observed": {
+    "front_of_scope_standing": [
+      0.56,
+      0.5
+    ],
+    "front_of_scope_running": [
+      [
+        0.42,
+        0.45
+      ],
+      [
+        0.61,
+        0.64
+      ]
+    ],
+    "distance": "about the same as standing; the gun does not come closer to the camera",
+    "tilt": "leans to the left with the muzzle pointing up and left",
+    "hands": "right hand only, the left leaves the gun"
+  },
+  "limits": [
+    "One revolver with a scope; other sidearms are assumed to be carried the same way.",
+    "Read by eye, not tracked."
+  ],
+  "stills": "reference-data/Recordings/_stills/12252026/sidearm-running/ (local, not committed)",
+  "usedBy": "local firing range prototype (main.js, CARRY)"
+}

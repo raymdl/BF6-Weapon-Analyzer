@@ -1,0 +1,241 @@
+{
+  "title": "Sprint, slide, jump and landing speeds from recordings",
+  "date": "2026-12-25",
+  "game": "Battlefield 6 firing range; build not read from the clips",
+  "weapon": "suppressed carbine or assault rifle with 31 loaded; its name is not shown in the clips",
+  "clips": [
+    {
+      "file": "Slide Jumps (not holding W after).mp4",
+      "sha256": "0dba0b57b0a72d0ae01042b294b2712b6bd7f4b342460bc4d85ba579abb6aaff",
+      "bytes": 56722735,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.377,
+      "frames": 2672,
+      "seconds": 45.000578,
+      "stills": "slide-jumps-no-w"
+    },
+    {
+      "file": "Slide Jumps (holding W after).mp4",
+      "sha256": "3901fea58ca6f8b659794716829547b2617b185d002f7f13e2c37907574a2bdb",
+      "bytes": 60929793,
+      "width": 2560,
+      "height": 1440,
+      "fps": 60.0,
+      "frames": 2881,
+      "seconds": 48.016611,
+      "stills": "slide-jumps-w"
+    },
+    {
+      "file": "Jump Slide Jump.mp4",
+      "sha256": "e1172e0d4174fa034c240c02c1f08daa8ef9f4d33a1036ec874b2176e1059a87",
+      "bytes": 19060732,
+      "width": 2560,
+      "height": 1440,
+      "fps": 60.0,
+      "frames": 882,
+      "seconds": 14.7001,
+      "stills": "jump-slide-jump"
+    },
+    {
+      "file": "Jump Slide (not holding W after).mp4",
+      "sha256": "312d3b405a184ee7260befc19eb352be6d751a09146dacd264c87fb3c792913f",
+      "bytes": 15446493,
+      "width": 2560,
+      "height": 1440,
+      "fps": 60.007,
+      "frames": 731,
+      "seconds": 12.181811,
+      "stills": "jump-slide-no-w"
+    },
+    {
+      "file": "Slide Cancel (counter strafing after).mp4",
+      "sha256": "fb7b657caf3a7208c11a0779c1dd2404e7d7d864214f62f552ef02605471a307",
+      "bytes": 19673334,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.998,
+      "frames": 934,
+      "seconds": 15.567267,
+      "stills": "slide-cancel-counter-strafe"
+    }
+  ],
+  "method": [
+    "The path of the camera was solved from the picture alone: tracked points, then one joint fit per run of camera positions, points, focal length and lens distortion (median error about 0.3 to 0.45 px). 36 runs solved.",
+    "Scale: standing eye height taken as 1.56 m (the stored first-person idle pose). Two checks agree: the range's painted 5, 10 and 15 m steps give 1.560 m, and a jump fall of 18 m/s2 gives 1.54 m.",
+    "Speed is over the ground, sampled 20 times a second and fitted over 0.2 s, so sudden changes are smoothed over about 0.1 s. Runs are lined up by eye height. The rows below are typical speeds of the runs of each kind in m/s, read from the lined-up table."
+  ],
+  "measured": {
+    "sprint_m_s": [
+      6.5,
+      6.6
+    ],
+    "sprintFromRest_m_s_per_0.1s": [
+      1.1,
+      3.3,
+      4.8,
+      5.7,
+      6.2,
+      6.5
+    ],
+    "eyeHeight_m": {
+      "slide": [
+        0.96,
+        0.99
+      ],
+      "crouchedRunAfterSlide": 0.97
+    },
+    "crouchedRunAfterSlide_m_s": [
+      4.7,
+      4.8
+    ],
+    "jumpTopEyeHeight_m": [
+      2.23,
+      2.28
+    ],
+    "slidePeak_m_s": [
+      7.7,
+      8.1
+    ],
+    "speedKeptJumpingOutOfASlide": "all of it, in early jumps (7.3 to 7.9 before, 7.6 to 8.5 in the air) and in most late ones (6.1 to 6.5 before, 6.6 to 7.3 in the air); two jumps right at the end of a slide left at 5.4 to 5.7 and rose to 6.1 and 6.5",
+    "gainInTheAirWithForwardHeld_m_s": [
+      0.8,
+      1.0
+    ],
+    "brakingInTheAirWithTheOppositeKey_m_s2": 10,
+    "landingWithForwardHeld": "falls to about 5 m/s within 0.25 s, then climbs back by about 3 m/s each second",
+    "landingWithNoKey": "stops in about 0.35 s, about 24 m/s2"
+  },
+  "profiles": {
+    "secondsFromMark": [
+      -0.1,
+      -0.05,
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "sprintJump_forwardHeld_fromEye1.75m": [
+      6.4,
+      6.5,
+      6.7,
+      6.8,
+      7.0,
+      7.2,
+      7.4,
+      7.5,
+      7.5,
+      7.4,
+      7.4,
+      7.3,
+      7.1,
+      6.7,
+      6.0,
+      5.4,
+      5.1,
+      5.1,
+      5.3,
+      5.4,
+      5.5
+    ],
+    "sprintJump_released_fromEye1.75m": [
+      6.5,
+      6.5,
+      6.7,
+      6.9,
+      7.1,
+      7.3,
+      7.4,
+      7.4,
+      7.5,
+      7.5,
+      7.5,
+      7.3,
+      7.0,
+      6.3,
+      5.1,
+      3.9,
+      2.7,
+      1.6,
+      0.7,
+      0.2,
+      0.0
+    ],
+    "slide_forwardHeld_fromEye1.4m": [
+      7.2,
+      7.6,
+      7.9,
+      7.9,
+      7.8,
+      7.6,
+      7.4,
+      7.1,
+      6.8,
+      6.4,
+      6.0,
+      5.7,
+      5.4,
+      5.2,
+      4.9,
+      4.7,
+      4.7,
+      4.7,
+      4.8,
+      4.8,
+      4.8
+    ],
+    "slide_released_fromEye1.4m": [
+      7.3,
+      7.7,
+      7.9,
+      7.9,
+      7.9,
+      7.7,
+      7.4,
+      7.0,
+      6.7,
+      6.4,
+      6.1,
+      5.8,
+      5.4,
+      4.6,
+      3.6,
+      2.4,
+      1.3,
+      0.6,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "runsPerKind": {
+    "sprintJumps": 15,
+    "slideJumps": 20,
+    "slidesFromASprint": 18,
+    "note": "one jump out of a slide was solved twice and one run ends just after its jump"
+  },
+  "compare": "The stored sprint multiplier 1.857 times walking (3.5 m/s) is 6.5 m/s, and the stored second crouch speed is 4.7 m/s; both match. The 6.05 m/s stored for the standing pose (L4014, L4075) does not match this sprint; L4016 left the gun base speed open.",
+  "limits": [
+    "Which keys were held is taken from the clip names and the motion, not seen on screen.",
+    "One soldier, one weapon and no aiming; LMG and class effects were not recorded.",
+    "Why a jump gains speed was not established: a forward part of the stored sideways jump push would fit, but that is a guess.",
+    "Air braking comes from four passes, two of which are the same jump solved twice."
+  ],
+  "stills": "reference-data/Recordings/_stills/12252026/movement/ (local, not committed)",
+  "usedBy": "local firing range prototype (move.js)"
+}
