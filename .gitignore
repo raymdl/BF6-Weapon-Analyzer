@@ -37,6 +37,10 @@ data/check_all.sh
 # authoritative for this site; see its README for what was and was not taken.
 /reference-data/companion-datamined/
 
+# Local prototypes, such as the first-person firing range. Not scratch: each is the only copy
+# and has its own git history, so do not delete this folder in a cleanup.
+/prototypes/
+
 # Generated analysis and scratch output.
 /externalreports/
 /reference-data/attachment-audit/frosty-panel-audit-2026-09-07.json
