@@ -10591,10 +10591,10 @@ return { initAudio, setVolume, setMarks, tryMarks, tryMiss, sfx, loadGun, HEAR }
 $m["music.js"] = (() => {
 const FILE = 'music/weapons-free.m4a', IN = 1.6, OUT = 1.1;   // seconds to fade in and out
 let fetchIt = null, el = null, level = 0, wanted = false, gain = 0, timer = 0, then = 0;
-const awake = () => wanted && level > 0 && !document.hidden;
+const awake = () => wanted && level > 0;
 
 function step() {
-  const now = performance.now(), dt = Math.min(.1, (now - then) / 1000), on = awake(); then = now;
+  const now = performance.now(), dt = (now - then) / 1000, on = awake(); then = now;
   if (on && el.paused) { clearInterval(timer); timer = 0; return; }   // refused so far: the fade in waits for the sound
   gain = on ? Math.min(1, gain + dt / IN) : Math.max(0, gain - dt / OUT); el.volume = Math.min(1, level * gain * gain);
   if (gain === (on ? 1 : 0)) { clearInterval(timer); timer = 0; if (!on) el.pause(); }
@@ -10609,7 +10609,7 @@ async function loadMusic() {
   if (!level) await new Promise(r => { fetchIt = r; });   // turned off: nothing is fetched until it is turned up
   try { const r = await window.fetch(FILE);   // the packed page has a fetch of its own that only knows the numbers in it
     if (!r.ok) return false; el = new Audio(URL.createObjectURL(await r.blob())); } catch { return false; }
-  el.loop = true; el.volume = 0; for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, go, true); document.addEventListener('visibilitychange', go); go(); return true;
+  el.loop = true; el.volume = 0; for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, go, true); go(); return true;
 }
 
 return { setMusic, setMusicVolume, loadMusic };
