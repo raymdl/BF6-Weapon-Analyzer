@@ -9245,6 +9245,30 @@
       "summary": "Clip of C-4 on a Leopard and an Abrams: four charges each, 1200 health. Both burn after the third with 150 left. This settles the three-charge report of L4156. The operator also reports 350 to helicopters and 1000 in one charge to jets, matching the stored 350 and 1500 against 1000 health.",
       "reopenWhen": "A clip shows a tank destroyed by other than four C-4, or a helicopter count that does not match its stored health.",
       "refs": []
+    },
+    "L4161": {
+      "id": "L4161",
+      "title": "With iron sights the gun turns about its front sight as recoil climbs: the stored pivot sits there",
+      "status": "finding",
+      "date": "2026-12-27",
+      "receipts": [
+        "frosty-2026-12-27-L4161-visual-recoil-pivot.json"
+      ],
+      "summary": "RecoilSettle.OffsetPivot (Field_6eb133f8) of the iron-sight set lies within 35 mm of the front of the iron sight mesh on 38 of 60 guns (M277 4.5 mm, B36A4 3.4 mm); optic sets store 99.8 m ahead. In operator clips the front sight stays on the bullet line and the rear sight sinks by a rotation about that point: 0.085 to 0.105 degrees per degree of climb up to about 0.3 degrees on both guns. View roll per shot scales with CameraShake.Amplitude (stored 1.55, measured about 1.53) with the camera shake setting at 0.",
+      "reopenWhen": "A clip shows an iron-sight gun with another recoil-direction amount or another weight-to-pivot ratio, for example the M60 (42) or the KORD 6P67 (9).",
+      "refs": []
+    },
+    "L4162": {
+      "id": "L4162",
+      "title": "Camera shake while firing: the attack weight multiplies the first shot from rest and falls to 1 within the decay time; the view follows kicks on the stored aimed spring",
+      "status": "finding",
+      "date": "2026-12-27",
+      "receipts": [
+        "frosty-2026-12-27-L4162-shake-and-camera-spring.json"
+      ],
+      "summary": "Roll in bursts from rest on the M277, B36A4, M433 and AK4D follows the stored CameraShake amplitude, frequency, attack weight and decay time with no fitted value (correlation 0.94 to 0.99, 16 bursts). Up/down and sideways motion on the M277 and B36A4 fits a spring with the stored constant 1500 and damping 0.5 plus 0.5 to 0.7 of the stored shake.",
+      "reopenWhen": "A 120 fps clip of a pistol, revolver or bolt-action with a steady background, or a clip that isolates up/down shake from recoil.",
+      "refs": []
     }
   }
 }
