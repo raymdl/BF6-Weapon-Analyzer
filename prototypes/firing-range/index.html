@@ -1191,7 +1191,8 @@ body.is-popout #loadoutExpandBtn{display:none}
    <h3>Gameplay</h3>
      <label class="set">Aim<select class="att-sel" id="adsMode"><option value="hold" title="You aim for as long as you hold the button.">Hold</option><option value="toggle" title="One press aims, the next one lowers the gun.">Toggle</option></select></label>
      <label class="set">Crouch<select class="att-sel" id="crMode"><option value="toggle" title="One press crouches, the next one stands up.">Toggle</option><option value="hold" title="You crouch for as long as you hold the key.">Hold</option></select></label>
-     <label class="set" title="How the key that brings a teammate back works. A shot or a jump ends it either way.">Revive<select class="att-sel" id="revMode"><option value="toggle" title="One press starts, the next one lets go of them.">Toggle</option><option value="hold" title="You bring them back for as long as you hold the key.">Hold</option></select></label></div>
+     <label class="set" title="How the key that brings a teammate back works. A shot or a jump ends it either way.">Revive<select class="att-sel" id="revMode"><option value="toggle" title="One press starts, the next one lets go of them.">Toggle</option><option value="hold" title="You bring them back for as long as you hold the key.">Hold</option></select></label>
+     <label class="set" title="When you close the page, it tells the match server how long you played each mode, map, scenario, gun and sight, which site led you here and how many days ago you last played. It never sends your name or scores.">Share play time<input id="tally" type="checkbox" checked></label></div>
   <div><h3>On screen</h3>
      <label class="set" title="Goes to full screen each time you start playing. Browsers only allow it after a click or a key, so the menu itself first opens in the window.">Start in full screen<input id="fullStart" type="checkbox"></label>
      <label class="set theirs" title="How guns handle and hit is the same with both.">Models<select class="att-sel" id="look"><option value="game" title="The game's own soldiers, guns, sights and attachments.">Game</option><option value="own" title="Soldiers, guns, sights, attachments and reloads in a style made for this range, under names of their own. Attachments of one kind share a design. Sight windows and sight lines keep the game's size.">Our own</option></select></label>
@@ -9499,7 +9500,7 @@ function createRoom(code, now, to = 5, choice = 'auto', wish = {}, pick0 = 0, cr
     if (hold.points.some(v => v >= HOLD.points)) finish('held');
   }
   return {
-    code, get players() { return players; }, get phase() { return phase; }, get hold() { return hold; }, get empty() { return !boss(); }, get full() { return people(() => true).length >= size * 2; }, get size() { return size; },
+    code, get players() { return players; }, get phase() { return phase; }, get map() { return map; }, get mode() { return now0.mode; }, get hold() { return hold; }, get empty() { return !boss(); }, get full() { return people(() => true).length >= size * 2; }, get size() { return size; },
     join(send, name) { const p = add(send, own(name), +(people(q => q.side === 0).length > people(q => q.side === 1).length)); if (phase === 'lobby') { result = null; check(); } else { tell(); flush(); p.send(begun()); } return p; },
     leave(p) { const i = players.indexOf(p); if (i < 0) return; letGo(p); players.splice(i, 1); if (phase === 'lobby') return check(); if (!both(q => q.ready)) return lobby(result ?? { left: p.name }); tell(); if (phase !== 'over' && p.in && !(hold ? players.some(q => q.in && q.side === p.side) : up(p.side).length)) ending ||= now() + RULES.grace; },
     take(p, m) {
@@ -15148,6 +15149,18 @@ function degreesPerCount({ sens, aim = 'ads', hFovDeg = 103, magnification = 1, 
 
 return { degreesPerCount, hipfireDegreesPerCount, cmPer360 };
 })();
+$m["tally.js"] = (() => {
+const HOME = 'raymdl.github.io', AT = 'https://slopfield-6.fly.dev/count', LAST = 'slopfieldLastPlayed';
+const FROM = (() => { if (/^#[a-z]{4}$/i.test(location.hash)) return 'invite'; try { const u = new URL(document.referrer); return u.host !== location.host ? u.hostname : location.hostname === HOME && !u.pathname.includes('/firing-range') ? 'analyzer' : 'unknown'; } catch { return 'unknown'; } })();
+function startTally(state, on) {
+  const to = document.documentElement.dataset.net === 'web' ? '/count' : location.hostname === HOME ? AT : null; if (!to) return;
+  let l = {}; setInterval(() => { const s = state(); if (s) for (const k in s) if (s[k]) { const g = l[k] ??= {}; g[s[k]] = (g[s[k]] ?? 0) + 1; } }, 1000);
+  const ago = () => { try { const day = Math.floor(Date.now() / 864e5), was = +(localStorage.getItem(LAST) ?? NaN); localStorage.setItem(LAST, day); return was >= 0 ? Math.max(0, day - was) : -1; } catch { return undefined; } };
+  addEventListener('pagehide', () => { if (!on()) try { localStorage.removeItem(LAST); } catch { /* nothing is kept then */ } else if (l.modes) navigator.sendBeacon(to, JSON.stringify({ ...l, from: FROM, ago: ago() })); l = {}; });
+}
+
+return { startTally };
+})();
 $m["main.js"] = (() => {
 const { M, V, clamp, lerp, smooth, damp, program, vao } = $m["gl.js"];
 const S = $m["shaders.js"];
@@ -15195,6 +15208,7 @@ const { audioOut } = $m["audio.js"];
 const { degreesPerCount, hipfireDegreesPerCount, cmPer360 } = $m["../../sim/sensitivity.js"];
 const { damageAtRange, zoneMultiplierForWeapon } = $m["../../sim/damage.js"];
 const { weaponRpm } = $m["../../sim/core.js"];
+const { startTally } = $m["tally.js"];
 
 const $ = id => document.getElementById(id), cv = $('gl'), hud = $('hud'), h2 = hud.getContext('2d'), D2R = Math.PI / 180, rnd = (a, b) => a + Math.random() * (b - a);
 const gl = cv.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
@@ -15206,7 +15220,7 @@ if (opt.slot !== 'B') opt.slot = 'A';
 const SPEAKERS = { vol: 55, music: 50, musicPlay: 20, marks: 1 };   // and the level each comes back at if it stood at nothing
 opt.muted = { ...saved.muted }; const heard = id => opt.muted[id] ? 0 : (opt[id] ?? 0) / 100;
 const sounds = () => { const v = heard('vol'); setVolume(v); setMusicVolume(v * heard('music'), v * heard('musicPlay')); setMarks(opt.muted.marks ? 0 : +opt.marks); };
-for (const id of ['nade', 'sens', 'coef', 'fov', 'vol', 'music', 'musicPlay', 'marks', 'missTick', 'bob', 'adsMode', 'crMode', 'revMode', 'inv', 'pip', 'spreadInd', 'fullStart', 'look', 'moving', 'board', 'boardM', 'endless', 'orbSize', 'orbSpeed', 'pure', 'duel', 'xhair', 'dbg']) { const e = $(id), chk = e.type === 'checkbox'; if (id in saved) chk ? e.checked = saved[id] : e.value = saved[id];
+for (const id of ['nade', 'sens', 'coef', 'fov', 'vol', 'music', 'musicPlay', 'marks', 'missTick', 'bob', 'adsMode', 'crMode', 'revMode', 'tally', 'inv', 'pip', 'spreadInd', 'fullStart', 'look', 'moving', 'board', 'boardM', 'endless', 'orbSize', 'orbSpeed', 'pure', 'duel', 'xhair', 'dbg']) { const e = $(id), chk = e.type === 'checkbox'; if (id in saved) chk ? e.checked = saved[id] : e.value = saved[id];
   const f = () => { opt[id] = chk ? e.checked : e.type === 'range' ? +e.value : e.value; if (e.selectedIndex < 0) opt[id] = e.value = e.options[0].value; const o = e.parentElement.querySelector('output'); if (o) o.textContent = e.value; save(); if (id in SPEAKERS) sounds(); }; e.addEventListener('input', f); f(); }
 { const a = $('endless'), b = $('endlessT'), same = () => { b.checked = a.checked; }; same(); a.addEventListener('input', same); b.addEventListener('input', () => { a.checked = b.checked; a.dispatchEvent(new Event('input')); }); }   // one setting, on both screens
 for (const id in SPEAKERS) {
@@ -16001,6 +16015,7 @@ Object.assign(window.__fps, { ambient, audioOut });
 startAmbience(() => ({ ...audioOut(), on: running || away || mayBeAway(), place: atField > 1 ? NAMED[atField - 2] : 'range', pos: cam.pos, yaw: (sim?.state.aim.x ?? 0) * D2R,
   roofed: atField ? ceiling(world.boxes, pl.p[0], pl.p[2], pl.p[1], 3.4) < Infinity : pl.p[2] > -1.6 && Math.abs(pl.p[0]) < 8.5 }));
 window.__fps.fx = fxs;
+startTally(() => !running || online() && match.phase === 'lobby' ? null : { modes: online() ? match.local ? 'bots' : 'online' : drill.on || warm ? 'trainer' : 'range', maps: online() && NAMED[atField - 2], rules: online() && match.rules.mode, drills: !online() && drill.on && opt.drill, guns: wp.gun, sights: wp.sight }, () => opt.tally);
 setMusic(true); loadMusic().then(ok => { for (const id of ['music', 'musicPlay']) $(id).closest('.set').hidden = !ok; });
 load().catch(e => { $('err').textContent = String(e.message || e); console.error(e); });
 
