@@ -1153,9 +1153,10 @@ body.is-popout #loadoutExpandBtn{display:none}
    <div class="opt"><h3>Options</h3>
      <label class="set" title="No gun on screen, and no recoil, spread, sway, bullet travel or reloads: shots land exactly on the crosshair. Your gun still sets the fire rate, damage and zoom. Best scores are kept apart.">Crosshair only<input id="pure" type="checkbox"></label>
      <label class="set" title="The magazine never runs down, so you never reload. The same setting as on the Firing Range screen. Crosshair only never reloads either way. Best scores are kept apart from the ones with normal ammo.">Unlimited ammo<input id="endlessT" type="checkbox"></label>
-     <label class="set" title="Turns the Zyfs scenario into a duel: he has 100 health and shoots back with an assault rifle, and you have 100 health too. You can swap to your sidearm in the fight. The warm-up always uses Off. Best scores are kept apart.">Zyfs shoots back<select class="att-sel" id="duel"><option value="off" title="He never shoots, so you can work on your aim.">Off</option><option value="easy" title="Slow to react, in about 0.6 seconds. Aims loosely and fires short bursts.">Easy</option><option value="medium" title="Reacts in about 0.4 seconds, and leads you a little when you move.">Medium</option><option value="hard" title="Reacts in about 0.3 seconds, leads you well when you move and fires long bursts.">Hard</option></select></label>
-     <label class="set" title="How hard the orbs are to hit. Speed does not affect Orb flicks, where they stay put. Best scores are kept apart for each choice.">Orb size<select class="att-sel" id="orbSize" aria-label="Orb size"><option value="large" title="The easiest: about one and a half times as wide as medium, or a quarter wider where you stay on an orb.">Large</option><option value="medium" selected>Medium</option><option value="small" title="About two thirds as wide as medium, or four fifths where you stay on an orb.">Small</option><option value="tiny" title="The hardest: less than half as wide as medium, or about half where you stay on an orb.">Tiny</option></select></label>
-     <label class="set" title="How hard the orbs are to hit. Speed does not affect Orb flicks, where they stay put. Best scores are kept apart for each choice.">Orb speed<select class="att-sel" id="orbSpeed" aria-label="Orb speed"><option value="slow" title="A little over half of medium speed.">Slow</option><option value="medium" selected>Medium</option><option value="fast" title="One and a half times medium speed.">Fast</option><option value="extreme" title="More than twice medium speed.">Extreme</option></select></label></div></aside></div>
+     <label class="set" title="How long a run lasts. Standard is the length in the text above. Best scores are kept apart for each length.">Time<select class="att-sel" id="time"><option value="0" selected>Standard</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></label>
+     <label class="set" title="Turns the Zyfs scenario into a duel: he has 100 health and shoots back with an assault rifle, and you have 100 health too. You can swap to your sidearm in the fight. Best scores are kept apart.">Zyfs shoots back<select class="att-sel" id="duel"><option value="off" title="He never shoots, so you can work on your aim.">Off</option><option value="easy" title="Slow to react, in about 0.6 seconds. Aims loosely and fires short bursts.">Easy</option><option value="medium" title="Reacts in about 0.4 seconds, and leads you a little when you move.">Medium</option><option value="hard" title="Reacts in about 0.3 seconds, leads you well when you move and fires long bursts.">Hard</option></select></label>
+     <label class="set" title="How hard the orbs are to hit. Best scores are kept apart for each choice.">Orb size<select class="att-sel" id="orbSize" aria-label="Orb size"><option value="large" title="The easiest: about one and a half times as wide as medium, or a quarter wider where you stay on an orb.">Large</option><option value="medium" selected>Medium</option><option value="small" title="About two thirds as wide as medium, or four fifths where you stay on an orb.">Small</option><option value="tiny" title="The hardest: less than half as wide as medium, or about half where you stay on an orb.">Tiny</option></select></label>
+     <label class="set" title="How hard the orbs are to hit. Best scores are kept apart for each choice.">Orb speed<select class="att-sel" id="orbSpeed" aria-label="Orb speed"><option value="slow" title="A little over half of medium speed.">Slow</option><option value="medium" selected>Medium</option><option value="fast" title="One and a half times medium speed.">Fast</option><option value="extreme" title="More than twice medium speed.">Extreme</option></select></label></div></aside></div>
  <div class="pg cols online"><div class="maps" id="maps"><select data-seg="no" id="netMap"><option value="auto">Automatic</option></select></div>
   <div class="view"><div id="mapPic"></div><div class="about"><img id="mapPlan" alt="The map from above"><div><h1 id="mapName"></h1><p id="mapText"></p><span id="mapSize"></span></div></div>
    <div id="lobby"><div class="sb-lbl-row"><h3><span class="net">Your lobby</span><span class="solo">Teams</span></h3><span class="aside" id="roomLine"></span></div><div id="room">
@@ -1191,7 +1192,7 @@ body.is-popout #loadoutExpandBtn{display:none}
    <h3>Gameplay</h3>
      <label class="set">Aim<select class="att-sel" id="adsMode"><option value="hold" title="You aim for as long as you hold the button.">Hold</option><option value="toggle" title="One press aims, the next one lowers the gun.">Toggle</option></select></label>
      <label class="set">Crouch<select class="att-sel" id="crMode"><option value="toggle" title="One press crouches, the next one stands up.">Toggle</option><option value="hold" title="You crouch for as long as you hold the key.">Hold</option></select></label>
-     <label class="set">Lean<select class="att-sel" id="leanMode"><option value="hold" title="You lean for as long as you hold the key.">Hold</option><option value="toggle" title="One press leans, the next one brings you back.">Toggle</option></select></label>
+     <label class="set">Lean<select class="att-sel" id="leanMode"><option value="auto" title="Aim at the edge of a wall and you lean around it. Aim over low cover while crouched and you rise above it.">When you aim at an edge</option><option value="off" title="You never lean.">Off</option></select></label>
      <label class="set" title="How the key that brings a teammate back works. A shot or a jump ends it either way.">Revive<select class="att-sel" id="revMode"><option value="toggle" title="One press starts, the next one lets go of them.">Toggle</option><option value="hold" title="You bring them back for as long as you hold the key.">Hold</option></select></label>
      <label class="set" title="When you close the page, it tells the match server how long you played each mode, map, scenario, gun and sight, which site led you here and how many days ago you last played. It never sends your name or scores.">Share play time<input id="tally" type="checkbox" checked></label></div>
   <div><h3>On screen</h3>
@@ -1710,7 +1711,7 @@ function fly(n, boxes, now, bounce) {
     const into = V.dot(n.v, h.n), sp = V.len(n.v); n.hit ||= n.t; if (into < -.6) bounce?.(n, -into, h.mat); n.p = V.add(h.p, V.mul(h.n, .025)); n.v = V.add(V.mul(V.sub(n.v, V.mul(h.n, into)), .62), V.mul(h.n, -into * .34)); if (sp < .7 && h.n[1] > .7) n.rest = true; }
   return false;
 }
-const LEAN = { side: .33, drop: .05, view: .11, body: .50, hips: .07, rate: 11 };
+const LEAN = { side: .33, drop: .05, view: .11, body: .50, hips: .07, rate: 11, rise: .5, near: 1.6, clear: 3 };
 const leaned = (yaw, k) => [-Math.cos(yaw) * LEAN.side * k, Math.sin(yaw) * LEAN.side * k];
 const SMOKE = { radius: 4.6, grow: 1.7, last: 14, fade: 3 };
 const thick = age => age < 0 ? 0 : smooth(age / SMOKE.grow) * (1 - smooth((age - SMOKE.last) / SMOKE.fade));
@@ -3096,8 +3097,17 @@ function createNav(boxes, map = MAPS.outpost) {
   return nav;
 }
 const shows = (boxes, eye, p, up) => !trace({ boxes }, [], eye, [p[0], p[1] + up, p[2]]);
-function hideout(R, nav, boxes, eye) {
-  let far = null; for (let q = 0; q < 400; q++) { const p = nav.pos(nav.reach[Math.floor(R() * nav.reach.length)]), d = Math.hypot(p[0] - eye[0], p[2] - eye[2]); if (d < 13 || d > 34) continue; far ??= p; if ([[0, 0], [1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]].every(([a, b]) => !shows(boxes, eye, [p[0] + a, p[1], p[2] + b], 1.6))) return p; } return far;
+function soon(boxes, eye, [vx, , vz] = [0, 0, 0]) {
+  const to = (x, z) => { const L = Math.hypot(x, z), h = trace({ boxes }, [], eye, [eye[0] + x, eye[1], eye[2] + z]), k = h ? Math.max(0, h.t - .35 / L) : 1; return [eye[0] + x * k, eye[1], eye[2] + z * k]; };
+  const l = []; for (let a = 0; a < 8; a++) for (const m of [1.2, 3]) l.push(to(Math.cos(a * Math.PI / 4) * m, Math.sin(a * Math.PI / 4) * m)); if (Math.hypot(vx, vz) > 1) for (const s of [.5, 1, 1.5]) l.push(to(vx * s, vz * s)); return l;
+}
+function hideout(R, nav, boxes, eye, v) {
+  const { cost } = nav.flood(nav.spot(eye[0], eye[2], eye[1] - 1.5)), later = soon(boxes, eye, v); let best = null, least = 1e9;
+  for (let q = 0; q < 400; q++) { const i = nav.reach[Math.floor(R() * nav.reach.length)], p = nav.pos(i), d = Math.hypot(p[0] - eye[0], p[2] - eye[2]); if (d < 16 || d > 38 || cost[i] < 440) continue; let seen = 0;
+    for (const [a, b] of [[0, 0], [1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]]) for (const up of [.4, 1, 1.7]) if (shows(boxes, eye, [p[0] + a, p[1], p[2] + b], up)) seen += a || b ? 3 : 40;
+    if (seen < least) for (const e of later) if ([.4, 1.7].some(up => shows(boxes, e, p, up)) && ++seen >= least + 1) break;
+    if (!seen) return p; if (seen - d / 40 < least) { least = seen - d / 40; best = p; } }
+  return best ?? nav.pos(nav.reach.reduce((a, b) => { const far = i => { const p = nav.pos(i); return Math.hypot(p[0] - eye[0], p[2] - eye[2]); }; return far(b) > far(a) ? b : a; }));
 }
 const STYLE = {
   duel: { like: { strafe: 3, duck: 1.2, hop: .9, slide: 1.1 }, nerve: [25, 70], want: [6, 17], round: 2, far: .3, wait: [.3, .8, 2.2], rush: [0, 1], near: [5, 7], push: 1, walk: 0, stay: .3 },
@@ -6810,8 +6820,8 @@ function createBuilds({ site, weapons, fit, SECOND }) {
 return { createBuilds };
 })();
 $m["binds.js"] = (() => {
-const ACTIONS = [['KeyW', 'move forward'], ['KeyS', 'move back'], ['KeyA', 'move left'], ['KeyD', 'move right'], ['ShiftLeft', 'sprint/steady aim'], ['Space', 'jump or vault'], ['KeyC', 'crouch'], ['ControlLeft', 'crouch while held'], ['Mouse4', 'lean left'], ['Mouse3', 'lean right'], ['KeyZ', 'prone, dive from a sprint'], ['Mouse0', 'fire'], ['Mouse2', 'aim'], ['KeyR', 'reload/play again'], ['KeyX', 'fire mode'], ['KeyV', 'zoom level/second sight'],
-  ['Digit1', 'primary'], ['Digit2', 'sidearm'], ['KeyF', 'knife'], ['KeyQ', 'ping for your team'], ['KeyE', 'bring a teammate back'], ['KeyB', 'shot pattern'], ['KeyM', 'moving targets'], ['Tab', 'scoreboard (hold)'], ['KeyG', 'grenade/start or stop the scenario'], ['KeyH', 'restart the scenario/switch sides'], ['KeyT', 'reset targets and counts'], ['KeyY', 'this menu (so does Esc)']];
+const ACTIONS = [['KeyW', 'move forward'], ['KeyS', 'move back'], ['KeyA', 'move left'], ['KeyD', 'move right'], ['ShiftLeft', 'sprint/steady aim'], ['Space', 'jump or vault'], ['KeyC', 'crouch'], ['ControlLeft', 'crouch while held'], ['KeyZ', 'prone, dive from a sprint'], ['Mouse0', 'fire'], ['Mouse2', 'aim'], ['KeyR', 'reload/play again'], ['KeyX', 'fire mode'], ['KeyV', 'zoom level/second sight'],
+  ['Digit1', 'primary'], ['Digit2', 'sidearm'], ['KeyF', 'knife'], ['KeyQ', 'ping for your team'], ['KeyE', 'bring a teammate back'], ['KeyB', 'shot pattern'], ['KeyM', 'moving targets'], ['Tab', 'scoreboard (hold)'], ['KeyG', 'grenade/start the scenario'], ['KeyH', 'restart the scenario/switch sides'], ['KeyT', 'reset targets and counts'], ['KeyY', 'this menu (so does Esc)']];
 let changed = {};
 const set = (act, code) => { if (code === act) delete changed[act]; else changed[act] = code; };
 const codeOf = act => changed[act] ?? act, actionOf = code => ACTIONS.find(([a]) => codeOf(a) === code)?.[0], binds = () => ({ ...changed });
@@ -8875,7 +8885,7 @@ const DRILLS = {
   close: { name: 'Close quarters', rules: 2, sec: 45, band: [3, 9], deg: 76, up: 2, move: 1.6, gap: .3, tip: 'two up at once, close and wide apart' },
   recoil: { name: 'Recoil control', rules: 2, sec: 30, deg: 8, up: 1, mid: .5, hp: Infinity, follow: true, by: 'dmg', tip: 'hold your spray on one enemy; damage counts' },
   zyfs: { name: 'Zyfs', sec: 45, deg: 6, up: 1, mid: .25, rules: 7, hp: Infinity, tech: true, follow: true, by: 'dmg', tip: 'one enemy who pushes, fakes, hops and slides; damage counts' },
-  duel: { name: 'Duel with Zyfs', rules: 8, sec: 90, band: [5, 35], up: 1, gap: 2, duel: true, unit: 'wins', tip: 'he hunts you, use the cover' },
+  duel: { name: 'Duel with Zyfs', rules: 9, sec: 180, band: [5, 35], up: 1, gap: 3.5, duel: true, unit: 'wins', tip: 'he hunts you, use the cover' },
   orbs: { name: 'Orb flicks', click: true, sec: 60, band: [10, 45], rules: 2, deg: 36, rise: 16, up: 5, gap: .15, orb: true, hp: 1, unit: 'points', tip: 'five still orbs; misses cost points' },
   orbmove: { name: 'Moving orbs', click: true, sec: 60, band: [10, 45], rules: 2, deg: 36, rise: 16, up: 5, gap: .15, orb: true, fly: true, roam: 7, hp: 1, unit: 'points', tip: 'five on the move; misses cost points' },
   orbswitch: { name: 'Orb switching', hold: true, sec: 60, band: [10, 45], rules: 2, deg: 34, rise: 15, up: 3, gap: .3, orb: true, fly: true, roam: 10, hp: 150, unit: 'orbs', tip: 'three on the move; each takes several hits' },
@@ -8890,7 +8900,8 @@ function drawWarmup(c, W, H, k, list, slot, gun) {
   c.textAlign = 'center'; c.fillStyle = 'rgba(225,232,231,.7)'; c.fillText(`${keyName('KeyR')}: ${low ? `${low.D.name} again, your furthest behind` : 'last scenario again'}      ${keyName('KeyY')}: menu`, W / 2, y(h - 14)); c.restore();
 }
 const SIZE = { large: 1.6, medium: 1, small: .65, tiny: .4 }, HOLD_SIZE = { large: 1.6, medium: 1.25, small: 1, tiny: .65 }, SPEED = { slow: .6, medium: 1, fast: 1.5, extreme: 2.2 };
-const variant = (D, o) => [D.orb && o.orbSize, D.orb && D.fly && o.orbSpeed, D.duel && o.duel, o.pure && 'crosshair only'].filter(Boolean).join(', ');
+const span = (D, o) => D.sec && +o.time || D.sec, words = s => s % 60 ? `${s} seconds` : s === 60 ? '1 minute' : `${s / 60} minutes`;
+const variant = (D, o) => [D.sec && +o.time && +o.time !== (D.made ?? D.sec) && words(+o.time), D.orb && o.orbSize, D.orb && D.fly && o.orbSpeed, D.duel && o.duel, o.pure && 'crosshair only'].filter(Boolean).join(', ');
 const endless = o => !!o.endless && !o.pure;   // crosshair only never reloads anyway
 const fights = D => !D.by && D.hp !== 1;
 const earned = d => Math.round(d.D.by ? d[d.D.by] : d.D.unit === 'points' ? d.shots && d.kills * d.hits / d.shots : d.kills);
@@ -8957,7 +8968,7 @@ function createDrill(env) {
     get down() { return d?.down; }, rise() { const T = d.slots[0].T; d.down = null; d.hp = 100; d.wounds = []; if (T && !T.dead) Object.assign(T, { hp: 100, born: d.t }); return rng(4, d.lost); },
     start(id, slot, gun, cls, how) {
       let S = env.scores[id]; if (!S?.log) S = env.scores[id] = { log: S?.best ? [{ gun: S.best.gun, slot: S.best.slot, score: S.best.kills, acc: S.best.acc, at: 0 }] : [], rounds: 0 };
-      const o = S[slot === 'A' ? 'B' : 'A'], D = DRILLS[id], again = !how.fresh && o && ruled(o, D) && o.round > (S[slot]?.round ?? 0), round = again ? o.round : ++S.rounds, band = again ? o.band : D.band ?? BAND[cls]; done = null;
+      const o = S[slot === 'A' ? 'B' : 'A'], D = { ...DRILLS[id], made: DRILLS[id].sec, sec: span(DRILLS[id], how) }, again = !how.fresh && o && ruled(o, D) && o.round > (S[slot]?.round ?? 0), round = again ? o.round : ++S.rounds, band = again ? o.band : D.band ?? BAND[cls]; done = null;
       d = { id, D, slot, gun, o: { ...how }, size: how.orbSize, speed: how.orbSpeed, round, deg: D.deg * (!D.band && band[1] >= 100 ? .7 : 1), band, seed: [...id].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619), round * 7919), t: -3, targets: [], slots: Array.from({ length: D.up ?? 0 }, () => ({ k: 0, wait: 0 })), k: 0, pk: { t: .6 }, recs: [], kills: 0, shots: 0, hits: 0, heads: 0, sum: 0, took: 0, needed: 0, dmg: 0, on: 0, up: 0, first: [], hp: 100, down: null, lost: 0, left: 0, say: '', sayT: 9 }; if (D.n) d.panels = panels();
       d.best = Math.max(0, ...runs(env.scores, id, gun, d.o).map(q => q.score));   // said once when it is passed; points can fall again, so not there
       if (D.paced) d.run = createAngles(d, env, rng, spot); },
@@ -8971,7 +8982,7 @@ function createDrill(env) {
       if (done && (done.age += dt) > 40) done = null; if (!d) return false; if (d.down) { d.down.t += dt; return false; } d.t += dt; d.sayT += dt; if (d.t < 0) return false; if (d.D.n) return peek(dt) && finish();
       if (d.run) { d.run.step(dt); return d.t >= d.D.sec && finish(); }
       for (let i = d.targets.length - 1; i >= 0; i--) { const T = d.targets[i]; if (T.dead && T.t - T.diedAt > .8) d.targets.splice(i, 1); }
-      d.slots.forEach((s, i) => { if (s.T && !s.T.dead) return; if (s.T) { s.T = null; s.wait = d.D.gap ?? 0; } if ((s.wait -= dt) <= 0) place(s, i); });
+      d.slots.forEach((s, i) => { if (s.T && !s.T.dead) return; if (s.T) { s.T = null; s.wait = d.D.gap ?? 0; } if ((s.wait -= dt) <= 0) place(s, i); else if (d.D.duel) d.t -= dt; });   // the duel's clock stands still until he is back
       if (d.D.follow) { const T = d.slots[0].T; if (T) { d.up += dt; if (env.on() === T) d.on += dt; } } return d.t >= d.D.sec && finish(); },
     draw(c, W, H, k, lead = '', foot = `${keyName('KeyR')}: play again      ${keyName('KeyY')}: menu`) {
       if (!d && !done) return; c.save(); c.shadowBlur = 0; c.textAlign = 'center'; c.textBaseline = 'middle'; const mid = W / 2;
@@ -8991,7 +9002,7 @@ function createDrill(env) {
       c.restore(); } };
 }
 
-return { DRILLS, runs, unit, played, listed, warmup, createPattern, drawPattern, createDrill, SLOT, NO, drawWarmup, readable };
+return { DRILLS, runs, unit, played, listed, warmup, span, words, createPattern, drawPattern, createDrill, SLOT, NO, drawWarmup, readable };
 })();
 $m["progress.js"] = (() => {
 const { trend } = $m["coach.js"];
@@ -9067,7 +9078,7 @@ const { SWITCHES, BOTS, SIZES, inForce, cleanRules } = $m["online/rules.mjs"];
 const { renderAttachmentSection } = $m["../../ui/loadout.js"];
 const { resetAttsForWeapon } = $m["../../sim/loadout.js"];
 const { habit } = $m["coach.js"];
-const { DRILLS, runs, unit, played, listed, warmup } = $m["practice.js"];
+const { DRILLS, runs, unit, played, listed, warmup, span, words } = $m["practice.js"];
 const { ACTIONS, bind, binds, loadBinds, codeOf, keyName } = $m["binds.js"];
 const { createProgress } = $m["progress.js"];
 const { createSections } = $m["sections.js"];
@@ -9088,9 +9099,9 @@ function createMenu({ arm, ids, opt, named, like, changed, swap, paused, go, on:
   let over = 'A'; for (const ev of ['mousedown', 'focusin']) document.getElementById('slots').addEventListener(ev, e => { over = e.target.closest('#body-A') ? 'A' : e.target.closest('#body-B') ? 'B' : over; }, true);   // whose attachments a list belongs to
   const TIP = { flick: 'One target at a time at 8 to 40 m. Kills in 45 seconds.', long: 'One target at a time at 70 to 200 m. Kills in 60 seconds.', switch: 'Four enemies up at once, some of them moving. Kills in 45 seconds.', strafe: 'Stay on one tough enemy that strafes. Damage in 45 seconds.', peek: '20 enemies step out from behind panels, one at a time. How many you stop.', close: 'Two enemies up at once at 3 to 9 m, spread wider than your view, so you have to turn. Kills in 45 seconds.', recoil: 'One enemy that stands still at the middle of your gun\'s range and never goes down: hold your spray on it. Damage in 30 seconds.', zyfs: 'One skilled enemy who pushes you, circles, fakes, hops and slides, breaks moves off halfway, and never goes down. Damage in 45 seconds.', orbs: 'Five still orbs up at once, spread over your view. One hit pops an orb. Points in 1 minute: orbs popped times your share of hits, so misses cost points.', orbmove: 'Five orbs that drift around. One hit pops an orb. Points in 1 minute: orbs popped times your share of hits, so misses cost points.', orbswitch: 'Three moving orbs that each take 150 damage: stay on one until it pops, then switch. Orbs in 1 minute.', orbtrack: 'Stay on one orb that flies around, nearer and farther, and never pops. Damage in 1 minute.' };
   TIP.angles = 'Enemies step out from five pieces of cover, near and far. The better you do, the quicker they come, later two at a time. Kills in 1 minute.';
-  TIP.duel = 'The desert outpost, with walls, windows, containers and high ground. Zyfs has 100 health, as you do, and an assault rifle. He listens for running, sees your shots on his minimap unless a suppressor hides them, flanks, and breaks off into cover. You can swap to your sidearm. Wins in 90 seconds; the clock stops while you are down.';
+  TIP.duel = 'The desert outpost, with walls, windows, containers and high ground. Zyfs has 100 health, as you do, and an assault rifle. He listens for running, sees your shots on his minimap unless a suppressor hides them, flanks, and breaks off into cover. You can swap to your sidearm. Wins in 90 seconds; the clock stops until you are both back.';
   TIP.warmup = 'Recoil control, Flicks, Target switching, Strafe tracking, Close quarters and Zyfs. With Crosshair only, Orb flicks takes the place of Recoil control.';
-  const $ = id => document.getElementById(id), about = id => TIP[id] + (id === 'warmup' || DRILLS[id].band ? '' : ' Distances follow the class of the gun.'), title = id => id === 'warmup' ? 'Warm-up' : DRILLS[id].name;
+  const $ = id => document.getElementById(id), about = id => TIP[id].replace(/ in (\d+ seconds|1 minute)/, () => ` in ${words(span(DRILLS[id], opt))}`) + (id === 'warmup' || DRILLS[id].band ? '' : ' Distances follow the class of the gun.'), title = id => id === 'warmup' ? 'Warm-up' : DRILLS[id].name;
   root.addEventListener('click', e => { if (e.target.closest('label')?.querySelector('select') && !e.target.closest('select, input, button, a')) e.preventDefault(); });
   root.addEventListener('dblclick', e => { const s = e.target; if (s.type !== 'range' || s.disabled || s.value === s.defaultValue) return; s.value = s.defaultValue; s.dispatchEvent(new Event('input', { bubbles: true })); });   // back to its default
   const make = (tag, className, props, ...inside) => { const e = Object.assign(document.createElement(tag), { className, ...props }); if (tag === 'button') e.type = 'button'; e.append(...inside); return e; }, photo = name => make('img', '', { src: pic(name), alt: '', loading: 'lazy' });
@@ -9182,6 +9193,7 @@ function createMenu({ arm, ids, opt, named, like, changed, swap, paused, go, on:
   function offline() {
     nadeRow(); $('join').classList.add('off'); const train = opt.mode === 'train', held = train && paused() === opt.pick; $('goName').textContent = train ? `${title(played(opt.pick, opt))}${held ? ', paused' : ''}` : 'Free practice'; $('goText').textContent = (!match.on ? '' : match.local ? 'This ends your match against bots. ' : 'This takes you out of your lobby. ') + (train ? opt.pick === 'warmup' ? 'Every score is set against your recent average at the end.' : `Numbers on the pictures are your best with the ${named(opt.weapon)}.${habit(runs(opt.arena, played(opt.pick, opt), arm.weapons[opt.weapon].name, opt))}` : 'Targets from 10 to 200 m, with no timer and no score. Try a gun, compare two builds, or practice at your own pace.');
     $('scPic').src = pic(opt.pick === 'warmup' ? listed(warmup(opt.pure)[0]) : opt.pick); $('scName').textContent = title(played(opt.pick, opt)); $('scText').textContent = about(played(opt.pick, opt));
+    const its = (opt.pick === 'warmup' ? warmup(opt.pure) : [opt.pick]).map(id => DRILLS[id]), row = (id, on) => { $(id).closest('.set').hidden = !on; }; row('duel', listed(opt.pick) === 'zyfs'); row('time', opt.pick !== 'warmup' && its[0].sec); row('orbSize', its.some(q => q.orb)); row('orbSpeed', its.some(q => q.orb && q.fly));
     const gun = arm.weapons[opt.weapon].name, D = DRILLS[played(opt.pick, opt)]; $('chartName').textContent = D ? `Your ${unit(D)} with the ${named(opt.weapon)}` : 'Progress'; progress(D ? runs(opt.arena, played(opt.pick, opt), gun, opt) : [], D ? `No runs with the ${named(opt.weapon)} yet` : 'Pick a scenario to see your scores');
     beside('Start over', held); if (!$('play').disabled) $('play').firstChild.textContent = held ? 'Resume' : train ? 'Start' : 'Play';
   }
@@ -9856,8 +9868,17 @@ function createNav(boxes, map = MAPS.outpost) {
   return nav;
 }
 const shows = (boxes, eye, p, up) => !trace({ boxes }, [], eye, [p[0], p[1] + up, p[2]]);
-function hideout(R, nav, boxes, eye) {
-  let far = null; for (let q = 0; q < 400; q++) { const p = nav.pos(nav.reach[Math.floor(R() * nav.reach.length)]), d = Math.hypot(p[0] - eye[0], p[2] - eye[2]); if (d < 13 || d > 34) continue; far ??= p; if ([[0, 0], [1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]].every(([a, b]) => !shows(boxes, eye, [p[0] + a, p[1], p[2] + b], 1.6))) return p; } return far;
+function soon(boxes, eye, [vx, , vz] = [0, 0, 0]) {
+  const to = (x, z) => { const L = Math.hypot(x, z), h = trace({ boxes }, [], eye, [eye[0] + x, eye[1], eye[2] + z]), k = h ? Math.max(0, h.t - .35 / L) : 1; return [eye[0] + x * k, eye[1], eye[2] + z * k]; };
+  const l = []; for (let a = 0; a < 8; a++) for (const m of [1.2, 3]) l.push(to(Math.cos(a * Math.PI / 4) * m, Math.sin(a * Math.PI / 4) * m)); if (Math.hypot(vx, vz) > 1) for (const s of [.5, 1, 1.5]) l.push(to(vx * s, vz * s)); return l;
+}
+function hideout(R, nav, boxes, eye, v) {
+  const { cost } = nav.flood(nav.spot(eye[0], eye[2], eye[1] - 1.5)), later = soon(boxes, eye, v); let best = null, least = 1e9;
+  for (let q = 0; q < 400; q++) { const i = nav.reach[Math.floor(R() * nav.reach.length)], p = nav.pos(i), d = Math.hypot(p[0] - eye[0], p[2] - eye[2]); if (d < 16 || d > 38 || cost[i] < 440) continue; let seen = 0;
+    for (const [a, b] of [[0, 0], [1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]]) for (const up of [.4, 1, 1.7]) if (shows(boxes, eye, [p[0] + a, p[1], p[2] + b], up)) seen += a || b ? 3 : 40;
+    if (seen < least) for (const e of later) if ([.4, 1.7].some(up => shows(boxes, e, p, up)) && ++seen >= least + 1) break;
+    if (!seen) return p; if (seen - d / 40 < least) { least = seen - d / 40; best = p; } }
+  return best ?? nav.pos(nav.reach.reduce((a, b) => { const far = i => { const p = nav.pos(i); return Math.hypot(p[0] - eye[0], p[2] - eye[2]); }; return far(b) > far(a) ? b : a; }));
 }
 const STYLE = {
   duel: { like: { strafe: 3, duck: 1.2, hop: .9, slide: 1.1 }, nerve: [25, 70], want: [6, 17], round: 2, far: .3, wait: [.3, .8, 2.2], rush: [0, 1], near: [5, 7], push: 1, walk: 0, stay: .3 },
@@ -10053,7 +10074,7 @@ function fly(n, boxes, now, bounce) {
     const into = V.dot(n.v, h.n), sp = V.len(n.v); n.hit ||= n.t; if (into < -.6) bounce?.(n, -into, h.mat); n.p = V.add(h.p, V.mul(h.n, .025)); n.v = V.add(V.mul(V.sub(n.v, V.mul(h.n, into)), .62), V.mul(h.n, -into * .34)); if (sp < .7 && h.n[1] > .7) n.rest = true; }
   return false;
 }
-const LEAN = { side: .33, drop: .05, view: .11, body: .50, hips: .07, rate: 11 };
+const LEAN = { side: .33, drop: .05, view: .11, body: .50, hips: .07, rate: 11, rise: .5, near: 1.6, clear: 3 };
 const leaned = (yaw, k) => [-Math.cos(yaw) * LEAN.side * k, Math.sin(yaw) * LEAN.side * k];
 const SMOKE = { radius: 4.6, grow: 1.7, last: 14, fade: 3 };
 const thick = age => age < 0 ? 0 : smooth(age / SMOKE.grow) * (1 - smooth((age - SMOKE.last) / SMOKE.fade));
@@ -15229,7 +15250,7 @@ if (opt.slot !== 'B') opt.slot = 'A';
 const SPEAKERS = { vol: 55, music: 50, musicPlay: 20, marks: 1 };   // and the level each comes back at if it stood at nothing
 opt.muted = { ...saved.muted }; const heard = id => opt.muted[id] ? 0 : (opt[id] ?? 0) / 100;
 const sounds = () => { const v = heard('vol'); setVolume(v); setMusicVolume(v * heard('music'), v * heard('musicPlay')); setMarks(opt.muted.marks ? 0 : +opt.marks); };
-for (const id of ['nade', 'sens', 'coef', 'fov', 'vol', 'music', 'musicPlay', 'marks', 'missTick', 'bob', 'adsMode', 'crMode', 'leanMode', 'bright', 'revMode', 'tally', 'inv', 'pip', 'spreadInd', 'fullStart', 'look', 'moving', 'board', 'boardM', 'endless', 'orbSize', 'orbSpeed', 'pure', 'duel', 'xhair', 'dbg']) { const e = $(id), chk = e.type === 'checkbox'; if (id in saved) chk ? e.checked = saved[id] : e.value = saved[id];
+for (const id of ['nade', 'sens', 'coef', 'fov', 'vol', 'music', 'musicPlay', 'marks', 'missTick', 'bob', 'adsMode', 'crMode', 'leanMode', 'bright', 'revMode', 'tally', 'inv', 'pip', 'spreadInd', 'fullStart', 'look', 'moving', 'board', 'boardM', 'endless', 'time', 'orbSize', 'orbSpeed', 'pure', 'duel', 'xhair', 'dbg']) { const e = $(id), chk = e.type === 'checkbox'; if (id in saved) chk ? e.checked = saved[id] : e.value = saved[id];
   const f = () => { opt[id] = chk ? e.checked : e.type === 'range' ? +e.value : e.value; if (e.selectedIndex < 0) opt[id] = e.value = e.options[0].value; const o = e.parentElement.querySelector('output'); if (o) o.textContent = e.value; save(); if (id in SPEAKERS) sounds(); }; e.addEventListener('input', f); f(); }
 { const a = $('endless'), b = $('endlessT'), same = () => { b.checked = a.checked; }; same(); a.addEventListener('input', same); b.addEventListener('input', () => { a.checked = b.checked; a.dispatchEvent(new Event('input')); }); }   // one setting, on both screens
 for (const id in SPEAKERS) {
@@ -15252,7 +15273,7 @@ class Spring { constructor(k, c, n = 3) { this.k = k; this.c = c; this.x = Array
   hit(...d) { d.forEach((q, j) => this.v[j] += q); } }
 
 let figure, arm, menu, sim, world, targets, models, G = {}, P = {}, tex, worldV, quadV, orbV, fxV, shadow, gshadow, pip, white, running = false, last = 0;
-const cam = { pos: [0, 1.56, 1.2], tan: 1 }, pl = { p: [0, .04, 1.2], v: [0, 0, 0], ground: true, stance: 'stand', eye: 1.56, stepY: 0, slide: 0, slideDir: [0, 0, -1], phase: 0, bobAmp: 0, dip: 0, sprint: 0, moving: false, coyote: 0, tJump: 9, tSlide: 9, tLand: 9, lowRun: false, fast: 0, hopAsk: false, lock: 0, lean: 0, peek: 0, side: 0, held: false, eyeK: 11, fireK: 1, yaw: 0 };
+const cam = { pos: [0, 1.56, 1.2], tan: 1 }, pl = { p: [0, .04, 1.2], v: [0, 0, 0], ground: true, stance: 'stand', eye: 1.56, stepY: 0, slide: 0, slideDir: [0, 0, -1], phase: 0, bobAmp: 0, dip: 0, sprint: 0, moving: false, coyote: 0, tJump: 9, tSlide: 9, tLand: 9, lowRun: false, fast: 0, hopAsk: false, lock: 0, lean: 0, peek: 0, rise: 0, edge: null, held: false, eyeK: 11, fireK: 1, yaw: 0 };
 const wp = { ads: 0, climb: 0, adsE: 0, adsWant: false, reload: null, shotAge: 9, cyc: 9, cycle: 9, mode: null, modes: [], armR: [0, 0, 0], pump: 0, parts: [], device: null, muzzle: [0, 0, 0], empty: false, lit: 1, idle: 0, fired: 0, swapT: 1, away: null, coming: false, up: 0, sight: 'iron', gun: 'm433', alt: false, altE: 0, bip: 0, clip: null };
 const sway = new Spring(150, 17), tilt = new Spring(90, 13), kickP = new Spring(520, 27), kickR = new Spring(430, 22), inertia = new Spring(110, 14), fire = createKick(), land = new Spring(120, 13, 1);
 const SKULL = new Path2D('M12 1.5C6.2 1.5 2 5.6 2 11c0 3.2 1.4 5.6 3.6 7.1v3.4h3v-2.2h1.5v2.2h3.8v-2.2h1.5v2.2h3v-3.4C20.6 16.6 22 14.2 22 11 22 5.6 17.8 1.5 12 1.5zM10.6 11.2a2.6 2.6 0 1 0-5.2 0a2.6 2.6 0 1 0 5.2 0zM18.6 11.2a2.6 2.6 0 1 0-5.2 0a2.6 2.6 0 1 0 5.2 0zM12 13.6l-1.5 2.9h3z');
@@ -15436,7 +15457,7 @@ const makeFoe = (skill, R) => { const b = theirGun(); loadGun(THEIRS); return cr
 function hearSteps(T, from, dt) { ears.steps(T, dt); }
 function stepFoe(dt) {
   if (online()) return stepRival(dt);
-  const T = drill.targets[0]; if (!T?.foe || T.dead) return; const from = T.body.eye, top = pl.p[1] + pl.eye + pl.stepY, side = leaned(Math.PI - (sim.state.aim.x + sim.state.recoil.x) * D2R, pl.peek), at = [pl.p[0] + side[0] * .6, Math.max(pl.p[1] + .12, top - .34), pl.p[2] + side[1] * .6], head = [pl.p[0] + side[0], top, pl.p[2] + side[1]], off = Math.abs(Math.atan2(Math.sin(Math.atan2(at[0] - from[0], at[2] - from[2]) - T.yaw), Math.cos(Math.atan2(at[0] - from[0], at[2] - from[2]) - T.yaw))), near = Math.hypot(at[0] - from[0], at[2] - from[2]);
+  const T = drill.targets[0]; if (!T?.foe || T.dead) return; const from = T.body.eye, top = pl.p[1] + eyeUp() + pl.stepY, side = leaned(Math.PI - (sim.state.aim.x + sim.state.recoil.x) * D2R, pl.peek), at = [pl.p[0] + side[0] * .6, Math.max(pl.p[1] + .12, top - .34), pl.p[2] + side[1] * .6], head = [pl.p[0] + side[0], top, pl.p[2] + side[1]], off = Math.abs(Math.atan2(Math.sin(Math.atan2(at[0] - from[0], at[2] - from[2]) - T.yaw), Math.cos(Math.atan2(at[0] - from[0], at[2] - from[2]) - T.yaw))), near = Math.hypot(at[0] - from[0], at[2] - from[2]);
   const down = drill.down, sees = !down && off < 1.13 && [at, head].find(q => !trace(world, [], from, q)), shot = wp.shotAge < .1, fired = !down && wp.shotAge < SPOT.fire, onMap = fired && near <= build()._minimapSpot, loud = !down && near < (shot ? build()._quiet ? 15 : 99 : pl.slide || pl.sprinting ? 20 : pl.stance === 'stand' && pl.speed > 2.6 ? 11 : 2); T.tech.tell({ sees: !!sees, eye: head, feet: [...pl.p], loud, map: onMap, down: !!down, hp: T.hp, busy: T.foe.busy });
   if (!sees && T.foe.left < 14 && T.tech.doing !== 'fight') T.foe.reload(); hearSteps(T, from, dt);
   T.u = T.foe.loading; T.act = T.u === null ? 0 : T.foe.dry ? ACT.empty : ACT.reload; seeFoe(T, dt); if (!drill.down) poseMe(dt); if (!drill.live) return;
@@ -15447,7 +15468,7 @@ function stepFoe(dt) {
 let me;
 function poseMe(dt) {
   const a = (sim.state.aim.x + sim.state.recoil.x) * D2R; (me ??= createBody(soldier)).pose({ x: pl.p[0], y: pl.p[1] + pl.stepY, z: pl.p[2], yaw: Math.PI - a, pitch: (sim.state.aim.y + sim.state.recoil.y) * D2R, vx: pl.v[0], vz: pl.v[2],
-    c: (EYE.stand - pl.eye) / (EYE.stand - EYE.crouch), sprint: pl.sprinting, slide: pl.slide > 0, lean: pl.peek, air: pl.ground ? 0 : .1, dead: false, from: 0, kick: 0 }, dt);
+    c: (EYE.stand - eyeUp()) / (EYE.stand - EYE.crouch), sprint: pl.sprinting, slide: pl.slide > 0, lean: pl.peek, air: pl.ground ? 0 : .1, dead: false, from: 0, kick: 0 }, dt);
 }
 function seeFoe(T, dt) {
   T.fired = (T.fired ?? 9) + dt; const g = T.w ?? theirGun(), to = V.sub(T.body.chest, cam.pos), far = V.len(to), a = drill.down && !eyeM ? 0 : clamp((SPOT.fire + SPOT.fade - T.fired) / SPOT.fade), aimed = SPOT.aim && far <= SPOT.near && V.dot(to, M.dir(viewM(), [0, 0, -1])) > SPOT.cone * far;
@@ -15524,7 +15545,7 @@ async function dropKit() {
 }
 function stepRival(dt) {
   { const K = held?.kit; match.gun(K?.gun ?? wp.gun, K ? K.loadouts[K.gun] : opt.loadouts[wp.gun]); } const a = (sim.state.aim.x + sim.state.recoil.x) * D2R, floor = floorAt(world.boxes, pl.p[0], pl.p[2], pl.p[1]);
-  match.exchange({ x: pl.p[0], y: pl.p[1] + pl.stepY, z: pl.p[2], yaw: Math.PI - a, pitch: (sim.state.aim.y + sim.state.recoil.y) * D2R, vx: pl.v[0], vz: pl.v[2], c: clamp((EYE.stand - pl.eye) / (EYE.stand - EYE.crouch)), sprint: pl.sprinting && !(pl.slide > 0), aim: wp.adsE > .5, slide: pl.slide > 0 || pl.roll > 0, prone: pl.stance === 'prone' && !match.saving, lean: pl.peek, air: pl.ground ? 0 : Math.max(.04, pl.p[1] - floor), drag: pullAlong(dt), ...busyWith() }, dt, (T, q) => {
+  match.exchange({ x: pl.p[0], y: pl.p[1] + pl.stepY, z: pl.p[2], yaw: Math.PI - a, pitch: (sim.state.aim.y + sim.state.recoil.y) * D2R, vx: pl.v[0], vz: pl.v[2], c: clamp((EYE.stand - eyeUp()) / (EYE.stand - EYE.crouch)), sprint: pl.sprinting && !(pl.slide > 0), aim: wp.adsE > .5, slide: pl.slide > 0 || pl.roll > 0, prone: pl.stance === 'prone' && !match.saving, lean: pl.peek, air: pl.ground ? 0 : Math.max(.04, pl.p[1] - floor), drag: pullAlong(dt), ...busyWith() }, dt, (T, q) => {
     T.stale = q?.stale; if (q && !T.dead) { for (const k of ['x', 'y', 'z', 'yaw', 'pitch', 'vx', 'vz', 'c', 'sprint', 'slide', 'prone', 'aim', 'air', 'act', 'u', 'lean']) T[k] = q[k]; T.pulled = false; const H = q.act === ACT.help && match.helps(T); T.fv += (-T.flinch * 260 - T.fv * 16) * dt; T.flinch += T.fv * dt; T.body.pose({ ...q, dead: false, from: 0, kick: T.flinch, flash: T.flash, reach: H ? H === 'you' ? [pl.p[0], pl.p[1] + .2, pl.p[2]] : H.body.chest : null }, dt); if (!T.mate) hearSteps(T, T.body.eye, dt); }
     else if (q?.drag && T.dead && !(T.held > T.t - .6)) { T.pulled = true; const x = damp(T.x, q.x, 14, dt), z = damp(T.z, q.z, 14, dt), P = match.puller(T); if (P) trail(T, P.x, P.z, Math.hypot(x - T.x, z - T.z)); Object.assign(T, { x, z, y: damp(T.y, q.y, 14, dt) }); }
     seeFoe(T, dt); });
@@ -15564,13 +15585,13 @@ const matchUrl = () => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${loc
 function invited() { const code = /^#([a-z]{4})$/i.exec(location.hash)?.[1].toUpperCase(); if (!code || !document.documentElement.dataset.net) return; history.replaceState(null, '', location.pathname + location.search); if (match.room?.code === code) return; opt.tab = opt.mode = 'online'; joinRoom(code); menu.render(); }
 function playOnline(other) { if (other) return match.on ? match.leave() : joinRoom(''); if (!match.on) { joinRoom('', true); ready(); return lock(); } if (!match.room) return; if (match.waits) ready(); lock(); }
 function respawn() {
-  const T = drill.targets[0], p = hideout(drill.rise(), yard, world.boxes, T && !T.dead ? T.body.eye : cam.pos), eye = [p[0], p[1] + EYE.stand, p[2]]; let best = 0, yaw = 0;
+  const T = drill.targets[0], p = hideout(drill.rise(), yard, world.boxes, ...(T && !T.dead ? [T.body.eye, [T.vx, 0, T.vz]] : [cam.pos])), eye = [p[0], p[1] + EYE.stand, p[2]]; let best = 0, yaw = 0;
   for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, h = trace(world, [], eye, V.add(eye, [Math.sin(a) * 40, 0, -Math.cos(a) * 40])), d = h ? V.len(V.sub(h.p, eye)) : 40; if (d > best) { best = d; yaw = a; } }
   comeUp(p, yaw);
 }
 function comeUp(p, yaw) {
   pl.stance = 'stand'; pl.ease = null; unsteady.t = 0;   // not still getting up from where you lay
-  Object.assign(pl, { vault: null, lad: null, roll: 0, top: p[1], p: [...p], v: [0, 0, 0], lock: 0, tJump: 9, tSlide: 9, fast: 0, stepY: 0 }); setStance('stand'); Object.assign(pl, { lock: 0, lean: 0, peek: 0, side: 0, held: false, eye: EYE.stand }); cam.pos = [p[0], p[1] + EYE.stand, p[2]]; pain.t = 9; wp.swapT = 0; Object.assign(sim.state, { aim: { x: yaw / D2R, y: 0 }, recoil: { x: 0, y: 0 }, ammo: wp.size }); mags = {}; back();
+  Object.assign(pl, { vault: null, lad: null, roll: 0, top: p[1], p: [...p], v: [0, 0, 0], lock: 0, tJump: 9, tSlide: 9, fast: 0, stepY: 0 }); setStance('stand'); Object.assign(pl, { lock: 0, lean: 0, peek: 0, rise: 0, edge: null, held: false, eye: EYE.stand }); cam.pos = [p[0], p[1] + EYE.stand, p[2]]; pain.t = 9; wp.swapT = 0; Object.assign(sim.state, { aim: { x: yaw / D2R, y: 0 }, recoil: { x: 0, y: 0 }, ammo: wp.size }); mags = {}; back();
 }
 const STREAK = 9, STREAK_FADE = .03, STREAK_FROM = 7; // metres long; seconds it lingers after a hit; metres from the muzzle where it lights up
 function streak(b) { const d = V.norm(b.v), at = s => V.add(V.sub(b.p, V.mul(d, b.dist - s)), V.mul(b.off, clamp(1 - s / b.join))); return { head: at(b.dist), tail: at(Math.max(Math.min(STREAK_FROM, b.dist), b.dist - STREAK)) }; }
@@ -15587,11 +15608,20 @@ function goProne() {
 }
 function duck() { if (setStance('crouch')) pl.noRun = !low(); }
 const ducks = () => keys.has('KeyC') || keys.has('ControlLeft'), low = () => keys.has('ControlLeft') || opt.crMode === 'hold' && keys.has('KeyC');
+const eyeUp = () => pl.eye + pl.rise;
+function edge(e, yaw) {
+  const p = clamp(sim.state.aim.y, -60, 60) * D2R, d = [Math.sin(yaw) * Math.cos(p), Math.sin(p), -Math.cos(yaw) * Math.cos(p)], only = { boxes: world.boxes }, at = (s, u) => [e[0] + Math.cos(yaw) * LEAN.side * s, e[1] + u, e[2] + Math.sin(yaw) * LEAN.side * s], free = q => !trace(only, [], q, V.add(q, V.mul(d, LEAN.clear)));
+  if (!trace(only, [], e, V.add(e, V.mul(d, LEAN.near)))) return null; const first = Math.sign(pl.peek) || 1;
+  for (const s of [first, -first]) if (!trace(only, [], e, at(s * 1.45, -LEAN.drop)) && free(at(s, -LEAN.drop)) && free(at(s * .75, -LEAN.drop))) return [s, 0];
+  for (let u = .12; u <= LEAN.rise && pl.eye + u <= EYE.stand + .01; u += .06) if (free(at(0, u)) && free(at(0, u - .06))) return trace(only, [], e, at(0, u + .2)) ? null : [0, u];
+  return null;
+}
 function peek(dt, yaw, halt) {
-  const can = !halt && !pure() && pl.ground && pl.stance !== 'prone' && !pl.sprinting && !(pl.slide > 0) && !pl.roll && !pl.lad && !pl.vault && !match.saving; if (!can) pl.side = 0;
-  let to = !can ? 0 : opt.leanMode === 'toggle' ? pl.side : (keys.has('Mouse3') ? 1 : 0) - (keys.has('Mouse4') ? 1 : 0); const goes = to || Math.sign(pl.peek);
-  if (goes) { const e = [pl.p[0], pl.p[1] + pl.eye + pl.stepY, pl.p[2]], far = LEAN.side + .16, h = trace({ boxes: world.boxes }, [], e, V.add(e, [Math.cos(yaw) * far * goes, -LEAN.drop, Math.sin(yaw) * far * goes])), room = h ? clamp((h.t * far - .16) / LEAN.side) : 1; to = clamp(to, -room, room); pl.peek = clamp(pl.peek, -room, room); }
-  pl.peek = damp(pl.peek, to, LEAN.rate, dt); if (Math.abs(pl.peek) < .002 && !to) pl.peek = 0;
+  const can = opt.leanMode !== 'off' && !halt && !pure() && wp.adsWant && !wp.reload && pl.ground && pl.stance !== 'prone' && !pl.sprinting && !(pl.slide > 0) && !pl.roll && !pl.lad && !pl.vault && !match.saving, e = [pl.p[0], pl.p[1] + pl.eye + pl.stepY, pl.p[2]];
+  const to = can ? edge(e, yaw) : null; if (to) { pl.edge = to; pl.off = 0; } else if (!can || (pl.off = (pl.off ?? 9) + dt) > .15) pl.edge = null;   // a moment's grace, so that nothing flickers at the very edge
+  const [s, u] = pl.edge ?? [0, 0], goes = s || Math.sign(pl.peek); let side = s;
+  if (goes) { const far = LEAN.side + .16, h = trace({ boxes: world.boxes }, [], e, V.add(e, [Math.cos(yaw) * far * goes, -LEAN.drop, Math.sin(yaw) * far * goes])), room = h ? clamp((h.t * far - .16) / LEAN.side) : 1; side = clamp(side, -room, room); pl.peek = clamp(pl.peek, -room, room); }
+  pl.peek = damp(pl.peek, side, LEAN.rate, dt); if (Math.abs(pl.peek) < .002 && !side) pl.peek = 0; pl.rise = damp(pl.rise, u, LEAN.rate, dt); if (pl.rise < .002 && !u) pl.rise = 0; pl.rise = Math.min(pl.rise, Math.max(0, EYE.stand - pl.eye));
 }
 const uphill = d => pl.p[1] - terrain(pl.p[0], pl.p[2]) > .05 || Math.abs(terrain(pl.p[0] + d[0] * .5, pl.p[2] + d[2] * .5) - terrain(pl.p[0] - d[0] * .5, pl.p[2] - d[2] * .5)) > .8 ? 0 : Math.atan(terrain(pl.p[0] + d[0] * .5, pl.p[2] + d[2] * .5) - terrain(pl.p[0] - d[0] * .5, pl.p[2] - d[2] * .5)) / D2R;
 const turnBy = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return [v[0] * c - v[2] * s, v[1], v[0] * s + v[2] * c]; };
@@ -15658,7 +15688,7 @@ function stepPlayer(dt) {
   const goal = down ? .3 : match.saving ? EYE.crouch - .1 : pl.roll ? .55 : EYE[pl.slide ? 'slide' : pl.stance]; pl.lean = damp(pl.lean, down ? .5 : 0, down ? 6 : 12, dt); const E = pl.ease; if (pl.vault || E?.b !== goal) pl.ease = null; if (pl.ease) { const w = E.t / E.T; E.t += dt; pl.eye = lerp(E.a, E.b, settle(E.t / E.T)); if (goal === EYE.prone && w < .45 && E.t / E.T >= .45) { land.hit(-.55); } if (E.t >= E.T) pl.ease = null; } else if (!pl.vault) pl.eye = damp(pl.eye, goal, pl.eyeK, dt); pl.dip = Math.sin(Math.PI * (pl.vault?.u ?? 0)) ** 2; wp.climb = clamp(wp.climb + (pl.vault || pl.lad ? dt / .13 : -dt / .2)); land.step(dt);
   const B = opt.bob / 100 * lerp(1, .22, wp.adsE) * pl.bobAmp * (1 + pl.sprint * .9), rx = Math.cos(yaw), rz = Math.sin(yaw), sx = Math.sin(pl.phase) * .011 * B;
   peek(dt, yaw, halt); const lx = rx * LEAN.side * pl.peek, lz = rz * LEAN.side * pl.peek;
-  if (!eyeM) cam.pos = [pl.p[0] + rx * sx + lx, pl.p[1] + pl.eye + pl.stepY - LEAN.drop * Math.abs(pl.peek) + land.x[0] * .22 * opt.bob / 100 - Math.abs(Math.sin(pl.phase)) * .022 * B + .011 * B, pl.p[2] + rz * sx + lz];
+  if (!eyeM) cam.pos = [pl.p[0] + rx * sx + lx, pl.p[1] + eyeUp() + pl.stepY - LEAN.drop * Math.abs(pl.peek) + land.x[0] * .22 * opt.bob / 100 - Math.abs(Math.sin(pl.phase)) * .022 * B + .011 * B, pl.p[2] + rz * sx + lz];
   const right = [Math.cos(yaw), Math.sin(yaw)], fwd = [Math.sin(yaw), -Math.cos(yaw)], lat = pl.v[0]*right[0] + pl.v[2]*right[1], acc = [(pl.v[0]-v0[0])/dt, (pl.v[2]-v0[2])/dt], aL = acc[0]*right[0]+acc[1]*right[1], aF = acc[0]*fwd[0]+acc[1]*fwd[1], q = lerp(1, .3, wp.adsE);
   inertia.step(dt, [clamp(-aL * .0011, -.03, .03) * (1 - wp.adsE) - lat * .0016 * lerp(1, .52, wp.adsE), clamp(-pl.v[1] * .0045, -.03, .035) * (1 - wp.adsE), clamp(aF * .0011, -.03, .03) * q]); tilt.step(dt, [clamp(-pl.v[1] * .012, -.06, .06) * (1 - wp.adsE), 0, -lat * .0125 * q + (pl.slide ? .16 * q : 0)]);
   pl.aR = aL; pl.aF = aF;
@@ -15674,11 +15704,10 @@ function press(c) {
   if (c === 'Space') { if (pl.roll) return; if (pl.slide > 0) { if (pl.slide >= SLIDE.up) slideJump(); else pl.hopAsk = true; } else if (pl.stance === 'prone' || pl.stance === 'crouch') setStance('stand'); else if (!vault() && pl.coyote > 0) jump(); }
   if (c === 'ShiftLeft' && pl.slide > 0) pl.riseAsk = true;   // sprint pressed anew during a slide: you get up as it ends
   if ((c === 'KeyC' || c === 'ControlLeft') && !pl.lad) { if (pl.slide > 0) { if (!low() && setStance('stand')) pl.slide = 0; } else if (pl.sprinting && pl.ground) { if (canSlide()) startSlide(); else duck(); } else if (!pl.ground && pl.speed > 4 && pl.stance === 'stand') pl.slideQ = true; else if (!low() || pl.stance === 'prone') setStance(pl.stance === 'crouch' ? 'stand' : 'crouch'); }
-  if (opt.leanMode === 'toggle' && (c === 'Mouse3' || c === 'Mouse4')) { const s = c === 'Mouse3' ? 1 : -1; pl.side = pl.side === s ? 0 : s; }
   if (c === 'KeyZ' && !pl.lad && !pl.roll) { if (pl.stance === 'prone') setStance('stand'); else goProne(); }
   if (c === 'KeyR') { if (!drill.on && (warm ? warm.over : drill.result)) { if ((drill.result?.age ?? 9) > 1) restart(); } else startReload(); }   // under a result it plays again; not in the first second, or a reload begun in the round would skip the result
   if (c === 'KeyX') if (wp.modes.length > 1) { wp.mode = wp.modes[(wp.modes.indexOf(wp.mode) + 1) % wp.modes.length]; sim.rest(); sfx.mode(); kickR.hit(.1, 0, .25); }
-  if (SLOT_KEYS[c]) putAway(SLOT_KEYS[c]); if (c === 'KeyB' && !online()) { $('board').checked = !opt.board; $('board').dispatchEvent(new Event('input')); } if (c === 'KeyG') { if (warm && !warm.over && !drill.on) warm.wait = 0; else { if (drill.on) toggleDrill(); else begin(opt.drill); follow(); } } if (c === 'KeyH') restart();
+  if (SLOT_KEYS[c]) putAway(SLOT_KEYS[c]); if (c === 'KeyB' && !online()) { $('board').checked = !opt.board; $('board').dispatchEvent(new Event('input')); } if (c === 'KeyG') { if (warm && !warm.over && !drill.on) warm.wait = 0; else if (!drill.on) { begin(opt.drill); follow(); } } if (c === 'KeyH') restart();
   if (c === 'KeyT' && !drill.on) { for (const T of targets) Object.assign(T, { hp: 100, dead: false, marks: [], fall: 0 }); counts[opt.slot] = zero(); }
   if (c === 'KeyM' && !drill.on) { $('moving').checked = !opt.moving; $('moving').dispatchEvent(new Event('input')); Object.assign(toast, { t: 0, text: `Moving targets ${opt.moving ? 'on' : 'off'}`, sub: '' }); }
   if (c === 'KeyV') { const n = SIGHTS[wp.sight].levels?.length, i = level[wp.sight]; if (wp.alt) { wp.alt = false; if (n) zoomTo(wp.sight, 0); } else if (n && (i + 1 < n || !SIGHTS.alt)) zoomTo(wp.sight, i + 1); else if (SIGHTS.alt) wp.alt = true; else return; sfx.click(3400, .15); }
@@ -15732,7 +15761,7 @@ function goTo(f) {
   feed.length = dmg.length = 0; hitT = 9;   // nor its kills, damage numbers and hit mark
   counts.A.last = counts.B.last = ''; if (toast.t > 0) toast.t = 9;   // nor its last hit and its message: the range's steel was still named in a match
 }
-const trainer = createDrill({ scores: opt.arena, spawn, foe: makeFoe, rival(r, o) { const p = hideout(r, yard, world.boxes, cam.pos); return spawn(p[0], p[2], { ...o, y: p[1], tech: createFighter(r, yard, world.boxes, p) }); }, on: () => trace(world, targets, cam.pos, V.add(cam.pos, V.mul(M.dir(viewM(), [0, 0, -1]), 250)))?.target,
+const trainer = createDrill({ scores: opt.arena, spawn, foe: makeFoe, rival(r, o) { const p = hideout(r, yard, world.boxes, cam.pos, pl.v); return spawn(p[0], p[2], { ...o, y: p[1], tech: createFighter(r, yard, world.boxes, p) }); }, on: () => trace(world, targets, cam.pos, V.add(cam.pos, V.mul(M.dir(viewM(), [0, 0, -1]), 250)))?.target,
   sees: T => [-.25, 0, .25].some(q => !trace({ boxes: world.boxes }, [], cam.pos, [T.x + q, T.y + 1.35 - .5 * T.c, T.z])),
   cover(list) { ground ??= world.boxes; if (coverV) { gl.deleteVertexArray(coverV.a); gl.deleteBuffer(coverV.b); gl.deleteBuffer(coverV.e); } coverV = null; world.boxes = ground; if (list.length) { const c = buildPanels(list); coverV = worldMesh(c); world.boxes = [...ground, ...c.boxes]; } }, clear(x, z) { const y = terrain(x, z), p = [x, y, z]; pushOut(world.boxes, p, y, 1.8, .4); return Math.abs(p[0] - x) + Math.abs(p[2] - z) < 1e-6 && [.5, 1.2, 1.7].every(q => !trace({ boxes: world.boxes }, [], START, [x, y + q, z + .05])); } });
 let drill = trainer;
@@ -15751,7 +15780,7 @@ function toggleDrill() { if (online()) return; if (warm?.over) warm = null; if (
 const field = () => DRILLS[opt.drill].duel ? 2 : 1;
 function startDrill() {
   hold = 0; goTo(field()); fallen.length = 0; mags = {}; first = opt.slot; { const o = opt.builds[opt.slot === 'A' ? 'B' : 'A']; if ((DRILLS[opt.drill].duel || DRILLS[opt.drill].tech) && o && o.gun !== opt.weapon) { opt.loadouts[o.gun] = arm.atts(o.gun, o.atts); needs(o.gun); } }   // the other gun is loaded before it is wanted
-  acts.reset(false, true); Object.assign(pl, { vault: null, lad: null, roll: 0, top: 0, lean: 0, peek: 0, side: 0, held: false, eye: EYE.stand, p: [0, .04, 1.2], v: [0, 0, 0], slide: 0, lock: 0, ease: null, asked: null, tDive: 9, tJump: 9, tSlide: 9 }); setStance('stand'); pl.lock = 0; cam.pos = [...START]; Object.assign(sim.state, { ammo: wp.size, aim: { x: 0, y: 0 }, recoil: { x: 0, y: 0 } }); wp.reload = wp.clip = null; sfx.reloadStop(); wp.empty = false; ghosts.length = 0; spray = null; drill.start(opt.drill, opt.slot, arm.weapons[wp.gun].name, arm.weapons[wp.gun].cls, { endless: opt.endless, orbSize: opt.orbSize, orbSpeed: opt.orbSpeed, pure: opt.pure, duel: opt.duel }); targets = drill.targets;
+  acts.reset(false, true); Object.assign(pl, { vault: null, lad: null, roll: 0, top: 0, lean: 0, peek: 0, rise: 0, edge: null, held: false, eye: EYE.stand, p: [0, .04, 1.2], v: [0, 0, 0], slide: 0, lock: 0, ease: null, asked: null, tDive: 9, tJump: 9, tSlide: 9 }); setStance('stand'); pl.lock = 0; cam.pos = [...START]; Object.assign(sim.state, { ammo: wp.size, aim: { x: 0, y: 0 }, recoil: { x: 0, y: 0 } }); wp.reload = wp.clip = null; sfx.reloadStop(); wp.empty = false; ghosts.length = 0; spray = null; drill.start(opt.drill, opt.slot, arm.weapons[wp.gun].name, arm.weapons[wp.gun].cls, { endless: opt.endless, orbSize: opt.orbSize, orbSpeed: opt.orbSpeed, pure: opt.pure, duel: opt.duel, time: warm ? 0 : opt.time }); targets = drill.targets;
   if (atField > 1) { const [x, z] = STARTS[(drill.state.round - 1) % STARTS.length]; pl.p = [x, terrain(x, z), z]; cam.pos = [x, pl.p[1] + EYE.stand, z]; sim.state.aim.x = Math.atan2(-x, z + 19) / D2R; }   // each round begins in another corner, looking to the middle
 }
 function startReload() { if (acts.busy) return; const b = build(), s = sim.state, empty = s.ammo === 0, full = b.mag + (empty ? 0 : arm.chamber(wp.gun)); if (wp.reload || s.ammo >= b.mag) return; const wait = sim.wait; sim.rest(); sim.delay(wait); /* breaking the reload off does not make the bolt faster */ sfx.cloth(.1);
@@ -16013,7 +16042,7 @@ async function lock() {
   else { if (!raw) Object.assign(toast, { t: -4, text: 'Raw mouse input is not available', sub: 'Windows pointer speed and acceleration change how fast you turn here' }); if (opt.fullStart && !document.fullscreenElement) goFull(); }   // after the mouse: going full screen uses up the click that both need
 }
 function goOn() { if (!begun) return; queued = null; stepAway(); lock(); }
-const play = over => { if (opt.mode === 'online') return playOnline(over === true); if (match.on) match.leave(); queued = opt.mode === 'range' ? 'range' : over !== true && paused() === opt.pick ? null : opt.pick; lock(); }; $('play').onclick = () => menu.gold(); $('again').onclick = () => play(true); $('look').addEventListener('input', () => { if (drill.on) toggleDrill(); if (!online()) warm = null; dress(); prepare(); menu?.render(); }); for (const id of ['endless', 'orbSize', 'orbSpeed', 'pure', 'duel']) $(id).addEventListener('input', () => { if (drill.on) toggleDrill(); warm = null; menu?.render(); }); addEventListener('resize', resize); for (const ev of ['input', 'click', 'keydown']) $('menu').addEventListener(ev, touch); addEventListener('contextmenu', e => e.preventDefault());
+const play = over => { if (opt.mode === 'online') return playOnline(over === true); if (match.on) match.leave(); queued = opt.mode === 'range' ? 'range' : over !== true && paused() === opt.pick ? null : opt.pick; lock(); }; $('play').onclick = () => menu.gold(); $('again').onclick = () => play(true); $('look').addEventListener('input', () => { if (drill.on) toggleDrill(); if (!online()) warm = null; dress(); prepare(); menu?.render(); }); for (const id of ['endless', 'time', 'orbSize', 'orbSpeed', 'pure', 'duel']) $(id).addEventListener('input', () => { if (drill.on) toggleDrill(); warm = null; menu?.render(); }); addEventListener('resize', resize); for (const ev of ['input', 'click', 'keydown']) $('menu').addEventListener(ev, touch); addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('mousemove', e => { if (running) { mouse.x += e.movementX; mouse.y += e.movementY; } });
 function down(code) { const a = actionOf(code); if (a === 'KeyY') document.exitPointerLock(); else if (drill.down && a?.startsWith('Mouse')) { if (a === 'Mouse0' && online()) match.skip(); } else if (a === 'Mouse0') { trigger = true; if (drill.still) return; quitRevive(); sim.trigger(true); if (sim.state.ammo === 0 && !wp.reload) sfx.dry(wp.gun); } else if (a === 'Mouse2') wp.adsWant = opt.adsMode === 'toggle' ? !wp.adsWant : true; else if (a) { keys.add(a); press(a); } }
 function up(code) { const a = actionOf(code); if (a === 'Mouse0') { trigger = false; sim?.trigger(false); } else if (a === 'Mouse2') { if (opt.adsMode === 'hold') wp.adsWant = false; } else keys.delete(a); }
