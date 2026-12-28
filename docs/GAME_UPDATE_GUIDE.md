@@ -128,7 +128,10 @@ Stage 3 ran them on both builds. Read, in the run folder:
    [scan rules](GAME_UPDATE_REFERENCE.md#stage-6--scans): a bug, intended, or already on the bug list.
 2. **`graph-diff.md`**: the diff of every graph under CHANGED and NOT READ. Say what it does for players, or
    that its effect is not known.
-3. **`stage3-summary.md`**: the multi-package scan and the visual recoil census against the old build.
+3. **`gameplay-values.md`**: how the guns look and feel, the soldier and grenades. `fill` copies it into the record's
+   "How it plays"; write there in plain words what a player notices. If a first-person motion program changed,
+   recheck the motion formulas from its diff; ask the operator for a clip only when the files cannot settle it.
+4. **`stage3-summary.md`**: the multi-package scan against the old build.
 
 **Done when** every new flag and every changed graph has a verdict in the record.
 
@@ -214,6 +217,21 @@ Before the run ends, always. **Read [Stage 10 in the reference](GAME_UPDATE_REFE
 for who, what it is given and its checks. Plant the two controls; a review that misses either is
 run again. Fix or answer every finding, regenerate whatever a fixed generator wrote, and run the
 gate once more.
+
+## After the Analyzer — Slopfield
+
+Slopfield holds a copy of the Analyzer's data, so any value change means a new copy. In `prototypes/fps-range-prototype`
+(its own local git repo):
+
+1. `python tools/update.py --run <run folder>` lists what the build changes: game values typed into the code,
+   the guns' firing values, models whose game files changed, guns still to be added, and game logic to read again.
+2. Correct the typed values it names. For changed models: `--export` (Battlefield closed), then `--write`. New guns and
+   sights also need their entries in `tools/guns.py` and `tools/optics.py`, by hand.
+3. `node tools/test.mjs` fires every gun and plays a short bot match. It must print PASSED.
+4. Commit there. Publishing needs the operator's word: the match server, when nobody is connected, and the copy at
+   `prototypes/firing-range/index.html`.
+
+**Done when** `update.py` exits 0, or what it still names is held in the record.
 
 ## The final report
 

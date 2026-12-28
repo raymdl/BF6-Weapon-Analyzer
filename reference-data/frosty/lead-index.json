@@ -9269,6 +9269,283 @@
       "summary": "Roll in bursts from rest on the M277, B36A4, M433 and AK4D follows the stored CameraShake amplitude, frequency, attack weight and decay time with no fitted value (correlation 0.94 to 0.99, 16 bursts). Up/down and sideways motion on the M277 and B36A4 fits a spring with the stored constant 1500 and damping 0.5 plus 0.5 to 0.7 of the stored shake.",
       "reopenWhen": "A 120 fps clip of a pistol, revolver or bolt-action with a steady background, or a clip that isolates up/down shake from recoil.",
       "refs": []
+    },
+    "L4163": {
+      "id": "L4163",
+      "title": "A frag has two timers: it goes off 1.1 s after its first bounce, but never sooner than 2.2 s after the throw",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4163-frag-throw-and-fuse.json",
+        "frosty-2026-12-28-L4163-grenade-fuse-two-timers.json"
+      ],
+      "summary": "GrenadeBounce starts the after-bounce delay only once the grenade has bounced and the minimum time since the throw has passed. The frag stores 1.1 and 1.1 on 2.1.3.0. Four throws in an operator clip went off 2.35 to 2.37 s after release whatever the bounce time, and one that stayed up longer at 2.72 s. Flashbang and Mini V40 store 1.1 and 1.4, concussion 0.7 and 0.4.",
+      "reopenWhen": "A clip shows a grenade whose release-to-blast time does not follow the two stored times plus about 0.15 s.",
+      "refs": []
+    },
+    "L4164": {
+      "id": "L4164",
+      "title": "The standing knife takedown lasts 4.33 s: blade in at 0.8 s, victim down by 2.8 s",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4164-knife-takedown-clips.json"
+      ],
+      "summary": "The first- and third-person attacker and defender clips of a_1p/a_3p_knife_stand_takedown each last 4.33 s (260 frames at 60 per second). In third person the hand reaches the shoulder by 0.4 s, the blade goes in at about 0.8 s and out at 1.4 s, the victim sinks from 2.0 s and lies by 2.8 s; the rest fits taking the dog tag.",
+      "reopenWhen": "An operator clip of a takedown shows other times, or takedown clips for other weapons or stances are captured.",
+      "refs": []
+    },
+    "L4165": {
+      "id": "L4165",
+      "title": "The takedown switch disables takedowns when on; the victim is protected while held; 70 melee damage needs hallucination",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4165-takedown-switch-and-protection.json"
+      ],
+      "summary": "SimEx_FindTargets passes KS_MeleeTakeDowns through NOT, so stored false allows takedowns, within 1.4 m above and 1 m below. SimEx_Melee puts a zero damage multiplier on the victim (parameter 3.3) and removes it just before the 1500. The 70 entry is used at HallucinationLevel 2 and above. Whether a takedown victim can be revived is open: the takedown damage carries a flag no other damage has.",
+      "reopenWhen": "A clip shows a takedown victim revived or skipping the downed state, or the name of Field_25f5c0b3 is found.",
+      "refs": []
+    },
+    "L4166": {
+      "id": "L4166",
+      "title": "Hidden field names recovered by searching word combinations",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4166-hidden-names-by-word-search.json"
+      ],
+      "summary": "290 BF6 field names added to the list. Battlefield 2042 field hashes are the last 4 bytes of SHA-256(lowercase name + \"1030\"); combinations of words found in the same class were hashed and scored, and names that fit were carried to BF6 by type GUID and field order.",
+      "reopenWhen": "The seed of the BF6 field hash is found, or a newer SDK with names becomes available.",
+      "refs": []
+    },
+    "L4167": {
+      "id": "L4167",
+      "title": "Scoped breath hold: stored timers",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4167-breath-hold-timers.json"
+      ],
+      "summary": "Glacier_Soldier stores the breath-hold settings: 8.0 s hold, 0.75 s to settle, 0.7 s to release, a 5.0 s penalty at x2.5 and a 4.5 release speed. When the penalty applies, what it multiplies and whether leaving the sights resets the time are not stored. Unchanged from 1.4.2.5 to 2.1.3.0. Not checked in game.",
+      "reopenWhen": "A clip or count of one full breath hold is available, or the sway factor is found.",
+      "refs": []
+    },
+    "L4168": {
+      "id": "L4168",
+      "title": "Speed rules: AT mines, light vehicles and the Claymore",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4168-mine-and-claymore-speed-rules.json"
+      ],
+      "summary": "Mines that respect speed need a vehicle to move at 4.5 (tanks, IFVs, JLTV, Marauder). Light vehicles store 100, so speed never counts for them; since 2.1.1.0 the M15 has a separate contact check for the CivilianVehicle tag, with no speed test. The Claymore needs a soldier at 4.0 or faster within 3 m: walking is 3.5, sprinting 6.05.",
+      "reopenWhen": "An in-game check of a slow vehicle over an M15, or of walking past a Claymore, disagrees with the stored rule.",
+      "refs": []
+    },
+    "L4169": {
+      "id": "L4169",
+      "title": "Damage stops a Supply Pouch heal, not a Supply Crate heal",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4169-healing-stops-on-damage.json"
+      ],
+      "summary": "RemoveOnDamage is true on the pouch heal and false on the crate heal; both restore 20 with a stored 2.5. The game text says the crate heals even when under fire. No supply item stops resupplying after damage or suppression.",
+      "reopenWhen": "An in-game check disagrees, or the roles of 20 and 2.5 are read.",
+      "refs": []
+    },
+    "L4170": {
+      "id": "L4170",
+      "title": "What it takes to break a wall",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4170-wall-damage.json"
+      ],
+      "summary": "Breakable wall sections have 1,000 health. The level material grid stores a separate value per weapon material and wall material (Class_7d748541.Field_d8ec879b): RPG blast 1200 and 1000, sledgehammer 550 and 270, rifle bullet 30 and 0 to 4. Reading it as wall damage is inferred from the pattern. Answers L746 as far as stored data goes.",
+      "reopenWhen": "Someone counts the hits needed on a plaster wall, or the field gets a name.",
+      "refs": []
+    },
+    "L4171": {
+      "id": "L4171",
+      "title": "Falling buildings, burning props and barbed wire",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4171-collapse-fire-wire.json"
+      ],
+      "summary": "A collapsing facade stores 200 damage, tall buildings 500, both full against soldiers and half against tanks. Environmental fire is 33.75 to soldiers per tick and nothing to vehicles. Barbed wire: 5 after 0.4 s, then 7 per second.",
+      "reopenWhen": "A clip shows a soldier or tank under a collapse, or the interval and duration fields get names.",
+      "refs": []
+    },
+    "L4172": {
+      "id": "L4172",
+      "title": "How bots see, hear, aim and fight",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4172-bot-settings.json"
+      ],
+      "summary": "Stored DiceAI settings: 200 m sight and a 215 degree view, slower notice with distance, aim error in metres, burst lengths, smoke memory, grenade avoidance and preferred ranges per weapon class.",
+      "reopenWhen": "Bots are timed in a Portal server, or a build changes the DiceAI files.",
+      "refs": []
+    },
+    "L4173": {
+      "id": "L4173",
+      "title": "How far steps and shots carry, and what makes them louder",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4173-sound-rules.json"
+      ],
+      "summary": "Enemy movement is stored louder than friendly (117 against 83). Footsteps hold full level to 20 m and are down 68 dB at 75 m. Suppressed guns use doubled distance attenuation and quieter layers. Shots pointed at you get an extra layer.",
+      "reopenWhen": "The surface enum or the direction node gets a name, or a recording measures levels at set distances.",
+      "refs": []
+    },
+    "L4174": {
+      "id": "L4174",
+      "title": "Settings tables and spawn protection: little for normal play",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4174-leftover-tables.json"
+      ],
+      "summary": "Read and closed: GRX_Persistence, GRX_ModBuilder, KST_Vehicles, KST_Granite, seasonal kill-switch tables. Off-switches, Portal limits and network settings only. Spawn protection exists as a health state with a 0.6 timer that ends early on a weapon action.",
+      "reopenWhen": "A build adds rows to these tables, or spawn protection is noticed in play.",
+      "refs": []
+    },
+    "L4175": {
+      "id": "L4175",
+      "title": "The game's own formulas for the gun's motion while firing, strafing and jumping",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4175-first-person-motion-formulas.json"
+      ],
+      "summary": "The compiled animation programs _AF/.../1P.PostUpdate.ExpSOP hold the first-person firing motion. Kick, push, roll, settle and camera shake are read as formulas; strafing tilts an aimed gun 1.43 degrees about the aiming point without a sideways shift; the gun-sink limit is a speed cap of 0.028.",
+      "reopenWhen": "A build changes the programs.",
+      "refs": []
+    },
+    "L4176": {
+      "id": "L4176",
+      "title": "The quick knife is a right-hand thrust while the left hand holds the gun",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4176-quick-knife-clip.json"
+      ],
+      "summary": "In the first-person clip a_1p_knife_stand_attack_dualwield_01 (1.08 s) the right hand leaves the grip, draws back by 0.17 s, is at full reach from 0.22 to 0.35 s and is back on the gun at about 0.55 s; the left hand keeps the gun, turned about 50 degrees and lowered, and it is back at rest by 0.8 s.",
+      "reopenWhen": "An operator clip of a quick knife shows other times, or a build changes the clips.",
+      "refs": []
+    },
+    "L4177": {
+      "id": "L4177",
+      "title": "How each thermal sight looks when aimed, and the TH-RDS second view",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4177-thermal-looks-per-optic.json"
+      ],
+      "summary": "White-hot grey on the GRIM, PAS-35 and TS-HD, green on the TH-RDS. Stills show the picture in blocks (512 to 672 rows per screen height). The TH-RDS part carries a second, plain view at 1.00x (VE_HolosunDRSTH_VIS); the other thermals have none.",
+      "reopenWhen": "An operator still shows a soldier through a thermal sight, or the TH-RDS plain view.",
+      "refs": []
+    },
+    "L4178": {
+      "id": "L4178",
+      "title": "Iron sights on an aimed jump: how far the M277's ring and post move",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4178-iron-sight-jump.json"
+      ],
+      "summary": "Five strafing jumps with the M277 on iron sights, 2560x1440 at 60 fps: the rear ring dips about 46 px in 4 frames at take-off, rises 54 px above rest by frame 14, drops 91 px within 4 frames of landing, and swings 63 to 77 px towards the direction of travel by about 0.2 s after landing. The front post moves less than the ring, so it climbs above it on both dips.",
+      "reopenWhen": "A clip of another gun's iron sights shows sizes other than L4179 gives.",
+      "refs": []
+    },
+    "L4179": {
+      "id": "L4179",
+      "title": "How each gun moves on an aimed jump",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4179-aimed-jump-movement.json"
+      ],
+      "summary": "All guns share the same take-off and landing clips. While aimed the movement is scaled by 0.65 x (1 - w), with w by sight type (ground 0.8 to 0.96, air 0.35, long range scopes 0.5), 0.25 s up and 1.5 s back. The rest of the difference is where the eye sits from the gun's root and the weapon zoom. Computed sizes are within about 10 px of the M277 and QBZ-192 clips at 1440 lines.",
+      "reopenWhen": "A clip of another gun does not fit the formula, or an update changes the 1P PreUpdate or PostUpdate programs.",
+      "refs": []
+    },
+    "L4180": {
+      "id": "L4180",
+      "title": "Each shot widens the view by stored degrees",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4180-shot-widens-view.json"
+      ],
+      "summary": "The anonymous WB pair Field_91121984 / Field_0d926433 is the least and most a shot adds to the field of view, in degrees, per gun and the same at every zoom: M2010 ESR 0 to 16, Interdictor 6 to 20, automatics about -0.2 to 0.3. Five measured shots with the LERT 8x peak at 9.9 to 15.5 and fade evenly in about 0.2 s.",
+      "reopenWhen": "A clip of another gun shows a widening outside its stored pair, or a consumer is found.",
+      "refs": []
+    },
+    "L4181": {
+      "id": "L4181",
+      "title": "Camera recoil amount: what it does and how it depends on zoom",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4181-camera-recoil-by-zoom.json"
+      ],
+      "summary": "The optic ladder is 1 - 1.5 x zoom^-0.8 (within 5e-7 of all 14 steps). The view shows amount x recoil at once and the rest through the stored spring (1500, damping 0.5): 1x all on the spring, 8x 28%. An M2010 ESR clip at 8x gives 32% with an error of 0.023 degrees.",
+      "reopenWhen": "A clip at 2x to 5x does not fit the shares.",
+      "refs": []
+    },
+    "L4182": {
+      "id": "L4182",
+      "title": "How the gun moves while it is raised to the eye",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4182-raising-the-gun.json"
+      ],
+      "summary": "Every WB block stores ADSTransition settle time, distance, roll and pitch. The 1P program rolls the gun left by sin(pi b^0.4) x roll through a spring (1000, 0.5), noses it down by sin(pi b^0.8) x pitch, and pushes it out in 0.1 s and back after 70% of the raise. The M433 clip tips left by about 15 degrees, stored 0.3 rad with the spring.",
+      "reopenWhen": "A clip of another gun tips the other way or by another amount.",
+      "refs": []
+    },
+    "L4183": {
+      "id": "L4183",
+      "title": "Grenade launch speed by look angle, and the smoke cloud",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4183-grenade-launch.json"
+      ],
+      "summary": "All thrown grenades start with 25 m/s along the look and 1.4 m/s up (Mini V40 35 and 1.6), each times a stored share by how far up or down you look: at 60 degrees up 0.7 and 0.6. Smoke projectile lives 11 s; its cloud sphere has a radius of 5.03 m.",
+      "reopenWhen": "A thrown distance measured in game does not fit.",
+      "refs": []
+    },
+    "L4184": {
+      "id": "L4184",
+      "title": "How fast the crosshair widens and narrows",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4184-spread-widening-time.json"
+      ],
+      "summary": "No widening rate is stored; only the narrowing values are. On six clips the hip crosshair opens from 44 to 52 px in about 0.15 s when setting off, jumps by its full landing penalty within one frame, and closes from the jump size of 108 px to standing in about 0.15 s plus a slower end. Jump over standing is 2.45, stored 2.5.",
+      "reopenWhen": "The compiled spread code or a named rate is found.",
+      "refs": []
+    },
+    "L4185": {
+      "id": "L4185",
+      "title": "Suppression level settings and eye heights on the soldier",
+      "status": "finding",
+      "date": "2026-12-28",
+      "receipts": [
+        "frosty-2026-12-28-L4185-suppression-level-and-eye-heights.json"
+      ],
+      "summary": "Glacier_Soldier stores a suppression block of unnamed values (10 and 100; 3.5; 10, 5, 5; 10, 5, 2.67) that fit a level from 0 to 100, a 3.5 s wait and a fall of 10 per second, and a point per pose at 1.55 m standing, 0.93 crouched and 0.29 prone that fits the eye height. Both are read from the values alone.",
+      "reopenWhen": "A timed suppression fade or a field name is available.",
+      "refs": []
     }
   }
 }

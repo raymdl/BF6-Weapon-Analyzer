@@ -305,9 +305,8 @@ It copies the Stage 1 capture in as `capture\collection` with `routes-extended.t
 places (1,195 GUIDs in 2.1.3.0) and the site checks stop on that, so a catalog-only pass on the
 cache the capture built, now a loaded one, writes `capture\collection\asset-catalog.json` (27
 seconds on 2.1.3.0). Then it runs every other Frosty job of the update, one at a time: toolchain
-copies; the build's own graph IDs file (`frosty-graph-ids.py`, from the sources in
-`scripts/update-graph-sources.txt`) and its graph bodies; the strings export; the multiplayer
-copies; the sight files, with the previous build's `mesh-list.txt` (a listed mesh the new
+copies; the strings export; the multiplayer copies; the build's own graph IDs file
+(`frosty-graph-ids.py`) and its graph bodies; the sight files, with the previous build's `mesh-list.txt` (a listed mesh the new
 build no longer has is printed as "not dumped": a renamed or removed sight model, not a
 failure); the attachment icon atlas pages; and the two material grids the hit zones are read
 from (raw capture). Then it prints **`YOU CAN PLAY NOW`**: tell the
@@ -399,7 +398,7 @@ new. Captures and scripts are never cut; worker time is.
 
 - **Always run:** every capture (Stages 0 to 2) and every maintained script that needs no
   worker: the Stage 7 change lists and sight list with their controls, the multi-package scan,
-  the visual recoil census, the consistency scans, the game-logic comparison, `frosty-bug-rules.py`, the vehicle
+  the consistency scans, the game-logic comparison, how it plays, `frosty-bug-rules.py`, the vehicle
   archetype comparison and `frosty-check-all.py`. They are cheap, and they are what shows
   that nothing else changed.
 - **A worker step runs only when its inputs changed.** Its inputs are the files it reads;
@@ -529,12 +528,9 @@ requires that update's findings). It holds every scan below that names no script
   `graph-diff.md` and a diff per changed graph; operations it cannot name show as hashes. `NOT READ` means a body
   was not captured or its layout is unknown while its bytes differ: capture it, or say in the record that it was
   not compared. `--selftest` replays 2.1.2.5 to 2.1.3.0.
-- **Visual recoil census.** `python scripts/frosty-visual-recoil-census.py` in the research repo
-  (arguments in its `docs/frosty/TOOLS.md`), with `--compare reference-data/frosty/visual-recoil-census.json`.
-  It covers kick-animation modifiers and camera recoil, which the site does not model, so a
-  change is recorded in the update record, not applied. Replace the baseline with the
-  new output. An object added or removed with no value change is usually new content or a
-  renamed folder.
+- **How it plays.** `frosty-gameplay-values.py` compares what the site does not model; what it reads is listed in
+  `scripts/gameplay-values.json`. A change is recorded in the update record, not applied to the site. "Not found"
+  (exit 2) means a listed value moved: find it in the new build and correct the list.
 
 ## Stage 7 — Assigning rows
 
