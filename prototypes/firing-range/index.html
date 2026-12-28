@@ -9741,7 +9741,7 @@ function createMatch(env) {
     get side() { return side(); }, get still() { return !!over || d?.phase === 'count' || !!finale(); }, get targets() { return d?.targets ?? []; }, get result() { return null; }, get state() { return d ?? { D, hp: 100, wounds: [], targets: [], t: 0 }; }, get down() { return d?.down; },
     get watching() { const w = d?.down; return w && !w.look && d.phase !== 'lobby' && w.who || null; },
     skip() { const w = d?.down; if (!w || w.t < .8) return; if (w.look) { w.look = 0; return watch(0); } const up = d.targets.filter(t => !t.dead), l = up.filter(t => t.mate); next(l.length || !w.out ? l : up); },
-    join(url, o) { const ask = { t: 'join', name: o.name, code: o.code, to: o.to, map: o.map, rules: o.rules, bots: o.bots, size: o.size, v: globalThis.document?.documentElement.dataset.version }; error = ''; old = idle = false; drop = 0; if (net && room && !local && !o.local) { env.change(); return net.send(ask); } if (net) leave(); local = !!o.local; net = connect(url, m => { if (net !== line) return; /* news of a lobby you have left, still on its way */ take(m); if (net && m.t !== 'still') pass(m); if (m.t !== 's') env.change(); }, () => { if (net !== line) return; crew?.terminate(); crew = begun = null; net = null; if (room || !error) error = room ? 'The line to the match server broke.' : 'No answer from the match server.'; room = null; reset(); env.change(); }, local ? { Socket: LocalSocket } : { lag: o.lag }); const line = net, out = line.send; line.send = m => { own(m); out(m); }; send = createSender(net); net.send(ask); env.change(); },
+    join(url, o) { const ask = { t: 'join', name: o.name, code: o.code, to: o.to, map: o.map, rules: o.rules, bots: o.bots, size: o.size, v: globalThis.document?.documentElement.dataset.version, me: o.local ? undefined : o.me }; error = ''; old = idle = false; drop = 0; if (net && room && !local && !o.local) { env.change(); return net.send(ask); } if (net) leave(); local = !!o.local; net = connect(url, m => { if (net !== line) return; /* news of a lobby you have left, still on its way */ take(m); if (net && m.t !== 'still') pass(m); if (m.t !== 's') env.change(); }, () => { if (net !== line) return; crew?.terminate(); crew = begun = null; net = null; if (room || !error) error = room ? 'The line to the match server broke.' : 'No answer from the match server.'; room = null; reset(); env.change(); }, local ? { Socket: LocalSocket } : { lag: o.lag }); const line = net, out = line.send; line.send = m => { own(m); out(m); }; send = createSender(net); net.send(ask); env.change(); },
     leave, setReady(v) { if (me()) me().ready = v; over = v ? null : over; net?.send({ t: 'ready', on: v }); env.change(); }, rename(name) { net?.send({ t: 'name', name }); }, swap() { if (canSwap()) net?.send({ t: 'side' }); }, /** The host ends the match: everyone is back in the lobby. */ endMatch() { net?.send({ t: 'stop' }); }, /** o: { size, to, map, rules, bots } */ set(o) { net?.send({ t: 'set', ...o }); },
     here() { drop = 0; if (room && !local) net.send({ t: 'here' }); },
     get leaving() { return room && drop ? Math.max(0, Math.ceil((drop - net.now()) / 1000)) : null; },
@@ -15150,16 +15150,18 @@ function degreesPerCount({ sens, aim = 'ads', hFovDeg = 103, magnification = 1, 
 return { degreesPerCount, hipfireDegreesPerCount, cmPer360 };
 })();
 $m["tally.js"] = (() => {
-const HOME = 'raymdl.github.io', AT = 'https://slopfield-6.fly.dev/count', LAST = 'slopfieldLastPlayed';
+const HOME = 'raymdl.github.io', AT = 'https://slopfield-6.fly.dev/count', LAST = 'slopfieldLastPlayed', MINE = 'slopfieldMe', kept = () => { try { return localStorage.getItem(MINE) ?? undefined; } catch { return undefined; } };
+const myWord = kept;
+const MARKED = (() => { const w = /^#me=([\w-]{1,40})$/.exec(location.hash)?.[1]; if (!w) return ''; history.replaceState(null, '', location.pathname + location.search); try { if (w === 'off') localStorage.removeItem(MINE); else localStorage.setItem(MINE, w); } catch { return 'This browser keeps nothing, so it could not be marked.'; } return w === 'off' ? 'This browser is no longer marked.' : `This browser is now marked as ${w.startsWith('test-') ? 'one for tests' : 'yours'}.`; })();
 const FROM = (() => { if (/^#[a-z]{4}$/i.test(location.hash)) return 'invite'; try { const u = new URL(document.referrer); return u.host !== location.host ? u.hostname : location.hostname === HOME && !u.pathname.includes('/firing-range') ? 'analyzer' : 'unknown'; } catch { return 'unknown'; } })();
 function startTally(state, on) {
   const to = document.documentElement.dataset.net === 'web' ? '/count' : location.hostname === HOME ? AT : null; if (!to) return;
   let l = {}; setInterval(() => { const s = state(); if (s) for (const k in s) if (s[k]) { const g = l[k] ??= {}; g[s[k]] = (g[s[k]] ?? 0) + 1; } }, 1000);
   const ago = () => { try { const day = Math.floor(Date.now() / 864e5), was = +(localStorage.getItem(LAST) ?? NaN); localStorage.setItem(LAST, day); return was >= 0 ? Math.max(0, day - was) : -1; } catch { return undefined; } };
-  addEventListener('pagehide', () => { if (!on()) try { localStorage.removeItem(LAST); } catch { /* nothing is kept then */ } else if (l.modes) navigator.sendBeacon(to, JSON.stringify({ ...l, from: FROM, ago: ago() })); l = {}; });
+  addEventListener('pagehide', () => { if (!on()) try { localStorage.removeItem(LAST); } catch { /* nothing is kept then */ } else if (l.modes) navigator.sendBeacon(to, JSON.stringify({ ...l, from: FROM, ago: ago(), me: myWord() })); l = {}; });
 }
 
-return { startTally };
+return { startTally, MARKED, myWord };
 })();
 $m["main.js"] = (() => {
 const { M, V, clamp, lerp, smooth, damp, program, vao } = $m["gl.js"];
@@ -15208,7 +15210,7 @@ const { audioOut } = $m["audio.js"];
 const { degreesPerCount, hipfireDegreesPerCount, cmPer360 } = $m["../../sim/sensitivity.js"];
 const { damageAtRange, zoneMultiplierForWeapon } = $m["../../sim/damage.js"];
 const { weaponRpm } = $m["../../sim/core.js"];
-const { startTally } = $m["tally.js"];
+const { startTally, MARKED, myWord } = $m["tally.js"];
 
 const $ = id => document.getElementById(id), cv = $('gl'), hud = $('hud'), h2 = hud.getContext('2d'), D2R = Math.PI / 180, rnd = (a, b) => a + Math.random() * (b - a);
 const gl = cv.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
@@ -15316,7 +15318,7 @@ async function load() {
     gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, gl.DEPTH_COMPONENT24, n, n); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); gl.bindFramebuffer(gl.FRAMEBUFFER, rs); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); pip = { t, ms, rs, n }; }
   { const x = gl.getExtension('WEBGL_debug_renderer_info'), name = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; if (/Basic Render|SwiftShader|llvmpipe/i.test(name)) $('err').textContent = 'This browser draws without your graphics card, so the range will be slow and keep your processor busy. Turn on graphics acceleration in the browser settings, or open this page in Chrome or Edge.'; }
   for (const k in P) P[k].u;   // all of them asked here, so that a match never waits for one, and a broken one shows at once
-  mark('shaders'); $('play').disabled = false; menu.render(); invited(); addEventListener('hashchange', invited); resize(); frame(performance.now());
+  mark('shaders'); $('play').disabled = false; menu.render(); invited(); if (MARKED) $('err').textContent = MARKED; addEventListener('hashchange', invited); resize(); frame(performance.now());
 }
 const dirOf = (yaw, pitch) => { const a = yaw * D2R, b = pitch * D2R; return [Math.sin(a) * Math.cos(b), Math.sin(b), -Math.cos(a) * Math.cos(b)]; };
 const SWAY_WEAPON = [.00339, .00453], SWAY_HZ = [.076, .304], WANDER = .00098, wob = { t: 40, view: [0, 0], dot: [0, 0], throw: 0, k: 0 };
@@ -15551,7 +15553,7 @@ function roomChanged() {
   menu?.room();
 }
 function ready() { first = opt.slot; mags = {}; const o = opt.builds[opt.slot === 'A' ? 'B' : 'A']; if (o) { opt.loadouts[o.gun] = arm.atts(o.gun, o.atts); needs(o.gun); } match.setReady(true); }
-const matchUrl = () => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/match`, joinRoom = (code, local) => match.join(matchUrl(), { local, name: opt.net.name, to: +opt.net.to, map: opt.net.map, rules: opt.net.rules, size: +opt.net.size, bots: { fill: !!+opt.net.bots, style: opt.net.style, level: opt.net.level }, lag: +opt.net.lag, code });
+const matchUrl = () => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/match`, joinRoom = (code, local) => match.join(matchUrl(), { local, me: myWord(), name: opt.net.name, to: +opt.net.to, map: opt.net.map, rules: opt.net.rules, size: +opt.net.size, bots: { fill: !!+opt.net.bots, style: opt.net.style, level: opt.net.level }, lag: +opt.net.lag, code });
 function invited() { const code = /^#([a-z]{4})$/i.exec(location.hash)?.[1].toUpperCase(); if (!code || !document.documentElement.dataset.net) return; history.replaceState(null, '', location.pathname + location.search); if (match.room?.code === code) return; opt.tab = opt.mode = 'online'; joinRoom(code); menu.render(); }
 function playOnline(other) { if (other) return match.on ? match.leave() : joinRoom(''); if (!match.on) { joinRoom('', true); ready(); return lock(); } if (!match.room) return; if (match.waits) ready(); lock(); }
 function respawn() {
