@@ -1153,7 +1153,7 @@ body.is-popout #loadoutExpandBtn{display:none}
    <div class="opt"><h3>Options</h3>
      <label class="set" title="No gun on screen, and no recoil, spread, sway, bullet travel or reloads: shots land exactly on the crosshair. Your gun still sets the fire rate, damage and zoom. Best scores are kept apart.">Crosshair only<input id="pure" type="checkbox"></label>
      <label class="set" title="The magazine never runs down, so you never reload. The same setting as on the Firing Range screen. Crosshair only never reloads either way. Best scores are kept apart from the ones with normal ammo.">Unlimited ammo<input id="endlessT" type="checkbox"></label>
-     <label class="set" title="How long a run lasts. Standard is the length in the text above. Best scores are kept apart for each length.">Time<select class="att-sel" id="time"><option value="0" selected>Standard</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></label>
+     <label class="set" title="How long a run lasts. The standard length differs between scenarios and is longer when you have to reload. Best scores are kept apart for each length.">Time<select class="att-sel" id="time" style="width:164px;max-width:none"><option value="0" selected>Standard</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">1 minute</option><option value="90">90 seconds</option><option value="120">2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></label>
      <label class="set" title="Turns the Zyfs scenario into a duel: he has 100 health and shoots back with an assault rifle, and you have 100 health too. You can swap to your sidearm in the fight. Best scores are kept apart.">Zyfs shoots back<select class="att-sel" id="duel"><option value="off" title="He never shoots, so you can work on your aim.">Off</option><option value="easy" title="Slow to react, in about 0.6 seconds. Aims loosely and fires short bursts.">Easy</option><option value="medium" title="Reacts in about 0.4 seconds, and leads you a little when you move.">Medium</option><option value="hard" title="Reacts in about 0.3 seconds, leads you well when you move and fires long bursts.">Hard</option></select></label>
      <label class="set" title="How hard the orbs are to hit. Best scores are kept apart for each choice.">Orb size<select class="att-sel" id="orbSize" aria-label="Orb size"><option value="large" title="The easiest: about one and a half times as wide as medium, or a quarter wider where you stay on an orb.">Large</option><option value="medium" selected>Medium</option><option value="small" title="About two thirds as wide as medium, or four fifths where you stay on an orb.">Small</option><option value="tiny" title="The hardest: less than half as wide as medium, or about half where you stay on an orb.">Tiny</option></select></label>
      <label class="set" title="How hard the orbs are to hit. Best scores are kept apart for each choice.">Orb speed<select class="att-sel" id="orbSpeed" aria-label="Orb speed"><option value="slow" title="A little over half of medium speed.">Slow</option><option value="medium" selected>Medium</option><option value="fast" title="One and a half times medium speed.">Fast</option><option value="extreme" title="More than twice medium speed.">Extreme</option></select></label></div></aside></div>
@@ -1192,9 +1192,9 @@ body.is-popout #loadoutExpandBtn{display:none}
    <h3>Gameplay</h3>
      <label class="set">Aim<select class="att-sel" id="adsMode"><option value="hold" title="You aim for as long as you hold the button.">Hold</option><option value="toggle" title="One press aims, the next one lowers the gun.">Toggle</option></select></label>
      <label class="set">Crouch<select class="att-sel" id="crMode"><option value="toggle" title="One press crouches, the next one stands up.">Toggle</option><option value="hold" title="You crouch for as long as you hold the key.">Hold</option></select></label>
-     <label class="set">Lean<select class="att-sel" id="leanMode"><option value="auto" title="Aim at the edge of a wall and you lean around it. Aim over low cover while crouched and you rise above it.">When you aim at an edge</option><option value="off" title="You never lean.">Off</option></select></label>
+     <label class="set" title="What you do by yourself when you aim at the edge of cover.">Lean at edges<select class="att-sel" id="leanMode"><option value="auto" title="Aim at the edge of a wall and you lean around it. Aim over low cover while crouched and you rise above it.">Side and up</option><option value="side" title="You lean around walls, but do not rise over low cover.">Side only</option><option value="up" title="You rise over low cover while crouched, but do not lean around walls.">Up only</option><option value="off" title="You never lean.">Off</option></select></label>
      <label class="set" title="How the key that brings a teammate back works. A shot or a jump ends it either way.">Revive<select class="att-sel" id="revMode"><option value="toggle" title="One press starts, the next one lets go of them.">Toggle</option><option value="hold" title="You bring them back for as long as you hold the key.">Hold</option></select></label>
-     <label class="set" title="When you close the page, it tells the match server how long you played each mode, map, scenario, gun and sight, which site led you here and how many days ago you last played. It never sends your name or scores.">Share play time<input id="tally" type="checkbox" checked></label></div>
+     <label class="set" title="When you close the page, it tells the match server how long you played each mode, map, scenario, gun and sight, which site led you here and how many days ago you last played. After a match, and when you close the page, it also tells it how smoothly the game ran, the delay, how often you went down right after spawning, and errors. It never sends your name or scores.">Share play time and errors<input id="tally" type="checkbox" checked></label></div>
   <div><h3>On screen</h3>
      <label class="set" title="Goes to full screen each time you start playing. Browsers only allow it after a click or a key, so the menu itself first opens in the window.">Start in full screen<input id="fullStart" type="checkbox"></label>
      <label class="set theirs" title="How guns handle and hit is the same with both.">Models<select class="att-sel" id="look"><option value="game" title="The game's own soldiers, guns, sights and attachments.">Game</option><option value="own" title="Soldiers, guns, sights, attachments and reloads in a style made for this range, under names of their own. Attachments of one kind share a design. Sight windows and sight lines keep the game's size.">Our own</option></select></label>
@@ -3232,14 +3232,14 @@ return { createFoe, meets };
 })();
 $m["net.js"] = (() => {
 const RATE = 1000 / 30, turn = d => Math.atan2(Math.sin(d), Math.cos(d));
-function connect(url, on, gone, { lag = 0, Socket = WebSocket, clock = () => performance.now() } = {}) {
+function connect(url, on, gone, { lag = 0, Socket = WebSocket, clock = () => performance.now(), trip } = {}) {
   const ws = new Socket(url), pings = []; let off = 0, rtt = null, open = false, outAt = 0, inAt = 0, wait = [], timer = 0, shut = false;
   const later = (f, last, queue) => { if (!lag) { f(); return 0; } const at = Math.max(last, clock() + lag / 2 * (.9 + .2 * Math.random()) + (Math.random() < 1 / 60 ? lag * .6 : 0)); queue.push(f); setTimeout(() => queue.shift()(), at - clock()); return at; }, going = [], coming = [];
   const send = m => { if (!open) { wait.push(m); return; } const s = JSON.stringify(m); outAt = later(() => { if (ws.readyState === 1) ws.send(s); }, outAt, going); }, end = () => { if (shut) return; shut = true; clearTimeout(timer); gone(); };
   let sent = 0; const ping = () => { send({ t: 'p', c: clock() }); timer = setTimeout(ping, ++sent < 8 ? 120 : 1000); };
   ws.onopen = () => { open = true; ping(); for (const m of wait) send(m); wait = []; }; ws.onclose = ws.onerror = end;
   ws.onmessage = e => { const m = JSON.parse(e.data); inAt = later(() => { if (shut) return; if (m.t !== 'p') { on(m); return; }
-    const t = clock(), r = t - m.c; pings.push([r, m.s - (m.c + r / 2)]); if (pings.length > 12) pings.shift(); const best = pings.reduce((a, b) => b[0] < a[0] ? b : a); off = rtt == null || Math.abs(best[1] - off) > 50 ? best[1] : off + (best[1] - off) * .3; rtt = pings.map(p => p[0]).sort((a, b) => a - b)[pings.length >> 1]; }, inAt, coming); };
+    const t = clock(), r = t - m.c; trip?.(r); pings.push([r, m.s - (m.c + r / 2)]); if (pings.length > 12) pings.shift(); const best = pings.reduce((a, b) => b[0] < a[0] ? b : a); off = rtt == null || Math.abs(best[1] - off) > 50 ? best[1] : off + (best[1] - off) * .3; rtt = pings.map(p => p[0]).sort((a, b) => a - b)[pings.length >> 1]; }, inAt, coming); };
   return { send, now: () => clock() + off, get rtt() { return rtt; }, get synced() { return pings.length > 2; }, close() { shut = true; clearTimeout(timer); ws.close(); } };
 }
 const pack = o => [o.x, o.y, o.z, o.yaw, o.pitch, o.vx, o.vz, o.c, (o.sprint ? 1 : 0) + (o.slide ? 2 : 0) + (o.prone ? 4 : 0) + (o.aim ? 8 : 0) + (o.act ? o.act * 32 + Math.min(.999, Math.max(0, o.u || 0)) : 0), o.air, o.lean || 0].map(v => +v.toFixed(3));
@@ -8900,8 +8900,9 @@ function drawWarmup(c, W, H, k, list, slot, gun) {
   c.textAlign = 'center'; c.fillStyle = 'rgba(225,232,231,.7)'; c.fillText(`${keyName('KeyR')}: ${low ? `${low.D.name} again, your furthest behind` : 'last scenario again'}      ${keyName('KeyY')}: menu`, W / 2, y(h - 14)); c.restore();
 }
 const SIZE = { large: 1.6, medium: 1, small: .65, tiny: .4 }, HOLD_SIZE = { large: 1.6, medium: 1.25, small: 1, tiny: .65 }, SPEED = { slow: .6, medium: 1, fast: 1.5, extreme: 2.2 };
-const span = (D, o) => D.sec && +o.time || D.sec, words = s => s % 60 ? `${s} seconds` : s === 60 ? '1 minute' : `${s / 60} minutes`;
-const variant = (D, o) => [D.sec && +o.time && +o.time !== (D.made ?? D.sec) && words(+o.time), D.orb && o.orbSize, D.orb && D.fly && o.orbSpeed, D.duel && o.duel, o.pure && 'crosshair only'].filter(Boolean).join(', ');
+const LONGER = { 30: 45, 45: 60, 60: 90 }, made = D => D.made ?? D.sec;
+const span = (D, o) => made(D) && (+o.time || (D.duel || o.endless || o.pure ? made(D) : LONGER[made(D)] ?? made(D))), words = s => s === 60 ? '1 minute' : s % 60 ? `${s} seconds` : `${s / 60} minutes`;
+const variant = (D, o) => [span(D, o) !== made(D) && words(span(D, o)), D.orb && o.orbSize, D.orb && D.fly && o.orbSpeed, D.duel && o.duel, o.pure && 'crosshair only'].filter(Boolean).join(', ');
 const endless = o => !!o.endless && !o.pure;   // crosshair only never reloads anyway
 const fights = D => !D.by && D.hp !== 1;
 const earned = d => Math.round(d.D.by ? d[d.D.by] : d.D.unit === 'points' ? d.shots && d.kills * d.hits / d.shots : d.kills);
@@ -8915,7 +8916,7 @@ function readable(saved) {
     if ('log' in q) q.log = Array.isArray(q.log) ? q.log.filter(r => thing(r) && Number.isFinite(r.score)) : [];
   } return all;
 }
-const runs = (scores, id, gun, o) => (scores[id]?.log ?? []).filter(q => q.gun === gun && ruled(q, DRILLS[id]) && !!q.endless === endless(o) && (q.variant ?? variant(DRILLS[id], { orbSize: 'medium', orbSpeed: 'medium' })) === variant(DRILLS[id], o));
+const runs = (scores, id, gun, o) => (scores[id]?.log ?? []).filter(q => q.gun === gun && ruled(q, DRILLS[id]) && !!q.endless === endless(o) && (q.variant ?? variant(DRILLS[id], { time: DRILLS[id].sec, orbSize: 'medium', orbSpeed: 'medium' })) === variant(DRILLS[id], o));
 const trim = log => { if (log.length <= 200) return; const key = q => `${q.gun}|${!!q.endless}|${q.variant ?? ''}|${q.rules ?? 1}`, i = log.findIndex((q, n) => log.some((p, m) => m !== n && key(p) === key(q) && p.score >= q.score)); log.splice(Math.max(i, 0), 1); };
 const set = (D, band) => lerp(...band, D.mid), metres = (D, band) => D.mid ? +set(D, band).toFixed(1) : band.join(' to ');
 const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -9105,7 +9106,7 @@ function createMenu({ arm, ids, opt, named, like, changed, swap, paused, go, on:
   root.addEventListener('click', e => { if (e.target.closest('label')?.querySelector('select') && !e.target.closest('select, input, button, a')) e.preventDefault(); });
   root.addEventListener('dblclick', e => { const s = e.target; if (s.type !== 'range' || s.disabled || s.value === s.defaultValue) return; s.value = s.defaultValue; s.dispatchEvent(new Event('input', { bubbles: true })); });   // back to its default
   const make = (tag, className, props, ...inside) => { const e = Object.assign(document.createElement(tag), { className, ...props }); if (tag === 'button') e.type = 'button'; e.append(...inside); return e; }, photo = name => make('img', '', { src: pic(name), alt: '', loading: 'lazy' });
-  const scenario = (id, box) => { const b = box.appendChild(id === 'warmup' ? make('button', 'wide', {}, make('b', '', { textContent: title(id) }), make('span', '', { textContent: 'Six scenarios one after another, about five minutes' })) : make('button', 'card', {}, photo(id), make('b', '', { textContent: title(id) }), make('i'))); b.onclick = () => { opt.pick = id; choose(); }; b.ondblclick = () => go(); return b; };
+  const scenario = (id, box) => { const b = box.appendChild(id === 'warmup' ? make('button', 'wide', {}, make('b', '', { textContent: title(id) }), make('span', '', { id: 'warmLong' })) : make('button', 'card', {}, photo(id), make('b', '', { textContent: title(id) }), make('i'))); b.onclick = () => { opt.pick = id; choose(); }; b.ondblclick = () => go(); return b; };
   const rows = { warmup: scenario('warmup', $('train')) };
   for (const [name, ids] of [['Flicks and reactions', ['flick', 'switch', 'close', 'long', 'peek']], ['Tracking and fights', ['strafe', 'recoil', 'zyfs', 'angles']], ['Orbs', ['orbs', 'orbmove', 'orbswitch', 'orbtrack']]]) { const box = make('div', 'grid'); $('train').append(make('h3', '', { textContent: name }), box); for (const id of ids) rows[id] = scenario(id, box); }
   if (!rows[opt.pick]) opt.pick = 'warmup';
@@ -9193,7 +9194,8 @@ function createMenu({ arm, ids, opt, named, like, changed, swap, paused, go, on:
   function offline() {
     nadeRow(); $('join').classList.add('off'); const train = opt.mode === 'train', held = train && paused() === opt.pick; $('goName').textContent = train ? `${title(played(opt.pick, opt))}${held ? ', paused' : ''}` : 'Free practice'; $('goText').textContent = (!match.on ? '' : match.local ? 'This ends your match against bots. ' : 'This takes you out of your lobby. ') + (train ? opt.pick === 'warmup' ? 'Every score is set against your recent average at the end.' : `Numbers on the pictures are your best with the ${named(opt.weapon)}.${habit(runs(opt.arena, played(opt.pick, opt), arm.weapons[opt.weapon].name, opt))}` : 'Targets from 10 to 200 m, with no timer and no score. Try a gun, compare two builds, or practice at your own pace.');
     $('scPic').src = pic(opt.pick === 'warmup' ? listed(warmup(opt.pure)[0]) : opt.pick); $('scName').textContent = title(played(opt.pick, opt)); $('scText').textContent = about(played(opt.pick, opt));
-    const its = (opt.pick === 'warmup' ? warmup(opt.pure) : [opt.pick]).map(id => DRILLS[id]), row = (id, on) => { $(id).closest('.set').hidden = !on; }; row('duel', listed(opt.pick) === 'zyfs'); row('time', opt.pick !== 'warmup' && its[0].sec); row('orbSize', its.some(q => q.orb)); row('orbSpeed', its.some(q => q.orb && q.fly));
+    const its = (opt.pick === 'warmup' ? warmup(opt.pure) : [opt.pick]).map(id => DRILLS[id]), row = (id, on) => { $(id).closest('.set').hidden = !on; }; row('duel', listed(opt.pick) === 'zyfs'); $('warmLong').textContent = `Six scenarios one after another, about ${['five', 'six'][+(warmup(opt.pure).reduce((a, id) => a + span(DRILLS[id], { ...opt, time: 0 }), 30) > 330)]} minutes`; row('time', opt.pick !== 'warmup' && its[0].sec);
+    const std = span(DRILLS[played(opt.pick, opt)] ?? {}, { ...opt, time: 0 }); if (std) { const l = [...$('time').options], own = l.find(q => q.value === '0'); own.textContent = `${words(std)} (standard)`; for (const q of l) if (q !== own) q.hidden = +q.value === std && !q.selected; const next = l.find(q => q !== own && +q.value >= std); if (own.nextElementSibling !== next) $('time').insertBefore(own, next); } row('orbSize', its.some(q => q.orb)); row('orbSpeed', its.some(q => q.orb && q.fly));
     const gun = arm.weapons[opt.weapon].name, D = DRILLS[played(opt.pick, opt)]; $('chartName').textContent = D ? `Your ${unit(D)} with the ${named(opt.weapon)}` : 'Progress'; progress(D ? runs(opt.arena, played(opt.pick, opt), gun, opt) : [], D ? `No runs with the ${named(opt.weapon)} yet` : 'Pick a scenario to see your scores');
     beside('Start over', held); if (!$('play').disabled) $('play').firstChild.textContent = held ? 'Resume' : train ? 'Start' : 'Play';
   }
@@ -9434,14 +9436,14 @@ return { createFoe, meets };
 })();
 $m["net.js"] = (() => {
 const RATE = 1000 / 30, turn = d => Math.atan2(Math.sin(d), Math.cos(d));
-function connect(url, on, gone, { lag = 0, Socket = WebSocket, clock = () => performance.now() } = {}) {
+function connect(url, on, gone, { lag = 0, Socket = WebSocket, clock = () => performance.now(), trip } = {}) {
   const ws = new Socket(url), pings = []; let off = 0, rtt = null, open = false, outAt = 0, inAt = 0, wait = [], timer = 0, shut = false;
   const later = (f, last, queue) => { if (!lag) { f(); return 0; } const at = Math.max(last, clock() + lag / 2 * (.9 + .2 * Math.random()) + (Math.random() < 1 / 60 ? lag * .6 : 0)); queue.push(f); setTimeout(() => queue.shift()(), at - clock()); return at; }, going = [], coming = [];
   const send = m => { if (!open) { wait.push(m); return; } const s = JSON.stringify(m); outAt = later(() => { if (ws.readyState === 1) ws.send(s); }, outAt, going); }, end = () => { if (shut) return; shut = true; clearTimeout(timer); gone(); };
   let sent = 0; const ping = () => { send({ t: 'p', c: clock() }); timer = setTimeout(ping, ++sent < 8 ? 120 : 1000); };
   ws.onopen = () => { open = true; ping(); for (const m of wait) send(m); wait = []; }; ws.onclose = ws.onerror = end;
   ws.onmessage = e => { const m = JSON.parse(e.data); inAt = later(() => { if (shut) return; if (m.t !== 'p') { on(m); return; }
-    const t = clock(), r = t - m.c; pings.push([r, m.s - (m.c + r / 2)]); if (pings.length > 12) pings.shift(); const best = pings.reduce((a, b) => b[0] < a[0] ? b : a); off = rtt == null || Math.abs(best[1] - off) > 50 ? best[1] : off + (best[1] - off) * .3; rtt = pings.map(p => p[0]).sort((a, b) => a - b)[pings.length >> 1]; }, inAt, coming); };
+    const t = clock(), r = t - m.c; trip?.(r); pings.push([r, m.s - (m.c + r / 2)]); if (pings.length > 12) pings.shift(); const best = pings.reduce((a, b) => b[0] < a[0] ? b : a); off = rtt == null || Math.abs(best[1] - off) > 50 ? best[1] : off + (best[1] - off) * .3; rtt = pings.map(p => p[0]).sort((a, b) => a - b)[pings.length >> 1]; }, inAt, coming); };
   return { send, now: () => clock() + off, get rtt() { return rtt; }, get synced() { return pings.length > 2; }, close() { shut = true; clearTimeout(timer); ws.close(); } };
 }
 const pack = o => [o.x, o.y, o.z, o.yaw, o.pitch, o.vx, o.vz, o.c, (o.sprint ? 1 : 0) + (o.slide ? 2 : 0) + (o.prone ? 4 : 0) + (o.aim ? 8 : 0) + (o.act ? o.act * 32 + Math.min(.999, Math.max(0, o.u || 0)) : 0), o.air, o.lean || 0].map(v => +v.toFixed(3));
@@ -9697,7 +9699,7 @@ function createMatch(env) {
   function pass(m) {
     if (m.t === 'round') { begun = m; flying = []; } else if (begun?.left && m.t === 'back') begun.left[m.id] = { frag: 1, smoke: 1, flash: 1 }; else if (m.t === 'n') threw(m); if (m.t !== 'room') { if (crew) tell(m, m.t === 'g' ? { guns: hints([m]) } : undefined); return; }
     if (m.host !== m.me || !m.players.some(p => p.bot)) { crew?.terminate(); crew = null; return; } const fresh = !crew;
-    if (fresh) { crew = new Worker(URL.createObjectURL(new Blob([document.getElementById('crew').textContent], { type: 'text/javascript' }))); const line = net; crew.onmessage = e => { if (net === line) line.send({ t: 'b', l: e.data }); }; crew.onerror = e => console.error('bots:', e.message); tell(null, { arms: Object.fromEntries(Object.entries(BOTS).map(([k, b]) => [k, env.weapon(b.gun, b.atts)])) }); }
+    if (fresh) { crew = new Worker(URL.createObjectURL(new Blob([document.getElementById('crew').textContent], { type: 'text/javascript' }))); const line = net; crew.onmessage = e => { if (net === line) line.send({ t: 'b', l: e.data }); }; crew.onerror = e => { console.error('bots:', e.message); env.health.error('bots: ', e.message, e.lineno); }; tell(null, { arms: Object.fromEntries(Object.entries(BOTS).map(([k, b]) => [k, env.weapon(b.gun, b.atts)])) }); }
     tell(m, { guns: hints(m.players) }); if (fresh && begun && d && m.phase !== 'lobby') tell({ ...begun, hp: Object.fromEntries([[m.me, d.hp], ...d.targets.map(t => [t.pid, t.dead ? 0 : t.hp])]), spots: { ...begun.spots, ...Object.fromEntries(d.targets.map(t => [t.pid, [t.x, t.z]])) }, down: lying() }); if (fresh && begun && d) for (const q of flying) if (q.r === begun.n && net.now() - q.at < 5000) tell({ ...q, again: true }); }
   const own = m => { if (m.t === 's') sent = m.q.slice(0, 3); if (m.t === 'n') threw({ ...m, id: room.me }); if (crew && 'sfn'.includes(m.t)) tell(m.t === 's' ? { t: 's', r: m.r, l: [[room.me, m.at, ...m.q]] } : { ...m, id: room.me }); };
   function take(m) {
@@ -9724,7 +9726,7 @@ function createMatch(env) {
       const t = T(m.to), by = T(m.by); if (d.stats[m.by] && m.by !== m.to) d.stats[m.by][2] += m.took; if (!m.hp) { for (const [id, i] of [[m.by, 0], [m.to, 1]]) if (d.stats[id] && !(i === 0 && m.by === m.to)) d.stats[id][i]++; env.feed({ by: who(m.by), to: who(m.to), me: room.me, side: side(), gun: m.g, m: Math.round(m.m), head: m.z === 'head' }); }
       if (m.to === room.me) { d.hp = m.hp; d.hurtAt = net.now(); d.wounds.push({ zone: m.z, dm: m.dm, hp: m.hp, t: m.at / 1000 }); env.pain(by); if (!m.hp && !d.down) { d.down = { t: 0, look: LOOK, who: null, by, bleed: m.bleed, back: m.back }; env.die(by); } }
       else if (t) { t.hurtAt = net.now(); if (!m.hp) Object.assign(t, { bleed: m.bleed, back: m.back }); if (m.by === room.me) t.pend = Math.max(0, t.pend - m.dm); if (!t.dead) { t.hp = m.hp - t.pend; if (!m.hp) env.fell(t, by ?? null); } else if (!m.hp) t.hp = 0; else if (t.pend < .5) env.revive(t, m.hp); } }
-    else if (m.t === 'no') { const t = T(m.to); if (t) { t.pend = 0; if (m.hp > 0 && t.dead) env.revive(t, m.hp); } }
+    else if (m.t === 'no') { env.health.refused(); const t = T(m.to); if (t) { t.pend = 0; if (m.hp > 0 && t.dead) env.revive(t, m.hp); } }
     else if (m.t === 'end') { Object.assign(d, { phase: 'over', scores: m.scores, stats: m.stats, end: m, took: (net.now() - d.start) / 1000, next: m.next }); d.says = ending(); env.ended(); }
   }
   function ending() {
@@ -9757,7 +9759,7 @@ function createMatch(env) {
     get side() { return side(); }, get still() { return !!over || d?.phase === 'count' || !!finale(); }, get targets() { return d?.targets ?? []; }, get result() { return null; }, get state() { return d ?? { D, hp: 100, wounds: [], targets: [], t: 0 }; }, get down() { return d?.down; },
     get watching() { const w = d?.down; return w && !w.look && d.phase !== 'lobby' && w.who || null; },
     skip() { const w = d?.down; if (!w || w.t < .8) return; if (w.look) { w.look = 0; return watch(0); } const up = d.targets.filter(t => !t.dead), l = up.filter(t => t.mate); next(l.length || !w.out ? l : up); },
-    join(url, o) { const ask = { t: 'join', name: o.name, code: o.code, to: o.to, map: o.map, rules: o.rules, bots: o.bots, size: o.size, v: globalThis.document?.documentElement.dataset.version, me: o.local ? undefined : o.me }; error = ''; old = idle = false; drop = 0; if (net && room && !local && !o.local) { env.change(); return net.send(ask); } if (net) leave(); local = !!o.local; net = connect(url, m => { if (net !== line) return; /* news of a lobby you have left, still on its way */ take(m); if (net && m.t !== 'still') pass(m); if (m.t !== 's') env.change(); }, () => { if (net !== line) return; crew?.terminate(); crew = begun = null; net = null; if (room || !error) error = room ? 'The line to the match server broke.' : 'No answer from the match server.'; room = null; reset(); env.change(); }, local ? { Socket: LocalSocket } : { lag: o.lag }); const line = net, out = line.send; line.send = m => { own(m); out(m); }; send = createSender(net); net.send(ask); env.change(); },
+    join(url, o) { const ask = { t: 'join', name: o.name, code: o.code, to: o.to, map: o.map, rules: o.rules, bots: o.bots, size: o.size, v: globalThis.document?.documentElement.dataset.version, me: o.local ? undefined : o.me }; error = ''; old = idle = false; drop = 0; if (net && room && !local && !o.local) { env.change(); return net.send(ask); } if (net) leave(); local = !!o.local; net = connect(url, m => { if (net !== line) return; /* news of a lobby you have left, still on its way */ take(m); if (net && m.t !== 'still') pass(m); if (m.t !== 's') env.change(); }, () => { if (net !== line) return; if (!local) env.health.lost(); crew?.terminate(); crew = begun = null; net = null; if (room || !error) error = room ? 'The line to the match server broke.' : 'No answer from the match server.'; room = null; reset(); env.change(); }, local ? { Socket: LocalSocket } : { lag: o.lag, trip: ms => env.health.trip(ms) }); const line = net, out = line.send; line.send = m => { own(m); out(m); }; send = createSender(net); net.send(ask); env.change(); },
     leave, setReady(v) { if (me()) me().ready = v; over = v ? null : over; net?.send({ t: 'ready', on: v }); env.change(); }, rename(name) { net?.send({ t: 'name', name }); }, swap() { if (canSwap()) net?.send({ t: 'side' }); }, /** The host ends the match: everyone is back in the lobby. */ endMatch() { net?.send({ t: 'stop' }); }, /** o: { size, to, map, rules, bots } */ set(o) { net?.send({ t: 'set', ...o }); },
     here() { drop = 0; if (room && !local) net.send({ t: 'here' }); },
     get leaving() { return room && drop ? Math.max(0, Math.ceil((drop - net.now()) / 1000)) : null; },
@@ -15182,14 +15184,50 @@ const HOME = 'raymdl.github.io', AT = 'https://slopfield-6.fly.dev/count', LAST 
 const myWord = kept;
 const MARKED = (() => { const w = /^#me=([\w-]{1,40})$/.exec(location.hash)?.[1]; if (!w) return ''; history.replaceState(null, '', location.pathname + location.search); try { if (w === 'off') localStorage.removeItem(MINE); else localStorage.setItem(MINE, w); } catch { return 'This browser keeps nothing, so it could not be marked.'; } return w === 'off' ? 'This browser is no longer marked.' : `This browser is now marked as ${w.startsWith('test-') ? 'one for tests' : 'yours'}.`; })();
 const FROM = (() => { if (/^#[a-z]{4}$/i.test(location.hash)) return 'invite'; try { const u = new URL(document.referrer); return u.host !== location.host ? u.hostname : location.hostname === HOME && !u.pathname.includes('/firing-range') ? 'analyzer' : 'unknown'; } catch { return 'unknown'; } })();
+const ADDRESS = document.documentElement.dataset.net === 'web' ? '/count' : location.hostname === HOME ? AT : null;
 function startTally(state, on) {
-  const to = document.documentElement.dataset.net === 'web' ? '/count' : location.hostname === HOME ? AT : null; if (!to) return;
+  const to = ADDRESS; if (!to) return;
   let l = {}; setInterval(() => { const s = state(); if (s) for (const k in s) if (s[k]) { const g = l[k] ??= {}; g[s[k]] = (g[s[k]] ?? 0) + 1; } }, 1000);
   const ago = () => { try { const day = Math.floor(Date.now() / 864e5), was = +(localStorage.getItem(LAST) ?? NaN); localStorage.setItem(LAST, day); return was >= 0 ? Math.max(0, day - was) : -1; } catch { return undefined; } };
   addEventListener('pagehide', () => { if (!on()) try { localStorage.removeItem(LAST); } catch { /* nothing is kept then */ } else if (l.modes) navigator.sendBeacon(to, JSON.stringify({ ...l, from: FROM, ago: ago(), me: myWord() })); l = {}; });
 }
 
-return { startTally, MARKED, myWord };
+return { startTally, MARKED, myWord, ADDRESS };
+})();
+$m["health.js"] = (() => {
+const { ADDRESS, myWord } = $m["tally.js"];
+const STUCK = 50, LOW = 50, SETTLE = 5000, SOON = 3000, STEP = .25, SHORT = 10, OFTEN = 300000, round = (v, n = 0) => +v.toFixed(n);
+function createHealth(where, on) {
+  const all = new Map(); let cur = null, S = null, was = 0, came = 0, sent = 0, fresh = true, born = NaN;
+  const of = k => { let s = all.get(k); if (!s) all.set(k, s = { ms: 0, n: 0, hist: new Uint32Array(400), mean: 16, stuck: 0, worst: 0, load: 0, low: 0, secMs: 0, secN: 0, trips: [], lost: 0, refused: 0, spawns: 0, downs: 0, soon: 0, errors: new Map() }); return s; };
+  const at = (s, u) => { let n = 0; for (let i = 0; i < 400; i++) if ((n += s.hist[i]) >= s.n * u) return (i + .5) * STEP; return 100; };
+  function line(k, s) {
+    const [mode, map, drill] = k.split('|'), t = s.trips.sort((a, b) => a - b), mid = t[t.length >> 1];
+    return { mode, map: map || undefined, drill: drill || undefined, secs: Math.round(s.ms / 1000), ...(s.n && { fps: round(1000 / at(s, .5)), fps1: round(1000 / at(s, .99)), stuck: s.stuck, worst: round(s.worst), load: round(s.load), low: s.low }), ...(t.length && { trip: round(mid), trip95: round(t[Math.floor(t.length * .95)]), tripMax: round(t[t.length - 1]), spikes: t.filter(v => v > mid + 100).length }),
+      ...(mode === 'online' && { lost: s.lost, refused: s.refused }), ...(s.spawns && { spawns: s.spawns, downs: s.downs, soon: s.soon }), ...(s.errors.size && { errors: Object.fromEntries(s.errors) }) };
+  }
+  function send(keys) {
+    const l = []; for (const k of keys) { const s = all.get(k); all.delete(k); if (s && (s.ms >= SHORT * 1000 || s.lost || s.errors.size)) l.push(line(k, s)); } if (cur && !all.has(cur)) S = of(cur);
+    if (ADDRESS && l.length && on()) for (let i = 0; i < l.length; i += 8) navigator.sendBeacon(ADDRESS, JSON.stringify({ health: l.slice(i, i + 8), v: document.documentElement.dataset.version, me: myWord() }));
+  }
+  function change(k, now) { const old = cur; cur = k; came = now; S = k && of(k); if (/^(online|bots)/.test(old ?? '')) send([old]); else if (now - sent > OFTEN) { sent = now; send([...all.keys()].filter(q => q !== k)); } }
+  const look = now => { const k = where(); if (k !== cur) change(k, now); };
+  const error = (what, e, place) => { const s = S ?? of('menu'), t = `${what}${e?.message ?? e}`.replace(/\b(https?|blob|file|data):\S*/g, '').slice(0, 120) + (place ? ` (${place})` : ''); if (s.errors.has(t) || s.errors.size < 4) s.errors.set(t, (s.errors.get(t) ?? 0) + 1); };
+  const theirs = f => /extension:/.test(f ?? '');   // a browser's add-on, not the game
+  addEventListener('error', e => { if (e.message && e.message !== 'Script error.' && !theirs(e.filename)) error('', e.message, e.lineno && `${e.lineno}:${e.colno}`); }); addEventListener('unhandledrejection', e => { if (!theirs(e.reason?.stack)) error('', e.reason, /:(\d+:\d+)\)?$/m.exec(e.reason?.stack ?? '')?.[1]); });
+  document.addEventListener('visibilitychange', () => { fresh = true; }); addEventListener('pagehide', () => send([...all.keys()]));
+  return { error,
+    frame(now, play) {
+      const ms = now - was; was = now; look(now); if (!S || !play || document.hidden) { fresh = true; return; } if (fresh || ms > 10000) { fresh = false; return; }
+      S.ms += ms; S.n++; S.hist[Math.min(399, Math.floor(ms / STEP))]++; S.secMs += ms; S.secN++; if (S.secMs >= 1000) { if (S.secN * 1000 / S.secMs < LOW) S.low++; S.secMs = S.secN = 0; }
+      if (now - came < SETTLE) S.load = Math.max(S.load, ms); else { S.worst = Math.max(S.worst, ms); if (ms >= STUCK && ms > 2.5 * S.mean) S.stuck++; } S.mean += (Math.min(ms, 100) - S.mean) * .03;
+    },
+    trip(ms) { if (S && S.trips.length < 5000) S.trips.push(ms); }, lost() { if (S) S.lost++; }, refused() { if (S) S.refused++; },
+    born(wait = 0) { look(performance.now()); born = performance.now() + wait; if (S) S.spawns++; }, down(foe) { if (!S) return; S.downs++; if (foe && performance.now() - born < SOON) S.soon++; born = NaN; },
+    /** For tests: what would be sent now. */ get now() { return [...all].map(([k, s]) => line(k, { ...s, trips: [...s.trips] })); } };
+}
+
+return { createHealth };
 })();
 $m["main.js"] = (() => {
 const { M, V, clamp, lerp, smooth, damp, program, vao } = $m["gl.js"];
@@ -15239,6 +15277,7 @@ const { degreesPerCount, hipfireDegreesPerCount, cmPer360 } = $m["../../sim/sens
 const { damageAtRange, zoneMultiplierForWeapon } = $m["../../sim/damage.js"];
 const { weaponRpm } = $m["../../sim/core.js"];
 const { startTally, MARKED, myWord } = $m["tally.js"];
+const { createHealth } = $m["health.js"];
 
 const $ = id => document.getElementById(id), cv = $('gl'), hud = $('hud'), h2 = hud.getContext('2d'), D2R = Math.PI / 180, rnd = (a, b) => a + Math.random() * (b - a);
 const gl = cv.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
@@ -15250,7 +15289,7 @@ if (opt.slot !== 'B') opt.slot = 'A';
 const SPEAKERS = { vol: 55, music: 50, musicPlay: 20, marks: 1 };   // and the level each comes back at if it stood at nothing
 opt.muted = { ...saved.muted }; const heard = id => opt.muted[id] ? 0 : (opt[id] ?? 0) / 100;
 const sounds = () => { const v = heard('vol'); setVolume(v); setMusicVolume(v * heard('music'), v * heard('musicPlay')); setMarks(opt.muted.marks ? 0 : +opt.marks); };
-for (const id of ['nade', 'sens', 'coef', 'fov', 'vol', 'music', 'musicPlay', 'marks', 'missTick', 'bob', 'adsMode', 'crMode', 'leanMode', 'bright', 'revMode', 'tally', 'inv', 'pip', 'spreadInd', 'fullStart', 'look', 'moving', 'board', 'boardM', 'endless', 'time', 'orbSize', 'orbSpeed', 'pure', 'duel', 'xhair', 'dbg']) { const e = $(id), chk = e.type === 'checkbox'; if (id in saved) chk ? e.checked = saved[id] : e.value = saved[id];
+for (const id of ['nade', 'sens', 'coef', 'fov', 'vol', 'music', 'musicPlay', 'marks', 'missTick', 'bob', 'adsMode', 'crMode', 'leanMode', 'bright', 'revMode', 'tally', 'inv', 'pip', 'spreadInd', 'fullStart', 'look', 'moving', 'board', 'boardM', 'endless', 'time', 'orbSize', 'orbSpeed', 'pure', 'duel', 'xhair', 'dbg']) { const e = $(id), chk = e.type === 'checkbox'; if (id in saved) chk ? e.checked = saved[id] : e.value = saved[id]; if (e.tagName === 'SELECT' && e.selectedIndex < 0) e.selectedIndex = 0;
   const f = () => { opt[id] = chk ? e.checked : e.type === 'range' ? +e.value : e.value; if (e.selectedIndex < 0) opt[id] = e.value = e.options[0].value; const o = e.parentElement.querySelector('output'); if (o) o.textContent = e.value; save(); if (id in SPEAKERS) sounds(); }; e.addEventListener('input', f); f(); }
 { const a = $('endless'), b = $('endlessT'), same = () => { b.checked = a.checked; }; same(); a.addEventListener('input', same); b.addEventListener('input', () => { a.checked = b.checked; a.dispatchEvent(new Event('input')); }); }   // one setting, on both screens
 for (const id in SPEAKERS) {
@@ -15501,6 +15540,7 @@ function faceKiller(dt) {
   A.x += Math.atan2(Math.sin(yaw - A.x * D2R), Math.cos(yaw - A.x * D2R)) / D2R * k; A.y += (up / D2R - A.y) * k;
 }
 function die(T) {
+  health.down(!!T);
   if (online()) match.letGo(); acts.drop(); pl.lad = null; pl.roll = 0; if (!T) drill.down.self = true; else Object.assign(drill.down, { hp: Math.ceil(T.hp), far: Math.round(Math.hypot(T.x - pl.p[0], T.z - pl.p[2])), at: { x: T.x, z: T.z, body: { skin: T.body.skin.slice(), chest: T.body.chest } } }); sfx.reloadStop(); sfx.cloth(.1); trigger = false; sim.trigger(false); sim.rest(); sim.state.ammo = wp.size; mags = {};
   if (online()) pl.v[0] = pl.v[2] = 0;   // for everyone else you lie where you were shot, so you must not fly on: brought back, you would stand up metres away
   Object.assign(wp, { reload: null, clip: null, empty: false, adsWant: false, away: null }); Object.assign(pl, { vault: null, slide: 0, slideQ: false, hopAsk: false, sprinting: false, ease: null, asked: null, eyeK: 6 });
@@ -15511,12 +15551,13 @@ function arms(T, gun, atts) {
 }
 function scopeOf(gun, a) { const o = models.optics[a.sight], g = models.guns[gun], m = g.mounts?.[a.sight], L = models.groups[a.sight + '.lens']; return o && m && L && o.mag >= GLINT.zoom ? { zoom: o.mag, at: V.add(V.add(g.scope, m.at), [(L.min[0] + L.max[0]) / 2, (L.min[1] + L.max[1]) / 2, L.min[2] - .12]), coated: a.accessory === 'ag_coating' } : null; }
 const faceMid = (x, z) => { const m = place().mid; return Math.atan2(m[0] - x, z - m[1]); };
-const match = createMatch({ weapon: (id, atts) => arm.weapons[id] && arm.get(id, arm.atts(id, atts)), dress: arms, die, change: roomChanged, pain(T) { pain.t = 0; pain.from = T ? [T.x, T.z] : null; sfx.hurt(); }, nade(T, m) { acts.thrown(m, T.mate); }, swing(T) { const [far, pan] = hear([T.x, T.y + 1.2, T.z]); if (T.body.swing) T.body.swing(); else T.fv += 6; if (far < 14) sfx.theirSwing(far, pan); }, ping(p, m) { acts.ping({ p: m.p, foe: m.foe, by: m.id, name: p?.name }); },
-  up() { eyeM = null; const low = Math.min(pl.eye, EYE.crouch), lean = pl.lean; comeUp([...pl.p], sim.state.aim.x * D2R); Object.assign(pl, { eye: low, lean }); setStance('crouch'); acts.reset(null); if (trigger) sim.trigger(true); }, back([x, z]) { eyeM = null; if (wanted) { const q = wanted; wanted = null; first = q.slot; takeKit(q); } comeUp([x, terrain(x, z), z], faceMid(x, z)); acts.reset(match.rules.nades); if (trigger) sim.trigger(true); }, moved(T, [x, z]) { Object.assign(T, { x, z, y: terrain(x, z), yaw: Math.PI - faceMid(x, z) }); },
+const health = createHealth(() => online() ? match.phase === 'lobby' ? null : `${match.local ? 'bots' : 'online'}|${NAMED[atField - 2] ?? ''}|` : !running ? null : drill.on || warm ? `trainer||${drill.on ? opt.drill : ''}` : 'range||', () => opt.tally);
+const match = createMatch({ health, weapon: (id, atts) => arm.weapons[id] && arm.get(id, arm.atts(id, atts)), dress: arms, die, change: roomChanged, pain(T) { pain.t = 0; pain.from = T ? [T.x, T.z] : null; sfx.hurt(); }, nade(T, m) { acts.thrown(m, T.mate); }, swing(T) { const [far, pan] = hear([T.x, T.y + 1.2, T.z]); if (T.body.swing) T.body.swing(); else T.fv += 6; if (far < 14) sfx.theirSwing(far, pan); }, ping(p, m) { acts.ping({ p: m.p, foe: m.foe, by: m.id, name: p?.name }); },
+  up() { eyeM = null; const low = Math.min(pl.eye, EYE.crouch), lean = pl.lean; comeUp([...pl.p], sim.state.aim.x * D2R); Object.assign(pl, { eye: low, lean }); setStance('crouch'); acts.reset(null); if (trigger) sim.trigger(true); }, back([x, z]) { eyeM = null; if (wanted) { const q = wanted; wanted = null; first = q.slot; takeKit(q); } comeUp([x, terrain(x, z), z], faceMid(x, z)); acts.reset(match.rules.nades); health.born(); if (trigger) sim.trigger(true); }, moved(T, [x, z]) { Object.assign(T, { x, z, y: terrain(x, z), yaw: Math.PI - faceMid(x, z) }); },
   place(map) { const f = 2 + Math.max(0, NAMED.indexOf(map)); if (!online() || atField === f) return; goTo(f); const [x, z] = place().starts[0]; comeUp([x, terrain(x, z), z], faceMid(x, z)); },
   stand(at) { const [x, z] = at ?? place().starts[0]; eyeM = null; for (const a of [bullets, parts, streaks, shells, decals, ghosts, fallen, ...fxs.lists]) a.length = 0; Object.assign(wp, { reload: null, clip: null, empty: false, unbolted: false, cycle: 0, cyc: 9, away: null }); sfx.reloadStop(); sim.rest(); sim.trigger(false); Object.assign(pl, { slide: 0, slideQ: false, hopAsk: false, sprinting: false }); if (!running && opt.slot !== slotWas) first = slotWas = opt.slot; held = null; if (wanted) { const q = wanted; wanted = null; first = q.slot; takeKit(q); } comeUp([x, terrain(x, z), z], faceMid(x, z)); acts.reset(match.rules.nades, true); ring = null; },
   other(p, [x, z], mate, look) { const T = target(x, z, { team: p.side, look, mate, name: p.name, net: true, foe: { net: true }, pid: p.id, y: terrain(x, z), yaw: Math.PI - faceMid(x, z), tech: { floor: (x, z, y) => floorAt(world.boxes, x, z, y) } }); T.body = createBody(soldier); T.body.pose({ ...T, pitch: 0, vz: 0, air: 0, kick: 0, from: 0 }, 0); arms(T, THEIRS, {}); return T; },
-  go() { if (!running) holdKit(); if (trigger) sim.trigger(true); }, ended() { trigger = false; sim.trigger(false); }, revive(T, hp) { T.dead = false; T.hp = hp; const i = fallen.indexOf(T); if (i >= 0) fallen.splice(i, 1); },
+  go() { if (!match.down) health.born(); if (!running) holdKit(); if (trigger) sim.trigger(true); }, ended() { trigger = false; sim.trigger(false); }, revive(T, hp) { T.dead = false; T.hp = hp; const i = fallen.indexOf(T); if (i >= 0) fallen.splice(i, 1); },
   fell(T, by) { T.dead = true; T.hp = 0; T.diedAt = T.t; T.flash = 0; const from = by ?? { x: pl.p[0], z: pl.p[2] }; T.from = Math.atan2(from.x - T.x, from.z - T.z) - T.yaw; fallen.push(T); },
   feed({ by, to, me, side, gun, m, head }) { if (by && to) tellKill({ by: by === to ? '' : by.name, ours: by.side === side, mine: to.side === side, who: to.name, gun: named(gun) ?? { knife: 'Knife', frag: 'Frag', fall: 'Fall' }[gun] ?? '', m: by === to || gun === 'frag' || gun === 'knife' ? null : m, head }); },
   shot(T, m) {
@@ -15587,7 +15628,7 @@ function playOnline(other) { if (other) return match.on ? match.leave() : joinRo
 function respawn() {
   const T = drill.targets[0], p = hideout(drill.rise(), yard, world.boxes, ...(T && !T.dead ? [T.body.eye, [T.vx, 0, T.vz]] : [cam.pos])), eye = [p[0], p[1] + EYE.stand, p[2]]; let best = 0, yaw = 0;
   for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, h = trace(world, [], eye, V.add(eye, [Math.sin(a) * 40, 0, -Math.cos(a) * 40])), d = h ? V.len(V.sub(h.p, eye)) : 40; if (d > best) { best = d; yaw = a; } }
-  comeUp(p, yaw);
+  comeUp(p, yaw); health.born();
 }
 function comeUp(p, yaw) {
   pl.stance = 'stand'; pl.ease = null; unsteady.t = 0;   // not still getting up from where you lay
@@ -15612,8 +15653,8 @@ const eyeUp = () => pl.eye + pl.rise;
 function edge(e, yaw) {
   const p = clamp(sim.state.aim.y, -60, 60) * D2R, d = [Math.sin(yaw) * Math.cos(p), Math.sin(p), -Math.cos(yaw) * Math.cos(p)], only = { boxes: world.boxes }, at = (s, u) => [e[0] + Math.cos(yaw) * LEAN.side * s, e[1] + u, e[2] + Math.sin(yaw) * LEAN.side * s], free = q => !trace(only, [], q, V.add(q, V.mul(d, LEAN.clear)));
   if (!trace(only, [], e, V.add(e, V.mul(d, LEAN.near)))) return null; const first = Math.sign(pl.peek) || 1;
-  for (const s of [first, -first]) if (!trace(only, [], e, at(s * 1.45, -LEAN.drop)) && free(at(s, -LEAN.drop)) && free(at(s * .75, -LEAN.drop))) return [s, 0];
-  for (let u = .12; u <= LEAN.rise && pl.eye + u <= EYE.stand + .01; u += .06) if (free(at(0, u)) && free(at(0, u - .06))) return trace(only, [], e, at(0, u + .2)) ? null : [0, u];
+  if (opt.leanMode !== 'up') for (const s of [first, -first]) if (!trace(only, [], e, at(s * 1.45, -LEAN.drop)) && free(at(s, -LEAN.drop)) && free(at(s * .75, -LEAN.drop))) return [s, 0];
+  if (opt.leanMode !== 'side') for (let u = .12; u <= LEAN.rise && pl.eye + u <= EYE.stand + .01; u += .06) if (free(at(0, u)) && free(at(0, u - .06))) return trace(only, [], e, at(0, u + .2)) ? null : [0, u];
   return null;
 }
 function peek(dt, yaw, halt) {
@@ -15780,7 +15821,7 @@ function toggleDrill() { if (online()) return; if (warm?.over) warm = null; if (
 const field = () => DRILLS[opt.drill].duel ? 2 : 1;
 function startDrill() {
   hold = 0; goTo(field()); fallen.length = 0; mags = {}; first = opt.slot; { const o = opt.builds[opt.slot === 'A' ? 'B' : 'A']; if ((DRILLS[opt.drill].duel || DRILLS[opt.drill].tech) && o && o.gun !== opt.weapon) { opt.loadouts[o.gun] = arm.atts(o.gun, o.atts); needs(o.gun); } }   // the other gun is loaded before it is wanted
-  acts.reset(false, true); Object.assign(pl, { vault: null, lad: null, roll: 0, top: 0, lean: 0, peek: 0, rise: 0, edge: null, held: false, eye: EYE.stand, p: [0, .04, 1.2], v: [0, 0, 0], slide: 0, lock: 0, ease: null, asked: null, tDive: 9, tJump: 9, tSlide: 9 }); setStance('stand'); pl.lock = 0; cam.pos = [...START]; Object.assign(sim.state, { ammo: wp.size, aim: { x: 0, y: 0 }, recoil: { x: 0, y: 0 } }); wp.reload = wp.clip = null; sfx.reloadStop(); wp.empty = false; ghosts.length = 0; spray = null; drill.start(opt.drill, opt.slot, arm.weapons[wp.gun].name, arm.weapons[wp.gun].cls, { endless: opt.endless, orbSize: opt.orbSize, orbSpeed: opt.orbSpeed, pure: opt.pure, duel: opt.duel, time: warm ? 0 : opt.time }); targets = drill.targets;
+  acts.reset(false, true); Object.assign(pl, { vault: null, lad: null, roll: 0, top: 0, lean: 0, peek: 0, rise: 0, edge: null, held: false, eye: EYE.stand, p: [0, .04, 1.2], v: [0, 0, 0], slide: 0, lock: 0, ease: null, asked: null, tDive: 9, tJump: 9, tSlide: 9 }); setStance('stand'); pl.lock = 0; cam.pos = [...START]; Object.assign(sim.state, { ammo: wp.size, aim: { x: 0, y: 0 }, recoil: { x: 0, y: 0 } }); wp.reload = wp.clip = null; sfx.reloadStop(); wp.empty = false; ghosts.length = 0; spray = null; drill.start(opt.drill, opt.slot, arm.weapons[wp.gun].name, arm.weapons[wp.gun].cls, { endless: opt.endless, orbSize: opt.orbSize, orbSpeed: opt.orbSpeed, pure: opt.pure, duel: opt.duel, time: warm ? 0 : opt.time }); targets = drill.targets; if (dueling()) health.born(Math.max(0, -drill.state.t * 1000));
   if (atField > 1) { const [x, z] = STARTS[(drill.state.round - 1) % STARTS.length]; pl.p = [x, terrain(x, z), z]; cam.pos = [x, pl.p[1] + EYE.stand, z]; sim.state.aim.x = Math.atan2(-x, z + 19) / D2R; }   // each round begins in another corner, looking to the middle
 }
 function startReload() { if (acts.busy) return; const b = build(), s = sim.state, empty = s.ammo === 0, full = b.mag + (empty ? 0 : arm.chamber(wp.gun)); if (wp.reload || s.ammo >= b.mag) return; const wait = sim.wait; sim.rest(); sim.delay(wait); /* breaking the reload off does not make the bolt faster */ sfx.cloth(.1);
@@ -16015,7 +16056,7 @@ function update(dt) {
 }
 function resize() { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * d), h = Math.round(innerHeight * d); touch(); if (cv.width !== w || cv.height !== h) { cv.width = hud.width = w; cv.height = hud.height = h; } }
 let fresh = 0; const touch = () => { fresh = performance.now() + 300; };
-function frame(now) { requestAnimationFrame(frame); ahead.frame(!online()); if (!running && !away && sim.started && now > fresh && !online()) { last = now; return; }
+function frame(now) { requestAnimationFrame(frame); health.frame(now, running); ahead.frame(!online()); if (!running && !away && sim.started && now > fresh && !online()) { last = now; return; }
   const real = (now - last) / 1000, dt = clamp(real, .001, .05); last = now; fps = lerp(fps, 1 / Math.max(real, .001), .06); const go = online() || running && !(drill.live && (hold -= real) > 0); if (go) update(dt); else if (running) mouse.x = mouse.y = 0; else if (!sim.started) { sim.started = true; update(.016); } draw(go ? dt : 0); drawHud(go ? dt : 0); }
 let hold = 0;        // seconds until a paused scenario goes on: everything stands still, and buttons already held count when it does
 let queued = null;   // what the menu was told to start, once the mouse is captured: 'range', 'warmup' or a scenario; null = go on where it stopped
@@ -16049,7 +16090,7 @@ function up(code) { const a = actionOf(code); if (a === 'Mouse0') { trigger = fa
 addEventListener('mousedown', e => { if (away) { e.preventDefault(); comeBack(); } else if (running) { e.preventDefault(); down(`Mouse${e.button}`); } });
 addEventListener('mouseup', e => { if (running) e.preventDefault(); up(`Mouse${e.button}`); });   // the side buttons would leave the page
 addEventListener('wheel', e => { if (!running) return; e.preventDefault(); if (e.deltaY) { const c = e.deltaY < 0 ? 'WheelUp' : 'WheelDown'; down(c); setTimeout(up, 60, c); } }, { passive: false });
-cv.addEventListener('webglcontextlost', () => { document.exitPointerLock(); $('err').textContent = 'The graphics card dropped the picture. Reload this page to go on; your settings are kept.'; });
+cv.addEventListener('webglcontextlost', () => { health.error('', 'graphics lost'); document.exitPointerLock(); $('err').textContent = 'The graphics card dropped the picture. Reload this page to go on; your settings are kept.'; });
 addEventListener('keydown', e => { if (away && e.code === 'Tab') e.preventDefault(); });   // the scoreboard's key: no wandering off to the page's buttons while the match goes on
 addEventListener('beforeunload', e => { if (running) e.preventDefault(); });   // Ctrl to crouch and W to walk is also how a browser closes a tab
 addEventListener('keydown', e => { if (away) { if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !/^(Alt|Tab|Meta|Control|Shift)/.test(e.code)) { e.preventDefault(); comeBack(e.code); } return; } if (!running) { if (['link', 'savedName', 'dpi'].includes(e.target.id) || e.repeat || e.ctrlKey || e.metaKey || $('play').disabled) return; const a = actionOf(e.code); if (e.code === 'KeyZ') { e.preventDefault(); menu.gold(); } else if ((e.code === 'Escape' || a === 'KeyY') && performance.now() - leftAt > 250 && !/^(SELECT|INPUT)$/.test(e.target.tagName)) { e.preventDefault(); menu.esc(e.code !== 'Escape'); } else if (e.code === 'KeyR') menu.over(); else if (SLOT_KEYS[a] && !/^(SELECT|INPUT)$/.test(e.target.tagName)) swapBuild(SLOT_KEYS[a]); return; }
@@ -16058,13 +16099,13 @@ async function goFull() { try { await document.documentElement.requestFullscreen
 $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : goFull();
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
 window.__fps = { wares: () => wares, get cross() { return cross; }, hud: drawHud, picture, steady, pattern, match, playOnline, ready, get drill() { return drill; }, toggleDrill, swapBuild, marks, dmg, feed, opt, pl, wp, get stat() { return stat(); }, cam, targets: () => targets, sim: () => sim, keys, press, run: setRunning, fire(d) { trigger = d; sim.trigger(d); }, look(x, y) { sim.state.aim.x = x; sim.state.aim.y = y; }, step(sec, dt = 1 / 60) { running = false; for (let t = 0; t < sec - 1e-9; t += dt) update(dt); draw(1e-4); drawHud(0); }, clear() { for (const a of [bullets, parts, streaks, shells, dmg, feed, decals]) a.length = 0; }, bullets, world: () => world, wob, act: acts, leap, unsteady, hud: d => drawHud(d), swayDeg, kick: fire, late, spring: { kickP, kickR, sway, tilt }, get gun() { return GUN; }, get sight() { return SIGHTS[wp.sight]; }, get alt() { return SIGHTS.alt; }, get gunTan() { return gunTan; }, M, viewM, camM, setGun, need, needs, ids: () => GUN_IDS, arm: () => arm, build, loadoutChanged, menu: () => menu, get gunMV() { return gunMV; }, get gunRef() { return gunRef; }, handling: handling.info };
-Object.assign(window.__fps, { ambient, audioOut });
+Object.assign(window.__fps, { ambient, audioOut, health });
 startAmbience(() => ({ ...audioOut(), on: running || away || mayBeAway(), place: atField > 1 ? NAMED[atField - 2] : 'range', pos: cam.pos, yaw: (sim?.state.aim.x ?? 0) * D2R,
   roofed: atField ? ceiling(world.boxes, pl.p[0], pl.p[2], pl.p[1], 3.4) < Infinity : pl.p[2] > -1.6 && Math.abs(pl.p[0]) < 8.5 }));
 window.__fps.fx = fxs;
 startTally(() => !running || online() && match.phase === 'lobby' ? null : { modes: online() ? match.local ? 'bots' : 'online' : drill.on || warm ? 'trainer' : 'range', maps: online() && NAMED[atField - 2], rules: online() && match.rules.mode, drills: !online() && drill.on && opt.drill, guns: wp.gun, sights: wp.sight }, () => opt.tally);
 setMusic(true); loadMusic().then(ok => { for (const id of ['music', 'musicPlay']) $(id).closest('.set').hidden = !ok; });
-load().catch(e => { $('err').textContent = String(e.message || e); console.error(e); });
+load().catch(e => { health.error('start: ', e); $('err').textContent = String(e.message || e); console.error(e); });
 
 return {  };
 })();
