@@ -500,6 +500,7 @@ settings in the URL fragment. It does not save the reroll seed, plot layers, zoo
 custom spread-circle selection, or local display preferences. Opening the same link
 reconstructs the build and encoded settings; it need not reproduce a rerolled image.
 Legacy target links with no stored distance open at 30 metres for compatibility.
+To read or write a link yourself, see [Share link format](#share-link-format).
 
 **Copy Image / Save Image** captures the current main view with attribution. The
 capture uses the layout of the current window width at its full scroll height,
@@ -512,3 +513,78 @@ falls back to downloading the PNG. Capture failure is reported separately.
 **Pop Out** opens an independent recoil window with the encoded share state.
 Modify Loadout changes that window's build; subsequent changes are not synchronized.
 The site logo returns to the bare root view. Panel-collapse buttons hide individual panels; share links retain their state.
+
+### Share link format
+
+A share link holds the build itself, so you can read one or write your own without
+the menus. This link is an NSW4 build:
+
+```text
+https://raymdl.github.io/BF6-Weapon-Analyzer/#w=nsw4&a=S9M15B7G49L3A15
+```
+
+`w` is the weapon ID and `a` is the attachments. Each attachment is a capital letter
+for the slot and a number for its position in the site's list, counting from 0:
+
+| Code | Slot | In the example |
+|---|---|---|
+| `S` | Sight | `S9` Mini Flex 1.00x |
+| `M` | Muzzle | `M15` Hybrid Suppressor L |
+| `B` | Barrel | `B7` Cryogenic |
+| `G` | Grip | `G49` Actuated Module |
+| `L` | Laser | `L3` 50 MW Violet |
+| `T` | Light | default |
+| `A` | Ammunition | `A15` Supersonic FMJ |
+| `E` | Ergonomics | default |
+| `O` | Optic accessory | default |
+| `K` | Magazine | default |
+| `R`, `H` | Grip or light on a shared rail | not on this weapon |
+
+- A slot left out of the link uses the weapon's default. Codes can be in any order.
+- Numbers mean the same attachment on every weapon, except `K`, which counts through
+  that weapon's own magazines.
+- An attachment that does not exist or does not fit the weapon is ignored.
+- Links do not check the points budget, so a handmade build can go over it.
+
+To find a code, pick the attachment on the site and read it from the link. To list
+them all, open the site, press F12, and paste this into the browser console with your
+weapon's ID in the first line:
+
+```js
+const weapon = 'nsw4';
+const [parts, ammo, weapons] = await Promise.all(['attachments', 'ammo', 'weapons']
+  .map(file => fetch(`data/${file}.json`).then(reply => reply.json())));
+const list = (letter, items) => console.table(Object.fromEntries(
+  items.map((item, i) => [letter + i, { name: item.name, id: item.id }])));
+list('S', parts.SIGHTS); list('M', parts.MUZZLES); list('B', parts.BARRELS);
+list('G', parts.GRIPS); list('L', parts.LASERS); list('T', parts.LIGHTS);
+list('A', ammo.AMMO); list('E', parts.ERGOS); list('O', parts.ACCESSORIES);
+list('K', Object.keys(parts.WEAPON_MAG[weapon].mags).map(id => ({ id })));
+console.table(weapons.map(({ name, id }) => ({ name, id })));
+```
+
+The lists cover every weapon, so not every entry fits yours. `R` uses the `G` numbers
+and `H` uses the `T` numbers.
+
+**Comparisons.** Add `cmp=1` for two weapons, or `cmp=3` or `cmp=4` for more. The
+other weapons use `w2` and `a2`, then `w3` and `a3`, and so on:
+
+```text
+https://raymdl.github.io/BF6-Weapon-Analyzer/#w=nsw4&a=S9M15B7G49L3A15&cmp=1&w2=m433&a2=M15
+```
+
+#### Older links with attachment names
+
+Older links spelled out each attachment. They still open, and can be easier to write
+by hand. This is the same NSW4 build:
+
+```text
+https://raymdl.github.io/BF6-Weapon-Analyzer/#w=nsw4&a=mini_flex_1_00x-hybrid_supp_l-cryo-actuated_module-50mw_violet-none-supersonic-none-30_rnd
+```
+
+- The attachment IDs are joined by hyphens in a fixed order: sight, muzzle, barrel,
+  grip, laser, light, ammunition, ergonomics, magazine.
+- Leave a place empty to use the default, but keep its hyphen: `a=---actuated_module`
+  changes only the grip. At least one hyphen is needed for the link to be read this way.
+- There is no place for an optic accessory; use the short format for that.
+- The site rewrites the address in the short format once the build is open.
