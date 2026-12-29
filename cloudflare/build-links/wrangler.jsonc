@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "bf6-builds",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "SITE_URL": "https://raymdl.github.io/BF6-Weapon-Analyzer/"
+  },
+  "browser": {
+    "binding": "BROWSER"
+  },
+  "r2_buckets": [
+    {
+      "binding": "PICTURES",
+      "bucket_name": "bf6-build-pictures"
+    }
+  ]
+}

@@ -500,6 +500,10 @@ settings in the URL fragment. It does not save the reroll seed, plot layers, zoo
 custom spread-circle selection, or local display preferences. Opening the same link
 reconstructs the build and encoded settings; it need not reproduce a rerolled image.
 Legacy target links with no stored distance open at 30 metres for compatibility.
+With a weapon chosen, the copied link goes through `bf6-builds.kdm-analytics.workers.dev`,
+so apps such as Discord preview the weapon and attachments; it then opens the build here.
+For one or two weapons, copying also has a picture of the main stats drawn for the preview.
+Links written by hand show that picture only if someone has copied the same build.
 To read or write a link yourself, see [Share link format](#share-link-format).
 
 **Copy Image / Save Image** captures the current main view with attribution. The
@@ -521,6 +525,13 @@ the menus. This link is an NSW4 build:
 
 ```text
 https://raymdl.github.io/BF6-Weapon-Analyzer/#w=nsw4&a=S9M15B7G49L3A15
+```
+
+Copy Link gives the same build with a preview of its own. Only the start differs, with
+`?` in place of `#`, and either form opens the build:
+
+```text
+https://bf6-builds.kdm-analytics.workers.dev/?w=nsw4&a=S9M15B7G49L3A15
 ```
 
 `w` is the weapon ID and `a` is the attachments. Each attachment is a capital letter
@@ -587,4 +598,5 @@ https://raymdl.github.io/BF6-Weapon-Analyzer/#w=nsw4&a=mini_flex_1_00x-hybrid_su
 - Leave a place empty to use the default, but keep its hyphen: `a=---actuated_module`
   changes only the grip. At least one hyphen is needed for the link to be read this way.
 - There is no place for an optic accessory; use the short format for that.
+- They work after the `?` of a preview link too.
 - The site rewrites the address in the short format once the build is open.

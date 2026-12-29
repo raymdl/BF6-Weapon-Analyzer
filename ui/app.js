@@ -26,6 +26,7 @@ import { flightTimeAtDistance, isProjectileModel, zeroRelativeVerticalOffset } f
 import { createWeaponAttributeModel } from '../sim/weapon-attributes.js';
 import { renderWeaponAttributes } from './weapon-attributes.js';
 import { renderSoldierClass } from './soldier-class.js';
+import { showBuildCard } from './build-card.js';
 
 // ── DATA FETCH ────────────────────────────────────────────────────────────────
 
@@ -1537,6 +1538,11 @@ function renderStats() {
   renderRecoil();
 }
 
+/** The Overview's rate of fire: a pump burst counts the pause between bursts. */
+function shownFireRate(w) {
+  return w.fireMode === 'pump' && w.burstRounds > 1 && w.burstBurstsPerMinute ? w.burstRounds * w.burstBurstsPerMinute : w.rpm;
+}
+
 function renderOverview() {
   const builds = shownBuilds();
   const w1 = builds[0];
@@ -1655,7 +1661,7 @@ function renderOverview() {
       },
       noDiff: true,
       tooltip: 'Headshot and limb (arm, leg, abdomen) damage multipliers.' },
-    { lbl: 'Fire Rate',   compute: w => w.fireMode === 'pump' && w.burstRounds > 1 && w.burstBurstsPerMinute ? w.burstRounds * w.burstBurstsPerMinute : w.rpm, unit: 'RPM', fmt: formatInGameRpm,                   higherBetter: true, group: 'combat',
+    { lbl: 'Fire Rate',   compute: shownFireRate, unit: 'RPM', fmt: formatInGameRpm,                   higherBetter: true, group: 'combat',
       // One description for both builds in a comparison; only a burst build adds rows.
       tooltip: w => ({ text: 'Rounds per minute (RPM); for a burst weapon, the rate within the burst.', rows: burstRows(w) }) },
     { lbl: 'Bullet Vel',  k: 'bulletVel',                                unit: 'm/s', fmt: v => v ?? '—',                            higherBetter: true, group: 'combat',
@@ -4849,12 +4855,21 @@ function flashShare(text, ok) {
   }, 1600);
 }
 
+// Gives a build link its own preview text, then opens the build here (cloudflare/build-links).
+const BUILD_LINK_BASE = 'https://bf6-builds.kdm-analytics.workers.dev/';
+
 async function copyShareLink() {
   syncUrl();
   // A link copied from the popout opens the full page.
   const link = new URL(location.href);
   link.searchParams.delete('popout');
-  const url = link.href;
+  const hasWeapon = shownSlots().some(s => s.weapon);
+  const url = hasWeapon ? `${BUILD_LINK_BASE}?${link.hash.slice(1)}` : link.href;
+  // Have the preview picture drawn while the link is on its way to a chat. The
+  // link works without it, so a failure is not reported.
+  if (hasWeapon) {
+    fetch(`${BUILD_LINK_BASE}picture?${link.hash.slice(1)}`, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
+  }
   let ok = false;
   try { await navigator.clipboard.writeText(url); ok = true; } catch { /* fall through */ }
   if (!ok) {
@@ -5367,3 +5382,22 @@ _restoringUrl = false;
 initMobileTooltips();
 initHoverTooltips();
 if (isTargetGeometry()) requestTargetImage();
+
+// Card mode covers the page with the preview picture, for the build-link Worker to photograph.
+if (new URLSearchParams(location.search).get('card') === '1') {
+  const cards = shownSlots().filter(slot => slot.weapon).slice(0, 2).map(slot => {
+    const w = selectedWeaponBuild(slot);
+    return {
+      name: chartWeaponDisplayLabel(w),
+      detail: `${w.cls} · ${Loadout.computeAttPts(slot.atts, slot.weapon, LOADOUT_DATA)} pts`,
+      ratings: calculateWeaponAttributes(slot.weapon, slot.atts) ?? {},
+      stats: [
+        ['Chest TTK 10m', getTTK(w, getBTKWithHits(w, 10)) ?? '—', 'ms'],
+        ['Fire rate', formatInGameRpm(shownFireRate(w)), 'rpm'],
+        ['ADS time', formatMilliseconds(w._adsTimeMs), 'ms'],
+        ['Velocity', w.bulletVel ?? '—', 'm/s'],
+      ],
+    };
+  });
+  if (cards.length) showBuildCard(cards);
+}
