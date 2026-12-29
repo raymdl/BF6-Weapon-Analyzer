@@ -32,27 +32,35 @@ const generalPicture = site => `${site}assets/og-image.png`;
 
 let cached = null;
 
+const WEAPON_TABLES = ['WEAPON_ATTS', 'WEAPON_MAG', 'WEAPON_ERGO', 'WEAPON_ACCESSORY', 'WEAPON_AMMO'];
+
+/** The site's data tables, with each weapon's own part parsed when first asked for. */
+function siteTables({ catalogs, perWeapon }) {
+  const parsed = {};
+  const data = { ...catalogs };
+  for (const table of WEAPON_TABLES) {
+    data[table] = {};
+    for (const id of Object.keys(perWeapon)) {
+      Object.defineProperty(data[table], id, { get: () => (parsed[id] ??= JSON.parse(perWeapon[id]))[table] });
+    }
+  }
+  return data;
+}
+
 async function readSiteData(site) {
   if (cached && Date.now() - cached.at < DATA_MAX_AGE_MS) return cached;
   try {
-    const read = async path => {
-      const reply = await fetch(site + path, { signal: AbortSignal.timeout(3000) });
-      if (!reply.ok) throw new Error(`${path}: ${reply.status}`);
-      return reply;
-    };
-    const [attachments, ammo, weapons, home] = await Promise.all([
-      ...['attachments', 'ammo', 'weapons'].map(async name => (await read(`data/${name}.json`)).json()),
-      read('index.html').then(reply => reply.text()),
-    ]);
-    // The header's version and date change with every site update, and pictures with them.
-    const version = home.match(/class="hdr-tag">(.*?)<\/div>/s)?.[1] ?? '';
-    const data = { ...attachments, ...ammo };
+    const reply = await fetch(`${site}data/build-links.json`, { signal: AbortSignal.timeout(3000) });
+    if (!reply.ok) throw new Error(`Site data: ${reply.status}`);
+    const file = await reply.json();
+    const data = siteTables(file);
     const defaultAttsForWeapon = weapon => {
       const atts = blankAtts();
       resetAttsForWeapon(atts, weapon, data);
       return atts;
     };
-    cached = { at: Date.now(), version, data, weapons, codec: createShareCodec({ ...data, defaultAttsForWeapon }) };
+    const codec = createShareCodec({ ...data, defaultAttsForWeapon });
+    cached = { at: Date.now(), version: file.version, data, weapons: file.weapons, codec };
   } catch (error) {
     // Older names are better than none.
     if (!cached) throw error;

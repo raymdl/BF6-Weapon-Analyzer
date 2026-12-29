@@ -57,3 +57,6 @@ sl9_recheck/
 ~$*.xlsx
 reference-data/Classes/
 .wrangler/
+
+# Written by the publish job (cloudflare/build-links/link-data.mjs).
+/data/build-links.json

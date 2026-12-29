@@ -15,10 +15,13 @@ it until the version or date in the site's header changes. Links written by hand
 by a bot never draw one: they show the picture if it exists, otherwise the general
 one. The free plan draws one picture every 10 seconds and 10 minutes' worth a day.
 
-It reads weapon and attachment data from the live site and keeps it for 10 minutes,
-so a data update needs no deploy. A change to `sim/share-state.js`, `sim/loadout.js`
-or the files they import does.
-Deploy the site before the Worker when the card changes. If the data cannot be read, the preview is generic
+It reads `data/build-links.json` from the live site and keeps it for 10 minutes, so a
+data update needs no deploy. The site's publish job writes that file with
+[link-data.mjs](link-data.mjs): only the names and what fits which weapon, because
+reading the full data files takes longer than the 10 ms of processing the free plan
+allows a request. A change to `sim/share-state.js`, `sim/loadout.js` or the files they
+import needs a deploy, and any new data field they use must be added to `link-data.mjs`.
+Deploy the site before the Worker when the card or that file changes. If the data cannot be read, the preview is generic
 and the link still opens the build.
 
 Request logging is on: Cloudflare's dashboard lists each request, with its build, under
