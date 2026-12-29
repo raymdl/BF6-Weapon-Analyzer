@@ -2,6 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "bf6-builds",
   "main": "src/index.js",
+  "build": {
+    "command": "node link-data.mjs"
+  },
   "compatibility_date": "2026-08-17",
   "workers_dev": true,
   "preview_urls": false,

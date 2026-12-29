@@ -19,7 +19,7 @@ It reads `data/build-links.json` from the live site and keeps it for 10 minutes,
 data update needs no deploy. The site's publish job writes that file with
 [link-data.mjs](link-data.mjs): only the names and what fits which weapon, because
 reading the full data files takes longer than the 10 ms of processing the free plan
-allows a request. A change to `sim/share-state.js`, `sim/loadout.js` or the files they
+allows a request. A deploy includes a copy, used to warm up and if the site cannot be read. A change to `sim/share-state.js`, `sim/loadout.js` or the files they
 import needs a deploy, and any new data field they use must be added to `link-data.mjs`.
 Deploy the site before the Worker when the card or that file changes. If the data cannot be read, the preview is generic
 and the link still opens the build.

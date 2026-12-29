@@ -12,6 +12,8 @@
  */
 import { attDisplayName, blankAtts, catalogRecord, resetAttsForWeapon } from '../../../sim/loadout.js';
 import { createShareCodec } from '../../../sim/share-state.js';
+// The site's data when this Worker was deployed.
+import deployedFile from '../../../data/build-links.json';
 
 const GENERIC = {
   title: 'BF6 Weapon Analyzer',
@@ -47,20 +49,23 @@ function siteTables({ catalogs, perWeapon }) {
   return data;
 }
 
+function prepare(file, at) {
+  const data = siteTables(file);
+  const defaultAttsForWeapon = weapon => {
+    const atts = blankAtts();
+    resetAttsForWeapon(atts, weapon, data);
+    return atts;
+  };
+  const codec = createShareCodec({ ...data, defaultAttsForWeapon });
+  return { at, version: file.version, data, weapons: file.weapons, codec };
+}
+
 async function readSiteData(site) {
   if (cached && Date.now() - cached.at < DATA_MAX_AGE_MS) return cached;
   try {
     const reply = await fetch(`${site}data/build-links.json`, { signal: AbortSignal.timeout(3000) });
     if (!reply.ok) throw new Error(`Site data: ${reply.status}`);
-    const file = await reply.json();
-    const data = siteTables(file);
-    const defaultAttsForWeapon = weapon => {
-      const atts = blankAtts();
-      resetAttsForWeapon(atts, weapon, data);
-      return atts;
-    };
-    const codec = createShareCodec({ ...data, defaultAttsForWeapon });
-    cached = { at: Date.now(), version: file.version, data, weapons: file.weapons, codec };
+    cached = prepare(await reply.json(), Date.now());
   } catch (error) {
     // Older names are better than none.
     if (!cached) throw error;
@@ -219,6 +224,14 @@ async function buildPage(url, env, site) {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
 }
+
+// The first use of this code is its slowest, and the free plan allows a request only
+// 10 ms of processing. Start-up has its own allowance, so preview one comparison here.
+// `cached` stays out of date (at: 0), so the first request still reads the live data.
+cached = prepare(deployedFile, 0);
+const [first, second] = [cached.weapons[0], cached.weapons.at(-1)];
+const warmUp = readBuilds(`w=${first.id}&a=S9M15B7G49L3A15&cmp=1&w2=${second.id}`, cached);
+page({ ...describe(warmUp.slots, cached.data), image: '' }, '', '');
 
 export default {
   async fetch(request, env, ctx) {
