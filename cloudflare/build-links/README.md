@@ -21,6 +21,9 @@ or the files they import does.
 Deploy the site before the Worker when the card changes. If the data cannot be read, the preview is generic
 and the link still opens the build.
 
+Request logging is on: Cloudflare's dashboard lists each request, with its build, under
+Workers & Pages > bf6-builds > Observability for 7 days, and request counts under Metrics.
+
 From this directory, with Wrangler signed in (the first deploy needs the bucket:
 `npx wrangler r2 bucket create bf6-build-pictures`):
 

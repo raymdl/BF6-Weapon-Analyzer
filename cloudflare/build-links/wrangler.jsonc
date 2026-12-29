@@ -5,6 +5,9 @@
   "compatibility_date": "2026-08-17",
   "workers_dev": true,
   "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
   "vars": {
     "SITE_URL": "https://raymdl.github.io/BF6-Weapon-Analyzer/"
   },
