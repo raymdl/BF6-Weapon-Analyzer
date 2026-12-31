@@ -196,7 +196,8 @@ is lossless) and `Optic screenshots/<weapon>_<optic name>.webp` (lossless; the s
 7 December 2026, with earlier shots in `older/`). A replaced iron-sight shot goes to
 `Iron sights/older/` with a line in its `README.txt`. The drawing scripts for the current
 build are in the datamining folder under `builds/2.1.2.5/reports/optic-redraw-2026-12-07`
-and `iron-redraw-2026-12-07`; `overlay.py` and `iron_overlay.py` there lay a drawing over
+and `iron-redraw-2026-12-07` (use the `build_all.py` from
+`builds/2.1.3.0/reports/optic-lert-dots-2026-12-31`, which keeps the LERT's small red dots); `overlay.py` and `iron_overlay.py` there lay a drawing over
 its screenshot.
 
 ## Reload exceptions and provenance
