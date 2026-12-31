@@ -9558,6 +9558,18 @@
       "summary": "In Virtual Projectile's 1,822 m M2010 headshot (26 Oct 2025, 1,000 m zero on the HUD) he aims 2.0 degrees above the victim's head. The site's flight model, where drag also slows the fall, gives 1.98; gravity without drag on the fall gives 3.32. Shot-to-hit times are 5.27 s at 1,822 m (model 5.20) and 5.99 s at 1,935 m (model 5.94).",
       "reopenWhen": "A shot with a visible target, zero and distance needs an aim angle that disagrees with the model.",
       "refs": []
+    },
+    "L4187": {
+      "id": "L4187",
+      "title": "Scoped breath hold measured in a clip",
+      "status": "finding",
+      "date": "2026-12-31",
+      "receipts": [
+        "frosty-2026-12-31-L4187-breath-hold-measured.json"
+      ],
+      "summary": "In an M2010 clip the breath hold removes all scope sway after about 0.7 s. When it ends the sway returns at the same size but 2.49 times faster for about 4.4 s, which matches the stored 2.5 penalty. The hold ran out after 12.0 s, not the stored 8.0. Holds ended early, at about 3 and 5 s, bring no fast sway. The sway stops where it is. Breath refills within 3 s when a hold ends early. After running out, recovery takes 5.0 s and brings back the full 12 s, three times in a row in another clip.",
+      "reopenWhen": "A source for the 12 s length is found.",
+      "refs": []
     }
   }
 }

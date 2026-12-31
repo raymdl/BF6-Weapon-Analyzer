@@ -132,6 +132,12 @@ creator's long-range record ceilings on their builds within 1%
 two of those clips, measured frame by frame, match its travel time within 0.1 s, and
 one of them its drop: 2.0° of aim above the target at 1,822 m against 1.98° modelled
 ([L4186](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-2026-12-31-L4186-creator-clip-bullet-drop.json)).
+In-game tests on 31 December 2026 agree. M2010 ESR headshots with a 100 m zero needed 1.17° of aim
+above the head at 512 m and 1.53° at 556 m, against 1.17° and 1.52° modelled and 1.87° and 2.50° if
+drag did not slow the fall. Hits registered 0.06 to 0.11 s later than the modelled flight
+time. That is a registration delay: seven hits at 75 to 79 m also came about 0.07 s late. It leaves room for
+a flight-time error of about 1% at most
+([receipt](../reference-data/provenance/bullet-drop-measurement-2026-12-31.json)).
 
 ### Flight time
 
@@ -184,5 +190,5 @@ scored per sampled pellet at its own zone with the per-pellet damage
 The 75-damage threshold affects styling only.
 
 In-game accuracy remains unverified for target geometry, sampling and
-source-modifier composition; drag and drop are checked only against one creator's long-range clips (L4136, L4186). See [limitations](MODEL_LIMITATIONS.md). Tests check
+source-modifier composition; drag and drop are checked only against one creator's long-range clips (L4136, L4186) and in-game M2010 shots at 512 to 556 m. See [limitations](MODEL_LIMITATIONS.md). Tests check
 the implemented behavior.

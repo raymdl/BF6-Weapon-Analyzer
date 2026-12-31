@@ -1,0 +1,271 @@
+{
+ "question": "Does drag slow a bullet's fall as well as its forward speed (dv/dt = g - k|v|v), or does it drop as 1/2 g t^2?",
+ "date": "2026-12-31",
+ "gameBuild": "live build on 31 December 2026 (not read from the clips)",
+ "clips": [
+  {
+   "file": "Battlefield 6 2026.12.31 - 13.49.35.26.mp4",
+   "sha256": "f51101a5a9097e114070eb326a4b739295ce67e70ff2e8588e8ef777fc7e0059",
+   "video": "2560x1440, about 120 fps, 38.0 s"
+  },
+  {
+   "file": "Battlefield 6 2026.12.31 - 13.50.21.27.mp4",
+   "sha256": "0f3a6357993146a2697b9567aec26827eaf99093d0db83c6d1b511e9e5f6da40",
+   "video": "2560x1440, about 120 fps, 14.5 s"
+  },
+  {
+   "file": "Battlefield 6 2026.12.31 - 14.10.58.31.mp4",
+   "sha256": "df01eac428c17f9eb1760df4abd2068801bbb58630e72e74f42404ccd28774c8",
+   "video": "2560x1440, about 120 fps, 29.55 s"
+  },
+  {
+   "file": "Battlefield 6 2026.12.31 - 14.13.54.32.mp4",
+   "sha256": "25c6d358738695a82fc88df517115e1ec3dce254e9b0e079bd06382054cb77ce",
+   "video": "2560x1440, about 120 fps, 16.76 s"
+  },
+  {
+   "file": "Battlefield 6 2026.12.31 - 15.15.54.33.mp4",
+   "sha256": "a1b5cb70d9bd1126d917ad00929678da62515d7ed1d4446795d58036dd27338a",
+   "video": "2560x1440, about 120 fps, 32.4 s"
+  }
+ ],
+ "setup": {
+  "seen": "M2010 ESR, 100 m zero on the HUD, standing bot; kill ribbon 'Marksman 512m'. The operator gave the distance as 514 m.",
+  "operatorStated": "Basic barrel, standard ammo. The loadout screen is not in the clips; the travel time fits only this pairing. Recon, 8x scope.",
+  "siteValues": "760 m/s, drag 0.0035"
+ },
+ "scale": {
+  "horizontalFovDeg": 103,
+  "fovSource": "operator; the game's settings file stores 71 vertical",
+  "scopeZoom": 8.0,
+  "zoomMethod": "Scoped view shrunk and matched to each clip's unscoped view. Four of six matches peak at 8.0; the other two, on narrower or noisier crops, peak at the search edge near 10.5 and were rejected.",
+  "focalPx": 8145
+ },
+ "shots": {
+  "note": "holdPx is crosshair to the bot's head centre, taken as 24.7 px (1.55 m) above the feet; about +/-3 px.",
+  "rows": [
+   {
+    "clip": 1,
+    "fired": 8.85,
+    "holdPx": 123,
+    "result": "miss"
+   },
+   {
+    "clip": 1,
+    "fired": 15.18,
+    "holdPx": 135,
+    "result": "miss"
+   },
+   {
+    "clip": 1,
+    "fired": 20.717,
+    "hit": 22.662,
+    "holdPx": 164,
+    "result": "body hit, 62 damage"
+   },
+   {
+    "clip": 1,
+    "fired": 26.28,
+    "holdPx": 177,
+    "result": "miss"
+   },
+   {
+    "clip": 1,
+    "fired": 32.93,
+    "holdPx": 177,
+    "result": "miss"
+   },
+   {
+    "clip": 2,
+    "fired": 7.883,
+    "hit": 9.842,
+    "holdPx": 166,
+    "result": "headshot kill, 109 damage"
+   }
+  ]
+ },
+ "results": {
+  "headshotHoldDeg": {
+   "measured": "1.17 (1.15 to 1.19)",
+   "siteModel": 1.165,
+   "gravityOnly": 1.87
+  },
+  "headshotHoldMetres": {
+   "measured": 10.4,
+   "siteModel": 10.4,
+   "gravityOnly": 16.7
+  },
+  "travelSeconds": {
+   "measured": [
+    1.945,
+    1.958
+   ],
+   "siteModel": 1.88,
+   "extendedBarrelStandardAmmo": 1.5,
+   "matchAmmoNoExtended": 1.37
+  }
+ },
+ "inference": "Drag slows the fall, as sim/ballistics.js models it. With gravity alone the headshot would have landed about 6 m low. The two hits sit between misses aimed about 2 m lower and 0.7 m higher.",
+ "limits": [
+  "One rifle, 512 to 556 m for the drop."
+ ],
+ "stills": "reference-data/Recordings/_stills/12312026/m2010-drop-512m/ (local only), and m2010-drop-534-556m/ and m2010-hit-delay-77m/",
+ "fartherShots": {
+  "note": "Same setup. Distances from the kill ribbons (Long Shot 534M, Marksman 556M). impactAboveFeetM = where the site model puts the bullet, from the measured aim-to-feet distance; the bot stands about 1.6 m tall in its idle pose.",
+  "534m": {
+   "modelHoldDeg": 1.33,
+   "gravityOnlyHoldDeg": 2.17,
+   "modelTravelS": 2.06,
+   "shots": [
+    {
+     "clip": 3,
+     "fired": 7.783,
+     "aimToFeetPx": 225,
+     "impactAboveFeetM": 2.4,
+     "result": "miss"
+    },
+    {
+     "clip": 3,
+     "fired": 12.842,
+     "hit": 15.0,
+     "aimToFeetPx": 210,
+     "impactAboveFeetM": 1.4,
+     "result": "body hit"
+    },
+    {
+     "clip": 3,
+     "fired": 19.05,
+     "aimToFeetPx": 219,
+     "impactAboveFeetM": 2.0,
+     "result": "miss"
+    },
+    {
+     "clip": 3,
+     "fired": 24.65,
+     "hit": 26.8,
+     "aimToFeetPx": 209.5,
+     "impactAboveFeetM": 1.3,
+     "result": "body hit, kill"
+    }
+   ],
+   "gravityOnly": "would put all four bullets 5 to 7 m below the feet"
+  },
+  "556m": {
+   "shots": [
+    {
+     "clip": 4,
+     "fired": 10.133,
+     "hit": 12.5,
+     "holdToHeadPx": 217.5,
+     "result": "headshot kill, first shot"
+    }
+   ],
+   "holdDeg": {
+    "measured": 1.53,
+    "siteModel": 1.52,
+    "gravityOnly": 2.5
+   },
+   "holdMetres": {
+    "measured": 14.8,
+    "siteModel": 14.7,
+    "gravityOnly": 24.3
+   },
+   "travelS": {
+    "measured": 2.367,
+    "siteModel": 2.26
+   }
+  }
+ },
+ "hitDelay": {
+  "question": "Why do hits register later than the modelled flight time?",
+  "shotToHitS": {
+   "512m": [
+    1.945,
+    1.958
+   ],
+   "534m": [
+    2.158,
+    2.15
+   ],
+   "556m": [
+    2.367
+   ]
+  },
+  "precision": "About one 120 fps frame per event, plus any server tick rounding; 1 m of distance is 8 to 9 ms here.",
+  "tests": [
+   {
+    "explanation": "constant delay of 0.085 s, stored velocity and drag",
+    "timingResidualMs": [
+     -23,
+     -10,
+     9,
+     1,
+     22
+    ],
+    "holdPx512and556": [
+     165,
+     216
+    ],
+    "verdict": "fits timing and drop"
+   },
+   {
+    "explanation": "slower bullet, 730 m/s",
+    "timingResidualMs": [
+     -15,
+     -2,
+     9,
+     1,
+     14
+    ],
+    "holdPx512and556": [
+     179,
+     234
+    ],
+    "verdict": "rejected by the drop"
+   },
+   {
+    "explanation": "more drag, 0.00362",
+    "timingResidualMs": [
+     -14,
+     -1,
+     6,
+     -2,
+     6
+    ],
+    "holdPx512and556": [
+     177,
+     234
+    ],
+    "verdict": "rejected by the drop"
+   }
+  ],
+  "measuredHoldPx512and556": [
+   167,
+   217.5
+  ],
+  "holdErrorPx": 3,
+  "crossCheck": "The creator's 1,822 m and 1,935 m hits (L4186; older patch, Match ammo) came 0.075 s and 0.047 s late after 5 to 6 s of flight. A 4 percent flight-time error would have made them about 0.2 s late.",
+  "conclusion": "Confirmed: hits register about 0.067 s after the bullet arrives even at 77 m, where the whole flight is 0.116 s. The five long shots average 0.085 s, 18 ms more (+/- 8). If that difference is real, the modelled flight time is short by about 1 percent at 512 to 556 m; the drop measurement cannot see an error that small. The cause of the delay is not shown by the clips; the server confirming the hit is the likely one.",
+  "closeRange": {
+   "distanceM": "75 to 79 (kill ribbons), seven headshot kills",
+   "framesShotToHit": [
+    24,
+    22,
+    21,
+    23,
+    21,
+    21,
+    22
+   ],
+   "fps": 120,
+   "shotToHitMeanS": 0.183,
+   "modelFlightS": 0.116,
+   "delayMeanS": 0.067,
+   "delayRangeS": [
+    0.059,
+    0.084
+   ],
+   "setup": "Same rifle and zero on the HUD; barrel and ammo assumed unchanged."
+  }
+ }
+}
