@@ -1219,7 +1219,7 @@ body.is-popout #loadoutExpandBtn{display:none}
    <h3>Sound</h3>
      <label class="set">Volume<span><input id="vol" type="range" min="0" max="100" value="55"><output></output></span></label>
      <label class="set" title="How loud the theme, Weapons Free, is in the menu. Volume above turns it up and down as well.">Menu music<span><input id="music" type="range" min="0" max="100" value="50"><output></output></span></label>
-     <label class="set" title="How loud the music is while you play, once shots are fired. At 0 it fades out at the first shot and comes back in the menu.">In-game music<span><input id="musicPlay" type="range" min="0" max="100" value="0"><output></output></span></label>
+     <label class="set" title="How loud the music is while you play, once you move or shots are fired. At 0 it fades out as you start to move and comes back in the menu.">In-game music<span><input id="musicPlay" type="range" min="0" max="100" value="0"><output></output></span></label>
      <label class="set" title="Choosing one plays its hit, headshot, kill and headshot kill in that order.">Hit sounds<select class="att-sel" id="marks"><option value="1">Impact</option><option value="2">Steel</option><option value="3">Crack</option></select></label>
      <label class="set" title="A quiet tick when a shot hits nothing, in the scenarios about single careful shots: Flicks, Orb flicks and Moving orbs.">Miss sound<input id="missTick" type="checkbox" checked></label></div>
   <div><div class="sb-lbl-row"><h3 style="margin:0">Keybinds</h3><span class="aside">click a key to change it</span></div><div class="keys" id="keys"></div><button class="att-tool" id="keysReset" type="button">Reset keybinds</button></div>
@@ -1286,7 +1286,7 @@ const allowed = (o, id) => !GUNS[o?.guns]?.ids || GUNS[o.guns].ids.includes(id);
 const HEAL = { wait: 5, rate: 10 };
 const REVIVE = { time: 2.2, bleed: 27, reach: 2, health: 50, drag: 1.2 };
 const GEAR = { gate: { name: 'Baby gate', hp: 400, last: 1e6, wide: 1.6, tall: 1.25, deep: .1 }, bag: { name: 'Supply bag', hp: 50, last: 60, reach: 2.5, rate: 20, calm: 1, pool: 200 }, decoy: { name: 'Sniper decoy', hp: 20, last: 60, every: [1.5, 6], tell: 4 } };
-const DEFIB = { name: 'Defibrillator', least: .3, full: 1, foe: 1.5, mate: 2, run: 7.175, out: .35, again: .55 };
+const DEFIB = { name: 'Defibrillator', least: 0, full: 1, foe: 1.5, mate: 2, run: 7.175, out: .35, again: .55, live: .15 };
 const shock = secs => 50 + 10 * [.40, .52, .64, .76, .88].filter(q => secs / DEFIB.full >= q).length;
 const APART = 9;
 
@@ -3171,7 +3171,7 @@ function createNav(boxes, map = MAPS.outpost) {
     else if (!a || !b) { const c = beside(i, 2 * a, 2 * b), k = c < 0 ? -1 : floors(c).filter(q => open[q] && h[i] - h[q] > STEP && h[i] - h[q] < 3).at(-1) ?? -1;   /* he lets himself down there, if nothing is in between */
       if (k >= 0 && !tops[c].some(e => e > h[k] + .01 && e <= h[i] + STEP) && fits(X(i) + a * G, Z(i) + b * G, h[i], WIDE) && fits(X(k), Z(k), h[i], WIDE)) links[i].push(k, 36); } }
   const rings = Array.from({ length: 64 }, () => []);
-  const flood = i => { const cost = new Int32Array(all0).fill(1e9), from = new Int32Array(all0).fill(-1); cost[i] = 0; rings[0].push(i); for (let c = 0, left = 1; left; c++) { const l = rings[c & 63]; while (l.length) { const j = l.pop(); left--; if (cost[j] !== c) continue; const L = links[j]; for (let q = 0; q < L.length; q += 2) { const k = L[q], d = c + L[q + 1]; if (d < cost[k]) { cost[k] = d; from[k] = j; rings[d & 63].push(k); left++; } } } } return { cost, from, at: i }; };
+  const flood = (i, toll) => { const cost = new Int32Array(all0).fill(1e9), from = new Int32Array(all0).fill(-1); cost[i] = 0; rings[0].push(i); for (let c = 0, left = 1; left; c++) { const l = rings[c & 63]; while (l.length) { const j = l.pop(); left--; if (cost[j] !== c) continue; const L = links[j]; for (let q = 0; q < L.length; q += 2) { const k = L[q], d = c + L[q + 1] + (toll ? toll[k] : 0); if (d < cost[k]) { cost[k] = d; from[k] = j; rings[d & 63].push(k); left++; } } } } return { cost, from, at: i }; };
   const all = flood(at(...map.starts[0])).cost, reach = []; for (let i = 0; i < all0; i++) if (all[i] < 1e9) reach.push(i);
   const nav = { map, h, reach, upstairs: reach.filter(i => i >= n), at, flood, pos: i => [X(i), h[i], Z(i)], ok: (x, z) => floors(at(x, z)).some(i => all[i] < 1e9),
     spot(x, z, y) { const c = at(x, z); for (const i of floors(c)) if (all[i] < 1e9 && Math.abs(h[i] - y) < .7) return i; let best = c, d = 1e9; for (const i of reach) { const e = Math.hypot(X(i) - x, Z(i) - z) + Math.abs(h[i] - y) * 2; if (e < d) { d = e; best = i; } } return best; },
@@ -3231,10 +3231,10 @@ function createFighter(R, nav, boxes, start, S = STYLE.duel) {
   const go = function* (F, j, { hurry = true, until, burst = rnd(...S.rush) } = {}) {
     const L = nav.path(F, j); let k = 0, m = 0, check = 0, mark = t + .7, from = [s.x, s.z], bare = false; if (!L.length) return true; low = false;
     for (;;) {
-      if (until?.()) return false; while (k < L.length - 1 && Math.hypot(nav.pos(L[k])[0] - s.x, nav.pos(L[k])[2] - s.z) < .4) k++;
+      if (until?.()) return false; if (m > k && Math.hypot(nav.pos(L[m])[0] - s.x, nav.pos(L[m])[2] - s.z) < .4) { k = m; check = 0; }   /* he cut the corner: what he skipped is behind him */ while (k < L.length - 1 && Math.hypot(nav.pos(L[k])[0] - s.x, nav.pos(L[k])[2] - s.z) < .4) k++;
       if (t >= check) { check = t + .08; m = k; for (let q = Math.min(L.length - 1, k + 9); q > k; q--) { const p = nav.pos(L[q]), d = Math.hypot(p[0] - s.x, p[2] - s.z); if (Math.abs(p[1] - s.y) < 1 && free([(p[0] - s.x) / d, (p[2] - s.z) / d], d) >= d - .3) { m = q; break; } }
         const out = known && shows(boxes, known.eye, nav.pos(L[Math.min(L.length - 1, k + 3)]), 1.5); if (out && !bare) { if (burst < .25) dive(); else if (burst < .45) jump();
-          else if (match() && lost() > 1 && ground && !me.goal && chance(.15 + .35 * S.wait[0])) { wish = [0, 0]; run = false; low = chance(.25); if (yield* sleep(rnd(.2, .8), () => until?.())) return false; low = false; mark = t + .7; from = [s.x, s.z]; } }
+          else if (!S.brain && match() && lost() > 1 && ground && !me.goal && chance(.15 + .35 * S.wait[0])) { wish = [0, 0]; run = false; low = chance(.25); if (yield* sleep(rnd(.2, .8), () => until?.())) return false; low = false; mark = t + .7; from = [s.x, s.z]; } }
         bare = out; }
       if (t > mark) { if (Math.hypot(s.x - from[0], s.z - from[1]) < .35) return false; mark = t + .7; from = [s.x, s.z]; }
       const p = nav.pos(L[m]), d = Math.hypot(p[0] - s.x, p[2] - s.z); if (m === L.length - 1 && d < .3) { wish = [0, 0]; run = low = false; return true; }
@@ -9412,7 +9412,7 @@ const allowed = (o, id) => !GUNS[o?.guns]?.ids || GUNS[o.guns].ids.includes(id);
 const HEAL = { wait: 5, rate: 10 };
 const REVIVE = { time: 2.2, bleed: 27, reach: 2, health: 50, drag: 1.2 };
 const GEAR = { gate: { name: 'Baby gate', hp: 400, last: 1e6, wide: 1.6, tall: 1.25, deep: .1 }, bag: { name: 'Supply bag', hp: 50, last: 60, reach: 2.5, rate: 20, calm: 1, pool: 200 }, decoy: { name: 'Sniper decoy', hp: 20, last: 60, every: [1.5, 6], tell: 4 } };
-const DEFIB = { name: 'Defibrillator', least: .3, full: 1, foe: 1.5, mate: 2, run: 7.175, out: .35, again: .55 };
+const DEFIB = { name: 'Defibrillator', least: 0, full: 1, foe: 1.5, mate: 2, run: 7.175, out: .35, again: .55, live: .15 };
 const shock = secs => 50 + 10 * [.40, .52, .64, .76, .88].filter(q => secs / DEFIB.full >= q).length;
 const APART = 9;
 
@@ -10032,7 +10032,7 @@ const DRILLS = {
   recoil: { name: 'Recoil control', rules: 2, sec: 30, deg: 8, up: 1, mid: .5, hp: Infinity, follow: true, by: 'dmg', tip: 'hold your spray on one enemy; damage counts' },
   zyfs: { name: 'Zyfs', sec: 45, deg: 6, up: 1, mid: .25, rules: 7, hp: Infinity, tech: true, follow: true, by: 'dmg', tip: 'one enemy who pushes, fakes, hops and slides; damage counts' },
   duel: { name: 'Duel with Zyfs', rules: 9, sec: 180, band: [5, 35], up: 1, gap: 3.5, duel: true, unit: 'wins', tip: 'he hunts you, use the cover' },
-  wolfy: { name: 'Wolfy', sec: 180, band: [0, 35], up: 1, gap: 2.5, duel: true, hunt: true, map: 'yard', unit: 'wins', tip: 'he charges at you with his defibrillators; stop him before they are full' },
+  wolfy: { name: 'Wolfy', sec: 180, band: [0, 35], up: 1, gap: 2.5, gaps: { easy: 2.5, medium: 1.5, hard: .7 }, duel: true, hunt: true, map: 'yard', unit: 'wins', tip: 'he charges at you with his defibrillators; stop him before they are full' },
   orbs: { name: 'Orb flicks', click: true, sec: 60, band: [10, 45], rules: 2, deg: 36, rise: 16, up: 5, gap: .15, orb: true, hp: 1, unit: 'points', tip: 'five still orbs; misses cost points' },
   orbmove: { name: 'Moving orbs', click: true, sec: 60, band: [10, 45], rules: 2, deg: 36, rise: 16, up: 5, gap: .15, orb: true, fly: true, roam: 7, hp: 1, unit: 'points', tip: 'five on the move; misses cost points' },
   orbswitch: { name: 'Orb switching', hold: true, sec: 60, band: [10, 45], rules: 2, deg: 34, rise: 15, up: 3, gap: .3, orb: true, fly: true, roam: 10, hp: 150, unit: 'orbs', tip: 'three on the move; each takes several hits' },
@@ -10130,7 +10130,7 @@ function createDrill(env) {
       if (done && (done.age += dt) > 40) done = null; if (!d) return false; if (d.down) { d.down.t += dt; return false; } d.t += dt; d.sayT += dt; if (d.t < 0) return false; if (d.D.n) return peek(dt) && finish();
       if (d.run) { d.run.step(dt); return d.t >= d.D.sec && finish(); }
       for (let i = d.targets.length - 1; i >= 0; i--) { const T = d.targets[i]; if (T.dead && T.t - T.diedAt > .8) d.targets.splice(i, 1); }
-      d.slots.forEach((s, i) => { if (s.T && !s.T.dead) return; if (s.T) { s.T = null; s.wait = d.D.gap ?? 0; } if ((s.wait -= dt) <= 0) place(s, i); else if (d.D.duel) d.t -= dt; });   // the duel's clock stands still until he is back
+      d.slots.forEach((s, i) => { if (s.T && !s.T.dead) return; if (s.T) { s.T = null; s.wait = d.D.gaps?.[d.o.wolfy] ?? d.D.gap ?? 0; } if ((s.wait -= dt) <= 0) place(s, i); else if (d.D.duel) d.t -= dt; });   // the duel's clock stands still until he is back
       if (d.D.follow) { const T = d.slots[0].T; if (T) { d.up += dt; if (env.on() === T) d.on += dt; } } return d.t >= d.D.sec && finish(); },
     draw(c, W, H, k, lead = '', foot = `${keyName('KeyR')}: play again      ${keyName('KeyY')}: menu`) {
       if (!d && !done) return; c.save(); c.shadowBlur = 0; c.textAlign = 'center'; c.textBaseline = 'middle'; const mid = W / 2;
@@ -10295,7 +10295,7 @@ function createMenu({ arm, ids, opt, named, like, changed, swap, fits, undo, pau
   link.onchange = () => link.value.trim() && paste(link.value); link.onkeydown = e => { if (e.key === 'Enter') link.blur(); };
   document.addEventListener('paste', e => { if (root.hidden || e.target === name) return; const t = e.clipboardData.getData('text'); if (e.target !== link && !/#(.*&)?w\d?=/.test(t)) return; e.preventDefault(); paste(t); });
   let waits = null; const keyBtns = ACTIONS.map(([act, what]) => { const b = document.createElement('button'); b.type = 'button'; b.title = `Click, then press the key, mouse button or wheel turn for this. If another action has it, the two trade.`; b.onclick = () => { waits = act; showKeys(); }; const s = document.createElement('span'); $('keys').append(b, s); return [act, b, what, s]; });
-  const MAIN = [[['KeyW', 'KeyA', 'KeyS', 'KeyD'], 'move'], [['ShiftLeft'], 'sprint, steady your aim'], [['Space'], 'jump or vault'], [['KeyC'], 'crouch, slide from a sprint'], [['Mouse0'], 'fire'], [['Mouse2'], 'aim'], [['KeyR'], 'reload'], [['Digit1', 'Digit2'], 'primary, sidearm'], [null, 'this menu']], mainKeys = MAIN.map(([acts, what]) => { const b = document.createElement('b'); $('keysMain').append(b, Object.assign(document.createElement('span'), { textContent: what })); return [acts, b]; });
+  const MAIN = [[['KeyW', 'KeyA', 'KeyS', 'KeyD'], 'move'], [['ShiftLeft'], 'sprint, steady your aim'], [['Space'], 'jump or vault'], [['KeyC'], 'crouch, slide from a sprint, vault from a jump'], [['Mouse0'], 'fire'], [['Mouse2'], 'aim'], [['KeyR'], 'reload'], [['Digit1', 'Digit2'], 'primary, sidearm'], [null, 'this menu']], mainKeys = MAIN.map(([acts, what]) => { const b = document.createElement('b'); $('keysMain').append(b, Object.assign(document.createElement('span'), { textContent: what })); return [acts, b]; });
   $('keysMore').onclick = () => show('settings');
   function showKeys() {
     for (const [acts, b] of mainKeys) { const l = padInUse() ? [acts?.[0] === 'KeyW' ? 'Left stick' : buttonName(buttonOf(acts?.[0] ?? 'KeyY'))] : acts?.map(keyOf) ?? ['Esc']; b.textContent = l.join(l.every(q => q.length === 1) ? ' ' : ', '); }
@@ -10975,7 +10975,7 @@ function createMatch(env) {
   const api = {
     get on() { return !!net; }, /** Against bots in this page alone, without the match server. */ get local() { return !!net && local; }, online: true, get room() { return room; }, get error() { return error; }, get old() { return old; }, get idle() { return idle; }, get ready() { return !!me()?.ready; }, get rtt() { return net?.rtt; }, get delay() { return d?.targets[0]?.track.delay; }, get foe() { return foeName(); }, get phase() { return d?.phase ?? 'lobby'; },
     get live() { return d?.phase === 'live'; }, get rules() { return d?.rules ?? {}; }, /** Waiting in a lobby whose match will have grenades: they can be tried out there, seen by nobody else. */ get tryout() { return room?.phase === 'lobby' && !over && inForce(room.rules, room.size).nades; }, /** The same for gadgets. */ get tryGear() { return room?.phase === 'lobby' && !over && inForce(room.rules, room.size).gadgets; }, /** What you put down or hit goes to the room; whose something is, by the number of its owner: 'me', 'mate' or 'foe'. */ thing(m) { if (d && d.phase !== 'lobby') net.send({ ...m, r: d.n }); }, whose(id) { return id === room?.me ? 'me' : !d?.ffa && who(id)?.side === side() ? 'mate' : 'foe'; }, get hold() { return d?.hold ?? null; },
-    fallen(p) { if (!d?.rules?.revive || d.phase !== 'live' || d.down) return null; const now = net.now(); let best = null, far = REVIVE.reach; for (const t of d.targets) if (t.mate && t.dead && t.bleed > now) { const m = Math.hypot(t.x - p[0], t.z - p[2]) + Math.abs(t.y - p[1]) * .5; if (m < far) { far = m; best = t; } } return best; },
+    fallen(p, touched) { if (!d?.rules?.revive || d.phase !== 'live' || d.down) return null; const now = net.now(); let best = null, far = REVIVE.reach; for (const t of d.targets) if (t.mate && t.dead && t.bleed > now) { if (touched?.(t)) return t; const m = Math.hypot(t.x - p[0], t.z - p[2]) + Math.abs(t.y - p[1]) * .5; if (m < far) { far = m; best = t; } } return best; },
     get saving() { const r = room && d?.revs?.get(room.me); return r ? { T: T(r.to), u: Math.min(1, (net.now() - r.at) / 1000 / REVIVE.time) } : null; }, save(t) { if (d.asked === t && net.now() - d.askedAt < 400) return; d.asked = t; d.askedAt = net.now(); net.send({ t: 'rev', r: d.n, to: t.pid, on: true }); }, /** The defibrillator on someone of yours who lies there, after so many seconds of charge. */ shock(t, secs) { net.send({ t: 'df', r: d.n, to: t.pid, c: +secs.toFixed(3) }); }, letGo() { if (!d?.asked) return; d.asked = null; d.revs.delete(room.me); /* at once, without waiting for the server */ net.send({ t: 'rev', r: d.n, on: false }); },
     get held() { const h = d?.held; return h && !d.down && d.phase === 'live' ? { T: h.T, s: (net.now() - h.at) / 1000 } : null; }, take(t) { net.send({ t: 'td', r: d.n, to: t.pid }); },
     helps(t) { const r = d?.revs?.get(t.pid); return r ? r.to === room.me ? 'you' : T(r.to) ?? null : null; },
@@ -11097,7 +11097,7 @@ function createNav(boxes, map = MAPS.outpost) {
     else if (!a || !b) { const c = beside(i, 2 * a, 2 * b), k = c < 0 ? -1 : floors(c).filter(q => open[q] && h[i] - h[q] > STEP && h[i] - h[q] < 3).at(-1) ?? -1;   /* he lets himself down there, if nothing is in between */
       if (k >= 0 && !tops[c].some(e => e > h[k] + .01 && e <= h[i] + STEP) && fits(X(i) + a * G, Z(i) + b * G, h[i], WIDE) && fits(X(k), Z(k), h[i], WIDE)) links[i].push(k, 36); } }
   const rings = Array.from({ length: 64 }, () => []);
-  const flood = i => { const cost = new Int32Array(all0).fill(1e9), from = new Int32Array(all0).fill(-1); cost[i] = 0; rings[0].push(i); for (let c = 0, left = 1; left; c++) { const l = rings[c & 63]; while (l.length) { const j = l.pop(); left--; if (cost[j] !== c) continue; const L = links[j]; for (let q = 0; q < L.length; q += 2) { const k = L[q], d = c + L[q + 1]; if (d < cost[k]) { cost[k] = d; from[k] = j; rings[d & 63].push(k); left++; } } } } return { cost, from, at: i }; };
+  const flood = (i, toll) => { const cost = new Int32Array(all0).fill(1e9), from = new Int32Array(all0).fill(-1); cost[i] = 0; rings[0].push(i); for (let c = 0, left = 1; left; c++) { const l = rings[c & 63]; while (l.length) { const j = l.pop(); left--; if (cost[j] !== c) continue; const L = links[j]; for (let q = 0; q < L.length; q += 2) { const k = L[q], d = c + L[q + 1] + (toll ? toll[k] : 0); if (d < cost[k]) { cost[k] = d; from[k] = j; rings[d & 63].push(k); left++; } } } } return { cost, from, at: i }; };
   const all = flood(at(...map.starts[0])).cost, reach = []; for (let i = 0; i < all0; i++) if (all[i] < 1e9) reach.push(i);
   const nav = { map, h, reach, upstairs: reach.filter(i => i >= n), at, flood, pos: i => [X(i), h[i], Z(i)], ok: (x, z) => floors(at(x, z)).some(i => all[i] < 1e9),
     spot(x, z, y) { const c = at(x, z); for (const i of floors(c)) if (all[i] < 1e9 && Math.abs(h[i] - y) < .7) return i; let best = c, d = 1e9; for (const i of reach) { const e = Math.hypot(X(i) - x, Z(i) - z) + Math.abs(h[i] - y) * 2; if (e < d) { d = e; best = i; } } return best; },
@@ -11157,10 +11157,10 @@ function createFighter(R, nav, boxes, start, S = STYLE.duel) {
   const go = function* (F, j, { hurry = true, until, burst = rnd(...S.rush) } = {}) {
     const L = nav.path(F, j); let k = 0, m = 0, check = 0, mark = t + .7, from = [s.x, s.z], bare = false; if (!L.length) return true; low = false;
     for (;;) {
-      if (until?.()) return false; while (k < L.length - 1 && Math.hypot(nav.pos(L[k])[0] - s.x, nav.pos(L[k])[2] - s.z) < .4) k++;
+      if (until?.()) return false; if (m > k && Math.hypot(nav.pos(L[m])[0] - s.x, nav.pos(L[m])[2] - s.z) < .4) { k = m; check = 0; }   /* he cut the corner: what he skipped is behind him */ while (k < L.length - 1 && Math.hypot(nav.pos(L[k])[0] - s.x, nav.pos(L[k])[2] - s.z) < .4) k++;
       if (t >= check) { check = t + .08; m = k; for (let q = Math.min(L.length - 1, k + 9); q > k; q--) { const p = nav.pos(L[q]), d = Math.hypot(p[0] - s.x, p[2] - s.z); if (Math.abs(p[1] - s.y) < 1 && free([(p[0] - s.x) / d, (p[2] - s.z) / d], d) >= d - .3) { m = q; break; } }
         const out = known && shows(boxes, known.eye, nav.pos(L[Math.min(L.length - 1, k + 3)]), 1.5); if (out && !bare) { if (burst < .25) dive(); else if (burst < .45) jump();
-          else if (match() && lost() > 1 && ground && !me.goal && chance(.15 + .35 * S.wait[0])) { wish = [0, 0]; run = false; low = chance(.25); if (yield* sleep(rnd(.2, .8), () => until?.())) return false; low = false; mark = t + .7; from = [s.x, s.z]; } }
+          else if (!S.brain && match() && lost() > 1 && ground && !me.goal && chance(.15 + .35 * S.wait[0])) { wish = [0, 0]; run = false; low = chance(.25); if (yield* sleep(rnd(.2, .8), () => until?.())) return false; low = false; mark = t + .7; from = [s.x, s.z]; } }
         bare = out; }
       if (t > mark) { if (Math.hypot(s.x - from[0], s.z - from[1]) < .35) return false; mark = t + .7; from = [s.x, s.z]; }
       const p = nav.pos(L[m]), d = Math.hypot(p[0] - s.x, p[2] - s.z); if (m === L.length - 1 && d < .3) { wish = [0, 0]; run = low = false; return true; }
@@ -11442,8 +11442,8 @@ function createAction(env) {
     if (!down) { const e = env.eye(), dm = blastDamage(near([e, V.add(e, [0, -.45, 0]), V.add(e, [0, -1.3, 0])])); if (dm > 0) env.selfHarm(dm, n.p, n.foe); }
   }
   function jolt(dt) {
-    const h = hand, v = env.vel(); h.z += dt; stride += Math.hypot(v[0], v[2]) * dt * 1.55; if (!h.want || h.t < DEFIB.out || h.z < DEFIB.again) return; if (!h.c) { hums = true; sfx.charge(env, 0, 0, 0); } h.c = Math.min(DEFIB.full, h.c + dt);
-    if (!h.on && h.c >= DEFIB.least) { const c = h.c; Object.assign(h, { c: 0, z: 0, want: false }); sfx.shock(0, 0, 0); env.shock(c); } }
+    const h = hand, v = env.vel(); h.z += dt; if (h.left && (h.z > DEFIB.live || env.shock(h.left, true))) h.left = 0; stride += Math.hypot(v[0], v[2]) * dt * 1.55; if (env.climbs() || !h.want || h.t < DEFIB.out || h.z < DEFIB.again) return; if (!h.c) { hums = true; sfx.charge(env, 0, 0, 0); } h.c = Math.min(DEFIB.full, h.c + dt);
+    if (!h.on && h.c >= DEFIB.least) { const c = h.c; Object.assign(h, { c: 0, z: 0, want: false }); sfx.shock(0, 0, 0); h.left = env.shock(c) ? 0 : c; } }   // live = nobody there yet: it takes whoever you run into in the next moment
   return {
     nades, clouds, sensors, pings, get busy() { return !!hand && !(hand.k === 'knife' && hand.t > STABBED.free); }, get low() { return smooth(low); }, /** 1 = the gun is in the left hand while the right one throws, 0 = it is lowered while the left hand is busy. */ get side() { return side; }, get sup() { return sup; }, get blind() { return blind; }, get stock() { return stock; }, get pick() { return pick; }, get hand() { return hand; },
     reset(allowed, clean) { hand = null; blind = sup = rest = 0; if (allowed != null) fill(allowed); if (clean) nades.length = clouds.length = sensors.length = pings.length = 0; },
@@ -11480,8 +11480,8 @@ function createAction(env) {
       if (hand?.k !== 'defib') return null; const v = env.vel(), k = smooth(hand.t / DEFIB.out), c = smooth(hand.c / DEFIB.full), z = hand.z, hit = z < .07 ? z / .07 : 1 - smooth((z - .07) / .32), run = clamp(Math.hypot(v[0], v[2]) / 6.5), buzz = Math.sin(idle * 190) * .0011 * c, w = Math.sin(idle * 1.9) * .003;
       return [...[-1, 1].map(s => { const b = Math.sin(stride + (s > 0 ? Math.PI : 0)) * run * (1 - .7 * c); return M.chain(M.t(s * (.170 - .045 * c - .035 * hit) + buzz, lerp(-.52, -.150, k) + .025 * c + w + .016 * b, -.42 - .035 * c - .20 * hit - .030 * b), M.ry(s * (.16 - .10 * c)), M.rx(.10 - .10 * c - .25 * (1 - k)), M.rz(-s * (.22 - .12 * c))); }), hand.c >= DEFIB.full]; },
     gauge(c, W, H, k, name) {
-      const h = hand; if (h?.k !== 'defib') return; const y = H / 2 + 54 * k, w = 120 * k, u = h.c / DEFIB.full; c.save(); c.shadowBlur = 0; c.fillStyle = 'rgba(12,16,18,.6)'; c.fillRect(W / 2 - w / 2, y, w, 6 * k); c.fillStyle = u >= 1 ? '#7ddc6a' : '#ffcd50'; c.fillRect(W / 2 - w / 2, y, w * u, 6 * k); c.fillStyle = 'rgba(242,246,245,.8)'; c.fillRect(W / 2 - w / 2 + w * DEFIB.least / DEFIB.full - .5 * k, y, k, 6 * k);
-      if (name) { c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 4 * k; c.font = `600 ${Math.round(16 * k)}px "Segoe UI"`; c.fillStyle = '#fff'; c.fillText(`Shock ${name}: up with ${shock(Math.max(h.c, DEFIB.least))} health`, W / 2, y + 28 * k); } c.restore(); },
+      const h = hand; if (h?.k !== 'defib') return; const y = H / 2 + 54 * k, w = 120 * k, u = h.c / DEFIB.full; c.save(); c.shadowBlur = 0; c.fillStyle = 'rgba(12,16,18,.6)'; c.fillRect(W / 2 - w / 2, y, w, 6 * k); c.fillStyle = u >= 1 ? '#7ddc6a' : '#ffcd50'; c.fillRect(W / 2 - w / 2, y, w * u, 6 * k);
+      if (name) { c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 4 * k; c.font = `600 ${Math.round(16 * k)}px "Segoe UI"`; c.fillStyle = '#fff'; c.fillText(`Shock ${name}: up with ${shock(h.c)} health`, W / 2, y + 28 * k); } c.restore(); },
     hint(c, W, H, k, on) { for (const q of fading('take', on ? [1] : [])) { c.save(); c.globalAlpha = q.a; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 4 * k; c.font = `600 ${Math.round(18 * k)}px "Segoe UI"`; c.fillStyle = '#fff'; c.fillText(`Hold ${keyName('KeyF')}: takedown`, W / 2, H * .66); c.restore(); } },
     veil(c, W, H) {
       const e = env.eye(), t = env.now(); let fog = 0; for (const q of clouds) { const k = thick((t - q.at) / 1000), d = V.len(V.sub(e, q.p)) / SMOKE.radius; fog = Math.max(fog, k * smooth((1 - d) / .45)); }
@@ -12487,35 +12487,52 @@ return { loadSoldier, createBody };
 })();
 $m["wolfy.js"] = (() => {
 const { STYLE } = $m["arena.js"];
+const { trace } = $m["world.js"];
 const WOLFY = {
-  easy: { run: 5.8, weave: .30, keep: 5, beat: [.55, 1], trick: [2.2, 4], flank: .3, wise: .1, rush: 15, hops: [0, 1], wait: [.4, 1.4], strike: .34 },
-  medium: { run: 6.8, weave: .60, keep: 3.5, beat: [.32, .7], trick: [1.1, 2.4], flank: 1, wise: .4, rush: 12, hops: [1, 2], wait: [.2, 1.2], strike: .20 },
-  hard: { run: 7.175, weave: .95, keep: 1.8, beat: [.18, .45], trick: [.6, 1.5], flank: 1.8, wise: .7, rush: 10, hops: [1, 3], wait: [.1, 1], strike: .08 } };
+  easy: { from: 13, shy: .35, calm: 0, close: 8, run: 5.8, weave: .30, keep: 5, beat: [.55, 1], trick: [2.2, 4], flank: .3, wise: .1, rush: 15, hops: [0, 1], wait: [.4, 1.4], strike: .34 },
+  medium: { from: 11, shy: .8, calm: 3, close: 5.8, run: 6.95, weave: .75, keep: 2.6, beat: [.32, .7], trick: [1.1, 2.4], flank: 1, wise: .4, rush: 12, hops: [1, 2], wait: [.2, 1.2], strike: .20 },
+  hard: { from: 8, shy: 1, calm: 5, close: 5, run: 7.175, weave: .95, keep: 1.8, beat: [.18, .45], trick: [.6, 1.5], flank: 1.8, wise: .7, rush: 10, hops: [1, 3], wait: [.1, 1], strike: .08 } };
 const wolfyStyle = level => ({ ...STYLE.duel, run: WOLFY[level].run, learn: 3, brain: h => hunts(h, WOLFY[level]) });
+function lair(R, nav, boxes, eye, look, level, last) {
+  const L = WOLFY[level], { cost } = nav.flood(nav.spot(eye[0], eye[2], eye[1] - 1.5)), sides = Array.from({ length: 12 }, () => []), clear = (p, up) => !trace({ boxes }, [], eye, [p[0], p[1] + up, p[2]]);
+  for (let q = 0; q < 320; q++) { const i = nav.reach[Math.floor(R() * nav.reach.length)], p = nav.pos(i), x = p[0] - eye[0], z = p[2] - eye[2], d = Math.hypot(x, z); if (d < L.from || d > L.from + 15 || cost[i] < (L.from + 3) * 20) continue;
+    const side = Math.atan2(x, z), l = sides[Math.floor((side / Math.PI + 1) * 6) % 12]; if (l.length < 4 && ![.4, 1.1, 1.7].some(up => clear(p, up))) l.push({ p, side }); }
+  const l = sides.filter(q => q.length).map(q => { const { side } = q[0], ahead = Math.sin(side) * look[0] + Math.cos(side) * look[1], again = last == null ? 0 : Math.max(0, Math.cos(side - last)); return { q, w: (1 - .8 * again) * (1 - .6 * L.shy * Math.max(0, ahead)) }; }); if (!l.length) return null;
+  let u = R() * l.reduce((a, b) => a + b.w, 0); const { q } = l.find(o => (u -= o.w) <= 0) ?? l[0]; return q[Math.floor(R() * q.length)];
+}
 
 function* hunts(h, L) {
   const { nav, rnd, chance } = h, gap = p => Math.hypot(p[0] - h.at[0], p[2] - h.at[2]), one = ([a, b]) => rnd(a, b), whole = ([a, b]) => Math.floor(rnd(a, b + 1)); let side = chance(.5) ? 1 : -1, flip = 0, trick = 0, seenHurt = -9;
   const looked = (p = h.at) => { const k = h.me.feet, d = gap(k) && Math.hypot(p[0] - k[0], p[2] - k[2]) || 1; return ((p[0] - k[0]) * h.me.look[0] + (p[2] - k[2]) * h.me.look[1]) / d; };
-  const hit = () => { if (h.hurt <= seenHurt) return false; seenHurt = h.hurt; return true; }, ripe = () => { const d = gap(h.me.feet); return d < 6 || d < L.rush && looked() < .3; };
+  const hit = () => { if (h.hurt <= seenHurt) return false; seenHurt = h.hurt; h.learn(); return true; }, ripe = () => { const d = gap(h.me.feet); return d < 6 || d < L.rush && looked() < .3; };
+  const toll = new Uint8Array(nav.h.length), sets = new Map(); for (const i of nav.reach) { const [x, y, z] = nav.pos(i), k = `${Math.floor(x / 1.2)},${Math.floor(z / 1.2)},${Math.round(y / 1.5)}`; (sets.get(k) ?? sets.set(k, { l: [], open: false }).get(k)).l.push(i); }
+  const spots = [...sets.values()]; for (const q of spots) q.p = nav.pos(q.l[q.l.length >> 1]); let next = 0;
+  const watch = (n = 40) => { while (n-- > 0) { const q = spots[next = (next + 1) % spots.length]; q.open = h.shows(h.me.eye, q.p, 1.4); } }, eye = () => { for (const q of spots) { const c = q.open ? L.shy * (looked(q.p) > .3 ? 26 : 11) : 0; for (const i of q.l) toll[i] = c; } return toll; };
+  const pace = () => chance(.5) ? .6 : rnd(0, .45);
+  const bare = () => h.hurt > seenHurt || h.shows(h.me.eye, h.at, 1.4) || h.shows(h.me.eye, h.at, .7);
   function* sneak(most = 45) {
-    h.doing = 'sneak'; const F = nav.flood(h.spot()), k = h.known, now = gap(k.feet), j = h.seek(F, most, 45, (i, p, d) => { const x = p[0] - k.feet[0], z = p[2] - k.feet[2], r = Math.hypot(x, z); if (r < 3.5 || r > Math.max(16, now + 3)) return -1e6; const front = (x * h.me.look[0] + z * h.me.look[1]) / r; return (h.shows(k.eye, p, 1.5) ? -9 : 0) - Math.abs(r - 8) * .5 - d * .10 - front * 5 * L.flank + rnd(0, 5); });
-    if (yield* h.go(F, j, { hurry: true, until: () => ripe() || hit() && chance(L.wise) })) { h.stop(); yield* h.sleep(one(L.wait), ripe); } }
-  function* dart() { h.doing = 'dart'; const F = nav.flood(h.spot()), k = h.known, j = h.seek(F, 9, 50, (i, p, d) => h.shows(k.eye, p, 1.5) ? -1e6 + rnd(0, 9) : -d + rnd(0, 2)); yield* h.go(F, j, { hurry: true, burst: chance(.4) ? .1 : .9 }); h.stop(); yield* h.sleep(rnd(.1, .8)); }
+    h.doing = 'sneak'; const out = bare(), F = nav.flood(h.spot(), eye()), k = h.known, now = gap(k.feet), j = h.seek(F, most, 45, (i, p, d) => { const x = p[0] - k.feet[0], z = p[2] - k.feet[2], r = Math.hypot(x, z); if (r < 3.5 || r > Math.max(16, now + 3) || out && (d < 1.5 || h.shows(k.eye, p, 1.4))) return -1e6; const front = (x * h.me.look[0] + z * h.me.look[1]) / r; return (h.shows(k.eye, p, 1.5) ? -9 : 0) - Math.abs(r - L.close) * .5 - d * .10 - front * 5 * L.flank + rnd(0, 5); }, out ? nav.reach : null);
+    if (j < 0) { if (out) yield* rush(); return; }   // in the open with nothing to hide behind: at you
+    if (yield* h.go(F, j, { hurry: true, burst: pace(), until: () => (watch(), ripe()) || !out && hit() && chance(L.wise) })) { h.stop(); yield* h.sleep(one(L.wait), () => (watch(), ripe() || bare())); } }
+  function* dart() {
+    const F = nav.flood(h.spot()), e = h.me.eye, j = h.seek(F, 9, 70, (i, p, d) => d < 1.5 || h.shows(e, p, 1.4) || h.shows(e, p, .7) ? -1e6 : -d + rnd(0, 2), nav.reach); if (j < 0) return false;   // nothing to hide behind: he keeps coming
+    h.doing = 'dart'; yield* h.go(F, j, { hurry: true, burst: pace() }); h.stop(); yield* h.sleep(rnd(.1, .8), bare); return true; }
   function* rush() {
     h.doing = 'rush'; const end = h.t + rnd(7, 11); let F, P = [], k = 0, plan = 0, look = 0, to = h.me.feet, up = 0; trick = h.t + rnd(.2, L.trick[0]);
     while (h.t < end && !h.me.down) {
-      const far = gap(h.me.feet), level = Math.abs(h.me.feet[1] - h.at[1]) < 1; if (far > 7 && hit() && chance(L.wise)) { yield* dart(); return; }
-      if (h.t >= plan) { plan = h.t + .22; h.learn(); F = nav.flood(h.spot()); P = nav.path(F, nav.spot(...[0, 2, 1].map(i => h.me.feet[i]))); k = 0; look = 0; if (far > 30) return; }
-      if (h.t >= look) { look = h.t + .06; while (k < P.length - 1 && gap(nav.pos(P[k])) < .5) k++; to = level && h.free(h.me.feet) >= far - .8 ? h.me.feet : null; if (!to) for (let q = Math.min(P.length - 1, k + 8); q >= k; q--) { const p = nav.pos(P[q]); if (q === k || Math.abs(p[1] - h.at[1]) < 1 && h.free(p) >= gap(p) - .3) { to = p; break; } } to ??= k < P.length ? nav.pos(P[k]) : h.me.feet; }
+      watch(); const far = gap(h.me.feet), level = Math.abs(h.me.feet[1] - h.at[1]) < 1; if (far > 7 && hit() && chance(L.wise) && (yield* dart())) return;
+      if (h.t >= plan) { plan = h.t + .22; h.learn(); F = nav.flood(h.spot(), far > 6 ? eye() : null); P = nav.path(F, nav.spot(...[0, 2, 1].map(i => h.me.feet[i]))); k = 0; look = 0; if (far > 30) return; }
+      if (h.t >= look) { look = h.t + .06; while (k < P.length - 1 && gap(nav.pos(P[k])) < .5) k++; to = far < 7 && level && h.free(h.me.feet) >= far - .8 ? h.me.feet : null; if (!to) for (let q = Math.min(P.length - 1, k + (far > 7 ? 4 : 8)); q >= k; q--) { const p = nav.pos(P[q]); if (q === k || Math.abs(p[1] - h.at[1]) < 1 && h.free(p) >= gap(p) - .3) { to = p; break; } } to ??= k < P.length ? nav.pos(P[k]) : h.me.feet; }
       const d = gap(to) || 1, u = [(to[0] - h.at[0]) / d, (to[2] - h.at[2]) / d]; if (d < .3 && k >= P.length - 1) { h.stop(); if (h.me.feet[1] - h.at[1] > 1 && h.t >= trick) { trick = h.t + one(L.trick); h.jump(); } yield; continue; }   // you are up on something: he stands below and reaches for you
       if (h.t >= flip) { flip = h.t + one(L.beat); side = -side; } const eyed = looked() > .5 ? 1 : .35, a = side * L.weave * eyed * Math.min(1, Math.max(0, (Math.min(d, far) - 1.6) / L.keep)), w = [u[0] * Math.cos(a) - u[1] * Math.sin(a), u[0] * Math.sin(a) + u[1] * Math.cos(a)];
       if (Math.abs(a) > .1 && h.room(w) < 1.3) { side = -side; flip = h.t + .2; h.wish(u); } else h.wish(w); h.run(true); if (up && h.t >= up) { h.low(false); up = 0; }
       if (h.t >= trick && far > 3.5 && eyed === 1) { trick = h.t + one(L.trick); if (chance(.5) ? h.dive() : h.jump()) up = h.t + rnd(.25, .6); } yield; }
     h.low(false); }
-  for (;;) { if (!h.known || !h.me || h.me.down) { h.stop(); h.doing = ''; yield; continue; } h.low(false); for (let n = whole(L.hops); n-- > 0 && !ripe() && !h.me.down;) yield* sneak(); for (let n = 4; n-- && gap(h.me.feet) > L.rush + 3 && !h.me.down;) yield* sneak(60); if (!h.me.down) yield* rush(); yield; }
+  if (h.me) watch(400);
+  for (;;) { if (!h.known || !h.me || h.me.down) { h.stop(); h.doing = ''; yield; continue; } h.low(false); for (let n = whole(L.hops); n-- > 0 && !ripe() && !h.me.down;) yield* sneak(); for (let n = 6; n-- && gap(h.me.feet) > L.rush + 1 && !h.me.down;) yield* sneak(60); for (let n = L.calm; n-- > 0 && gap(h.me.feet) > 5 && looked() > .3 && !h.me.down;) yield* sneak(30); if (!h.me.down) yield* rush(); yield; }
 }
 
-return { WOLFY, wolfyStyle };
+return { WOLFY, wolfyStyle, lair };
 })();
 $m["sights.js"] = (() => {
 const { M, V } = $m["gl.js"];
@@ -16043,8 +16060,8 @@ $m["vault.js"] = (() => {
 const { clamp, lerp, smooth } = $m["gl.js"];
 const { floorAt, headroom, trace } = $m["world.js"];
 const VAULT = { low: .51, fast: .7, high: 1.97, side: 1.4, reach: .95, thin: 1, stride: .65 };
-function findVault(boxes, p, d, { ahead, speed, rise = 0, stride = false }) {
-  const most = stride ? VAULT.stride : (ahead ? VAULT.high : VAULT.side) - clamp(rise, -.25, .67), least = stride || rise ? .43 : speed > 4 ? VAULT.fast : VAULT.low, at = r => [p[0] + d[0] * r, p[2] + d[1] * r], top = r => floorAt(boxes, ...at(r), p[1], most, .02) - p[1];
+function findVault(boxes, p, d, { ahead, speed, rise = 0, stride = false, asked = false }) {
+  const most = stride ? VAULT.stride : (ahead ? VAULT.high : VAULT.side) - clamp(rise, -.25, .67), least = asked ? .12 : stride || rise ? .43 : speed > 4 ? VAULT.fast : VAULT.low, at = r => [p[0] + d[0] * r, p[2] + d[1] * r], top = r => floorAt(boxes, ...at(r), p[1], most, .02) - p[1];
   let near = 0, H = 0; for (let r = .2; r <= VAULT.reach && !near; r += .05) { const h = top(r); if (h >= least && h <= most) { near = r; H = h; } } if (!near) return null;
   let far = 0; for (let r = near; r <= near + VAULT.thin && !far; r += .05) { const h = top(r); if (h < H - .25) far = r; else H = Math.max(H, h); }
   if (stride && (!far || floorAt(boxes, ...at(far + .4), p[1], .42) < p[1] - .6)) return null;
@@ -16915,7 +16932,7 @@ const { pierce, FALL, fallClass, SUPPRESS, GLINT, glint, LADDER, findLadder, onL
 const { loadSoldier, createBody } = $m["soldier.js"];
 const { loadOwnSoldier } = $m["outfit.js"];
 const { WOLF, isWolf } = $m["wolf.js"];
-const { WOLFY, wolfyStyle } = $m["wolfy.js"];
+const { WOLFY, wolfyStyle, lair } = $m["wolfy.js"];
 const { createOwn, ownReload, ownShells } = $m["own.js"];
 const { hasMark, coreOf, markTexture } = $m["marks.js"];
 const { GLASS, DARK } = $m["sights.js"];
@@ -17205,7 +17222,7 @@ function stepFoe(dt) {
 function stepWolfy(T, dt, { from, at, head, off, near }) {
   const L = WOLFY[drill.state.o.wolfy] ?? WOLFY.medium, down = !!drill.down, d = M.dir(camM(), [0, 0, -1]), flat = Math.hypot(d[0], d[2]) || 1, sees = !down && off < 1.13 && !acts.hides(from, at) && [at, head].some(q => !trace(world, [], from, q));
   T.tech.tell({ sees, eye: head, feet: [...pl.p], look: [d[0] / flat, d[2] / flat], loud: !down && near < (wp.shotAge < .1 ? 99 : pl.speed > 2.6 ? 20 : 4), map: false, down, hp: T.hp, busy: false }); hearSteps(T, from, dt);
-  const c = T.charge ?? 0; T.zap = (T.zap ?? 9) + dt; T.charge = drill.live && !down && T.zap > DEFIB.again && (c || T.tech.doing === 'rush') ? Math.min(1, c + dt / DEFIB.full) : 0;
+  const c = T.charge ?? 0; T.zap = (T.zap ?? 9) + dt; T.charge = drill.live && !down && T.zap > DEFIB.again && (c || T.tech.doing === 'rush' || T.tech.doing === 'sneak' && near < 13) ? Math.min(1, c + dt / DEFIB.full) : 0;
   const chest = T.body.chest, me = [at[0], clamp(chest[1], pl.p[1] + .15, Math.max(at[1], pl.p[1] + .15)), at[2]] /* the part of you that is nearest to him */, reach = !down && off < 1 && V.len(V.sub(me, chest)) < DEFIB.foe && [me, at].some(q => !trace({ boxes: world.boxes }, [], chest, q)); T.inReach = reach ? (T.inReach ?? 0) + dt : 0;
   const zaps = T.charge >= 1 && T.inReach >= L.strike; if (zaps) { T.zap = T.charge = T.inReach = 0; fxs.arcs(V.lerp(chest, at, .6), 12); }
   T.act = ACT.defib; T.u = T.zap < .25 ? 1 : .9 * T.charge; ears.follow(T); seeFoe(T, dt); if (!down) poseMe(dt); if (zaps) { const gone = drill.hurt(shock(DEFIB.full), 'defib'); struck([T.x, T.z]); if (gone) die(T); }
@@ -17287,10 +17304,10 @@ function tossFoe(T, sees, dt) {
   const k = T.tech.known?.feet; T.keen ??= Math.random() < TOSSES.odds; if (sees) T.met = true; T.hid = !sees && T.met && !drill.down && k && Math.hypot(k[0] - pl.p[0], k[2] - pl.p[2]) < TOSSES.near ? (T.hid ?? 0) + dt : 0;
   T.wait = (T.wait ?? 0) - dt; if (!T.keen || T.hid < TOSSES.hid || T.wait > 0 || T.tossed || clock < tossedAt + TOSSES.gap * 1000 || T.loose || T.foe.busy) return; T.wait = .8; if (aim()) { T.tossed = true; tossedAt = clock; T.toss = { t: 0 }; }
 }
-const acts = createAction({ kind: () => opt.nade, now: nadeTime, world: () => world, eye: () => cam.pos, look: () => M.dir(camM(), [0, 0, -1]), right: () => M.dir(camM(), [1, 0, 0]), vel: () => pl.v, targets: () => targets, sfx, hear, wall: p => ears.past(p), parts, burst: fxs.burst, saving: () => online() && !!match.saving, holds: () => opt.revMode === 'hold',
-  shock(secs) {
-    kickR.hit(-.25, 0, .2); const d = M.dir(camM(), [0, 0, -1]); fxs.arcs(V.add(cam.pos, V.add(V.mul(d, .62), [0, -.13, 0])), 7); if (online() && !match.live) return; const L = online() && revivable(); if (L) { match.shock(L, secs); return; }
-    const T = atHand(DEFIB.foe, true); if (T) impact({ target: T, zone: 'defib', p: [...T.body.chest], n: V.mul(d, -1) }, { flat: shock(secs), v: d, w: build(), at: sim.state.t, dist: V.len(V.sub(T.body.chest, cam.pos)), fired: match.now() }); },
+const acts = createAction({ kind: () => opt.nade, now: nadeTime, world: () => world, eye: () => cam.pos, look: () => M.dir(camM(), [0, 0, -1]), right: () => M.dir(camM(), [1, 0, 0]), vel: () => pl.v, climbs: () => !!pl.lad || !!pl.vault, targets: () => targets, sfx, hear, wall: p => ears.past(p), parts, burst: fxs.burst, saving: () => online() && !!match.saving, holds: () => opt.revMode === 'hold',
+  shock(secs, late) {
+    const d = M.dir(camM(), [0, 0, -1]); if (!late) { kickR.hit(-.25, 0, .2); fxs.arcs(V.add(cam.pos, V.add(V.mul(d, .62), [0, -.13, 0])), 7); } if (online() && !match.live) return; const L = online() && revivable(); if (L) { match.shock(L, secs); return true; }
+    const T = atHand(DEFIB.foe, true); if (T) impact({ target: T, zone: 'defib', p: [...T.body.chest], n: V.mul(d, -1) }, { flat: shock(secs), v: d, w: build(), at: sim.state.t, dist: V.len(V.sub(T.body.chest, cam.pos)), fired: match.now() }); return !!T; },
   place() { gads.place(opt.gadget); }, smash(p) { if (online() && match.live) gads.blast(p); },
   thrown(k, p, v) { if (online()) match.thrown(k, p, v); }, swung() { if (online()) match.swung(); }, selfHarm(dm, p, by) { hurtSelf(dm, 'frag', by, p); }, dazed(p, clear) { const T = armed() && drill.targets[0]; if (!T?.foe || T.dead || !clear(T.body.eye)) return; const to = V.sub(p, T.body.eye), d = V.len(to) || 1, a = Math.acos(clamp((to[0] * Math.sin(T.yaw) + to[2] * Math.cos(T.yaw)) / d, -1, 1)) / D2R; T.blind = Math.max(T.blind ?? 0, clock + 1000 * blindFor(d, a)); }, shake(v) { land.hit(-1.6 * v); kickR.hit(.5 * v, rnd(-.4, .4) * v, rnd(-.8, .8) * v); inertia.hit(rnd(-.3, .3) * v, -.4 * v, 0); },
   harm(T, dm, p, d) { if (!(online() ? match.live : drill.live || onRange())) return; impact({ target: T, zone: 'frag', p: [...T.body.chest], n: [0, 1, 0] }, { flat: dm, v: V.sub(T.body.chest, p), w: build(), at: sim.state.t, dist: d, fired: match.now() }); },
@@ -17306,9 +17323,10 @@ const gads = createGadgets({ now: nadeTime, boxes: () => ground ?? world.boxes, 
   figure(q) { const mate = q.ours, T = target(q.p[0], q.p[2], { team: q.by == null ? match.side : match.rules.ffa || match.state.ffa ? q.mine ? match.side : 1 - match.side : q.ours ? match.side : 1 - match.side, look: q.id, mate, net: true, foe: { net: true }, gid: q.id, y: q.p[1], yaw: q.yaw, c: 1, aim: true, dark: true, pitch: 0, fired: 9 }); T.body = createBody(soldier); arms(T, DECOY.gun, arm.atts(DECOY.gun, DECOY.atts)); for (let i = 0; i < 30; i++) T.body.pose({ x: T.x, y: T.y, z: T.z, yaw: T.yaw, pitch: 0, vx: 0, vz: 0, c: 1, aim: true, air: 0, dead: false, kick: 0, from: 0 }, .05); return T; },
   shoot(T) { const from = M.pt(T.body.gun, T.muzzle), rel = V.sub(from, cam.pos), [far, pan] = hear(from); T.fired = 0; T.flash = 1; sfx.theirs(T.gun, far, pan, false, ears.wall(T), rear(rel)); parts.push({ k: 1, p: from, v: V.mul([Math.sin(T.yaw), 0, Math.cos(T.yaw)], 14), s: .07, t: 0, l: .05, c: [5, 3, 1.1], drag: 0 }); } });
 const gearShown = n => opt.gadget === 'defib' ? { name: DEFIB.name, n: null } : { name: GEAR[opt.gadget].name, n };
-function atHand(reach, exact) { const d = M.dir(camM(), [0, 0, -1]); if (pl.speed >= 2 && !exact) reach += KNIFE.far; let best = null, top = Math.cos(KNIFE.cone); for (const T of targets) { if (T.dead || T.mate || !T.body) continue; const to = V.sub(T.body.chest, cam.pos), m = V.len(to), up = V.sub(T.body.eye, cam.pos), c = Math.max(V.dot(to, d) / m, V.dot(up, d) / V.len(up)); if (m < reach && c > top && !trace({ boxes: world.boxes }, [], cam.pos, T.body.chest)) { top = c; best = T; } } return best; }
-function revivable() { const T = match.fallen(pl.p); if (!T) return null; const d = M.dir(camM(), [0, 0, -1]), x = T.x - pl.p[0], z = T.z - pl.p[2], m = Math.hypot(x, z); return m < .8 || (x * d[0] + z * d[2]) / m > .2 * Math.hypot(d[0], d[2]) ? T : null; }
-const onRange = () => !online() && !atField && !drill.on, mayGear = () => !pl.lad && !pl.vault && !drill.down && !gripped() && !(online() && match.saving) && (online() ? match.live && match.rules.gadgets || match.tryGear : onRange());
+const touches = (T, reach) => { if (!T.dead && T.body && Math.hypot(T.x - pl.p[0], T.z - pl.p[2]) < .7 && Math.abs(T.y - pl.p[1]) < 1.6) return true; /* right up against him, where you look past or through him */ const d = M.dir(camM(), [0, 0, -1]), end = V.add(cam.pos, V.mul(d, 2.6)), h = T.body?.hit(cam.pos, end); if (!h) return false; const p = V.lerp(cam.pos, end, h.t); return Math.hypot(p[0] - cam.pos[0], p[2] - cam.pos[2]) < reach && !trace({ boxes: world.boxes }, [], cam.pos, p); };
+function atHand(reach, exact) { if (exact) { const T = targets.find(T => !T.dead && !T.mate && touches(T, reach)); if (T) return T; } const d = M.dir(camM(), [0, 0, -1]); if (pl.speed >= 2 && !exact) reach += KNIFE.far; let best = null, top = Math.cos(KNIFE.cone); for (const T of targets) { if (T.dead || T.mate || !T.body) continue; const to = V.sub(T.body.chest, cam.pos), m = V.len(to), up = V.sub(T.body.eye, cam.pos), c = Math.max(V.dot(to, d) / m, V.dot(up, d) / V.len(up)); if (m < reach && c > top && !trace({ boxes: world.boxes }, [], cam.pos, T.body.chest)) { top = c; best = T; } } return best; }
+function revivable() { const T = match.fallen(pl.p, T => touches(T, DEFIB.mate)); if (!T || touches(T, DEFIB.mate)) return T; const d = M.dir(camM(), [0, 0, -1]), x = T.x - pl.p[0], z = T.z - pl.p[2], m = Math.hypot(x, z); return m < .8 || (x * d[0] + z * d[2]) / m > .2 * Math.hypot(d[0], d[2]) ? T : null; }
+const onRange = () => !online() && !atField && !drill.on, /* what you have out stays in your hands over a wall or up a ladder */ keepsGear = () => !drill.down && !gripped() && !(online() && match.saving) && (online() ? match.live && match.rules.gadgets || match.tryGear : onRange()), mayGear = () => !pl.lad && !pl.vault && keepsGear();
 const behind = T => { const a = Math.atan2(cam.pos[0] - T.x, cam.pos[2] - T.z) - T.yaw; return Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) > TAKE.behind; };
 const bladed = () => !pl.lad && !pl.vault && !pure() && !match.saving && (!drill.on || dueling()) && !drill.still && !drill.down && !gripped();
 function takeable(more = 0) { if (!bladed() || acts.busy || !pl.ground || pl.stance === 'prone' || pl.roll || (online() ? !match.live || match.rules.heads : drill.on && !drill.live)) return null; const T = atHand(KNIFE.reach + more); return T && behind(T) && !T.prone && !T.grip && !(T.air > .1) && ![ACT.vault, ACT.ladder, ACT.taken].includes(T.act) && Math.abs(T.y - pl.p[1]) < .5 ? T : null; }
@@ -17431,10 +17449,11 @@ const uphill = d => pl.p[1] - terrain(pl.p[0], pl.p[2]) > .05 || Math.abs(terrai
 const turnBy = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return [v[0] * c - v[2] * s, v[1], v[0] * s + v[2] * c]; };
 function jump() { const yaw = sim.state.aim.x * D2R; if (wp.adsWant && !wp.reload && pl.ground) { const f = Math.min(1 / (build()._adsMoveSpeedMult ?? .6), SPEED.walk / Math.max(.1, Math.hypot(pl.v[0], pl.v[2]))); if (f > 1) { pl.v[0] *= f; pl.v[2] *= f; } } const h = jumpShare(pl.tJump), sp = Math.hypot(pl.v[0], pl.v[2]); pl.tJump = 0; if (sp > JUMP.cap) { pl.v[0] *= JUMP.cap / sp; pl.v[2] *= JUMP.cap / sp; } startLeap(sp > .35 ? 'moving' : 'still'); pl.v[1] = JUMP.up * Math.sqrt(h); sfx.jump(); pl.p[1] += .02; pl.ground = false; pl.coyote = 0; pl.slideQ = false; sfx.cloth(.12); inertia.hit(0, -.18 * (1 - wp.adsE), 0); }
 function slideJump() { pl.hopAsk = false; if (pl.coyote <= 0 || !setStance('stand')) return; pl.slide = 0; jump(); }
-function vault(stride = false) {
-  const w = pl.wish; if (pl.vault || pl.slide > 0 || pl.stance === 'prone' || drill.still || drill.down || !w) return false; const q = findVault(world.boxes, pl.p, w, { ahead: pl.ahead, speed: Math.hypot(pl.v[0], pl.v[2]), rise: pl.ground ? 0 : pl.p[1] - pl.hop, stride }); if (!q) return false;
-  const v0 = Math.max(0, pl.v[0] * q.d[0] + pl.v[2] * q.d[1]); pl.vault = { ...q, u: 0, v0, vy: Math.max(3, pl.v[1]), eye: pl.eye, out: pl.sprinting ? clamp(v0, 4.5, SPEED.sprint) : clamp(v0, 2.5, SPEED.walk) }; pl.ground = false; pl.coyote = 0; pl.slideQ = false; pl.eyeK = 5; sfx.cloth(.12); sfx.jump(); return true;
+function vault(stride = false, asked = false) {
+  const w = pl.wish; if (pl.vault || pl.slide > 0 || pl.stance === 'prone' || drill.still || drill.down || !w) return false; const q = findVault(world.boxes, pl.p, w, { ahead: pl.ahead, speed: Math.hypot(pl.v[0], pl.v[2]), rise: pl.ground ? 0 : pl.p[1] - pl.hop, stride, asked }); if (!q) return false;
+  const v0 = Math.max(0, pl.v[0] * q.d[0] + pl.v[2] * q.d[1]); pl.vault = { ...q, u: 0, v0, vy: Math.max(3, pl.v[1]), eye: pl.eye, out: asked ? clamp(v0, 2.5, SPEED.sprint) : pl.sprinting ? clamp(v0, 4.5, SPEED.sprint) : clamp(v0, 2.5, SPEED.walk) }; pl.ground = false; pl.coyote = 0; pl.slideQ = false; pl.eyeK = 5; sfx.cloth(.12); sfx.jump(); return true;
 }
+function ledge() { if (pl.stance !== 'stand' || !vault(false, true)) return false; pl.over = true; pl.edgeT = 0; return true; }
 function stepVault(dt) {
   const q = pl.vault, was = pl.p, y0 = q.from[1] + q.eye, rise = q.to[1] + Math.min(q.tight ? EYE.crouch : EYE.stand - .2, q.room - .15) - y0; pl.p = climb(q, dt); pl.eye = y0 + rise * (rise > .1 ? glide(q.u, q.vy * q.T / rise, 0) : smooth(q.u)) - pl.p[1]; if (dt > 0) pl.v = [(pl.p[0] - was[0]) / dt, 0, (pl.p[2] - was[2]) / dt]; if (q.t < q.T) return;
   pl.vault = null; pl.v = [q.d[0] * q.out, 0, q.d[1] * q.out]; pl.ground = q.on; pl.tLand = 0; if (q.on) sfx.step(true, 1, 1); if (pl.stance === 'stand' && !headroom(world.boxes, pl.p[0], pl.p[2], q.on ? pl.p[1] : floorAt(world.boxes, pl.p[0], pl.p[2], pl.p[1]), BODY.stand)) pl.stance = 'crouch';
@@ -17461,12 +17480,13 @@ function stepLadder(dt, f) {
 function stepPlayer(dt) {
   const down = drill.down, pulls = match.saving, mine = !down && acts.taking, halt = down || drill.still || mine || gripped(), S = hand.walk, f = halt ? 0 : S ? S[1] : (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0), r = halt ? 0 : S ? S[0] : (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0), yaw = (sim.state.aim.x + sim.state.recoil.x) * D2R, L = Math.hypot(f, r) || 1;
   const wish = [(Math.sin(yaw) * f + Math.cos(yaw) * r) / L, 0, (-Math.cos(yaw) * f + Math.sin(yaw) * r) / L];
-  pl.ahead = S ? f > .5 : keys.has('KeyW'); pl.wish = f || r ? [wish[0], wish[2]] : null; if (!pl.ground && pl.tJump > .12 && pl.tJump < 2 && keys.has('Space')) vault();   // jump held: you catch the edge on the way up
+  pl.ahead = S ? f > .5 : keys.has('KeyW'); pl.wish = f || r ? [wish[0], wish[2]] : null; if (pl.wish) setMusic(false); if (!pl.ground && pl.tJump > .12 && pl.tJump < 2 && keys.has('Space')) vault();   // jump held: you catch the edge on the way up
+  if (pl.edgeT > 0) { pl.edgeT -= dt; if (pl.ground || pl.vault) pl.edgeT = 0; else ledge(); } if (!ducks()) pl.over = false;
   pl.tJump += dt; pl.tLand += dt; pl.lock = Math.max(0, pl.lock - dt); pl.tSlide = pl.slide > 0 ? 0 : pl.tSlide + dt; if (pl.slide > 0) pl.scrapes = true; else if (pl.scrapes) { pl.scrapes = false; sfx.slideStop(); } pl.fast = Math.hypot(pl.v[0], pl.v[2]) > SLIDE.min ? pl.fast + dt : 0; pl.fireK = damp(pl.fireK, wp.fired > 0 ? SPEED.fireMult : 1, 6.32, dt);
   pl.tDuck = ducks() ? 0 : (pl.tDuck ?? 9) + dt; pl.tLad = (pl.tLad ?? 9) + dt; if (pl.wish && f && !pulls && !pl.lad && !pl.vault && !pl.roll && pl.tLad > .45 && pl.stance !== 'prone') { const q = findLadder(world.ladders, pl.p, pl.wish, { ahead: f > 0, calm: pl.ground && !pl.sprinting && !(pl.slide > 0), sunk: sim.state.aim.y < -35, v: pl.v }); if (q && setStance('stand')) { pl.lad = q; pl.slide = 0; pl.lowRun = pl.slideQ = false; pl.v = [0, 0, 0]; sfx.rung(); } }
   if (pl.stance === 'stand' || !keys.has('ShiftLeft')) pl.noRun = false; pl.tDive = (pl.tDive ?? 9) + dt; if (pl.asked && !pl.lock) { const c = pl.asked; pl.asked = null; press(c); }
-  if (low() && pl.stance !== 'prone') pl.held = true;   // also in a slide: let go there and you get up after it
-  if (pl.stance !== 'prone' && !pl.slide && !pl.slideQ) { if (low()) { pl.held = true; setStance('crouch'); } else if (pl.held || opt.crMode === 'hold') { if (pl.stance !== 'crouch' || !pl.roll && setStance('stand')) pl.held = false; } }
+  if (low() && !pl.over && pl.stance !== 'prone') pl.held = true;   // also in a slide: let go there and you get up after it
+  if (pl.stance !== 'prone' && !pl.slide && !pl.slideQ) { if (low() && !pl.over) { pl.held = true; setStance('crouch'); } else if (pl.held || opt.crMode === 'hold') { if (pl.stance !== 'crouch' || !pl.roll && setStance('stand')) pl.held = false; } }
   if (keys.has('KeyN') && !pl.slid && sprintsNow() && canSlide()) startSlide(); pl.slid = keys.has('KeyN') && (pl.slid || pl.slide > 0);   // a slide key of its own, held or pressed: it slides as soon as you are fast enough, once
   const runs = f > 0 && !pulls && !pl.lad && !pl.roll && keys.has('ShiftLeft') && !pl.noRun && !wp.adsWant && (runGun() || !trigger && wp.fired <= 0) && !pl.slide; if (!pl.slide) pl.lowRun &&= runs && pl.stance === 'crouch';   // still sprinting as a slide runs out, you run on crouched until you let go or stand up
   const canSprint = runs && !pl.lowRun && !low(); if (canSprint && pl.stance !== 'stand') setStance('stand'); const sprinting = runs && pl.lowRun || canSprint && pl.stance === 'stand'; pl.sprinting = sprinting;
@@ -17520,7 +17540,7 @@ function press(c) {
   if (pl.lock > 0 && pl.lock < .3 && !pl.slide && (c === 'KeyZ' || (c === 'KeyC' || c === 'ControlLeft' || c === 'Space') && pl.stance === 'prone')) { pl.asked = c; return; }   // pressed a moment before the wait around prone is over: it counts when it is
   if (c === 'Space') { if (pl.roll) return; if (pl.slide > 0) { if (pl.slide >= SLIDE.up) slideJump(); else pl.hopAsk = true; } else if (pl.stance === 'prone' || pl.stance === 'crouch') setStance('stand'); else if (!vault() && pl.coyote > 0) jump(); }
   if (c === 'ShiftLeft' && pl.slide > 0) pl.riseAsk = true;   // sprint pressed anew during a slide: you get up as it ends
-  if ((c === 'KeyC' || c === 'ControlLeft') && !pl.lad) { if (pl.slide > 0) { if (!low() && setStance('stand')) pl.slide = 0; } else if (pl.sprinting && pl.ground) { if (canSlide()) startSlide(); else duck(); } else if (!pl.ground && pl.speed > 4 && pl.stance === 'stand') pl.slideQ = true; else if (!low() || pl.stance === 'prone') setStance(pl.stance === 'crouch' ? 'stand' : 'crouch'); }
+  if ((c === 'KeyC' || c === 'ControlLeft') && !pl.lad) { if (pl.slide > 0) { if (!low() && setStance('stand')) pl.slide = 0; } else if (pl.sprinting && pl.ground) { if (canSlide()) startSlide(); else duck(); } else if (!pl.ground && ledge()) /* over the edge in front of you */; else if (!pl.ground && pl.speed > 4 && pl.stance === 'stand') { pl.slideQ = true; pl.edgeT = .35; } else if (!low() || pl.stance === 'prone') setStance(pl.stance === 'crouch' ? 'stand' : 'crouch'); }
   if (c === 'KeyN' && !pl.lad && !pl.roll) { if (pl.slide > 0) { if (!low() && setStance('stand')) pl.slide = 0; } else if (!pl.ground) pl.slideQ = 'only'; }
   if (c === 'KeyZ' && !pl.lad && !pl.roll) { if (pl.stance === 'prone') setStance('stand'); else goProne(); }
   if (c === 'KeyR') { if (!drill.on && (warm ? warm.over : drill.result)) { if ((drill.result?.age ?? 9) > 1) restart(); } else startReload(); }   // under a result it plays again; not in the first second, or a reload begun in the round would skip the result
@@ -17584,7 +17604,8 @@ function goTo(f) {
   counts.A.last = counts.B.last = ''; if (toast.t > 0) toast.t = 9;   // nor its last hit and its message: the range's steel was still named in a match
 }
 function setCover(c) { ground ??= world.boxes; if (coverV) { gl.deleteVertexArray(coverV.a); gl.deleteBuffer(coverV.b); gl.deleteBuffer(coverV.e); } coverV = null; world.boxes = ground; if (c) { coverV = worldMesh(c); world.boxes = [...ground, ...c.boxes]; } }
-const trainer = createDrill({ scores: opt.arena, spawn, foe: makeFoe, rival(r, o) { const p = hideout(r, yard, world.boxes, cam.pos, pl.v), H = hunting(); return spawn(p[0], p[2], { ...o, y: p[1], ...(H && { wolf: true, arms: [], act: ACT.defib }), tech: createFighter(r, yard, world.boxes, p, H ? wolfyStyle(drill.state.o.wolfy) : undefined) }); }, on: () => trace(world, targets, cam.pos, V.add(cam.pos, V.mul(M.dir(viewM(), [0, 0, -1]), 250)))?.target,
+let lairAt = null;   // the side Wolfy came from last
+const trainer = createDrill({ scores: opt.arena, spawn, foe: makeFoe, rival(r, o) { const H = hunting(), d = M.dir(camM(), [0, 0, -1]), l = H && lair(Math.random, yard, world.boxes, cam.pos, [d[0], d[2]], WOLFY[drill.state.o.wolfy] ? drill.state.o.wolfy : 'medium', lairAt), p = l ? l.p : hideout(r, yard, world.boxes, cam.pos, pl.v); if (l) lairAt = l.side; return spawn(p[0], p[2], { ...o, y: p[1], ...(H && { wolf: true, arms: [], act: ACT.defib }), tech: createFighter(r, yard, world.boxes, p, H ? wolfyStyle(drill.state.o.wolfy) : undefined) }); }, on: () => trace(world, targets, cam.pos, V.add(cam.pos, V.mul(M.dir(viewM(), [0, 0, -1]), 250)))?.target,
   sees: T => [-.25, 0, .25].some(q => !trace({ boxes: world.boxes }, [], cam.pos, [T.x + q, T.y + 1.35 - .5 * T.c, T.z])),
   cover(list) { setCover(list.length ? buildPanels(list) : null); }, clear(x, z) { const y = terrain(x, z), p = [x, y, z]; pushOut(world.boxes, p, y, 1.8, .4); return Math.abs(p[0] - x) + Math.abs(p[2] - z) < 1e-6 && [.5, 1.2, 1.7].every(q => !trace({ boxes: world.boxes }, [], START, [x, y + q, z + .05])); } });
 let drill = trainer;
@@ -17605,7 +17626,7 @@ function startDrill() {
   hold = 0; goTo(field()); fallen.length = 0; mags = {}; first = opt.slot; { const o = opt.builds[opt.slot === 'A' ? 'B' : 'A']; if ((DRILLS[opt.drill].duel || DRILLS[opt.drill].tech) && o && o.gun !== opt.weapon) { opt.loadouts[o.gun] = arm.atts(o.gun, o.atts); needs(o.gun); } }   // the other gun is loaded before it is wanted
   acts.reset(false, true); Object.assign(pl, { vault: null, lad: null, roll: 0, top: 0, lean: 0, peek: 0, rise: 0, edge: null, held: false, eye: EYE.stand, p: [0, .04, 1.2], v: [0, 0, 0], slide: 0, lock: 0, ease: null, asked: null, tDive: 9, tJump: 9, tSlide: 9 }); setStance('stand'); pl.lock = 0; cam.pos = [...START]; Object.assign(sim.state, { ammo: wp.size, aim: { x: 0, y: 0 }, recoil: { x: 0, y: 0 } }); wp.reload = wp.clip = null; sfx.reloadStop(); wp.empty = false; ghosts.length = 0; spray = null; drill.start(opt.drill, opt.slot, arm.weapons[wp.gun].name, arm.weapons[wp.gun].cls, { endless: opt.endless, orbSize: opt.orbSize, orbSpeed: opt.orbSpeed, pure: opt.pure, duel: opt.duel, duelNades: opt.duelNades, wolfy: opt.wolfy, time: warm ? 0 : opt.time, pad: opt.pad }); acts.reset(armed(), true); targets = drill.targets; if (dueling()) health.born(Math.max(0, -drill.state.t * 1000));
   if (hunting()) { soldier.of?.(1, WOLF); createBody(soldier).learn?.(); }   // he is built during the countdown
-  if (atField > 1) { const l = hunting() ? SPAWNS[DRILLS.wolfy.map] : STARTS, [x, z] = l[(drill.state.round - 1) % l.length]; pl.p = [x, terrain(x, z), z]; cam.pos = [x, pl.p[1] + EYE.stand, z]; sim.state.aim.x = Math.atan2(-x, z + 19) / D2R; }   // each round begins in another corner, looking to the middle
+  if (atField > 1) { const l = hunting() ? SPAWNS[DRILLS.wolfy.map].filter(q => Math.abs(q[0]) < 13 && q[1] < -5 && q[1] > -33) /* not in a corner: he can come from all sides */ : STARTS, [x, z] = l[hunting() ? Math.floor(Math.random() * l.length) : (drill.state.round - 1) % l.length]; pl.p = [x, terrain(x, z), z]; cam.pos = [x, pl.p[1] + EYE.stand, z]; sim.state.aim.x = Math.atan2(-x, z + 19) / D2R; }   // each round begins in another corner, looking to the middle
 }
 function startReload() { if (acts.busy) return; const b = build(), s = sim.state, empty = s.ammo === 0, full = b.mag + (empty ? 0 : arm.chamber(wp.gun)); if (wp.reload || s.ammo >= b.mag) return; const wait = sim.wait; sim.rest(); sim.delay(wait); /* breaking the reload off does not make the bolt faster */ sfx.cloth(.1);
   const q = models.fire[wp.gun].shell; if (q) { const k = b.tacRld / (q[0] + q[1] + q[2]), [a, each, z] = q.map(v => v * k); wp.reload = { t: 0, shell: each, a, z, next: a + each, end: Infinity, full }; if (ours() && kit.spec(wp.gun)?.gate) wp.clip = ownShells(kit.spec(wp.gun), wp.reload); }   // tube guns load one shell at a time
@@ -17865,7 +17886,7 @@ function drawHud(dt) {
 let fps = 60; const SUB = 1 / 120;
 function update(dt) {
   const hipD = degreesPerCount({ sens: opt.sens, aim: 'hip' }), dpc = wp.adsE > 0 ? lerp(hipD, degreesPerCount({ sens: opt.sens, aim: 'ads', hFovDeg: opt.fov, magnification: eyeing().mag, coefficientPct: opt.coef }), wp.adsE) : hipD;
-  if ((acts.paddles || acts.placing) && !mayGear()) acts.stow();
+  if ((acts.paddles || acts.placing) && !keepsGear()) acts.stow();
   const tied = !drill.down && !!(acts.taking || gripped()); if (tied) mouse.x = mouse.y = 0; const S = tied || drill.down ? [0, 0] : padLook(dt, hipD), mx = mouse.x * dpc + S[0], my = -mouse.y * dpc * (opt.inv ? -1 : 1) + S[1]; mouse.x = mouse.y = 0; mRate = [damp(mRate[0], mx / dt, 30, dt), damp(mRate[1], my / dt, 30, dt)];
   if (sim.state.ammo === 0 && !wp.reload && wp.swapT === 1 && wp.shotAge > .2) startReload();
   if (!atField) wares.step(dt, opt.moving);
@@ -17914,7 +17935,7 @@ function goOn() { if (!begun || !fits()) return; queued = null; stepAway(); lock
 const play = over => { if (opt.mode === 'online') return playOnline(over === true); if (match.on) match.leave(); queued = opt.mode === 'range' ? 'range' : over !== true && paused() === opt.pick ? null : opt.pick; lock(); }; $('play').onclick = () => menu.gold(); $('again').onclick = () => menu.second(); $('startNow').onclick = () => { startNow(); lock(); }; $('look').addEventListener('input', () => { if (drill.on) toggleDrill(); if (!online()) warm = null; dress(); prepare(); menu?.render(); }); for (const id of ['endless', 'time', 'orbSize', 'orbSpeed', 'pure', 'duel', 'duelNades', 'wolfy']) $(id).addEventListener('input', () => { if (drill.on) toggleDrill(); warm = null; menu?.render(); }); addEventListener('resize', resize); for (const ev of ['input', 'click', 'keydown']) $('menu').addEventListener(ev, touch); addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('mousemove', e => { if (running && document.pointerLockElement) { mouse.x += e.movementX; mouse.y += e.movementY; } });
 function down(code) { act(actionOf(code)); }
-function act(a) { if (a === 'KeyY') leave(); else if (drill.down && a?.startsWith('Mouse')) { if (a === 'Mouse0' && online()) match.skip(); } else if ((acts.paddles || acts.placing) && (a === 'Mouse0' || a === 'Mouse2')) { if (a === 'Mouse2') acts.stow(); else if (acts.placing) { if (gads.place(opt.gadget)) acts.placed(); } else if (!drill.still) acts.charge(true); } else if (a === 'Mouse0') { trigger = true; if (drill.still) return; quitRevive(); sim.trigger(true); if (sim.state.ammo === 0 && !wp.reload) sfx.dry(wp.gun); } else if (a === 'Mouse2') wp.adsWant = opt.adsMode === 'toggle' ? !wp.adsWant : true; else if (a) { keys.add(a); press(a); } }
+function act(a) { if (a === 'KeyY') leave(); else if (drill.down && a?.startsWith('Mouse')) { if (a === 'Mouse0' && online()) match.skip(); } else if ((acts.paddles || acts.placing) && (a === 'Mouse0' || a === 'Mouse2')) { if (a === 'Mouse2') acts.stow(); else if (acts.placing) { if (!pl.vault && !pl.lad && gads.place(opt.gadget)) acts.placed(); } else if (!drill.still) acts.charge(true); } else if (a === 'Mouse0') { trigger = true; if (drill.still) return; quitRevive(); sim.trigger(true); if (sim.state.ammo === 0 && !wp.reload) sfx.dry(wp.gun); } else if (a === 'Mouse2') wp.adsWant = opt.adsMode === 'toggle' ? !wp.adsWant : true; else if (a) { keys.add(a); press(a); } }
 function up(code) { release(actionOf(code)); }
 function release(a) { if (a === 'Mouse0') { acts.charge(false); trigger = false; sim?.trigger(false); } else if (a === 'Mouse2') { if (opt.adsMode === 'hold') wp.adsWant = false; } else keys.delete(a); }
 addEventListener('mousedown', e => { if (away) { e.preventDefault(); comeBack(); } else if (running) { e.preventDefault(); if (document.pointerLockElement) down(`Mouse${e.button}`); else lock(); } });
