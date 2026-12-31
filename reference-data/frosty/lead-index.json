@@ -9570,6 +9570,18 @@
       "summary": "In an M2010 clip the breath hold removes all scope sway after about 0.7 s. When it ends the sway returns at the same size but 2.49 times faster for about 4.4 s, which matches the stored 2.5 penalty. The hold ran out after 12.0 s, not the stored 8.0. Holds ended early, at about 3 and 5 s, bring no fast sway. The sway stops where it is. Breath refills within 3 s when a hold ends early. After running out, recovery takes 5.0 s and brings back the full 12 s, three times in a row in another clip.",
       "reopenWhen": "A source for the 12 s length is found.",
       "refs": []
+    },
+    "L4188": {
+      "id": "L4188",
+      "title": "FOV setting and what a scope line covers",
+      "status": "finding",
+      "date": "2026-12-31",
+      "receipts": [
+        "frosty-2026-12-31-L4188-fov-setting-scope-scale.json"
+      ],
+      "summary": "The FOV slider steps the vertical field of view by 1 and shows the horizontal one with its decimals cut off (71 is 103.48 and shows 103). Scoped scenery scales with the setting while the reticle keeps its size on screen, so a LERT 8.00x line covers 0.85 degrees at 103 and 0.62 at 85.",
+      "reopenWhen": "A scope other than the LERT, or a screen that is not 16:9, is measured.",
+      "refs": []
     }
   }
 }

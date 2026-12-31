@@ -1,0 +1,76 @@
+{
+ "question": "What does the Field of View setting store, and does it change what a scope's reticle lines are worth?",
+ "date": "2026-12-31",
+ "gameBuild": "2.1.3.0 (shown in the menu clip)",
+ "clips": [
+  {
+   "file": "Battlefield 6 2026.12.31 - 17.25.30.41.mp4",
+   "sha256": "ee1e07eac0b947be66dc67975483915296f95c1ce4bdf0222eaac9f1af5e5910",
+   "shows": "Graphics menu, FOV slider moved from 86 down to 85 and up to 120"
+  },
+  {
+   "file": "85 fov.mp4",
+   "sha256": "758243230779326d1f0f9f7015be858c9535c515cdbfa06113d8e83e05c340f9",
+   "shows": "M2010 ESR, LERT 8.00x, unscoped then scoped"
+  },
+  {
+   "file": "103 fov.mp4",
+   "sha256": "fec493466a06b2ed32c0efde7739ff0b9ae2b7a1d3fb488158d08b2d92c06625",
+   "shows": "the same view at 103"
+  }
+ ],
+ "setup": "2560x1440. Operator's screenshots at the same two settings were measured as well. Weapon Picture in Picture Zoom reads OFF in the menu clip. The ADS field of view setting was not seen.",
+ "menu": {
+  "rule": "The slider steps the vertical FOV by 1. The horizontal number is 2 x atan(tan(vertical / 2) x 16/9) with the decimals cut off, printed as .000.",
+  "stepsRead": "every step from 55 to 89 vertical, 35 of 35 as the rule gives; the clip was read at 30 fps",
+  "verticalToShown": [[55, 85], [56, 86], [57, 87], [58, 89], [59, 90], [60, 91], [61, 92], [62, 93], [63, 94], [64, 96], [65, 97], [66, 98], [67, 99], [68, 100], [69, 101], [70, 102], [71, 103], [72, 104], [73, 105], [74, 106], [75, 107], [76, 108], [77, 109], [78, 110], [79, 111], [80, 112], [81, 113], [82, 114], [83, 115], [84, 116], [85, 116], [86, 117], [87, 118], [88, 119], [89, 120]],
+  "neverShown": [
+   88,
+   95
+  ],
+  "shownTwice": {
+   "116": [
+    84,
+    85
+   ]
+  }
+ },
+ "scope": {
+  "sceneryScale85Over103": {
+   "screenshots": 1.3703,
+   "clips": 1.3703,
+   "expectedFromVertical71And55": 1.3702,
+   "expectedFromHorizontal103And85": 1.372,
+   "method": "SIFT matches inside the scope, similarity fit; 635 and 623 matches kept"
+  },
+  "zoomAgainstUnscoped": {
+   "85": 8.0,
+   "103": 8.0,
+   "method": "scoped view shrunk and matched to the unscoped view in steps of 0.1. Frames at 0.5 s; the frames at 0.1 s matched poorly and are left out."
+  },
+  "lertLineSpacingPx": {
+   "85": 119.5,
+   "103": 119.5,
+   "fromFiles": 119.6,
+   "filesRule": "texture 7.2 x 30 / tan(20 / 2) = 1225 px wide, lines 100 of 1024 texels apart"
+  }
+ },
+ "result": {
+  "milliradiansPerLertLine": "20.75 x tan(vertical FOV / 2)",
+  "71": {
+   "mrad": 14.8,
+   "deg": 0.85
+  },
+  "55": {
+   "mrad": 10.8,
+   "deg": 0.62
+  }
+ },
+ "limits": [
+  "Precision about 1%, set by the zoom reading; the scale between the two settings is good to about 0.1%.",
+  "Only the LERT 8.00x was measured. Variable scopes and other magnifications were not.",
+  "16:9 only.",
+  "bullet-drop-measurement-2026-12-31.json used 8145 px for 103 taken as exact; 71 vertical gives 8075 px, so its measured drops read about 0.9% larger. Its +/-3 px reading error is larger than that."
+ ],
+ "stills": "reference-data/Recordings/_stills/12312026/fov-setting (local only)"
+}
