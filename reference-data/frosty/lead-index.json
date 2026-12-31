@@ -9546,6 +9546,18 @@
       "summary": "Glacier_Soldier stores a suppression block of unnamed values (10 and 100; 3.5; 10, 5, 5; 10, 5, 2.67) that fit a level from 0 to 100, a 3.5 s wait and a fall of 10 per second, and a point per pose at 1.55 m standing, 0.93 crouched and 0.29 prone that fits the eye height. Both are read from the values alone.",
       "reopenWhen": "A timed suppression fade or a field name is available.",
       "refs": []
+    },
+    "L4186": {
+      "id": "L4186",
+      "title": "Bullet drop and travel time measured in a creator's long-range clips",
+      "status": "finding",
+      "date": "2026-12-31",
+      "receipts": [
+        "frosty-2026-12-31-L4186-creator-clip-bullet-drop.json"
+      ],
+      "summary": "In Virtual Projectile's 1,822 m M2010 headshot (26 Oct 2025, 1,000 m zero on the HUD) he aims 2.0 degrees above the victim's head. The site's flight model, where drag also slows the fall, gives 1.98; gravity without drag on the fall gives 3.32. Shot-to-hit times are 5.27 s at 1,822 m (model 5.20) and 5.99 s at 1,935 m (model 5.94).",
+      "reopenWhen": "A shot with a visible target, zero and distance needs an aim angle that disagrees with the model.",
+      "refs": []
     }
   }
 }

@@ -129,7 +129,9 @@ Validation requires positive finite velocity, finite nonnegative drag, and finit
 gravity. The drag law with the projectiles' TimeToLive in seconds reproduces a
 creator's long-range record ceilings on their builds within 1%
 ([L4136](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-2026-12-11-L4136-long-range-reach-creator-records.json));
-no direct timing measurement exists.
+two of those clips, measured frame by frame, match its travel time within 0.1 s, and
+one of them its drop: 2.0° of aim above the target at 1,822 m against 1.98° modelled
+([L4186](https://github.com/raymdl/BF6-Frosty-Research/blob/main/reference-data/provenance/frosty-2026-12-31-L4186-creator-clip-bullet-drop.json)).
 
 ### Flight time
 
@@ -182,5 +184,5 @@ scored per sampled pellet at its own zone with the per-pellet damage
 The 75-damage threshold affects styling only.
 
 In-game accuracy remains unverified for target geometry, sampling and
-source-modifier composition; drag is checked only against long-range records (L4136). See [limitations](MODEL_LIMITATIONS.md). Tests check
+source-modifier composition; drag and drop are checked only against one creator's long-range clips (L4136, L4186). See [limitations](MODEL_LIMITATIONS.md). Tests check
 the implemented behavior.
