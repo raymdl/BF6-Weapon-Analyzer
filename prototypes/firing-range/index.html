@@ -1140,7 +1140,7 @@ body.is-popout #loadoutExpandBtn{display:none}
    <div class="att-sec" id="attsB"></div>
    <div class="sb-sec"><button class="att-tool" id="resetB" type="button">Reset attachments</button></div></div>
    <div id="body-N"><div class="wgrid picks" id="nades"></div><select hidden class="att-sel" id="nade" aria-label="Grenade"><option value="frag" title="Goes off about a second after it first lands. Deadly close by, and it hurts out to 5 metres.">Frag</option><option value="smoke" title="A cloud that hides whoever is in it or behind it, for about 12 seconds. Bots cannot see through it either.">Smoke</option><option value="flash" title="Blinds whoever sees it go off within 12 metres, longest if they look straight at it. It can blind you too.">Flashbang</option><option value="sensor" title="Lies where it lands for 15 seconds. Once a second it marks every enemy it can see within 7 metres, on the map and through walls, for you and your team. Everyone can hear it click, and enemies can shoot it.">Sensor</option></select></div>
-   <div id="body-G"><div class="wgrid picks" id="gads"></div><select hidden class="att-sel" id="gadget" aria-label="Gadget"><option value="gate" title="A chest-high gate that stops every round. Crouch behind it and you are covered, or shoot over it. Enemies can break it with about 16 rifle hits or two frags.">Baby gate</option><option value="bag" title="Gives you and teammates next to it 20 health a second, 200 in all, once you have not been hit for a second. Enemies can shoot it.">Supply bag</option><option value="decoy" title="A crouching soldier with a sniper rifle who fires harmless shots now and then. An enemy who shoots it shows up on your team's map for 4 seconds.">Decoy</option><option value="defib" title="In both hands, for as long as you like, and you sprint a little faster with it out. Tap fire for a quick shock, hold it for up to a second for a stronger one. It brings a teammate back with 50 to 100 health, or takes 50 to 100 from an enemy right in front of you.">Defibrillator</option></select></div>
+   <div id="body-G"><div class="wgrid picks" id="gads"></div><select hidden class="att-sel" id="gadget" aria-label="Gadget"><option value="gate" title="A chest-high gate that stops every round. Crouch behind it and you are covered, or shoot over it. Anyone can break it, with about 16 rifle hits or two frags.">Baby gate</option><option value="bag" title="You throw it just ahead of you, and a few metres further when you run, so it can reach a teammate. Gives your side next to it 20 health a second, 200 in all, once you have not been hit for a second. Enemies can shoot it.">Supply bag</option><option value="decoy" title="A dummy with a sniper rifle that stands, crouches or lies as you do when you place it. Its scope glints and it fires harmless shots now and then. Anyone can break it, with 100 damage, and an enemy who shoots it shows up for your team for 5 seconds.">Decoy</option><option value="defib" title="In both hands, for as long as you like, and you sprint a little faster with it out. Tap fire for a quick shock, hold it for up to a second for a stronger one. It brings a teammate back with 50 to 100 health, or takes 50 to 100 from an enemy right in front of you.">Defibrillator</option></select></div>
    <div class="note">Attachments change how the gun handles. Sights, muzzle devices, grips, lasers and lights also show on it. Barrels, magazines and stocks do not.</div></div>
   </aside>
   <div class="mid"></div>
@@ -1288,7 +1288,7 @@ const harm = (o, zone, dm) => o.heads && zone !== 'head' && zone !== 'fall' ? 0 
 const allowed = (o, id) => !GUNS[o?.guns]?.ids || GUNS[o.guns].ids.includes(id);
 const HEAL = { wait: 5, rate: 10 };
 const REVIVE = { time: 2.2, bleed: 27, reach: 2, health: 50, drag: 1.2 };
-const GEAR = { gate: { name: 'Baby gate', hp: 400, last: 1e6, wide: 1.6, tall: 1.25, deep: .1 }, bag: { name: 'Supply bag', hp: 50, last: 60, reach: 2.5, rate: 20, calm: 1, pool: 200 }, decoy: { name: 'Sniper decoy', hp: 20, last: 60, every: [1.5, 6], tell: 4 } };
+const GEAR = { gate: { name: 'Baby gate', hp: 400, last: 1e6, wide: 1.6, tall: 1.25, deep: .1 }, bag: { name: 'Supply bag', hp: 50, last: 60, reach: 2.5, rate: 20, calm: 1, pool: 200 }, decoy: { name: 'Sniper decoy', hp: 100, last: 60, every: [1.5, 6], tell: 5 } };
 const DEFIB = { name: 'Defibrillator', least: 0, full: 1, foe: 1.5, mate: 2, run: 7.175, out: .35, again: .55, live: .15 };
 const shock = secs => 50 + 10 * [.40, .52, .64, .76, .88].filter(q => secs / DEFIB.full >= q).length;
 const APART = 9;
@@ -1791,6 +1791,9 @@ function fly(n, boxes, now, bounce) {
 }
 const SENSOR = { radius: 7, every: 1, mark: 2, last: 15 };
 const gateBox = ({ id, p, yaw }) => ({ x: p[0], y: p[1], z: p[2], hx: GEAR.gate.wide / 2, hz: GEAR.gate.deep / 2, h: GEAR.gate.tall, c: Math.cos(yaw), s: Math.sin(yaw), m: MAT.steel, gate: id });
+const TOSS = { push: [2, .15], up: 1.875, pull: 13.7, far: 5.5 };
+const tossTime = (f, p) => (TOSS.up + Math.sqrt(Math.max(0, TOSS.up ** 2 + 2 * TOSS.pull * (f[1] - p[1])))) / TOSS.pull;
+function tossed(f, p, t) { const k = t / tossTime(f, p); return k >= 1 ? p : [lerp(f[0], p[0], k), f[1] + TOSS.up * t - TOSS.pull * t * t / 2, lerp(f[2], p[2], k)]; }
 const decoyShot = (id, i) => { let t = 0; const [a, b] = GEAR.decoy.every; for (let k = 0; k <= i; k++) { const r = Math.sin(id * 12.9898 + k * 78.233) * 43758.5453; t += a + (b - a) * (r - Math.floor(r)); } return t; };
 const LEAN = { side: .33, drop: .05, view: .11, body: .50, hips: .07, rate: 11, rise: .5, near: 1.6, clear: 3 };
 const leaned = (yaw, k) => [-Math.cos(yaw) * LEAN.side * k, Math.sin(yaw) * LEAN.side * k];
@@ -1811,7 +1814,7 @@ const SUPPRESS = { full: [12, 100], from: .9, hip: .5, ads: .05, more: .2, heavy
 const PRESS = [[/Buck/, 1.5], [/^4\.6/, 3.5], [/^5\.7/, 6], [/^(9.19|\.45|\.40|7\.65)/, 8], [/^10/, 9], [/^\.44/, 12], [/^(7\.62.(51|54)|6\.[58])/, 15], [/^\.3(00 W|38)/, 20], [/^\.(416|375)/, 50]];
 const pressed = (w, far) => (w.id === 'miniscout' ? 12 : PRESS.find(q => q[0].test(w.cal))?.[1] ?? 10) / 100 * lerp(1, .1, clamp((far - SUPPRESS.full[0]) / (SUPPRESS.full[1] - SUPPRESS.full[0])));
 const GLINT = { from: 25, cone: .26, coated: .5 };
-function glint(p, d, eye) { const to = V.sub(eye, p), far = V.len(to), c = GLINT.cone, a = Math.acos(clamp(V.dot(to, d) / far, -1, 1)); return smooth((far - GLINT.from * .8) / (GLINT.from * .4)) * smooth(1 - (a - c * .35) / (c * .65)); }
+function glint(p, d, eye, c = GLINT.cone) { const to = V.sub(eye, p), far = V.len(to), a = Math.acos(clamp(V.dot(to, d) / far, -1, 1)); return smooth((far - GLINT.from * .8) / (GLINT.from * .4)) * smooth(1 - (a - c * .35) / (c * .65)); }
 const LADDER = { up: 2.3, fast: 3.3, down: 6, off: .42 };
 const local = (L, x, z) => { const c = Math.cos(L.yaw), s = Math.sin(L.yaw), dx = x - L.x, dz = z - L.z; return [dx * c - dz * s, dx * s + dz * c]; };
 function findLadder(list, p, w, { ahead = true, calm = true, sunk = false, v = [0, 0, 0] } = {}) { for (const L of list ?? []) { const [a, d] = local(L, p[0], p[2]), y = p[1] - L.y, s = Math.sin(L.yaw), c = Math.cos(L.yaw), g = w[0] * s + w[1] * c; if (Math.abs(a) > (g < 0 ? .75 : .5) || Math.abs(g) < .57 || Math.abs(a - d * (w[0] * c - w[1] * s) / g) > .36) continue;
@@ -4597,7 +4600,7 @@ function createBot(id, side, kind) {
   const R = Math.random, one = () => ({ [R() < .65 ? 'frag' : 'smoke']: 1 }), me = { id, side }, manner = STYLE[kind]; let g = null, w = arms[kind], held = null;
   const say = m => { said.push([id, m]); }, send = createSender({ now, send: say });
   const wield = rule => { const own = !GUNS[rule]?.start, [gun, atts] = own ? [BOTS[kind].gun, BOTS[kind].atts] : [GUNS[rule].start, {}]; w = own ? arms[kind] : arms['gun:' + rule]; if (held !== gun) say({ t: 'g', gun, atts, at: now() }); held = gun; };
-  const decoy = q => { if (!g || q.k !== 'decoy' || q.by === me.id || !g.ffa && roster.find(p => p.id === q.by)?.side === me.side) return; let i = 0; while (q.at + decoyShot(q.id, i) * 1000 < now()) i++; const o = { x: q.p[0], y: q.p[1], z: q.p[2], yaw: q.yaw, pitch: 0, vx: 0, vz: 0, c: 1, lean: 0, dark: true };
+  const decoy = q => { if (!g || q.k !== 'decoy' || q.by === me.id || !g.ffa && roster.find(p => p.id === q.by)?.side === me.side) return; let i = 0; while (q.at + decoyShot(q.id, i) * 1000 < now()) i++; const o = { x: q.p[0], y: q.p[1], z: q.p[2], yaw: q.yaw, pitch: 0, vx: 0, vz: 0, c: +(q.st === 1), prone: q.st === 2, lean: 0, dark: true };
     g.foes.set(`d${q.id}`, { id: `d${q.id}`, decoy: q.id, up: true, fired: 9, track: { at: () => o, take: () => q.at + decoyShot(q.id, i) * 1000 < now() ? [i++] : [] } }); };
   function hear(m) {
     if (m.t === 'round') {
@@ -5399,8 +5402,9 @@ vec3 clouds(vec3 c,vec3 d,int o){if(d.y>.01){float cl=uHaze.y;vec2 p=d.xz/(d.y+.
 `;
 const MIRROR = CLOUDS + `vec3 mirror(vec3 r,int o){float h=smoothstep(-.03,.16,r.y);vec3 c=sky(vec3(r.x,abs(r.y),r.z));if(o>0)c=clouds(c,vec3(r.x,abs(r.y),r.z),o);return mix(mix(vec3(.07,.085,.10),vec3(.30,.31,.32)+uS0*.2,smoothstep(-.7,.05,r.y)),c,h);}
 `;
+const MOVED = `uniform vec4 uMove;uniform float uTilt,uSmall;vec3 turned(vec3 p){float c=cos(uTilt),s=sin(uTilt);p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);c=cos(uMove.w);s=sin(uMove.w);return vec3(c*p.x+s*p.z,p.y,c*p.z-s*p.x);}`;
 const WORLD_VS = `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec2 aU;layout(location=3)in float aM;layout(location=4)in vec3 aC;
-uniform mat4 uVP;out vec3 vP,vN,vC;out vec2 vU;flat out int vM;void main(){vP=aP;vN=aN;vU=aU;vC=aC;vM=int(aM+.5);gl_Position=uVP*vec4(aP,1.);}`;
+uniform mat4 uVP;${MOVED}out vec3 vP,vN,vC;out vec2 vU;flat out int vM;void main(){vP=turned(aP)*(1.-uSmall)+uMove.xyz;vN=turned(aN);vU=aU;vC=aC;vM=int(aM+.5);gl_Position=uVP*vec4(vP,1.);}`;
 const WORLD_FS = COMMON + OPEN + MIRROR + `in vec3 vP,vN,vC;in vec2 vU;flat in int vM;uniform sampler2DArray uT;uniform float uField;out vec4 o;
 void main(){vec3 n=normalize(vN);int L=vM==8?5:vM>8?vM-1:vM;if(vM==26){o=vec4(tone(vC),1.);return;}vec4 t=texture(uT,vec3(vU,L));vec4 big=texture(uT,vec3(vU*.13+.3,L));bool board=vM>8&&vM<16||vM==23||vM==25;
  if(uField<1.5&&(vM==0||vM==5)){float j=(big.g-.45)*9.+(t.a-.5)*1.2;vec2 q=vP.xz;float d1=max(abs(q.x)-9.,max(q.y-14.,-212.-q.y)),d2=max(abs(q.x+23.)-13.,max(q.y-14.,-44.-q.y));if(uField>.5)d1=d2=max(length(q-vec2(0.,1.2))-212.,q.y-14.);float k=smoothstep(-.7,.7,min(d1,d2)+j);
@@ -5418,7 +5422,7 @@ void main(){vec3 n=normalize(vN);int L=vM==8?5:vM>8?vM-1:vM;if(vM==26){o=vec4(to
  if((vM==6||vM==2)&&uCave.w<=0.){vec3 fn=normalize(vN);if(dot(fn,v)<0.)fn=-fn;float f=pow(1.-max(dot(fn,v),0.),5.);
   if(glass){fn=normalize(fn+(texture(uT,vec3((vP.xz+vP.yy)*.21,1.)).rga-.55)*.05);c=mix(c,mirror(reflect(-v,fn),4),(.30+.7*f)*op.x*op.y);}else c+=mirror(reflect(-v,fn),0)*(.012+.22*f)*op.x*op.y*(vM==2?.5:1.);}
  o=vec4(tone(fog(c,vP)),1.);}`;
-const SHADOW_VS = `layout(location=0)in vec3 aP;uniform mat4 uVP;void main(){gl_Position=uVP*vec4(aP,1.);}`;
+const SHADOW_VS = `layout(location=0)in vec3 aP;uniform mat4 uVP;${MOVED}void main(){gl_Position=uVP*vec4(turned(aP)*(1.-uSmall)+uMove.xyz,1.);}`;
 const SHADOW_FS = `void main(){}`;
 const SKY_VS = `out vec2 vQ;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vQ=p;gl_Position=vec4(p,.99999,1.);}`;
 const SKY_FS = COMMON + CLOUDS + `in vec2 vQ;uniform mat4 uCamM;uniform vec2 uTan;uniform sampler2DArray uT;out vec4 o;
@@ -9415,7 +9419,7 @@ const harm = (o, zone, dm) => o.heads && zone !== 'head' && zone !== 'fall' ? 0 
 const allowed = (o, id) => !GUNS[o?.guns]?.ids || GUNS[o.guns].ids.includes(id);
 const HEAL = { wait: 5, rate: 10 };
 const REVIVE = { time: 2.2, bleed: 27, reach: 2, health: 50, drag: 1.2 };
-const GEAR = { gate: { name: 'Baby gate', hp: 400, last: 1e6, wide: 1.6, tall: 1.25, deep: .1 }, bag: { name: 'Supply bag', hp: 50, last: 60, reach: 2.5, rate: 20, calm: 1, pool: 200 }, decoy: { name: 'Sniper decoy', hp: 20, last: 60, every: [1.5, 6], tell: 4 } };
+const GEAR = { gate: { name: 'Baby gate', hp: 400, last: 1e6, wide: 1.6, tall: 1.25, deep: .1 }, bag: { name: 'Supply bag', hp: 50, last: 60, reach: 2.5, rate: 20, calm: 1, pool: 200 }, decoy: { name: 'Sniper decoy', hp: 100, last: 60, every: [1.5, 6], tell: 5 } };
 const DEFIB = { name: 'Defibrillator', least: 0, full: 1, foe: 1.5, mate: 2, run: 7.175, out: .35, again: .55, live: .15 };
 const shock = secs => 50 + 10 * [.40, .52, .64, .76, .88].filter(q => secs / DEFIB.full >= q).length;
 const APART = 9;
@@ -10661,12 +10665,12 @@ function createRoom(code, now, to = 5, choice = 'auto', wish = {}, pick0 = 0, cr
   const list = () => players.map(p => ({ id: p.id, name: p.name, side: p.side, ready: p.ready, in: p.in, bot: p.bot, gun: p.gun, atts: p.atts })), tell = () => { news = true; }, flush = () => { if (!news) return; news = false; const l = list(), host = boss()?.id, lobby = phase === 'lobby'; for (const p of players) p.send({ t: 'room', code, size, to, choice, rules, bots, map: lobby ? pick() : map, host, me: p.id, phase, result, players: l }); };
   const stats = () => Object.fromEntries(players.map(p => [p.id, [p.kills, p.deaths, Math.round(p.dealt)]])), begun = () => ({ t: 'round', n, live, limit, map, spots, rules: now0, hold: hold && { ...hold, at: PLACES[map].point }, spawns: now0.back == null ? null : SPAWNS[map], hp: Object.fromEntries(players.filter(p => p.in).map(p => [p.id, p.hp])), left: Object.fromEntries(players.filter(p => p.in).map(p => [p.id, { ...p.nades }])), scores: [...wins], stats: stats(), things: things.filter(q => GEAR[q.k]).map(seen),
     down: Object.fromEntries(players.filter(p => p.in && p.hp <= 0 && p.pos).map(p => [p.id, [...p.pos, p.bleed, p.back]])) });   // who lies where, until when he can be brought back and from when he may come back by himself: for whoever comes in now
-  const seen = ({ id, k, by, p, yaw, at, hp, left }) => ({ id, k, by, p, yaw, at, hp, left });
+  const seen = ({ id, k, by, p, yaw, at, hp, left, f, st }) => ({ id, k, by, p, yaw, at, hp, left, f, st });   // f = where a thrown bag left the hand, st = the stance of a decoy
   const clear = (q, why, p) => { things.splice(things.indexOf(q), 1); all({ t: 'gx', r: n, id: q.id, why, by: p?.id ?? null }); };
   const lay = q => { const o = things.find(o => o.by === q.by && (o.k === 'sensor') === (q.k === 'sensor')); if (o) clear(o, 'new'); things.push(q); };
   function supply(t, dt) {
     for (const q of [...things]) if (t > q.until || !players.some(p => p.id === q.by)) clear(q, 'over');
-    for (const q of things) if (q.k === 'bag') { const G = GEAR.bag; for (const p of players) if (p.in && p.hp > 0 && p.hp < 100 && p.pos && q.left > 0 && (p.id === q.by || !now0.ffa && p.side === q.side) && t - p.hurtAt > G.calm * 1000 && Math.hypot(p.pos[0] - q.p[0], p.pos[2] - q.p[2]) < G.reach && Math.abs(p.pos[1] - q.p[1]) < 1.5) { const v = Math.min(G.rate * dt, 100 - p.hp, q.left); p.hp += v; q.left -= v; q.fed = true; p.fed = true; } }
+    for (const q of things) if (q.k === 'bag' && t > q.lies) { const G = GEAR.bag; for (const p of players) if (p.in && p.hp > 0 && p.hp < 100 && p.pos && q.left > 0 && (p.id === q.by || !now0.ffa && p.side === q.side) && t - p.hurtAt > G.calm * 1000 && Math.hypot(p.pos[0] - q.p[0], p.pos[2] - q.p[2]) < G.reach && Math.abs(p.pos[1] - q.p[1]) < 1.5) { const v = Math.min(G.rate * dt, 100 - p.hp, q.left); p.hp += v; q.left -= v; q.fed = true; p.fed = true; } }
     if (t - fed < 200) return; fed = t; for (const q of [...things]) if (q.fed) { q.fed = false; all({ t: 'hl', r: n, id: q.id, left: Math.ceil(q.left), l: players.filter(p => p.fed).map(p => [p.id, +p.hp.toFixed(1)]) }); if (q.left <= .01) clear(q, 'empty'); } for (const p of players) p.fed = false;
   }
   const lobby = r => { phase = 'lobby'; things = []; if (r?.scores) turn++; result = r; for (const p of players) { p.ready = !!p.bot; p.in = false; p.help = null; } fill(() => true); tell(); };
@@ -10739,12 +10743,12 @@ function createRoom(code, now, to = 5, choice = 'auto', wish = {}, pick0 = 0, cr
         hurt(q, p, m.dm, m, at); }
       else if (m.t === 'self') { if (playing && p.hp > 0 && SELF.includes(m.z) && (m.z !== 'frag' || threw(p)) && num(m.dm) && m.dm > 0) hurt(p, p, m.dm, m, at); }
       else if (m.t === 'n') { if (!playing || p.hp <= 0 || !now0.nades || !KINDS.includes(m.k) || !(p.nades[m.k] > 0) || !num(m.at) || !place(m.p) || !nums(m.v, 3) || Math.hypot(...m.v) > 40) return; for (const k of KINDS) p.nades[k] = 0;   /* one of whichever type it is */ p.safe = 0; if (m.k === 'frag') p.threw = now(); if (m.k === 'sensor') lay({ id: `s${p.id}`, k: 'sensor', by: p.id, side: p.side, hp: 1, at: now(), until: now() + 36000 }); others(p, { t: 'n', id: p.id, r: n, k: m.k, at: m.at, p: m.p, v: m.v }); }
-      else if (m.t === 'gd') { const G = Object.hasOwn(GEAR, String(m.k)) && GEAR[m.k]; if (!playing || p.hp <= 0 || !now0.gadgets || !G || !p.gad || !place(m.p) || !num(m.yaw) || !p.pos || Math.hypot(...m.p.map((v, i) => v - p.pos[i])) > 4) return; p.gad = 0; const q = { id: ++made, k: m.k, by: p.id, side: p.side, p: m.p, yaw: m.yaw, at: now(), hp: G.hp, left: G.pool ?? 0, until: now() + G.last * 1000 }; lay(q); all({ t: 'gd', r: n, ...seen(q) }); }
+      else if (m.t === 'gd') { const G = Object.hasOwn(GEAR, String(m.k)) && GEAR[m.k]; if (!playing || p.hp <= 0 || !now0.gadgets || !G || !p.gad || !place(m.p) || !num(m.yaw) || !p.pos) return; const off = a => Math.hypot(...a.map((v, i) => v - p.pos[i])), f = m.k === 'bag' && nums(m.f, 3) && off(m.f) < 4 ? m.f : undefined; if (off(m.p) > (f ? 9 : 4)) return; p.gad = 0; const q = { f, st: m.k === 'decoy' ? [0, 1, 2].includes(m.st) ? m.st : 1 : undefined, lies: f ? now() + 400 : 0, id: ++made, k: m.k, by: p.id, side: p.side, p: m.p, yaw: m.yaw, at: now(), hp: G.hp, left: G.pool ?? 0, until: now() + G.last * 1000 }; lay(q); all({ t: 'gd', r: n, ...seen(q) }); }
       else if (m.t === 'df') { const q = players.find(o => o.id === m.to); if (!playing || p.hp <= 0 || !now0.gadgets || !now0.revive || !q?.in || foe(p, q) || q.hp > 0 || !(q.bleed > now()) || !num(m.c) || m.c < DEFIB.least || !near(p, q)) return; p.safe = 0; wake(q, p, shock(m.c)); }   // a teammate brought back with the defibrillator
-      else if (m.t === 'gh') { const q = things.find(o => o.id === m.id); if (!playing || !q || q.by === p.id || !now0.ffa && q.side === p.side || !num(m.dm) || m.dm <= 0) return; q.hp -= Math.min(m.dm, 250); if (q.hp <= 0) clear(q, 'shot', p); }
+      else if (m.t === 'gh') { const q = things.find(o => o.id === m.id); const mine = q && (q.by === p.id || !now0.ffa && q.side === p.side); if (!playing || !q || mine && q.k !== 'decoy' && q.k !== 'gate' || !num(m.dm) || m.dm <= 0) return; if (q.k === 'decoy' && !mine && !(now() - q.told?.[p.id] < 400)) { (q.told ??= {})[p.id] = now(); for (const o of players) if (o.id === q.by || !now0.ffa && o.side === q.side) o.send({ t: 'hd', r: n, id: q.id, by: p.id }); } /* an enemy who shoots at a decoy gives himself away */ q.hp -= Math.min(m.dm, 250); if (q.hp <= 0) clear(q, 'shot', p); }
       else if (m.t === 'k') { p.safe = 0; if (playing && p.hp > 0) others(p, { t: 'k', id: p.id, r: n, at: num(m.at) ? m.at : now() }); }   // a knife swung, to be heard
       else if (m.t === 'td') { const q = players.find(o => o.id === m.to), held = o => players.some(e => e.grab?.q === o); if (!playing || p.hp <= 0 || p.grab || now() < p.noGrab || !q?.in || !foe(p, q) || now0.heads || now() < q.safe || q.hp <= 0 || held(p) || held(q) || !p.pos || !q.pos || Math.hypot(...p.pos.map((v, i) => v - q.pos[i])) > 4) return p.send({ t: 'td', by: p.id, to: m.to, on: false }); letGo(p); letGo(q); loose(q); p.grab = { q, since: now() }; all({ t: 'td', by: p.id, to: q.id, on: true, at: now() }); }
-      else if (m.t === 'mk') { if (m.r !== n || !p.in || phase === 'lobby' || !place(m.p)) return; const t = now(); p.pings = p.pings.filter(v => t - v < 3000); if (p.pings.length > 3) return; p.pings.push(t); for (const q of players) if (q === p || !foe(p, q)) q.send({ t: 'mk', id: p.id, r: n, p: m.p, foe: !!m.foe }); }
+      else if (m.t === 'mk') { if (m.r !== n || !p.in || phase === 'lobby' || !place(m.p)) return; const t = now(); p.pings = p.pings.filter(v => t - v < 3000); if (p.pings.length > 3) return; p.pings.push(t); for (const q of players) if (q === p || !foe(p, q)) q.send({ t: 'mk', id: p.id, r: n, p: m.p, foe: !!m.foe, s: num(m.s) ? m.s : undefined }); }
       else if (m.t === 'rev') { if (!m.on) return letGo(p); const q = players.find(o => o.id === m.to); if (!playing || p.hp <= 0 || p.help || !q?.in || q === p || foe(p, q) || q.hp > 0 || now() > q.bleed || !near(p, q)) return; p.help = { q, since: now() }; all({ t: 'rev', by: p.id, to: q.id, on: true, at: now() }); }
       else if (m.t === 'ready') { if (phase !== 'lobby') { if (m.on && !p.ready) { p.ready = true; tell(); } return; } p.ready = !!m.on; check(); }
       else if (m.t === 'go') { if (phase !== 'lobby' || p !== boss()) return; p.ready = true; if (bots.fill || both(q => q.ready)) start(); else check(); }   // the host starts without those who are not ready: they watch and can come in with the next round
@@ -10797,15 +10801,20 @@ function draught(boxes, area, mounds) {
   return sheet;
 }
 function diamond(c, x, y, r, a) { c.globalAlpha = a; c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); c.lineJoin = 'miter'; c.lineWidth = r * .55; c.strokeStyle = 'rgba(10,12,13,.8)'; c.stroke(); c.fillStyle = '#ff4a3d'; c.fill(); c.globalAlpha = 1; }
-function drawMap(c, x, y, s, k, { boxes, map: area, me, yaw, half, foes, mates = [], point, pings = [], sensors = [] }) {
+function drawMap(c, x, y, s, k, { boxes, map: area, me, yaw, half, foes, mates = [], point, pings = [], sensors = [], gear = [] }) {
   const m = s / 2 / area.reach, img = draught(boxes, area, area.mounds); c.save(); c.shadowBlur = 0; c.beginPath(); c.rect(x, y, s, s); c.fillStyle = 'rgba(12,16,18,.7)'; c.fill(); c.clip(); c.translate(x + s / 2, y + s / 2);
   c.save(); c.rotate(-yaw); c.scale(m, m); c.translate(-me[0], -me[1]); c.globalAlpha = .92; c.drawImage(img, area.x[0], area.z[0], area.x[1] - area.x[0], area.z[1] - area.z[0]); c.restore();
   const g = c.createRadialGradient(0, 0, 0, 0, 0, s * .5); g.addColorStop(0, 'rgba(255,255,255,.26)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, s * .5, -Math.PI / 2 - half, -Math.PI / 2 + half); c.fill();
   const co = Math.cos(yaw), si = Math.sin(yaw), at = q => { const dx = q.x - me[0], dz = q.z - me[1]; return [(dx * co + dz * si) * m, (dz * co - dx * si) * m]; }, arrow = (z, col) => { c.beginPath(); c.moveTo(0, -8 * z); c.lineTo(5.5 * z, 6 * z); c.lineTo(0, 3 * z); c.lineTo(-5.5 * z, 6 * z); c.closePath(); c.lineWidth = 2.5 * z; c.strokeStyle = 'rgba(10,12,13,.8)'; c.stroke(); c.fillStyle = col; c.fill(); };
   for (const q of mates) { const [u, v] = at(q), r = s / 2 - 7 * k; c.save(); c.translate(Math.max(-r, Math.min(r, u)), Math.max(-r, Math.min(r, v))); c.rotate(Math.PI - q.yaw - yaw); arrow(k * .85, SIDES.ours); c.restore(); }   // someone of yours further away stays at the edge
   if (point) { const [u, v] = at(point); c.beginPath(); c.arc(u, v, point.r * m, 0, 7); c.fillStyle = point.col + '40'; c.fill(); c.lineWidth = 2 * k; c.strokeStyle = point.col; c.stroke(); }
-  for (const q of sensors) { const [u, v] = at({ x: q.p[0], z: q.p[2] }); c.beginPath(); c.arc(u, v, q.r * m, 0, 7); c.fillStyle = SIDES.ours + '1c'; c.fill(); c.lineWidth = 1.5 * k; c.strokeStyle = SIDES.ours + 'a0'; c.stroke(); c.beginPath(); c.arc(u, v, q.r * m * q.u, 0, 7); c.lineWidth = k; c.strokeStyle = SIDES.ours + Math.round(110 * (1 - q.u)).toString(16).padStart(2, '0'); c.stroke(); }
-  for (const q of pings) { const [u, v] = at({ x: q.p[0], z: q.p[2] }); c.beginPath(); c.arc(u, v, 4 * k, 0, 7); c.lineWidth = 2 * k; c.strokeStyle = q.foe ? SIDES.theirs : 'rgba(242,246,245,.6)'; c.stroke(); }
+  const device = (u, v, col, kind) => { c.save(); c.translate(u, v); c.scale(k, k); c.lineJoin = 'round'; c.lineCap = 'round'; const dark = 'rgba(10,12,13,.85)', P = new Path2D();
+    if (kind === 'bag') { P.rect(-2.3, -6.5, 4.6, 13); P.rect(-6.5, -2.3, 13, 4.6); } else if (kind === 'decoy') { P.arc(0, -3.6, 3.1, 0, 7); P.moveTo(-5.6, 6.5); P.arc(0, 6.5, 5.6, Math.PI, 0); P.closePath(); } else P.arc(0, 0, 2.3, 0, 7);
+    const W = new Path2D(); if (!kind) for (const r of [5, 8.4]) for (const a of [0, Math.PI]) { W.moveTo(r * Math.cos(a - .8), r * Math.sin(a - .8)); W.arc(0, 0, r, a - .8, a + .8); }
+    c.strokeStyle = dark; c.lineWidth = 3; c.stroke(P); c.lineWidth = 4.4; c.stroke(W); c.fillStyle = c.strokeStyle = col; c.fill(P); c.lineWidth = 1.9; c.stroke(W); c.restore(); };
+  for (const q of gear) { const [u, v] = at({ x: q.p[0], z: q.p[2] }); device(u, v, SIDES.ours, q.k); }
+  for (const q of sensors) { const [u, v] = at({ x: q.p[0], z: q.p[2] }); if (q.foe) { device(u, v, '#ff4a3d'); continue; } c.beginPath(); c.arc(u, v, q.r * m, 0, 7); c.fillStyle = SIDES.ours + '1c'; c.fill(); c.lineWidth = 1.5 * k; c.strokeStyle = SIDES.ours + 'a0'; c.stroke(); c.beginPath(); c.arc(u, v, q.r * m * q.u, 0, 7); c.lineWidth = k; c.strokeStyle = SIDES.ours + Math.round(110 * (1 - q.u)).toString(16).padStart(2, '0'); c.stroke(); device(u, v, SIDES.ours); }
+  for (const q of pings) if (q.sensor == null) { const [u, v] = at({ x: q.p[0], z: q.p[2] }); c.beginPath(); c.arc(u, v, 4 * k, 0, 7); c.lineWidth = 2 * k; c.strokeStyle = q.foe ? SIDES.theirs : 'rgba(242,246,245,.6)'; c.stroke(); }
   for (const q of foes) diamond(c, ...at(q), 6.5 * k, q.a);
   arrow(k, '#fff'); c.restore();
 }
@@ -10936,7 +10945,7 @@ function createMatch(env) {
     else if (m.t === 'in') { if (m.id === room.me) d.down = { t: 9, look: 0, who: null, bleed: 0, back: 0, want: true }; else if (who(m.id) && !T(m.id)) Object.assign(bring(who(m.id), d.spawns[0]), { dead: true, hp: 0, diedAt: -99, bleed: 0, back: 0 }); d.stats[m.id] ??= [0, 0, 0]; }   // somebody comes into the running round
     else if (m.t === 's') { const now = net.now(); for (const [id, at, ...q] of m.l) if (id !== room.me) T(id)?.track.put(at, q, now); else if (d.down && q[8] & 16) d.down.to = q.slice(0, 3); }
     else if (m.t === 'f' || m.t === 'n' || m.t === 'k') { const t = T(m.id); if (t) { t.safe = 0; t.track.add(m.at, m); } }
-    else if (m.t === 'gd' || m.t === 'gx') env.thing(m); else if (m.t === 'hl') { for (const [id, hp] of m.l) if (id === room.me) { if (!d.down) d.hp = hp; } else { const t = T(id); if (t && !t.dead) t.hp = hp - t.pend; } env.thing(m); }
+    else if (m.t === 'gd' || m.t === 'gx' || m.t === 'hd') env.thing(m); else if (m.t === 'hl') { for (const [id, hp] of m.l) if (id === room.me) { if (!d.down) d.hp = hp; } else { const t = T(id); if (t && !t.dead) t.hp = hp - t.pend; } env.thing(m); }
     else if (m.t === 'mk') env.ping(who(m.id), m); else if (m.t === 'pt') Object.assign(d.hold, m);
     else if (m.t === 'rev') { if (m.on) d.revs.set(m.by, { to: m.to, at: m.at }); else d.revs.delete(m.by); if (m.by === room.me && !m.on) d.asked = null; }
     else if (m.t === 'td') { if (m.to === room.me) { const was = d.held; d.held = m.on && !d.down ? { T: T(m.by), at: m.at } : null; if (d.held && !was) env.held(d.held.T); } if (m.by === room.me && !m.on) env.lost(); }
@@ -10985,7 +10994,7 @@ function createMatch(env) {
     helps(t) { const r = d?.revs?.get(t.pid); return r ? r.to === room.me ? 'you' : T(r.to) ?? null : null; },
     puller(t) { for (const [by, r] of d?.revs ?? []) if (r.to === t.pid) return T(by) ?? null; return null; },
     lies(t) { const s = (t.bleed - net.now()) / 1000; return t.mate && t.dead && s > 0 && d.phase === 'live' ? { s, help: helping(t.pid) } : null; },
-    self(dm, zone) { if (d?.phase === 'live' && !d.down) net.send({ t: 'self', r: d.n, dm, z: zone, at: net.now() }); }, thrown(k, p, v) { if (d && d.phase !== 'lobby') net.send({ t: 'n', r: d.n, k, at: +net.now().toFixed(1), p: p.map(q => +q.toFixed(3)), v: v.map(q => +q.toFixed(3)) }); }, swung() { net.send({ t: 'k', r: d.n, at: net.now() }); }, ping(p, foe) { net.send({ t: 'mk', r: d.n, p: p.map(q => +q.toFixed(2)), foe }); }, get playing() { return !!d && d.phase !== 'lobby'; }, get duel() { return duel(); },
+    self(dm, zone) { if (d?.phase === 'live' && !d.down) net.send({ t: 'self', r: d.n, dm, z: zone, at: net.now() }); }, thrown(k, p, v) { if (d && d.phase !== 'lobby') net.send({ t: 'n', r: d.n, k, at: +net.now().toFixed(1), p: p.map(q => +q.toFixed(3)), v: v.map(q => +q.toFixed(3)) }); }, swung() { net.send({ t: 'k', r: d.n, at: net.now() }); }, ping(p, foe, s) { net.send({ t: 'mk', r: d.n, p: p.map(q => +q.toFixed(2)), foe, s }); }, get playing() { return !!d && d.phase !== 'lobby'; }, get duel() { return duel(); },
     get tally() { return d && d.phase !== 'lobby' ? { scores: d.scores, stats: d.stats } : null; },
     get waits() { return waits(); }, get canSwap() { return canSwap(); }, get canStart() { return canStart(); }, /** The last thing the host changed: { text, again }, again = you had said that you were ready. */ get note() { return note; },
     get side() { return side(); }, get still() { return !!over || d?.phase === 'count' || !!finale(); }, get targets() { return d?.targets ?? []; }, get result() { return null; }, get state() { return d ?? { D, hp: 100, wounds: [], targets: [], t: 0 }; }, get down() { return d?.down; },
@@ -11370,6 +11379,9 @@ function fly(n, boxes, now, bounce) {
 }
 const SENSOR = { radius: 7, every: 1, mark: 2, last: 15 };
 const gateBox = ({ id, p, yaw }) => ({ x: p[0], y: p[1], z: p[2], hx: GEAR.gate.wide / 2, hz: GEAR.gate.deep / 2, h: GEAR.gate.tall, c: Math.cos(yaw), s: Math.sin(yaw), m: MAT.steel, gate: id });
+const TOSS = { push: [2, .15], up: 1.875, pull: 13.7, far: 5.5 };
+const tossTime = (f, p) => (TOSS.up + Math.sqrt(Math.max(0, TOSS.up ** 2 + 2 * TOSS.pull * (f[1] - p[1])))) / TOSS.pull;
+function tossed(f, p, t) { const k = t / tossTime(f, p); return k >= 1 ? p : [lerp(f[0], p[0], k), f[1] + TOSS.up * t - TOSS.pull * t * t / 2, lerp(f[2], p[2], k)]; }
 const decoyShot = (id, i) => { let t = 0; const [a, b] = GEAR.decoy.every; for (let k = 0; k <= i; k++) { const r = Math.sin(id * 12.9898 + k * 78.233) * 43758.5453; t += a + (b - a) * (r - Math.floor(r)); } return t; };
 const LEAN = { side: .33, drop: .05, view: .11, body: .50, hips: .07, rate: 11, rise: .5, near: 1.6, clear: 3 };
 const leaned = (yaw, k) => [-Math.cos(yaw) * LEAN.side * k, Math.sin(yaw) * LEAN.side * k];
@@ -11390,7 +11402,7 @@ const SUPPRESS = { full: [12, 100], from: .9, hip: .5, ads: .05, more: .2, heavy
 const PRESS = [[/Buck/, 1.5], [/^4\.6/, 3.5], [/^5\.7/, 6], [/^(9.19|\.45|\.40|7\.65)/, 8], [/^10/, 9], [/^\.44/, 12], [/^(7\.62.(51|54)|6\.[58])/, 15], [/^\.3(00 W|38)/, 20], [/^\.(416|375)/, 50]];
 const pressed = (w, far) => (w.id === 'miniscout' ? 12 : PRESS.find(q => q[0].test(w.cal))?.[1] ?? 10) / 100 * lerp(1, .1, clamp((far - SUPPRESS.full[0]) / (SUPPRESS.full[1] - SUPPRESS.full[0])));
 const GLINT = { from: 25, cone: .26, coated: .5 };
-function glint(p, d, eye) { const to = V.sub(eye, p), far = V.len(to), c = GLINT.cone, a = Math.acos(clamp(V.dot(to, d) / far, -1, 1)); return smooth((far - GLINT.from * .8) / (GLINT.from * .4)) * smooth(1 - (a - c * .35) / (c * .65)); }
+function glint(p, d, eye, c = GLINT.cone) { const to = V.sub(eye, p), far = V.len(to), a = Math.acos(clamp(V.dot(to, d) / far, -1, 1)); return smooth((far - GLINT.from * .8) / (GLINT.from * .4)) * smooth(1 - (a - c * .35) / (c * .65)); }
 const LADDER = { up: 2.3, fast: 3.3, down: 6, off: .42 };
 const local = (L, x, z) => { const c = Math.cos(L.yaw), s = Math.sin(L.yaw), dx = x - L.x, dz = z - L.z; return [dx * c - dz * s, dx * s + dz * c]; };
 function findLadder(list, p, w, { ahead = true, calm = true, sunk = false, v = [0, 0, 0] } = {}) { for (const L of list ?? []) { const [a, d] = local(L, p[0], p[2]), y = p[1] - L.y, s = Math.sin(L.yaw), c = Math.cos(L.yaw), g = w[0] * s + w[1] * c; if (Math.abs(a) > (g < 0 ? .75 : .5) || Math.abs(g) < .57 || Math.abs(a - d * (w[0] * c - w[1] * s) / g) > .36) continue;
@@ -11398,7 +11410,7 @@ function findLadder(list, p, w, { ahead = true, calm = true, sunk = false, v = [
 const onLadder = ({ L }, y, d = LADDER.off) => [L.x + d * Math.sin(L.yaw), L.y + y, L.z + d * Math.cos(L.yaw)];
 const ACT = { reload: 1, empty: 2, swap: 3, vault: 4, ladder: 5, help: 6, toss: 7, frag: 8, smoke: 9, flash: 10, shell: 11, bolt: 12, pump: 13, take: 14, taken: 15, defib: 16 };   // with defib, u = .9 of how far it is charged, and 1 as it goes off
 
-return { KIND_NAME, THROW, SMOKE, SENSOR, KNIFE, TAKE, SUPPRESS, pressed, HIDES, hurl, nade, fly, thick, smoked, blastDamage, blindFor, gateBox, decoyShot, pierce, FALL, fallClass, GLINT, glint, LADDER, findLadder, onLadder, lob, ACT, LEAN, leaned };
+return { KIND_NAME, THROW, SMOKE, SENSOR, KNIFE, TAKE, SUPPRESS, pressed, HIDES, hurl, nade, fly, thick, smoked, blastDamage, blindFor, gateBox, decoyShot, TOSS, tossTime, tossed, ACT, LEAN, pierce, FALL, fallClass, GLINT, glint, LADDER, findLadder, onLadder, lob, leaned };
 })();
 $m["action.js"] = (() => {
 const { M, V, clamp, lerp, smooth, damp } = $m["gl.js"];
@@ -11430,6 +11442,7 @@ function createAction(env) {
   function scan(q) {
     const [far, pan] = env.hear(q.p), ours = q.mine || q.mate, box = { boxes: env.world().boxes }, from = V.add(q.p, [0, .2, 0]); let found = false;
     if (ours) for (const T of env.targets()) if (T.body && !T.dead && !T.mate && V.len(V.sub(T.body.chest, from)) < SENSOR.radius && [T.body.chest, T.body.eye, [T.x, T.y + .3, T.z]].some(p => !trace(box, [], from, p)) && smoked(clouds, from, T.body.chest, env.now()) <= HIDES) { T.scan = 0; found = true; }
+    if (ours) for (const o of sensors) if (!o.mine && !o.mate) { const p = V.add(o.p, [0, .15, 0]); if (V.len(V.sub(p, from)) < SENSOR.radius && !trace(box, [], from, p)) { o.known = env.now() + SENSOR.mark * 1000; found = true; } }   // one of theirs shows on your map
     sfx.scan(far, pan, found); env.parts.push({ k: 1, p: V.add(q.p, [0, .075, 0]), v: [0, 1.2, 0], s: .016, t: 0, l: .16, c: ours ? [.7, 1.8, 3.4] : [3.4, .7, .4], a: 1, drag: 0 }); q.lit = 1;
   }
   function off(n) {
@@ -11461,7 +11474,7 @@ function createAction(env) {
     take(T) { if (hand) return false; hand = { k: 'take', t: 0, gone: 0, T }; rest = KNIFE.again; sfx.cloth(.16); return true; }, get taking() { return hand?.k === 'take' && hand.t < TAKE.out ? hand : null; },
     lose() { if (hand?.k === 'take' && hand.t < TAKE.lands) hand.t = TAKE.out; },
     swing() { if (hand || rest > 0) return false; hand = { k: 'knife', t: 0, gone: 0 }; rest = KNIFE.again; sfx.swing(1); env.swung(); return true; }, drop() { hand = null; },
-    thrown(m, mate, foe) { nades.push(Object.assign(nade(m.k, m.p, m.v, m.at, m.id), { mate, foe })); }, ping(o) { const i = pings.findIndex(q => q.by === o.by && q.foe === o.foe); if (i >= 0) pings.splice(i, 1); pings.push({ ...o, t: 0 }); if (o.foe) sfx.ping(true); },
+    thrown(m, mate, foe) { nades.push(Object.assign(nade(m.k, m.p, m.v, m.at, m.id), { mate, foe })); }, ping(o) { const i = pings.findIndex(q => q.by === o.by && q.foe === o.foe); if (i >= 0) pings.splice(i, 1); pings.push({ ...o, t: 0 }); if (o.foe) sfx.ping(true); if (o.sensor != null) { const q = sensors.find(q => !q.mine && !q.mate && q.by === o.sensor); if (q) q.known = Infinity; } },
     passed(b, a, q, shaken) { if (b.heard) return; const e = env.eye(), d = V.sub(q, a), L = V.dot(d, d) || 1, u = clamp(V.dot(V.sub(e, a), d) / L), c = V.add(a, V.mul(d, u)), far = V.len(V.sub(c, e)); if (u <= 0 || u >= 1 && V.dot(d, V.sub(e, q)) > 0) return; b.heard = true; if (far < SUPPRESS.near) { const [, pan] = env.hear(c); sfx.whip(far, pan); if (far < 1.3) missed([b.foe.x, b.foe.z]); } if (shaken) { sup = Math.min(1, sup + pressed(b.w, far)); supT = 0; } },
     hides: (a, b) => smoked(clouds, a, b, env.now()) > HIDES,
     step(dt, held, isDown) {
@@ -11497,7 +11510,7 @@ function createAction(env) {
       if (own?.gear) { c.globalAlpha = own.gear.n !== 0 ? 1 : .35; c.font = `600 ${Math.round(14 * k)}px "Segoe UI"`; const w = own.nades ? c.measureText(`${KIND_NAME[pick]} 0`).width + 18 * k : 0; text(own.gear.n === null ? own.gear.name : `${own.gear.name} ${own.gear.n}`, W - 44 * k - w, H - 118 * k, 14, '#f2f6f5', 'right'); c.globalAlpha = 1; }
       if (own?.nades) { c.globalAlpha = stock[pick] ? 1 : .35; text(`${KIND_NAME[pick]} ${stock[pick] ?? 0}`, W - 44 * k, H - 118 * k, 14, '#f2f6f5', 'right'); c.globalAlpha = 1; }
       for (const q of pings) if (!q.foe) { const s = at(q.p, true), a = clamp((1 - q.t / PING.place) * 4) * clamp(q.t * 9) * .6; c.globalAlpha = a; c.fillStyle = '#f2f6f5'; c.beginPath(); c.arc(s[0], s[1], 2.6 * k, 0, 7); c.fill(); text(`${Math.round(s[2])} m`, s[0], s[1] - 8 * k, 11, '#f2f6f5'); c.globalAlpha = 1; }
-      for (const q of pings) if (q.foe) { const s = at(q.p, true), u = q.t / PING.foe, col = SIDES.theirs; c.globalAlpha = clamp((1 - u) * 5) * clamp(q.t * 9); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 2.2 * k; const r = (6 + 6 * Math.max(0, 1 - q.t * 4)) * k; c.beginPath(); c.moveTo(s[0], s[1] - r); c.lineTo(s[0] + r, s[1]); c.lineTo(s[0], s[1] + r); c.lineTo(s[0] - r, s[1]); c.closePath(); c.stroke(); c.beginPath(); c.arc(s[0], s[1], 2 * k, 0, 7); c.fill(); text(`Enemy  ${Math.round(s[2])} m`, s[0], s[1] - 12 * k, 12, col); text(q.name ?? '', s[0], s[1] + 24 * k, 12, 'rgba(242,246,245,.85)'); c.globalAlpha = 1; }
+      for (const q of pings) if (q.foe) { const s = at(q.p, true), u = q.t / PING.foe, col = SIDES.theirs; c.globalAlpha = clamp((1 - u) * 5) * clamp(q.t * 9); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 2.2 * k; const r = (6 + 6 * Math.max(0, 1 - q.t * 4)) * k; c.beginPath(); c.moveTo(s[0], s[1] - r); c.lineTo(s[0] + r, s[1]); c.lineTo(s[0], s[1] + r); c.lineTo(s[0] - r, s[1]); c.closePath(); c.stroke(); c.beginPath(); c.arc(s[0], s[1], 2 * k, 0, 7); c.fill(); text(`Enemy${q.sensor != null ? ' sensor' : ''}  ${Math.round(s[2])} m`, s[0], s[1] - 12 * k, 12, col); text(q.name ?? '', s[0], s[1] + 24 * k, 12, 'rgba(242,246,245,.85)'); c.globalAlpha = 1; }
       const e = env.eye(), d = env.look(); drawFrags(c, W, H, k, down ? [] : nades.filter(n => n.k === 'frag' && !n.mate && (!n.mine || n.hit) && V.len(V.sub(n.p, e)) < 12), at, e, Math.atan2(d[0], -d[2]), n => n.arm ? clamp(1 - (n.t - n.arm) / THROW.fuse.frag) : 1);
       c.globalAlpha = 1; for (const q of fading('lying', lying, q => q.T)) { c.globalAlpha = q.a; const s = at([q.T.x, q.T.y + .7, q.T.z], true), z = 9 * k; c.fillStyle = 'rgba(12,16,18,.7)'; c.beginPath(); c.arc(s[0], s[1], 15 * k, 0, 7); c.fill(); c.fillStyle = q.help ? '#8ec5ff' : '#ffcd50'; c.fillRect(s[0] - z, s[1] - z / 3, 2 * z, z * 2 / 3); c.fillRect(s[0] - z / 3, s[1] - z, z * 2 / 3, 2 * z); text(`${q.T.name}  ${Math.ceil(q.s)}`, s[0], s[1] - 21 * k, 13, SIDES.ours); if (s[2] > 3) text(`${Math.round(s[2])} m`, s[0], s[1] + 30 * k, 12, 'rgba(242,246,245,.85)'); }
       const ask = saving ? { saving, name: saving.T?.name ?? '', held: env.holds() } : help ? { name: help.name, held: env.holds() } : null;
@@ -11663,69 +11676,6 @@ function createFx(env) {
 }
 
 return { createFx };
-})();
-$m["gadgets.js"] = (() => {
-const { V, clamp } = $m["gl.js"];
-const { mesher, MAT, floorAt, trace, toLocal } = $m["world.js"];
-const { stand } = $m["props.js"];
-const { gateBox, decoyShot, blastDamage, SENSOR } = $m["gear.js"];
-const { GEAR } = $m["online/rules.mjs"];
-const { SIDES } = $m["map.js"];
-
-const OURS = [.20, .46, .95], THEIRS = [.95, .16, .10], rnd = (a, b) => a + (b - a) * Math.random();
-const SHAPE = { sensor: [.08, .14], bag: [.17, .27] };
-function createGadgets(env) {
-  const list = [], pend = new Map(); let stock = 0;
-  const gate = (m, q) => {
-    const G = GEAR.gate, T = stand(...q.p, q.yaw), w = G.wide / 2, h = G.tall, b = m.look.block, white = [.80, .81, .79], dark = [.17, .19, .20], col = q.ours ? OURS : THEIRS;
-    b(T, [0, h / 2 - .01, 0], [w - .04, h / 2 - .07, .018], MAT.steel, dark, { b: .006 }); for (const y of [.075, h - .045]) b(T, [0, y, 0], [w, .032, .042], MAT.steel, white, { b: .010 }); for (const s of [-1, 1]) { b(T, [s * (w - .03), h / 2, 0], [.034, h / 2, .044], MAT.steel, white, { b: .010 }); b(T, [s * (w - .20), .03, 0], [.035, .03, .26], MAT.steel, dark, { b: .010 }); }
-    for (let i = 1; i < 11; i++) for (const s of [-1, 1]) b(T, [-w + i * G.wide / 11, h / 2, s * .030], [.014, h / 2 - .08, .010], MAT.steel, white, { b: .005 }); for (const s of [-1, 1]) b(T, [0, h - .045, s * .044], [w - .16, .009, .003], MAT.glow, col, { b: .001 });
-    m.boxes.push(gateBox(q)); };
-  const bag = (m, q) => {
-    const T = stand(...q.p, q.yaw), b = m.look.block, green = [.23, .26, .19], strap = [.10, .11, .09], col = q.ours ? OURS : THEIRS; b(T, [0, .15, 0], [.27, .15, .17], MAT.sand, green, { b: .05 }); b(T, [0, .315, 0], [.25, .02, .15], MAT.sand, strap, { b: .015 });
-    for (const s of [-1, 1]) { b(T, [s * .15, .16, 0], [.022, .165, .178], MAT.sand, strap, { b: .01 }); b(T, [0, .15, s * .171], [.075, .024, .006], MAT.glow, col, { b: .001 }); b(T, [0, .15, s * .171], [.024, .075, .006], MAT.glow, col, { b: .001 }); } };
-  function build() { const l = list.filter(q => q.k !== 'decoy'); if (!l.length) return env.cover(null); const m = mesher(); for (const q of l) (q.k === 'gate' ? gate : bag)(m, q); env.cover({ verts: new Float32Array(m.pos), index: new Uint32Array(m.idx), boxes: m.boxes }); }
-  const mid = q => V.add(q.p, [0, q.k === 'gate' ? GEAR.gate.tall * .6 : q.k === 'decoy' ? .8 : SHAPE[q.k][0], 0]), clear = (a, b) => !trace({ boxes: env.all() }, [], a, b);
-  const theirs = () => [...list.filter(q => !q.ours), ...env.sensors().filter(q => !q.mine && !q.mate).map(q => ({ id: `s${q.by}`, k: 'sensor', p: q.p }))];
-  const hit = (id, dm) => { if (dm > 0 && theirs().some(q => q.id === id)) { pend.set(id, (pend.get(id) ?? 0) + dm); env.hit(); } };
-  function crumble(k, p, shot) { const [far, pan] = env.hear(p); if (shot) env.sfx.impact(far, true, pan, false); else env.sfx.cloth(.05); for (let i = 0; i < (shot ? 12 : 4); i++) env.parts.push({ k: 0, p: V.add(p, [rnd(-.3, .3), rnd(0, k === 'sensor' ? .1 : .8), rnd(-.3, .3)]), v: [rnd(-1.4, 1.4), rnd(.2, 2), rnd(-1.4, 1.4)], s: .07, g: .6, t: 0, l: rnd(.3, .7), c: [.42, .42, .42], a: .5, drag: 3 });
-    if (shot) for (let i = 0; i < 6; i++) env.parts.push({ k: 1, p: V.add(p, [0, .1, 0]), v: [rnd(-3, 3), rnd(1, 4), rnd(-3, 3)], s: .012, t: 0, l: rnd(.12, .3), c: [4, 2.4, .8], a: 1, drag: 1, grav: true }); }
-  function spot(k, far) {
-    const { p, yaw, eye } = env.me(), f = [Math.sin(yaw), Math.cos(yaw)], w = k === 'gate' ? GEAR.gate.wide / 2 : .3, boxes = env.all(), low = [eye[0], p[1] + .6, eye[2]];
-    for (const d of far ? steps(k, far) : k === 'gate' ? [1.2, 1, .8] : [1, .75, .55]) { const x = p[0] + f[0] * d, z = p[2] + f[1] * d, y = floorAt(boxes, x, z, p[1]), at = [x, y + .6, z], ends = [-1, 1].map(s => [x + s * w * f[1], y + .6, z - s * w * f[0]]); if (Math.abs(y - p[1]) > .6 || !clear(low, at) || ends.some(e => !clear(at, e) || Math.abs(floorAt(boxes, e[0], e[2], y) - y) > .3)) continue;
-      if (env.targets().some(T => { if (T.dead) return false; const [u, v] = toLocal({ x, z, c: Math.cos(yaw), s: Math.sin(yaw) }, T.x, T.z); return Math.abs(T.y - y) < 1.5 && Math.abs(u) < w + .3 && Math.abs(v) < .45; })) continue; return [x, y, z]; }
-    return null; }
-  const NEAR = { gate: .8, decoy: .55 }, FAR = 3, steps = (k, far) => { const l = []; for (let d = far; d > NEAR[k]; d -= .1) l.push(d); return [...l, NEAR[k]]; };
-  const aimed = k => { const { p, eye } = env.me(), d = env.look(), m = Math.hypot(d[0], d[2]); return clamp(d[1] < -.05 ? (eye[1] - p[1]) * m / -d[1] : FAR, NEAR[k], FAR); };
-  const looks = {}, model = ok => looks[ok] ??= (() => { const m = mesher(), b = m.look.block, c = ok ? [.24, .66, 1] : [1, .16, .10]; m.look.block = (T, p, h, _, __, o) => b(T, p, h, MAT.glow, c, o); try { gate(m, { p: [0, 0, 0], yaw: 0, ours: true, id: 0 }); } finally { m.look.block = b; } return { verts: new Float32Array(m.pos), index: new Uint32Array(m.idx) }; })(); let dummy = null;
-  const api = {
-    ghost(k) {
-      const at = spot(k, aimed(k)), { p, yaw } = env.me(), d = aimed(k), x = p[0] + Math.sin(yaw) * d, z = p[2] + Math.cos(yaw) * d, q = { k, ok: !!at, p: at ?? [x, floorAt(env.all(), x, z, p[1]), z], yaw }; if (k === 'gate') return { ...q, look: model(q.ok) };
-      if (dummy?.team !== env.team()) dummy = Object.assign(env.figure({ ...q, by: null, id: 0, ours: true, mine: true }), { team: env.team() }); const T = dummy; Object.assign(T, { x: q.p[0], y: q.p[1], z: q.p[2], yaw }); T.body.pose({ x: T.x, y: T.y, z: T.z, yaw, pitch: 0, vx: 0, vz: 0, c: 1, aim: true, air: 0, dead: false, kick: 0, from: 0 }, .02); return { ...q, T }; },
-    list, get stock() { return stock; }, fill(on) { stock = on ? 1 : 0; },
-    clear() { pend.clear(); if (list.length) { list.length = 0; build(); } },
-    place(k) { if (!stock) return false; const at = spot(k, k === 'bag' ? 0 : aimed(k)); if (!at) { env.say('No room for it here'); return false; } const m = { t: 'gd', k, p: at.map(v => +v.toFixed(3)), yaw: +env.me().yaw.toFixed(4) }; if (env.tryout()) { for (const q of [...list]) api.take({ t: 'gx', id: q.id, why: 'new' }); api.take({ ...m, id: Math.floor(env.now()) % 9973 + 1, by: null, at: env.now(), hp: 1, left: GEAR.bag.pool }); } else { stock = 0; env.send(m); } return true; },
-    take(m) {
-      if (m.t === 'gd') { const who = m.by == null ? 'me' : env.side(m.by), q = { ...m, ours: who !== 'foe', mine: who === 'me', i: 0 }; if (q.mine && m.by != null) stock = 0; if (q.k === 'decoy') { q.T = env.figure(q); while (q.at + decoyShot(q.id, q.i) * 1000 < env.now()) q.i++; } list.push(q); if (q.k !== 'decoy') build(); const [far, pan] = env.hear(q.p); if (far < 14) env.sfx.impact(far + 2, q.k === 'gate', pan, true); }
-      else if (m.t === 'hl') { const q = list.find(q => q.id === m.id); if (q) q.left = m.left; }
-      else if (m.t === 'gx') { pend.delete(m.id); const shot = m.why === 'shot'; if (typeof m.id === 'string') { const by = +m.id.slice(1), q = env.sensors().find(q => env.side(by) === 'me' ? q.mine : q.by === by); if (shot) { if (q) crumble('sensor', q.p, true); env.unsense(by); } return; }
-        const i = list.findIndex(q => q.id === m.id); if (i < 0) return; const [q] = list.splice(i, 1); if (q.k !== 'decoy') build(); crumble(q.k, q.p, shot); if (q.k === 'decoy' && shot && q.ours) { const T = env.targets().find(T => T.pid === m.by); if (T && !T.dead) T.scan = SENSOR.mark - GEAR.decoy.tell; } } },   // whoever fell for a decoy of yours is shown to you
-    meets(a, b) { const d = V.sub(b, a), L = V.dot(d, d) || 1; let best = null; for (const q of theirs()) { const s = SHAPE[q.k]; if (!s) continue; const u = clamp(V.dot(V.sub(mid(q), a), d) / L), p = V.add(a, V.mul(d, u)); if (V.len(V.sub(p, mid(q))) < s[1] && (!best || u < best.u)) best = { u, p, id: q.id }; } return best; },
-    hit, /** The decoys of the other side, to be shot at like people. */ get dummies() { return list.filter(q => q.T && !q.ours).map(q => q.T); }, get figures() { return list.flatMap(q => q.T ?? []); },
-    blast(p) { const from = V.add(p, [0, .15, 0]); for (const q of theirs()) { const m = mid(q), d = V.len(V.sub(m, from)); if (q.k !== 'gate') { if (clear(from, m)) hit(q.id, blastDamage(d)); continue; } const n = V.mul(V.norm([from[0] - m[0], 0, from[2] - m[2]]), .25); if (clear(from, V.add(m, n))) hit(q.id, 2 * blastDamage(Math.max(0, d - .5))); } },
-    stab(eye, d, reach) { const b = V.add(eye, V.mul(d, reach)), h = trace({ boxes: env.all() }, api.dummies, eye, b), q = api.meets(eye, h ? h.p : b), id = q?.id ?? h?.box?.gate ?? h?.target?.gid; if (id == null) return false; hit(id, 100); return true; },
-    step(dt) {
-      for (const [id, dm] of pend) env.send({ t: 'gh', id, dm: Math.round(dm * 10) / 10 }); pend.clear();
-      for (const q of list) if (q.T) { const T = q.T; T.t += dt; T.flash = Math.max(0, (T.flash ?? 0) - dt / .045); if (env.now() > q.at + decoyShot(q.id, q.i) * 1000) { q.i++; env.shoot(T); } env.watch(T, dt); } },
-    draw(c, W, H, k, at) {
-      const { eye } = env.me(), l = [...list.filter(q => q.k !== 'gate' && (q.ours || q.k !== 'decoy')).map(q => ({ p: q.p, up: q.k === 'decoy' ? 1.45 : .62, ours: q.ours, text: `${q.ours ? '' : 'Enemy '}${q.ours ? GEAR[q.k].name : GEAR[q.k].name.toLowerCase()}${q.k === 'bag' && q.ours ? `  ${Math.ceil(q.left)}` : ''}` })), ...env.sensors().map(q => { const ours = !!(q.mine || q.mate); return { p: q.p, up: .42, ours, text: ours ? 'Sensor' : 'Enemy sensor' }; })];
-      c.save(); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 4 * k; c.font = `600 ${Math.round(13 * k)}px "Segoe UI"`;
-      for (const q of l) { const m = V.add(q.p, [0, .12, 0]), far = V.len(V.sub(m, eye)); if (far > 14 || !clear(eye, m)) continue; const s = at(V.add(q.p, [0, q.up, 0])); if (!s) continue; c.globalAlpha = clamp((14 - far) / 3) * .9; c.fillStyle = q.ours ? SIDES.ours : SIDES.theirs; c.fillText(q.text, s[0], s[1]); const y = s[1] + 9 * k, r = 4 * k; c.beginPath(); if (q.ours) c.arc(s[0], y, r * .8, 0, 7); else { c.moveTo(s[0] - r, y - r * .8); c.lineTo(s[0] + r, y - r * .8); c.lineTo(s[0], y + r); c.closePath(); } c.fill(); }
-      c.restore(); } };
-  return api;
-}
-
-return { createGadgets };
 })();
 $m["footing.js"] = (() => {
 const { M, clamp, lerp, smooth } = $m["gl.js"];
@@ -12487,7 +12437,115 @@ function capsule(a, d, A, B, r) {
   for (const c of [A, B]) { const o = V.sub(a, c), k = V.dot(o, d), q = k * k - dd * (V.dot(o, o) - r * r); if (q >= 0) take((-k - Math.sqrt(q)) / dd, c); } return best;
 }
 
-return { loadSoldier, createBody };
+return { hitCaps, loadSoldier, createBody };
+})();
+$m["dummy.js"] = (() => {
+const { M, V } = $m["gl.js"];
+const { MAT } = $m["world.js"];
+const { stand } = $m["props.js"];
+const { hitCaps } = $m["soldier.js"];
+const POSES = [
+  { h: 1.495, elbow: -.25, trunk: [[0, .90, -.02], [0, 1.45, 0]], legs: [[[-.10, .92, -.02], [-.13, .48, -.05], [-.16, .08, -.20]], [[.10, .92, -.02], [.13, .49, .10], [.15, .08, .14]]], pole: [.95, -.14] },
+  { h: .905, elbow: -.23, trunk: [[0, .36, -.16], [0, .86, 0]], legs: [[[-.10, .40, -.16], [-.14, .08, .12], [-.14, .09, -.34]], [[.10, .40, -.16], [.15, .47, .25], [.15, .08, .22]]], pole: [.50, -.28] },
+  { h: .225, elbow: -.155, trunk: [[0, .135, -.52], [0, .17, .02]], legs: [[[-.09, .12, -.50], [-.15, .09, -.90], [-.19, .07, -1.28]], [[.09, .12, -.50], [.15, .09, -.90], [.19, .07, -1.28]]] }];
+const SIDE = -.07, SHOULDER = .20;
+const LONG = 1.35;
+function dummyLook(m, q, col) {
+  const P = POSES[q.st], T = stand(...q.p, q.yaw), { lathe, block, skin } = m.look, H = P.h, CLOTH = [.33, .35, .25], VEST = [.20, .21, .16], FOAM = [.66, .57, .42], BLACK = [.09, .09, .10], limb = (a, b, r, s, c) => lathe(T, a, b, [[0, r * .8], [.12, r], [.88, s], [1, s * .8]], 10, MAT.sand, c);
+  const [lo, hi] = P.trunk, along = V.norm(V.sub(hi, lo)), L = V.len(V.sub(hi, lo)), out = V.cross([1, 0, 0], along), hull = (rows, c) => skin(T, rows.map(([t, w, d]) => Array.from({ length: 15 }, (_, j) => { const a = j / 14 * 6.28319, o = V.add(lo, V.mul(along, t * L)); return V.add(o, V.add([Math.cos(a) * w, 0, 0], V.mul(out, Math.sin(a) * d))); })), MAT.sand, c);
+  hull([[-.06, .13, .09], [.04, .172, .115], [.30, .158, .108], [.65, .192, .125], [.90, .198, .112], [1, .15, .085], [1.04, .07, .06]], CLOTH); hull([[.34, .172, .128], [.42, .186, .140], [.84, .202, .142], [.90, .190, .126]], VEST); hull([[.50, .190, .144], [.58, .194, .146]], col);
+  const head = [-.03, H + .075, .09], neck = V.add(hi, [0, .01, .01]); limb(neck, V.add(head, [0, -.06, -.03]), .058, .054, FOAM); lathe(T, V.add(head, [0, -.125, 0]), V.add(head, [0, .125, 0]), [[0, .04], [.10, .068], [.30, .086], [.60, .094], [.82, .076], [1, .03]], 14, MAT.sand, FOAM); block(T, V.add(head, [0, -.015, .088]), [.004, .085, .008], MAT.sand, [.25, .20, .14], { b: .002 });
+  lathe(T, V.add(head, [0, .050, 0]), V.add(head, [0, .150, 0]), [[0, .160], [.10, .158], [.14, .104], [.75, .096], [1, .06]], 16, MAT.sand, VEST);
+  for (const s of [-1, 1]) { const a = [s * SHOULDER, H - .105, 0], e = s < 0 ? [-.28, H + P.elbow, .13] : [.15, H + P.elbow, .32], h = s < 0 ? [SIDE - .01, H - .05, .33] : [SIDE + .03, H - .035, .60]; limb(a, e, .064, .050, CLOTH); limb(e, h, .050, .038, CLOTH); limb(V.lerp(a, e, .30), V.lerp(a, e, .55), .068, .066, col); limb(V.lerp(e, h, .88), V.add(h, [0, .005, .05]), .044, .036, FOAM); }
+  for (const [a, k, f] of P.legs) { limb(a, k, .088, .064, CLOTH); limb(k, f, .066, .050, CLOTH); const flat = q.st === 2, kneel = q.st === 1 && a[0] < 0; block(T, V.add(f, flat || kneel ? [0, 0, -.05] : [0, -.03, .05]), flat || kneel ? [.045, .07, .05] : [.046, .05, .13], MAT.sand, BLACK, { b: .02 }); }
+  if (P.pole) { const [y, z] = P.pole; lathe(T, [0, .0, z], [0, y, z], [[0, .018], [1, .018]], 10, MAT.steel, [.40, .41, .42]); lathe(T, [0, y - .02, z], [0, y - .02, z + .14], [[0, .015], [1, .015]], 8, MAT.steel, [.40, .41, .42]); lathe(T, [0, 0, z], [0, .025, z], [[0, .24], [.6, .24], [1, .22]], 20, MAT.steel, [.22, .23, .24]); }
+  const G = (x, y, z) => [SIDE + x, H + y, z], GUN = [.15, .16, .14]; block(T, G(0, -.035, .17), [.020, .050, .11], MAT.sand, GUN, { b: .010 }); block(T, G(0, .012, .20), [.017, .016, .07], MAT.sand, BLACK, { b: .006 }); block(T, G(0, -.015, .44), [.022, .032, .18], MAT.sand, GUN, { b: .010 }); block(T, G(0, -.085, .31), [.015, .045, .020], MAT.sand, BLACK, { b: .006 }); block(T, G(0, -.072, .42), [.013, .035, .035], MAT.sand, BLACK, { b: .005 }); block(T, G(0, -.018, .70), [.021, .022, .10], MAT.sand, GUN, { b: .010 });
+  lathe(T, G(0, 0, .60), G(0, 0, 1.12), [[0, .015], [1, .011]], 10, MAT.sand, BLACK); lathe(T, G(0, 0, 1.10), G(0, 0, 1.20), [[0, .016], [1, .016]], 10, MAT.sand, BLACK); lathe(T, G(0, .065, .27), G(0, .065, .60), [[0, .021], [.20, .021], [.30, .015], [.62, .015], [.76, .027], [1, .027]], 14, MAT.sand, BLACK); lathe(T, G(0, .065, .598), G(0, .065, .603), [[0, .023], [1, .023]], 14, MAT.glow, [.10, .20, .26]); for (const z of [.38, .46]) block(T, G(0, .034, z), [.012, .022, .009], MAT.sand, BLACK, { b: .003 });
+  if (q.st === 2) for (const s of [-1, 1]) lathe(T, G(0, -.03, .78), [SIDE + s * .11, 0, .82], [[0, .007], [1, .007]], 6, MAT.sand, BLACK);
+}
+function dummyBody(q) {
+  const P = POSES[q.st], at = M.chain(M.t(...q.p), M.ry(q.yaw)), head = [-.03, P.h + .075, .09], [lo, hi] = P.trunk, caps = [[0, V.add(head, [0, -.04, 0]), V.add(head, [0, .05, 0]), .095, 'head'], [0, V.add(lo, V.mul(V.sub(hi, lo), .15)), V.add(lo, V.mul(V.sub(hi, lo), .82)), .155, 'chest'], ...P.legs.flatMap(([a, k, f]) => [[0, a, k, .080, 'legs'], [0, k, f, .062, 'legs']])];
+  return { gun: M.chain(at, M.t(SIDE, P.h, 0), M.ry(Math.PI)), chest: M.pt(at, V.lerp(lo, hi, .75)), eye: M.pt(at, head), hit: (a, b, noArms) => hitCaps(caps, [at], a, b, noArms) };
+}
+const MUZZLE = [0, 0, -1.22], LENS = [0, .065, -.64];
+
+return { dummyLook, LONG, dummyBody, MUZZLE, LENS };
+})();
+$m["gadgets.js"] = (() => {
+const { V, clamp } = $m["gl.js"];
+const { mesher, MAT, floorAt, trace, toLocal } = $m["world.js"];
+const { stand } = $m["props.js"];
+const { gateBox, decoyShot, blastDamage, SENSOR, TOSS, tossTime, tossed } = $m["gear.js"];
+const { dummyLook, LONG } = $m["dummy.js"];
+const { GEAR } = $m["online/rules.mjs"];
+const { SIDES } = $m["map.js"];
+
+const OURS = [.20, .46, .95], THEIRS = [.95, .16, .10], rnd = (a, b) => a + (b - a) * Math.random();
+const SHAPE = { sensor: [.08, .14], bag: [.17, .27] };
+function createGadgets(env) {
+  const list = [], pend = new Map(); let stock = 0;
+  const gate = (m, q) => {
+    const G = GEAR.gate, T = stand(...q.p, q.yaw), w = G.wide / 2, h = G.tall, b = m.look.block, white = [.80, .81, .79], dark = [.17, .19, .20], col = q.ours ? OURS : THEIRS;
+    b(T, [0, h / 2 - .01, 0], [w - .04, h / 2 - .07, .018], MAT.steel, dark, { b: .006 }); for (const y of [.075, h - .045]) b(T, [0, y, 0], [w, .032, .042], MAT.steel, white, { b: .010 }); for (const s of [-1, 1]) { b(T, [s * (w - .03), h / 2, 0], [.034, h / 2, .044], MAT.steel, white, { b: .010 }); b(T, [s * (w - .20), .03, 0], [.035, .03, .26], MAT.steel, dark, { b: .010 }); }
+    for (let i = 1; i < 11; i++) for (const s of [-1, 1]) b(T, [-w + i * G.wide / 11, h / 2, s * .030], [.014, h / 2 - .08, .010], MAT.steel, white, { b: .005 }); for (const s of [-1, 1]) b(T, [0, h - .045, s * .044], [w - .16, .009, .003], MAT.glow, col, { b: .001 });
+    m.boxes.push(gateBox(q)); };
+  const bag = (m, q) => {
+    const T = stand(...q.p, q.yaw), b = m.look.block, green = [.23, .26, .19], strap = [.10, .11, .09], col = q.ours ? OURS : THEIRS; b(T, [0, .15, 0], [.27, .15, .17], MAT.sand, green, { b: .05 }); b(T, [0, .315, 0], [.25, .02, .15], MAT.sand, strap, { b: .015 });
+    for (const s of [-1, 1]) { b(T, [s * .15, .16, 0], [.022, .165, .178], MAT.sand, strap, { b: .01 }); b(T, [0, .15, s * .171], [.075, .024, .006], MAT.glow, col, { b: .001 }); b(T, [0, .15, s * .171], [.024, .075, .006], MAT.glow, col, { b: .001 }); } };
+  const dummy = (m, q) => dummyLook(m, q, q.ours ? [.16, .30, .55] : [.52, .15, .11]), MAKE = { gate, bag, decoy: dummy };
+  function build() { const l = list.filter(q => !q.fly); if (!l.length) return env.cover(null); const m = mesher(); for (const q of l) MAKE[q.k](m, q); env.cover({ verts: new Float32Array(m.pos), index: new Uint32Array(m.idx), boxes: m.boxes }); }
+  let mine = null; const where = q => q.fly ? tossed(q.f, q.p, (env.now() - q.fly) / 1000) : q.p;
+  const mid = q => q.T ? q.T.body.chest : V.add(where(q), [0, q.k === 'gate' ? GEAR.gate.tall * .6 : SHAPE[q.k][0], 0]), clear = (a, b) => !trace({ boxes: env.all() }, [], a, b);
+  const theirs = () => [...list.filter(q => !q.ours), ...env.sensors().filter(q => !q.mine && !q.mate).map(q => ({ id: `s${q.by}`, k: 'sensor', p: q.p }))];
+  const open = () => [...theirs(), ...list.filter(q => q.ours && q.k !== 'bag')];
+  const hit = (id, dm) => { const q = dm > 0 && open().find(q => q.id === id); if (!q) return; if (env.tryout()) { env.hit(); if ((q.hp -= dm) <= 0) api.take({ t: 'gx', id, why: 'shot' }); } else { pend.set(id, (pend.get(id) ?? 0) + dm); env.hit(); } };
+  function crumble(k, p, shot) { const [far, pan] = env.hear(p); if (shot) env.sfx.impact(far, true, pan, false); else env.sfx.cloth(.05); for (let i = 0; i < (shot ? 12 : 4); i++) env.parts.push({ k: 0, p: V.add(p, [rnd(-.3, .3), rnd(0, k === 'sensor' ? .1 : .8), rnd(-.3, .3)]), v: [rnd(-1.4, 1.4), rnd(.2, 2), rnd(-1.4, 1.4)], s: .07, g: .6, t: 0, l: rnd(.3, .7), c: [.42, .42, .42], a: .5, drag: 3 });
+    if (shot) for (let i = 0; i < 6; i++) env.parts.push({ k: 1, p: V.add(p, [0, .1, 0]), v: [rnd(-3, 3), rnd(1, 4), rnd(-3, 3)], s: .012, t: 0, l: rnd(.12, .3), c: [4, 2.4, .8], a: 1, drag: 1, grav: true }); }
+  function spot(k, far) {
+    const { p, yaw, eye } = env.me(), f = [Math.sin(yaw), Math.cos(yaw)], w = k === 'gate' ? GEAR.gate.wide / 2 : .3, boxes = env.all(), low = [eye[0], p[1] + .6, eye[2]];
+    for (const d of far ? steps(k, far) : [1, .75, .55]) { const x = p[0] + f[0] * d, z = p[2] + f[1] * d, y = floorAt(boxes, x, z, p[1]), at = [x, y + .6, z], ends = [-1, 1].map(s => [x + s * w * f[1], y + .6, z - s * w * f[0]]); if (Math.abs(y - p[1]) > .6 || !clear(low, at) || ends.some(e => !clear(at, e) || Math.abs(floorAt(boxes, e[0], e[2], y) - y) > .3)) continue;
+      if (env.targets().some(T => { if (T.dead) return false; const [u, v] = toLocal({ x, z, c: Math.cos(yaw), s: Math.sin(yaw) }, T.x, T.z); return Math.abs(T.y - y) < 1.5 && Math.abs(u) < w + .3 && Math.abs(v) < .45; })) continue; return [x, y, z]; }
+    return null; }
+  function toss() {
+    const { p, yaw, eye, v } = env.me(), boxes = env.all(), d = [Math.sin(yaw), Math.cos(yaw)], hand = [eye[0] + d[0] * .45, Math.max(eye[1] - .70, p[1] + .2), eye[2] + d[1] * .45], f = clear(eye, hand) ? hand : [eye[0], hand[1], eye[2]], run = v[0] * d[0] + v[2] * d[1], on = Math.max(.9, run * (run > 0 ? 1 + TOSS.push[1] : 1) + TOSS.push[0]), over = v[0] * d[1] - v[2] * d[0], go = [d[0] * on + d[1] * over, d[1] * on - d[0] * over], sp = Math.hypot(...go), n = go.map(q => q / sp);
+    const land = m => { const x = f[0] + n[0] * m, z = f[2] + n[1] * m; return [x, floorAt(boxes, x, z, p[1]), z]; }; let far = .7; for (let i = 0; i < 3; i++) far = Math.min(TOSS.far, sp * tossTime(f, land(far)));
+    for (let m = far; m > .2; m -= .15) { const q = land(m), T = tossTime(f, q), up = V.add(q, [0, .2, 0]); if (q[1] - p[1] > .6 || p[1] - q[1] > 5) continue; let a = f, ok = true; for (let i = 1; i <= 6 && ok; i++) { const b = V.add(tossed(f, q, T * i / 6), [0, .2, 0]); ok = clear(a, b); a = b; }
+      if (!ok || [[.3, 0], [-.3, 0], [0, .3], [0, -.3]].some(([x, z]) => !clear(up, V.add(up, [x, 0, z])) || Math.abs(floorAt(boxes, q[0] + x, q[2] + z, q[1]) - q[1]) > .3) || env.targets().some(t => !t.dead && Math.abs(t.y - q[1]) < 1.5 && Math.hypot(t.x - q[0], t.z - q[2]) < .5)) continue; return { f, p: q }; }
+    return null; }
+  const NEAR = { gate: .8, get decoy() { return env.me().st === 2 ? LONG + .45 : .55; } }, FAR = 3, steps = (k, far) => { const l = [], near = NEAR[k]; for (let d = far; d > near; d -= .1) l.push(d); return [...l, near]; };
+  const aimed = k => { const { p, eye } = env.me(), d = env.look(), m = Math.hypot(d[0], d[2]); return clamp(d[1] < -.05 ? (eye[1] - p[1]) * m / -d[1] : FAR, NEAR[k], FAR); };
+  const looks = {}, mesh = (key, k, q) => looks[key] ??= (() => { const m = mesher(); MAKE[k](m, { p: [0, 0, 0], yaw: 0, ours: true, id: 0, ...q }); return { verts: new Float32Array(m.pos), index: new Uint32Array(m.idx) }; })();
+  const model = (k, ok, st) => looks[`${k}${ok}${st}`] ??= (() => { const g = mesh(`${k}${st}`, k, { st }), v = g.verts.slice(), c = ok ? [.24, .66, 1] : [1, .16, .10]; for (let i = 0; i < v.length; i += 12) { const s = k === 'gate' ? 1 : .45 + .55 * Math.abs(.5 * v[i + 3] + .5 * v[i + 4] + .7 * v[i + 5]); v[i + 8] = MAT.glow; v.set(c.map(q => q * s), i + 9); } return { verts: v, index: g.index }; })();   // a round shape needs some shading to be seen as one
+  const api = {
+    ghost(k) {
+      const at = spot(k, aimed(k)), { p, yaw, st } = env.me(), d = aimed(k), x = p[0] + Math.sin(yaw) * d, z = p[2] + Math.cos(yaw) * d, q = { k, ok: !!at, p: at ?? [x, floorAt(env.all(), x, z, p[1]), z], yaw }; return { ...q, look: model(k, q.ok, k === 'decoy' ? st : 0) }; },
+    get flying() { return [...list, ...mine ? [mine] : []].filter(q => q.fly).map(q => { const t = (env.now() - q.fly) / 1000 / tossTime(q.f, q.p); return { look: mesh(`bag${q.ours}`, 'bag', { ours: q.ours }), p: where(q), yaw: q.yaw, tilt: -.5 * Math.sin(Math.PI * clamp(t)), small: .65 * (1 - clamp(t / .6)) }; }); },
+    list, get stock() { return stock; }, fill(on) { stock = on ? 1 : 0; },
+    clear() { pend.clear(); mine = null; if (list.length) { list.length = 0; build(); } },
+    place(k) { if (!stock) return false; const go = k === 'bag' ? toss() : null, at = go?.p ?? spot(k, k === 'bag' ? 0 : aimed(k)), fix = l => l.map(v => +v.toFixed(3)); if (!at) { env.say('No room for it here'); return false; } const m = { t: 'gd', k, p: fix(at), yaw: +env.me().yaw.toFixed(4) }; if (go) m.f = fix(go.f); if (k === 'decoy') m.st = env.me().st; if (env.tryout()) { for (const q of [...list]) api.take({ t: 'gx', id: q.id, why: 'new' }); api.take({ ...m, id: Math.floor(env.now()) % 9973 + 1, by: null, at: env.now(), hp: GEAR[k].hp, left: GEAR.bag.pool }); } else { stock = 0; if (m.f) { mine = { ...m, ours: true, fly: env.now() }; env.sfx.cloth(.1); } env.send(m); } return true; },
+    take(m) {
+      if (m.t === 'gd') { const who = m.by == null ? 'me' : env.side(m.by), q = { ...m, ours: who !== 'foe', mine: who === 'me', i: 0 }; if (q.mine && m.by != null) stock = 0; if (q.k === 'decoy') { q.T = env.figure(q); while (q.at + decoyShot(q.id, q.i) * 1000 < env.now()) q.i++; } if (q.f && env.now() - q.at < 1000 * tossTime(q.f, q.p) + 400) { q.fly = q.mine && mine ? mine.fly : env.now(); if (!mine && q.mine) env.sfx.cloth(.1); } if (q.mine) mine = null; list.push(q); if (q.fly) return; build(); const [far, pan] = env.hear(q.p); if (far < 14) env.sfx.impact(far + 2, q.k === 'gate', pan, true); }
+      else if (m.t === 'hl') { const q = list.find(q => q.id === m.id); if (q) q.left = m.left; }
+      else if (m.t === 'gx') { pend.delete(m.id); const shot = m.why === 'shot'; if (typeof m.id === 'string') { const by = +m.id.slice(1), q = env.sensors().find(q => env.side(by) === 'me' ? q.mine : q.by === by); if (shot) { if (q) crumble('sensor', q.p, true); env.unsense(by); } return; }
+        const i = list.findIndex(q => q.id === m.id); if (i < 0) return; const [q] = list.splice(i, 1); if (!q.fly) build(); crumble(q.k, where(q), shot); }
+      else if (m.t === 'hd') { const T = env.targets().find(T => T.pid === m.by); if (T && !T.dead) T.scan = SENSOR.mark - GEAR.decoy.tell; } },   // whoever shoots at a decoy of your side is shown to it
+    meets(a, b) { const d = V.sub(b, a), L = V.dot(d, d) || 1; let best = null; for (const q of theirs()) { const s = SHAPE[q.k]; if (!s) continue; const u = clamp(V.dot(V.sub(mid(q), a), d) / L), p = V.add(a, V.mul(d, u)); if (V.len(V.sub(p, mid(q))) < s[1] && (!best || u < best.u)) best = { u, p, id: q.id }; } return best; },
+    hit, /** The decoys of the other side; and all of them as what a round of yours can go into. */ get dummies() { return list.filter(q => q.T && !q.ours).map(q => q.T); }, /** What of your side the map shows: its decoys and bags. */ get charted() { return list.filter(q => q.ours && !q.fly && q.k !== 'gate').map(q => ({ p: q.p, k: q.k })); }, get marks() { return list.filter(q => q.T).map(q => ({ gid: q.id, body: q.T.body, x: q.T.x, y: q.T.y, z: q.T.z })); }, get figures() { return list.flatMap(q => q.T ?? []); },
+    blast(p) { const from = V.add(p, [0, .15, 0]); for (const q of open()) { const m = mid(q), d = V.len(V.sub(m, from)); if (q.k !== 'gate') { if (clear(from, m)) hit(q.id, blastDamage(d)); continue; } const n = V.mul(V.norm([from[0] - m[0], 0, from[2] - m[2]]), .25); if (clear(from, V.add(m, n))) hit(q.id, 2 * blastDamage(Math.max(0, d - .5))); } },
+    stab(eye, d, reach) { const b = V.add(eye, V.mul(d, reach)), h = trace({ boxes: env.all() }, api.marks, eye, b), q = api.meets(eye, h ? h.p : b), id = q?.id ?? h?.box?.gate ?? h?.target?.gid; if (id == null) return false; hit(id, 100); return true; },
+    step(dt) {
+      for (const [id, dm] of pend) env.send({ t: 'gh', id, dm: Math.round(dm * 10) / 10 }); pend.clear();
+      if (mine && env.now() - mine.fly > 2000) mine = null; let down = false; for (const q of list) if (q.fly && env.now() - q.fly > 1000 * tossTime(q.f, q.p)) { q.fly = 0; down = true; const [far, pan] = env.hear(q.p); if (far < 14) env.sfx.impact(far + 2, false, pan, true); } if (down) build();
+      for (const q of list) if (q.T) { const T = q.T; T.t += dt; T.flash = Math.max(0, (T.flash ?? 0) - dt / .045); if (env.now() > q.at + decoyShot(q.id, q.i) * 1000) { q.i++; env.shoot(T); } env.watch(T, dt); } },
+    draw(c, W, H, k, at) {
+      const { eye } = env.me(), l = [...list.filter(q => q.k !== 'gate' && (q.ours || q.k !== 'decoy')).map(q => ({ p: where(q), up: q.k === 'decoy' ? [1.9, 1.3, .7][q.st] : .62, ours: q.ours, text: `${q.ours ? '' : 'Enemy '}${q.ours ? GEAR[q.k].name : GEAR[q.k].name.toLowerCase()}${q.k === 'bag' && q.ours ? `  ${Math.ceil(q.left)}` : ''}` })), ...env.sensors().map(q => { const ours = !!(q.mine || q.mate); return { p: q.p, up: .42, ours, text: ours ? 'Sensor' : 'Enemy sensor' }; })];
+      c.save(); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 4 * k; c.font = `600 ${Math.round(13 * k)}px "Segoe UI"`;
+      for (const q of l) { const m = V.add(q.p, [0, .12, 0]), far = V.len(V.sub(m, eye)); if (far > 14 || !clear(eye, m)) continue; const s = at(V.add(q.p, [0, q.up, 0])); if (!s) continue; c.globalAlpha = clamp((14 - far) / 3) * .9; c.fillStyle = q.ours ? SIDES.ours : SIDES.theirs; c.fillText(q.text, s[0], s[1]); const y = s[1] + 9 * k, r = 4 * k; c.beginPath(); if (q.ours) c.arc(s[0], y, r * .8, 0, 7); else { c.moveTo(s[0] - r, y - r * .8); c.lineTo(s[0] + r, y - r * .8); c.lineTo(s[0], y + r); c.closePath(); } c.fill(); }
+      c.restore(); } };
+  return api;
+}
+
+return { createGadgets };
 })();
 $m["wolfy.js"] = (() => {
 const { STYLE } = $m["arena.js"];
@@ -16496,7 +16554,7 @@ function engine(ac) {
     thwack(t, dist, pan) { foley(t + dist / 343, 'thwack', { gain: .55 * Math.min(1, 14 / (dist + 10)), pan, group: 'thwack', max: 4, dark: 14000 / (1 + dist / 45) }); },
     light(t, gun, left, of) { own(t + .02, gunOf(gun), 'dry', { gain: .25 + .45 * (1 - left / of), rate: rnd(1.12, 1.18), group: 'light', max: 3 }); },
     blast(t, dist, pan, wall) { const g = Math.min(1, 13 / (dist + 7)) * hush(wall, .3); foley(t + dist / 343, 'blast', { gain: g, pan: pan * .8, dark: veil(15000 / (1 + dist / 22), wall, 1300), group: 'blast', max: 4 }); if (dist < 12) duck(t + dist / 343, .35, .5, .3); if (dist < 7 && !(wall > .5)) { stun(t + .06, 900 + 300 * dist, .5, 1.1); note(t + .08, 3150, 1.6 - .15 * dist, .03); } }, pop(t, dist, pan, wall) { foley(t + dist / 343, 'pop', { gain: Math.min(1, 12 / (dist + 7)) * hush(wall, .3), pan: pan * .8, dark: veil(17000 / (1 + dist / 25), wall, 1300), group: 'blast', max: 4 }); },
-    hiss(t, dist, pan) { foley(t + dist / 343, 'hiss', { gain: Math.min(.8, 5 / (dist + 4)), pan, group: 'hiss', max: 3 }); }, pin(t) { foley(t, 'pin', { gain: .7 }); }, /** A proximity sensor looks round; found = it sees someone, for its own side. */ scan(t, dist, pan, found) { foley(t + dist / 343, 'scan', { gain: Math.min(.6, 4 / (dist + 4)) * (dist > 25 ? 0 : 1), pan, rate: found ? 1.3 : 1, group: 'scan', max: 4 }); }, tink(t, dist, pan, hard) { foley(t + dist / 343, 'impMetal', { gain: Math.min(.4, 3 / (dist + 4)) * (.25 + .75 * hard), pan, rate: rnd(1.5, 1.8), group: 'tink', max: 4 }); },
+    hiss(t, dist, pan) { foley(t + dist / 343, 'hiss', { gain: Math.min(.8, 5 / (dist + 4)), pan, group: 'hiss', max: 3 }); }, pin(t) { foley(t, 'pin', { gain: .7 }); }, /** A proximity sensor looks round; found = it sees someone, for its own side. */ scan(t, dist, pan, found) { foley(t + dist / 343, 'scan', { gain: Math.min(1.5, 11 / (dist + 4)) * (dist > 25 ? 0 : 1), pan, rate: found ? 1.3 : 1, group: 'scan', max: 4 }); }, tink(t, dist, pan, hard) { foley(t + dist / 343, 'impMetal', { gain: Math.min(.4, 3 / (dist + 4)) * (.25 + .75 * hard), pan, rate: rnd(1.5, 1.8), group: 'tink', max: 4 }); },
     whip(t, far, pan) { foley(t, far < 1.3 ? 'whip' : 'fizz', { gain: far < 1.3 ? .8 - .2 * far : 1.1 - .3 * far, pan: pan * .9, group: 'whip', max: 5 }); }, ring(t, secs) { note(t + .05, 3150, secs, .035); }, ping(t, foe) { note(t, foe ? 988 : 1319, .10, .07); note(t + .08, foe ? 740 : 1760, .16, .07); },
     rung(t, g = 1) { foley(t, 'impMetal', { gain: .07 * g, rate: rnd(.62, .7), group: 'rung', max: 3 }); foley(t, 'stepSoft', { gain: .10 * g }); },
     tick(t) { note(t, 880, .09, .16); },
@@ -16941,6 +16999,7 @@ const { createNav, createFighter, hideout, rebirth } = $m["arena.js"];
 const { createAction } = $m["action.js"];
 const { createFx } = $m["fx.js"];
 const { createGadgets } = $m["gadgets.js"];
+const { dummyBody, MUZZLE, LENS } = $m["dummy.js"];
 const { pierce, FALL, fallClass, SUPPRESS, GLINT, glint, LADDER, findLadder, onLadder, THROW, SENSOR, nade, fly: flight, lob, blindFor, ACT, LEAN, leaned, KNIFE, TAKE } = $m["gear.js"];
 const { loadSoldier, createBody } = $m["soldier.js"];
 const { loadOwnSoldier } = $m["outfit.js"];
@@ -17264,7 +17323,7 @@ function seeFoe(T, dt) {
   T.onMap = Math.max(seen, far <= g._minimapSpot ? a : 0); const w = Math.max(far <= g._worldSpot ? a : 0, aimed && !drill.down ? 1 : 0); T.inWorld = w && [T.body.chest, T.body.eye].some(q => !trace(world, [], cam.pos, q)) && !acts.hides(cam.pos, T.body.chest) ? Math.max(w, seen) : seen;
 }
 function through(h, b) {
-  if (h.box?.ware) { if (b.dot) b.dot[2] ??= h.box.ware.paper ? 'paper' : 'steel'; return wares.hit(h, b); } if (h.box?.gate && !b.foe && match.live) gads.hit(h.box.gate, damageAtRange(b.w, b.dist) * (b.keep ?? 1));
+  if (h.box?.ware) { if (b.dot) b.dot[2] ??= h.box.ware.paper ? 'paper' : 'steel'; return wares.hit(h, b); } if (h.box?.gate && !b.foe && (!online() || match.live)) gads.hit(h.box.gate, damageAtRange(b.w, b.dist) * (b.keep ?? 1));
   const q = atField === 1 ? null : pierce(h, b.v); b.p = h.p; impact(h, b); if (!q) return false; b.keep = (b.keep ?? 1) * q.keep; if (b.keep < .2) return false;
   if (b.off && !b.foe) streaks.push({ ...streak(b), t: 0 }); b.dist += V.len(V.sub(q.p, h.p)); b.p = q.p; b.off = [0, 0, 0]; const n = V.norm(b.v); impact({ ...h, p: q.p, n }, { ...b, v: V.mul(b.v, .4) }); return true;
 }
@@ -17302,7 +17361,7 @@ function arms(T, gun, atts) {
 function scopeOf(gun, a) { const o = models.optics[a.sight], g = models.guns[gun], m = g.mounts?.[a.sight], L = models.groups[a.sight + '.lens']; return o && m && L && arm.weapons[gun].fireMode === 'bolt' ? { at: V.add(V.add(g.scope, m.at), [(L.min[0] + L.max[0]) / 2, (L.min[1] + L.max[1]) / 2, L.min[2] - .12]), coated: a.accessory === 'ag_coating' || gun === 'interdictor' } : null; }
 const faceMid = (x, z) => { const m = place().mid; return Math.atan2(m[0] - x, z - m[1]); };
 const health = createHealth(() => online() ? match.phase === 'lobby' ? null : `${match.local ? 'bots' : 'online'}|${NAMED[atField - 2] ?? ''}|` : !running ? null : drill.on || warm ? `trainer||${drill.on ? opt.drill : ''}` : 'range||', () => opt.tally);
-const match = createMatch({ health, held(T) { acts.drop(); handsOff(); pl.ask = null; sfx.cloth(.16); Object.assign(pl, { slide: 0, slideQ: false, hopAsk: false, sprinting: false }); trigger = false; sim.trigger(false); sim.rest(); }, lost() { acts.lose(); }, weapon: (id, atts) => arm.weapons[id] && arm.get(id, arm.atts(id, atts)), dress: arms, die, change: roomChanged, pain(T) { struck(T ? [T.x, T.z] : null); }, nade(T, m) { acts.thrown(m, T.mate); }, swing(T) { const [far, pan] = hear([T.x, T.y + 1.2, T.z]); if (T.body.swing) T.body.swing(); else T.fv += 6; if (far < 14) sfx.theirSwing(far, pan); }, ping(p, m) { acts.ping({ p: m.p, foe: m.foe, by: m.id, name: p?.name }); },
+const match = createMatch({ health, held(T) { acts.drop(); handsOff(); pl.ask = null; sfx.cloth(.16); Object.assign(pl, { slide: 0, slideQ: false, hopAsk: false, sprinting: false }); trigger = false; sim.trigger(false); sim.rest(); }, lost() { acts.lose(); }, weapon: (id, atts) => arm.weapons[id] && arm.get(id, arm.atts(id, atts)), dress: arms, die, change: roomChanged, pain(T) { struck(T ? [T.x, T.z] : null); }, nade(T, m) { acts.thrown(m, T.mate); }, swing(T) { const [far, pan] = hear([T.x, T.y + 1.2, T.z]); if (T.body.swing) T.body.swing(); else T.fv += 6; if (far < 14) sfx.theirSwing(far, pan); }, ping(p, m) { acts.ping({ p: m.p, foe: m.foe, by: m.id, name: p?.name, sensor: m.s }); },
   up() { eyeM = null; const low = Math.min(pl.eye, EYE.crouch), lean = pl.lean; comeUp([...pl.p], sim.state.aim.x * D2R); Object.assign(pl, { eye: low, lean }); setStance('crouch'); acts.reset(null); if (trigger) sim.trigger(true); }, back([x, z]) { eyeM = null; if (!running && opt.slot !== slotWas) first = slotWas = opt.slot; if (wanted) { const q = wanted; wanted = null; first = q.slot; takeKit(q); } obey(); comeUp([x, terrain(x, z), z], faceMid(x, z)); acts.reset(match.rules.nades); gads.fill(match.rules.gadgets); health.born(); if (trigger) sim.trigger(true); }, rebirth: (l, foes, mates, more) => rebirth(world.boxes, l.map(([x, z]) => [x, terrain(x, z), z]), foes.map(T => T ? { eye: [T.x, T.y + EYE.stand, T.z], v: [T.vx ?? 0, 0, T.vz ?? 0] } : { eye: cam.pos, v: pl.v }), { mates: mates.map(T => T ? [T.x, T.z] : [pl.p[0], pl.p[2]]), ...more }), moved(T, [x, z]) { Object.assign(T, { x, z, y: terrain(x, z), yaw: Math.PI - faceMid(x, z) }); },
   place(map) { const f = 2 + Math.max(0, NAMED.indexOf(map)); if (!online() || atField === f) return; goTo(f); const [x, z] = place().starts[0]; comeUp([x, terrain(x, z), z], faceMid(x, z)); },
   stand(at) { const [x, z] = at ?? place().starts[0]; eyeM = null; for (const a of [bullets, parts, streaks, shells, decals, ghosts, fallen, ...fxs.lists]) a.length = 0; Object.assign(wp, { reload: null, clip: null, empty: false, unbolted: false, cycle: 0, cyc: 9, away: null }); sfx.reloadStop(); sim.rest(); sim.trigger(false); Object.assign(pl, { slide: 0, slideQ: false, hopAsk: false, sprinting: false }); if (!running && opt.slot !== slotWas) first = slotWas = opt.slot; held = null; if (wanted) { const q = wanted; wanted = null; first = q.slot; takeKit(q); } if (at) obey(); comeUp([x, terrain(x, z), z], faceMid(x, z)); acts.reset(match.rules.nades, true); gads.clear(); gads.fill(match.rules.gadgets); ring = null; },
@@ -17334,19 +17393,19 @@ const acts = createAction({ kind: () => opt.nade, now: nadeTime, world: () => wo
   shock(secs, late) {
     const d = M.dir(camM(), [0, 0, -1]); if (!late) { kickR.hit(-.25, 0, .2); fxs.arcs(V.add(cam.pos, V.add(V.mul(d, .62), [0, -.13, 0])), 7); } if (online() && !match.live) return; const L = online() && revivable(); if (L) { match.shock(L, secs); return true; }
     const T = atHand(DEFIB.foe, true); if (T) impact({ target: T, zone: 'defib', p: [...T.body.chest], n: V.mul(d, -1) }, { flat: shock(secs), v: d, w: build(), at: sim.state.t, dist: V.len(V.sub(T.body.chest, cam.pos)), fired: match.now() }); return !!T; },
-  place() { gads.place(opt.gadget); }, smash(p) { if (online() && match.live) gads.blast(p); },
+  place() { gads.place(opt.gadget); }, smash(p) { if (!online() || match.live) gads.blast(p); },
   thrown(k, p, v) { if (online()) match.thrown(k, p, v); }, swung() { if (online()) match.swung(); }, selfHarm(dm, p, by) { hurtSelf(dm, 'frag', by, p); }, dazed(p, clear) { const T = armed() && drill.targets[0]; if (!T?.foe || T.dead || !clear(T.body.eye)) return; const to = V.sub(p, T.body.eye), d = V.len(to) || 1, a = Math.acos(clamp((to[0] * Math.sin(T.yaw) + to[2] * Math.cos(T.yaw)) / d, -1, 1)) / D2R; T.blind = Math.max(T.blind ?? 0, clock + 1000 * blindFor(d, a)); }, shake(v) { land.hit(-1.6 * v); kickR.hit(.5 * v, rnd(-.4, .4) * v, rnd(-.8, .8) * v); inertia.hit(rnd(-.3, .3) * v, -.4 * v, 0); },
   harm(T, dm, p, d) { if (!(online() ? match.live : drill.live || onRange())) return; impact({ target: T, zone: 'frag', p: [...T.body.chest], n: [0, 1, 0] }, { flat: dm, v: V.sub(T.body.chest, p), w: build(), at: sim.state.t, dist: d, fired: match.now() }); },
   stab({ reach, harm }) {
     const d = M.dir(camM(), [0, 0, -1]), only = { boxes: world.boxes }, best = atHand(reach);
-    if (!best) { if (online() && match.live && gads.stab(cam.pos, d, reach)) sfx.stab(); const h = trace(only, [], cam.pos, V.add(cam.pos, V.mul(d, reach * .7))); if (h) { sfx.impact(.5, h.mat === MAT.metal || h.mat === MAT.steel, 0, h.mat === MAT.gravel); kickR.hit(-.2, .1, .3); } return; }
+    if (!best) { if ((!online() || match.live) && gads.stab(cam.pos, d, reach)) sfx.stab(); const h = trace(only, [], cam.pos, V.add(cam.pos, V.mul(d, reach * .7))); if (h) { sfx.impact(.5, h.mat === MAT.metal || h.mat === MAT.steel, 0, h.mat === MAT.gravel); kickR.hit(-.2, .1, .3); } return; }
     const T = best; sfx.stab(); impact({ target: T, zone: 'knife', p: [...T.body.chest], n: V.mul(d, -1) }, { flat: harm, v: d, w: build(), at: sim.state.t, dist: V.len(V.sub(T.body.chest, cam.pos)), fired: match.now() });
   },
   cut(T) { T.grip = false; T.act = 0; if (T.dead || online() && !match.live || T.foe && !online() && !drill.live) return; const d = V.norm(V.sub(T.body.chest, cam.pos)); sfx.stab(); kickR.hit(-.5, .1, .4); impact({ target: T, zone: 'take', p: [...T.body.chest], n: V.mul(d, -1) }, { flat: TAKE.harm, v: d, w: build(), at: sim.state.t, dist: V.len(V.sub(T.body.chest, cam.pos)), fired: match.now() }); } });
-const DECOY = { gun: 'm2010esr', atts: {} };
-const gads = createGadgets({ now: nadeTime, boxes: () => ground ?? world.boxes, all: () => world.boxes, cover: setCover, me: () => ({ p: pl.p, yaw: Math.PI - sim.state.aim.x * D2R, eye: cam.pos }), targets: () => targets, sensors: () => acts.sensors, unsense: by => acts.unsense(by, match.whose(by) === 'me'), side: id => match.whose(id), send: m => match.thing(m), tryout: () => !online() || match.phase === 'lobby', look: () => M.dir(camM(), [0, 0, -1]), team: () => match.side, hear, sfx, parts,
+const DECOY = { gun: 'm2010esr', cone: 1.1 };
+const gads = createGadgets({ now: nadeTime, boxes: () => ground ?? world.boxes, all: () => world.boxes, cover: setCover, me: () => ({ p: pl.p, yaw: Math.PI - sim.state.aim.x * D2R, eye: cam.pos, v: pl.v, st: { stand: 0, prone: 2 }[pl.stance] ?? 1 }), targets: () => targets, sensors: () => acts.sensors, unsense: by => acts.unsense(by, match.whose(by) === 'me'), side: id => match.whose(id), send: m => match.thing(m), tryout: () => !online() || match.phase === 'lobby', look: () => M.dir(camM(), [0, 0, -1]), hear, sfx, parts,
   say(text) { Object.assign(toast, { t: 0, text, sub: '' }); }, hit() { hitT = 0; hitKind = 'hit'; }, watch: (T, dt) => seeFoe(T, dt),
-  figure(q) { const mate = q.ours, T = target(q.p[0], q.p[2], { team: q.by == null ? match.side : match.rules.ffa || match.state.ffa ? q.mine ? match.side : 1 - match.side : q.ours ? match.side : 1 - match.side, look: q.id, mate, net: true, foe: { net: true }, gid: q.id, y: q.p[1], yaw: q.yaw, c: 1, aim: true, dark: true, pitch: 0, fired: 9 }); T.body = createBody(soldier); arms(T, DECOY.gun, arm.atts(DECOY.gun, DECOY.atts)); for (let i = 0; i < 30; i++) T.body.pose({ x: T.x, y: T.y, z: T.z, yaw: T.yaw, pitch: 0, vx: 0, vz: 0, c: 1, aim: true, air: 0, dead: false, kick: 0, from: 0 }, .05); return T; },
+  figure(q) { const mate = q.ours, T = target(q.p[0], q.p[2], { mate, net: true, foe: { net: true }, gid: q.id, y: q.p[1], yaw: q.yaw, c: 1, aim: true, dark: true, pitch: 0, fired: 9 }); loadGun(DECOY.gun); return Object.assign(T, { body: dummyBody(q), gun: DECOY.gun, w: arm.get(DECOY.gun, arm.atts(DECOY.gun, {})), muzzle: MUZZLE, lights: {}, scope: { at: LENS, cone: DECOY.cone } }); },
   shoot(T) { const from = M.pt(T.body.gun, T.muzzle), rel = V.sub(from, cam.pos), [far, pan] = hear(from); T.fired = 0; T.flash = 1; sfx.theirs(T.gun, far, pan, false, ears.wall(T), rear(rel)); parts.push({ k: 1, p: from, v: V.mul([Math.sin(T.yaw), 0, Math.cos(T.yaw)], 14), s: .07, t: 0, l: .05, c: [5, 3, 1.1], drag: 0 }); } });
 const gearShown = n => opt.gadget === 'defib' ? { name: DEFIB.name, n: null } : { name: GEAR[opt.gadget].name, n };
 const touches = (T, reach) => { if (!T.dead && T.body && Math.hypot(T.x - pl.p[0], T.z - pl.p[2]) < .7 && Math.abs(T.y - pl.p[1]) < 1.6) return true; /* right up against him, where you look past or through him */ const d = M.dir(camM(), [0, 0, -1]), end = V.add(cam.pos, V.mul(d, 2.6)), h = T.body?.hit(cam.pos, end); if (!h) return false; const p = V.lerp(cam.pos, end, h.t); return Math.hypot(p[0] - cam.pos[0], p[2] - cam.pos[2]) < reach && !trace({ boxes: world.boxes }, [], cam.pos, p); };
@@ -17443,7 +17502,7 @@ function comeUp(p, yaw) {
 }
 const STREAK = 9, STREAK_FADE = .03, STREAK_FROM = 7; // metres long; seconds it lingers after a hit; metres from the muzzle where it lights up
 function streak(b) { const d = V.norm(b.v), at = s => V.add(V.sub(b.p, V.mul(d, b.dist - s)), V.mul(b.off, clamp(1 - s / b.join))); return { head: at(b.dist), tail: at(Math.max(Math.min(STREAK_FROM, b.dist), b.dist - STREAK)) }; }
-function stepBullets(dt) { for (let i = bullets.length - 1; i >= 0; i--) { const b = bullets[i]; if (b.foe) { if (theirRound(b, dt)) bullets.splice(i, 1); continue; } const m = b.w._projectileModel, a = b.p, sp = V.len(b.v), q = V.add(a, V.mul(b.v, dt)), h = trace(world, online() && gads.list.length ? [...targets, ...gads.dummies] : targets, a, q), R = b.rec; if (online() && match.live) { const g = gads.meets(a, h ? h.p : q); if (g) { gads.hit(g.id, damageAtRange(b.w, b.dist)); b.p = g.p; b.dist += V.len(V.sub(g.p, a)); streaks.push({ ...streak(b), t: 0 }); sfx.impact(b.dist, true, 0, false); bullets.splice(i, 1); continue; } }
+function stepBullets(dt) { for (let i = bullets.length - 1; i >= 0; i--) { const b = bullets[i]; if (b.foe) { if (theirRound(b, dt)) bullets.splice(i, 1); continue; } const m = b.w._projectileModel, a = b.p, sp = V.len(b.v), q = V.add(a, V.mul(b.v, dt)), h = trace(world, gads.list.length ? [...targets, ...gads.marks] : targets, a, q), R = b.rec; if (online() && match.live) { const g = gads.meets(a, h ? h.p : q); if (g) { gads.hit(g.id, damageAtRange(b.w, b.dist)); b.p = g.p; b.dist += V.len(V.sub(g.p, a)); streaks.push({ ...streak(b), t: 0 }); sfx.impact(b.dist, true, 0, false); bullets.splice(i, 1); continue; } }
     if (R?.out && !b.gone && !h?.target && (h || b.dist + sp * dt > R.past)) { b.gone = true; if (!--R.out && !R.hit && (R.tap || !R.T.dead)) sfx.miss(); }
     if (h) { b.dist += V.len(V.sub(h.p, a)); b.p = h.p; if (!h.target && through(h, b)) continue; streaks.push({ ...streak(b), t: 0 }); if (h.target) impact(h, b); bullets.splice(i, 1); continue; } b.dist += sp * dt; b.p = q; b.v = V.add(b.v, V.add(V.mul(b.v, -m.dragPerMeter * sp * dt), [0, m.gravityMps2 * dt, 0])); if (b.dist > 600 || (b.p[1] > 90 && b.v[1] > 0)) bullets.splice(i, 1); } }
 function setStance(s) { if (s !== pl.stance && pl.lock > 0) return false; if (BODY[s] > BODY[pl.stance] && !headroom(world.boxes, pl.p[0], pl.p[2], pl.p[1], BODY[s])) return false; if (s !== pl.stance) { sfx.stance(s === 'prone' ? 'prone' : pl.stance === 'prone' ? 'rise' : 'crouch'); { const down = BODY[s] < BODY[pl.stance] ? 1 : -1; inertia.hit(0, .13 * down * (1 - wp.adsE), 0); kickR.hit(.22 * down * (1 - .8 * wp.adsE), 0, -.35 * down * (1 - .8 * wp.adsE)); }   /* the gun follows a moment later */ pl.ease = { a: pl.eye, b: EYE[s], T: STANCE_S[pl.stance][s], t: 0 }; if (s === 'prone' || pl.stance === 'prone') pl.lock = LOCK; unsteady.prone = s === 'prone' || pl.stance === 'prone'; unsteady.t = unsteady.d = (unsteady.prone ? SPREAD.step.prone : SPREAD.step.ads)[1]; } pl.stance = s; return true; }
@@ -17487,7 +17546,8 @@ function stepVault(dt) {
 function handsOff() { sfx.reloadStop(); if (wp.reload && !wp.reload.shell && wp.clip?.old) wp.clip = null; wp.reload = wp.clip = null; wp.adsWant = opt.adsMode === 'toggle' ? false : wp.adsWant; }
 function point() {
   const d = M.dir(viewM(), [0, 0, -1]), T = targets.find(q => { if (q.dead || q.mate || !q.body) return false; const to = V.sub(q.body.chest, cam.pos), far = V.len(to); return V.dot(to, d) > Math.cos(Math.min(.09, .9 / far + .012)) * far && [q.body.chest, q.body.eye].some(e => !trace(world, [], cam.pos, e)) && !acts.hides(cam.pos, q.body.chest); });
-  const p = T ? [T.x, T.y + 1.2, T.z] : trace(world, [], cam.pos, V.add(cam.pos, V.mul(d, 300)))?.p; if (p) match.ping(p, !!T);
+  const dev = T ? null : acts.sensors.find(q => { if (q.mine || q.mate) return false; const at = V.add(q.p, [0, .1, 0]), to = V.sub(at, cam.pos), far = V.len(to); return V.dot(to, d) > Math.cos(Math.min(.09, .35 / far + .012)) * far && !trace(world, [], cam.pos, at) && !acts.hides(cam.pos, at); });   // or a sensor of theirs
+  const p = T ? [T.x, T.y + 1.2, T.z] : dev ? V.add(dev.p, [0, .1, 0]) : trace(world, [], cam.pos, V.add(cam.pos, V.mul(d, 300)))?.p; if (p) match.ping(p, !!(T || dev), dev?.by);
 }
 function landed(drop) {
   const v = Math.hypot(pl.v[0], pl.v[2]), roll = pl.tDuck < .35 && v > 1.2 && !drill.down && !wp.adsWant, c = fallClass(drop, roll); if (roll && setStance('crouch')) { pl.slideQ = false; pl.roll = 1e-6; pl.rollV = clamp(v, 4, SPEED.sprint); pl.rollD = [pl.v[0] / v, pl.v[2] / v]; pl.eyeK = 16; sfx.slide(.2); sfx.cloth(.14); }
@@ -17617,7 +17677,7 @@ async function loadBuilds(list) {
   opt.loadouts[b.gun] = b.atts; await loadoutChanged(b.gun); if (opt.loadouts[opt.weapon] === b.atts) { if (wp.modes.includes(b.mode)) wp.mode = b.mode; menu.render(); } return at;
 }
 const START = [0, 1.6, 1.2]; let ground, coverV;
-const worldMesh = w => ({ ...vao(gl, w.verts, w.index, [[0,3,gl.FLOAT,false,48,0],[1,3,gl.FLOAT,false,48,12],[2,2,gl.FLOAT,false,48,24],[3,1,gl.FLOAT,false,48,32],[4,3,gl.FLOAT,false,48,36]]), n: w.index.length }), drawStatic = () => { for (const v of [worldV, coverV]) if (v) { gl.bindVertexArray(v.a); gl.drawElements(gl.TRIANGLES, v.n, gl.UNSIGNED_INT, 0); } };
+const worldMesh = w => ({ ...vao(gl, w.verts, w.index, [[0,3,gl.FLOAT,false,48,0],[1,3,gl.FLOAT,false,48,12],[2,2,gl.FLOAT,false,48,24],[3,1,gl.FLOAT,false,48,32],[4,3,gl.FLOAT,false,48,36]]), n: w.index.length }), drawStatic = prog => { for (const v of [worldV, coverV]) if (v) { gl.bindVertexArray(v.a); gl.drawElements(gl.TRIANGLES, v.n, gl.UNSIGNED_INT, 0); } const l = gads.flying; if (!l.length) return; for (const q of l) { const v = meshOf(q.look); prog.set({ uMove: [...q.p, q.yaw], uTilt: q.tilt, uSmall: q.small }); gl.bindVertexArray(v.a); gl.drawElements(gl.TRIANGLES, v.n, gl.UNSIGNED_INT, 0); } prog.set({ uMove: [0, 0, 0, 0], uTilt: 0, uSmall: 0 }); };
 let atField = 0, places, yard; const navs = [], NAMED = Object.keys(MAPS), DEN = 2 + NAMED.indexOf(DRILLS.wolfy.map), FIGHTS = Object.values(MAPS), EDGES = [[[-44, 32], [-222, 22]], [[-120, 120], [-222, 22]], ...FIGHTS.map(({ x, z }) => [[x[0] + .3, x[1] - .3], [z[0] + .3, z[1] - .3]])];
 const place = () => FIGHTS[atField - 2] ?? MAPS.outpost;
 const pure = () => atField && opt.pure && !online(), endless = () => opt.endless && !online();
@@ -17726,7 +17786,7 @@ let noAO, shM, com, scopeFx = 0; const fxData = [], smokeFx = []; const fx = (p,
 function drawTargets(VP, sh, heat) {
   if (!atField) wares.draw(VP, com, sh);
   drawBodies(VP, heat); if (sh || !targets.some(T => T.orb && !T.dead)) return; gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, false); gl.bindVertexArray(orbV.a); P.orb.use().set({ ...com, uVP: VP, uHeat: heat ? 1 : 0 }); for (const T of targets) if (T.orb && !T.dead) { P.orb.set({ uO: [T.x, T.y, T.z, T.orb * smooth(Math.min(1, T.t / .12))], uHurt: T.hurt || 0 }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true); }
-function drawBodies(VP, heat, list = new Set([...[...targets, ...gads.figures].filter(T => T.body && !(drill.down && !eyeM && !T.dead)), ...fallen])) {   // while you are down only his red figure shows, not where he went
+function drawBodies(VP, heat, list = new Set([...targets.filter(T => T.body && !(drill.down && !eyeM && !T.dead)), ...fallen])) {   // while you are down only his red figure shows, not where he went
   if (!(list.size ?? list.length) && !acts.nades.length && !acts.sensors.length) return; P.body.use().set({ ...com, uVP: VP, uT: 0, uHeat: +(heat || 0) }); const zoom = lerp(1, eyeing().mag, wp.adsE);
   for (const T of list) { P.body.set({ uJ: T.body.skin, uHurt: T.hurt || 0, uGun: 0, uFlat: soldier.own ? 1 : 0 }); const m = (soldier.of?.(+!!T.team, T.wolf ? WOLF : (T.look ?? 0) % soldier.kinds) ?? soldier.mesh)[+(Math.hypot(T.x - cam.pos[0], T.z - cam.pos[2]) > 30 * zoom)]; gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0);
     P.body.set({ uGun: 1, uHurt: 0 }); gl.vertexAttrib4f(2, soldier.n, 0, 0, 0); gl.vertexAttrib4f(3, 1, 0, 0, 0); gl.vertexAttrib4f(4, .25, .25, .26, 1); for (const k of T.arms ?? [...RIFLE, theirDevice().model + '.body']) { const own = soldier.own ? ahead.far(k) : undefined, g = own === undefined ? G[k] : own; if (!g) continue; P.body.set({ uAt: k.startsWith(T.gun ?? THEIRS) ? [0, 0, 0] : V.add(T.at?.[k] ?? (T.device ?? theirDevice()).at, g.at ?? [0, 0, 0]) }); gl.bindVertexArray(g.a); for (const q of g.parts ?? [{ o: 0, n: g.n }]) { if (q.m) gl.vertexAttrib4f(4, ...tint(q.m), 1); gl.drawElements(gl.TRIANGLES, q.n, gl.UNSIGNED_INT, q.o * 4); } } P.body.set({ uAt: [0, 0, 0] }); for (const q of [T.body.held, ...T.body.pair ?? []]) if (q) drawLoose(...q); }
@@ -17739,15 +17799,15 @@ function drawLoose(k, m) {
 const LOOSE = new Float32Array(24 * 16);
 const airy = [], openAir = () => { const o = airy[atField] ??= openness(gl, 6, ground ?? world.boxes, EDGES[atField]); BIND(6, o.t, gl.TEXTURE_3D); return { uOp: 6, uOpA: o.uOpA, uOpS: o.uOpS }; };
 function drawWorld(VP, CM, tan, aspect, heat) {
-  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); P.world.use().set({ ...com, uVP: VP, uT: 0, uField: Math.min(atField, 2) }); gl.disable(gl.CULL_FACE); drawStatic(); drawTargets(VP, false, heat);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); P.world.use().set({ ...com, uVP: VP, uT: 0, uField: Math.min(atField, 2) }); gl.disable(gl.CULL_FACE); drawStatic(P.world); drawTargets(VP, false, heat);
   gl.depthFunc(gl.LEQUAL); P.sky.use().set({ ...com, uCamM: CM, uTan: [tan * aspect, tan], uT: 0 }); gl.bindVertexArray(quadV); gl.drawArrays(gl.TRIANGLES, 0, 3); drawGhost(VP); drawFx(VP, aspect === 1 ? fxData.slice(0, scopeFx) : fxData);
 }
 function drawGhost(VP) {
-  const q = acts.placing && gads.ghost(opt.gadget); if (!q) return; const { T, look } = q; gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, .46 + .06 * Math.sin(clock / 260)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
-  const show = look ? (ghostV.get(look) ?? ghostV.set(look, worldMesh(look)).get(look)) : null, once = () => { if (T) { drawBodies(VP, q.ok ? 3 : 2, [T]); return; } P.world.use().set({ ...com, uVP: M.chain(VP, M.t(...q.p), M.ry(q.yaw)), uT: 0, uField: Math.min(atField, 2) }); gl.bindVertexArray(show.a); gl.drawElements(gl.TRIANGLES, show.n, gl.UNSIGNED_INT, 0); };
+  const q = acts.placing && gads.ghost(opt.gadget); if (!q) return; gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, .46 + .06 * Math.sin(clock / 260)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
+  const show = meshOf(q.look), once = () => { P.world.use().set({ ...com, uVP: M.chain(VP, M.t(...q.p), M.ry(q.yaw)), uT: 0, uField: Math.min(atField, 2) }); gl.bindVertexArray(show.a); gl.drawElements(gl.TRIANGLES, show.n, gl.UNSIGNED_INT, 0); };
   if (!q.ok) gl.depthRange(0, .01);   // where there is no room it may stand in a wall: seen through it
   gl.colorMask(false, false, false, false); once(); gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL); once(); gl.disable(gl.BLEND); gl.depthRange(0, 1); }
-const ghostV = new Map();
+const ghostV = new Map(), meshOf = look => ghostV.get(look) ?? ghostV.set(look, worldMesh(look)).get(look);
 function drawFx(VP, d = fxData) { if (!d.length) return; const n = Math.min(d.length / 16, 1600); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); P.fx.use().set({ ...com, uVP: VP }); gl.bindVertexArray(fxV.a); gl.bindBuffer(gl.ARRAY_BUFFER, fxV.b); fxV.d.set(d.length > 25600 ? d.slice(0, 25600) : d); gl.bufferSubData(gl.ARRAY_BUFFER, 0, fxV.d, 0, n * 16); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); gl.depthMask(true); gl.disable(gl.BLEND); }
 const shining = () => !pure() && !wp.dark && !acts.busy && !drill.down && pl.sprint < .3 && !wp.reload && wp.swapT === 1 && !wp.away;
 function pointing(v) {
@@ -17767,7 +17827,7 @@ function collectLights(R, U, dt) {
     const L = lightsOn(models.guns[wp.gun], opt.loadouts[wp.gun], arm.data, models.groups);
     if (L.laser) { const [p, end, h] = shineFrom(L.laser.at); if (p) beam(fx, p, end, L.laser.col, 1.15, cam.pos, px * 7, REACH.own); if (h) { spot(end, null, L.laser.col, 1, .018); spot(end, null, [1, 1, 1], .45, .007); } }
     if (L.lamp?.on(wp.adsE > .5)) { const [p, end, , from] = shineFrom(L.lamp.at); shine(0, p ?? from, end, 5); } }
-  let nearest = 1e9; if (!drill.down || eyeM) for (const T of [...targets, ...gads.figures]) { if (T.dead || !T.body || !T.lights) continue; if (T.scope && T.aim && !T.mate) { const cp = Math.cos(T.pitch ?? 0), p = M.pt(T.body.gun, T.scope.at), g = glint(p, [Math.sin(T.yaw) * cp, Math.sin(T.pitch ?? 0), Math.cos(T.yaw) * cp], cam.pos), z = T.scope.coated ? GLINT.coated : 1; if (g > .02 && !trace(world, [], cam.pos, p) && !acts.hides(cam.pos, p)) { const w = g * (.85 + .15 * Math.sin(performance.now() * .021 + T.x)); spot(p, null, [.85, .95, 1.15], w * .8, .085 * w * z, .4); spot(p, null, [1.6, 1.6, 1.6], w, .022 * z, .4); } } const { laser, lamp } = T.lights, beamOn = !T.dark && laser?.seen, lampOn = !T.dark && lamp?.on(!!T.aim); if (!beamOn && !lampOn) continue;
+  let nearest = 1e9; if (!drill.down || eyeM) for (const T of [...targets, ...gads.figures]) { if (T.dead || !T.body || !T.lights) continue; if (T.scope && T.aim && (!T.mate || T.gid)) { const cp = Math.cos(T.pitch ?? 0), p = M.pt(T.body.gun, T.scope.at), g = glint(p, [Math.sin(T.yaw) * cp, Math.sin(T.pitch ?? 0), Math.cos(T.yaw) * cp], cam.pos, T.scope.cone), z = T.scope.coated ? GLINT.coated : 1; if (g > .02 && !trace(world, [], cam.pos, p) && !acts.hides(cam.pos, p)) { const w = g * (.85 + .15 * Math.sin(performance.now() * .021 + T.x)); spot(p, null, [.85, .95, 1.15], w * .8, .085 * w * z, .4); spot(p, null, [1.6, 1.6, 1.6], w, .022 * z, .4); } } const { laser, lamp } = T.lights, beamOn = !T.dark && laser?.seen, lampOn = !T.dark && lamp?.on(!!T.aim); if (!beamOn && !lampOn) continue;
     const cp = Math.cos(T.pitch ?? 0), look = T.sprint || T.slide ? null : [Math.sin(T.yaw) * cp, Math.sin(T.pitch ?? 0), Math.cos(T.yaw) * cp], hold = M.dir(T.body.gun, [0, 0, -1]), aimAt = look && V.add(T.body.eye, V.mul(look, 150)), goal = look ? V.add(T.body.eye, V.mul(look, Math.max(MEET, 150 * (trace(world, [], T.body.eye, aimAt)?.t ?? 1)))) : null;
     for (const [Q, on] of [[laser, beamOn], [lamp, lampOn]]) { if (!on) continue; const p = M.pt(T.body.gun, Q.at), d = goal ? V.norm(V.sub(goal, p)) : hold, far = V.add(p, V.mul(d, 150)), h = trace(world, [], p, far), end = h?.p ?? far, open = !trace(world, [], cam.pos, p), dist = V.len(V.sub(p, cam.pos));
       if (Q === laser) { beam(fx, p, end, Q.col, 1, cam.pos, px * 4.5, REACH.seen); if (h && V.len(V.sub(end, p)) < REACH.seen) { spot(end, d, Q.col, .9, .018); spot(end, d, [1, 1, 1], .4, .007); } if (open) { const f = facing(p, d, cam.pos, .16, .015); spot(p, d, Q.col, 1, .035 + .14 * f); spot(p, d, [1, 1, 1], .6 + .4 * f, .012 + .03 * f); } }
@@ -17830,7 +17890,7 @@ function draw(dt) {
   const c = V.add(cam.pos, V.mul(V.norm([f[0], 0, f[2]]), 26)), lv = M.lookDir(V.add(c, V.mul(SUN, 90)), V.mul(SUN, -1)); { const h = 38, st = 2 * h / 2048; lv[12] = Math.round(lv[12] / st) * st; lv[13] = Math.round(lv[13] / st) * st; shM = M.mul(M.ortho(h, h, 1, 190), lv); }
   com = { ...light, uSun: SUN, uShM: shM, uSh: 1, uCam: cam.pos, uLift: (opt.bright - 100) / 100, uFlash: [...mz, flash * 9], uLamp: lamps };
   Object.assign(com, openAir());
-  gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.f); BIND(1, null); gl.viewport(0, 0, shadow.n, shadow.n); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); BIND(0, tex, gl.TEXTURE_2D_ARRAY); P.sh.use().set({ uVP: shM }); drawStatic();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.f); BIND(1, null); gl.viewport(0, 0, shadow.n, shadow.n); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); BIND(0, tex, gl.TEXTURE_2D_ARRAY); P.sh.use().set({ uVP: shM }); drawStatic(P.sh);
   { const n = gshadow.t; BIND(1, n); com.uSh = 1; drawTargets(shM, true); }
   const ls = M.dir(view, SUN), gl0 = M.mul(M.ortho(.62, .62, .05, 2.4), M.lookDir(V.add([.02, -.12, -.30], V.mul(ls, 1.2)), V.mul(ls, -1))); BIND(1, shadow.t);
   gl.bindFramebuffer(gl.FRAMEBUFFER, gshadow.f); BIND(2, null); gl.viewport(0, 0, gshadow.n, gshadow.n); gl.clear(gl.DEPTH_BUFFER_BIT); gl.polygonOffset(1, 2); drawGun(P.sh, { uVP: gl0 }); gl.disable(gl.POLYGON_OFFSET_FILL); BIND(2, gshadow.t);
@@ -17891,7 +17951,7 @@ function drawHud(dt) {
   h2.textAlign = 'left'; h2.fillText(pl.slide ? 'Slide' : { stand: pl.sprinting ? 'Sprint' : 'Stand', crouch: 'Crouch', prone: 'Prone' }[pl.stance], 44 * k, y); { const q = stat(), t = [!atField && q.shots && `${q.hits} hits / ${q.shots} shots (${Math.round(q.hits / q.shots * 100)}%)   ${q.kills} kill${q.kills === 1 ? '' : 's'}`, q.last && (!atField || drill.on) && `last: ${q.last}`].filter(Boolean).join('   '); h2.font = `${Math.round(14 * k)}px "Segoe UI"`; h2.fillText(t, 44 * k, y - 26 * k); } h2.globalAlpha = 1;
   for (const q of fading('steady', steady.left < 1 ? [{ left: steady.left, on: steady.on }] : [], () => 0, .1, .3)) { h2.globalAlpha = q.a; const w = 130 * k, y = H - 60 * k; h2.shadowBlur = 0; h2.fillStyle = 'rgba(12,16,18,.6)'; h2.fillRect(W / 2 - w / 2, y, w, 5 * k); h2.fillStyle = q.on ? '#f2f6f5' : 'rgba(242,246,245,.55)'; h2.fillRect(W / 2 - w / 2, y, w * q.left, 5 * k); h2.globalAlpha = 1; }
   if (drill.state?.D.duel) { // minimap, marker, health, and where the last hit came from
-    const look = drill.down && !eyeM, up = drill.targets.filter(T => !T.dead), S = 220 * k, yaw = eyeM ? Math.PI - overS.yaw : (sim.state.aim.x + sim.state.recoil.x) * D2R, W0 = eyeM && overS.T; drawMap(h2, W - 44 * k - S, H - 148 * k - S, S, k, { boxes: ground ?? world.boxes, map: place(), me: W0 ? [W0.x, W0.z] : [pl.p[0], pl.p[2]], yaw, half: Math.atan(cam.tan * asp), pings: acts.pings, sensors: acts.sensors.filter(q => q.mine || q.mate).map(q => ({ p: q.p, r: SENSOR.radius, u: (nadeTime() - q.at) / 1000 % SENSOR.every / SENSOR.every })), point: online() && PT() ? { x: PT()[0], z: PT()[1], r: PT()[2], col: match.hold.side == null ? '#d8dcd8' : match.hold.side === match.side ? SIDES.ours : SIDES.theirs } : null, foes: look ? drill.down.at ? [{ x: drill.down.at.x, z: drill.down.at.z, a: 1 }] : [] : [...up, ...gads.dummies].filter(T => !T.mate && T.onMap).map(T => ({ x: T.x, z: T.z, a: T.onMap })), mates: up.filter(T => T.mate && T !== W0) });
+    const look = drill.down && !eyeM, up = drill.targets.filter(T => !T.dead), S = 220 * k, yaw = eyeM ? Math.PI - overS.yaw : (sim.state.aim.x + sim.state.recoil.x) * D2R, W0 = eyeM && overS.T; drawMap(h2, W - 44 * k - S, H - 148 * k - S, S, k, { boxes: ground ?? world.boxes, map: place(), me: W0 ? [W0.x, W0.z] : [pl.p[0], pl.p[2]], yaw, half: Math.atan(cam.tan * asp), pings: acts.pings, gear: gads.charted, sensors: acts.sensors.filter(q => q.mine || q.mate || q.known > nadeTime()).map(q => ({ p: q.p, foe: !q.mine && !q.mate, r: SENSOR.radius, u: (nadeTime() - q.at) / 1000 % SENSOR.every / SENSOR.every })), point: online() && PT() ? { x: PT()[0], z: PT()[1], r: PT()[2], col: match.hold.side == null ? '#d8dcd8' : match.hold.side === match.side ? SIDES.ours : SIDES.theirs } : null, foes: look ? drill.down.at ? [{ x: drill.down.at.x, z: drill.down.at.z, a: 1 }] : [] : [...up, ...gads.dummies].filter(T => !T.mate && T.onMap).map(T => ({ x: T.x, z: T.z, a: T.onMap })), mates: up.filter(T => T.mate && T !== W0) });
     if (!look) for (const T of up) if (T.mate && T !== W0) { const e = T.body.eye, p = M.pt(view, [e[0], e[1] + .42, e[2]]); if (p[2] > -.5) continue; const x = W / 2 + p[0] / -p[2] / cam.tan * H / 2, y = H / 2 - p[1] / -p[2] / cam.tan * H / 2, a = lerp(1, .45, clamp((-p[2] - 15) / 45)) * lerp(1, Math.hypot(x - W / 2, y - H / 2) < 160 * k ? .25 : .7, wp.adsE); h2.globalAlpha = a; h2.textAlign = 'center'; h2.shadowBlur = 4 * k; h2.fillStyle = SIDES.ours; h2.font = `600 ${Math.round(14 * k)}px "Segoe UI"`; h2.fillText(T.name, x, y - 12 * k); h2.beginPath(); h2.moveTo(x - 5 * k, y - 7 * k); h2.lineTo(x + 5 * k, y - 7 * k); h2.lineTo(x, y - k); h2.closePath(); h2.fill(); h2.globalAlpha = 1; h2.textAlign = 'left'; }
     for (const T of [...up, ...gads.dummies]) if (!T.mate && T.inWorld) { const e = T.body.eye, p = M.pt(view, [e[0], e[1] + .5, e[2]]), tn = wp.ads > .9 && s.pip ? Math.tan(opt.fov * D2R / 2) * 9 / 16 / s.mag : cam.tan; if (p[2] < -.2) { h2.shadowBlur = 0; diamond(h2, W / 2 + p[0] / -p[2] / tn * H / 2, H / 2 - p[1] / -p[2] / tn * H / 2, 6.5 * k, T.inWorld); } }
     if (!eyeM && !drill.down?.out) { drawHealth(h2, 44 * k, H - 98 * k, k, drill.state); }
