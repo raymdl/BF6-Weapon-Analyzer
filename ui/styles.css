@@ -408,6 +408,13 @@ body:not(.is-popout) #statsArea>.panel+.panel{border-top:1px solid var(--border)
 .rc-tabstrip{display:flex;align-items:stretch;flex-wrap:wrap;background:#101414;border-bottom:1px solid var(--border)}
 .rc-tab{flex:1 1 0;appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;color:#7f9090;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:7px 14px 6px;cursor:pointer;white-space:nowrap;transition:color .13s,background .13s,border-color .13s}
 .rc-tab:hover:not(.on){color:#cdd6d6;background:rgba(255,255,255,.035)}
+/* four tabs share the strip; they still grow to fill it, so this only shows where it is narrow */
+.rc-tabstrip:has(.rc-tab-out) .rc-tab{padding-inline:4px}
+@media (min-width:1281px) and (max-width:1340px){.rc-tabstrip:has(.rc-tab-out) .rc-tab{padding-inline:2px;letter-spacing:.02em}}
+.rc-tab-out{text-align:center;text-decoration:none}
+.rc-tab-out sup{margin-left:3px;font-size:.5rem;letter-spacing:.04em;line-height:0;color:var(--accent)}
+/* Slopfield 6 needs a mouse */
+@media (hover:none){.rc-tab-out{display:none}}
 /* One header look for every box: a dark strip, and the selected tab lit a shade
    lighter with gold text and a gold underline, whatever the box holds below. */
 .rc-tab.on{color:var(--accent);background:var(--bg2);border-bottom-color:var(--accent)}

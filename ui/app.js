@@ -482,6 +482,12 @@ let _urlSyncTimer = null;
 // L laser, O optic accessory; R/H = a grip/light occupying a combined laser slot (VZ.61, sidearms).
 // NOTE: this relies on the catalog arrays being append-only (never reorder/remove
 // existing entries) so previously shared links keep resolving to the same item.
+/** Slopfield 6 with Weapon 1 and its attachments in the address, in the share-link format. */
+function slopfieldUrl() {
+  const hash = shareCodec.encodeState({ slots: [state.slots[0]], comparing: false, chart: { mode: 'dmg' },
+    recoil: { aim: 'ads', stance: 'stand', platform: 'pc', compensationLevel: 0 } });
+  return `https://slopfield-6.fly.dev/${hash ? `#${hash}` : ''}`;
+}
 function encodeState() {
   // A compare loadout held aside by the range still belongs in the link.
   return shareCodec.encodeState(state.comparingHeld ? { ...state, comparing: true } : state, selectedRecoilShotCount);
@@ -5155,6 +5161,13 @@ function bindEvents() {
   document.getElementById('rcViewAngle').addEventListener('click', () => setRecoilView('angle'));
   document.getElementById('rcViewTarget').addEventListener('click', () => setRecoilView('target'));
   document.getElementById('rcViewRange')?.addEventListener('click', () => setRecoilView('range'));
+  const slopfield = document.getElementById('slopfieldTab');
+  // set just before the browser follows the link, so a middle click or the context menu carries the loadout too
+  for (const ev of ['pointerdown', 'focus', 'click']) slopfield?.addEventListener(ev, () => { slopfield.href = slopfieldUrl(); });
+  for (const ev of ['click', 'auxclick']) slopfield?.addEventListener(ev, e => {
+    if (e.button > 1) return;
+    try { window.goatcounter?.count?.({ path: 'slopfield-open', title: 'slopfield-open', event: true }); } catch { /* counting never breaks the link */ }
+  });
   Object.entries(SENS_INPUT).forEach(([key, id]) => {
     document.getElementById(id)?.addEventListener('input', e => {
       const value = Number(e.currentTarget.value);

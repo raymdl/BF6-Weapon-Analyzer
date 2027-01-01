@@ -439,6 +439,10 @@ settles back on the aim point instead of below it.
 
 The range needs a mouse; on a phone or tablet without one the plot says so.
 
+The **Slopfield 6 Beta** tab beside it opens our first-person firing range and aim
+trainer in a new browser tab, with Weapon 1 and its attachments equipped. It needs a
+mouse, so the tab is hidden on phones and tablets.
+
 Click the plot to capture the mouse; the crosshair starts under the cursor and
 the click itself does not fire. Hold the left button to fire a full-auto weapon,
 click once per shot for semi-automatic, bolt and pump weapons, or click once per
