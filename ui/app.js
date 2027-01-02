@@ -4863,17 +4863,19 @@ function flashShare(text, ok) {
 
 // Gives a build link its own preview text, then opens the build here (cloudflare/build-links).
 const BUILD_LINK_BASE = 'https://bf6-builds.kdm-analytics.workers.dev/';
+// Those links open the live site, so an archived copy (/v1.4.3.1/) shares its own address.
+const IS_ARCHIVE = /\/v\d+(\.\d+){3}\//.test(location.pathname);
 
 async function copyShareLink() {
   syncUrl();
   // A link copied from the popout opens the full page.
   const link = new URL(location.href);
   link.searchParams.delete('popout');
-  const hasWeapon = shownSlots().some(s => s.weapon);
-  const url = hasWeapon ? `${BUILD_LINK_BASE}?${link.hash.slice(1)}` : link.href;
+  const previewed = !IS_ARCHIVE && shownSlots().some(s => s.weapon);
+  const url = previewed ? `${BUILD_LINK_BASE}?${link.hash.slice(1)}` : link.href;
   // Have the preview picture drawn while the link is on its way to a chat. The
   // link works without it, so a failure is not reported.
-  if (hasWeapon) {
+  if (previewed) {
     fetch(`${BUILD_LINK_BASE}picture?${link.hash.slice(1)}`, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
   }
   let ok = false;
