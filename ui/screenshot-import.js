@@ -331,15 +331,18 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
   // the screenshot carry the same numbers.
   const slots = r.slots ?? [];
   const read = r.tiles.filter(t => !t.unclear && t.slot);
+  // a tile the player count covers, whose icon couldn't be read: its spot still says which slot it is, so it takes that row
+  const coveredIn = s => r.tiles.find(t => t.unclear && t.covered && t.spot?.length && t.spot.every(sl => key(sl) === s.slot));
   const order = [];
   for (const s of slots) {
     const tiles = read.filter(t => key(t.slot) === s.slot);
     if (tiles.length) tiles.forEach(t => order.push({ kind: 'tile', t, s }));
+    else if (coveredIn(s)) order.push({ kind: 'unclear', t: coveredIn(s), s });
     else if (r.hiddenTile && key(r.hiddenTile.slot) === s.slot) order.push({ kind: 'hidden', t: r.hiddenTile, s });  // in its slot's place
     else order.push({ kind: 'empty', s });
   }
   for (const t of read.filter(t => !slots.some(s => s.slot === key(t.slot)))) order.push({ kind: 'tile', t, s: null });
-  for (const t of r.tiles.filter(t => t.unclear)) order.push({ kind: 'unclear', t });
+  for (const t of r.tiles.filter(t => t.unclear && !order.some(o => o.t === t))) order.push({ kind: 'unclear', t });
   if (r.hiddenTile && !order.some(o => o.kind === 'hidden')) order.push({ kind: 'hidden', t: r.hiddenTile });
   let n = 0;
   for (const o of order) if (o.kind === 'tile' || o.kind === 'unclear') o.num = String(++n);
@@ -406,7 +409,7 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
     return sel;
   };
   for (const o of order) {
-    const item = el('div', 'import-row' + (o.kind === 'empty' ? ' is-empty' : o.kind === 'unclear' ? ' is-unclear' : o.kind === 'hidden' ? ' is-check' : '') + (o.t?.zero ? ' is-zero' : o.kind === 'tile' && o.t.panelChanged ? ' is-panel' : ''));
+    const item = el('div', 'import-row' + (o.kind === 'empty' ? ' is-empty' : o.kind === 'unclear' ? ` is-unclear${o.s ? ' is-covered' : ''}` : o.kind === 'hidden' ? ' is-check' : '') + (o.t?.zero ? ' is-zero' : o.kind === 'tile' && o.t.panelChanged ? ' is-panel' : ''));
     // a hidden tile placed in its slot's row offers that slot's list like a read tile; one with no slot row offers
     // every attachment at its cost, tagged with the slot each would fill
     const t = o.t, inSlot = o.kind === 'hidden' && !!o.s, loose = o.kind === 'unclear' || (o.kind === 'hidden' && !inSlot);
@@ -414,7 +417,7 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
     item.append(el('span', 'import-num', o.num ?? ''), slotEl);
     const opts = o.kind === 'empty' || inSlot ? o.s.options : t.options ?? [];
     const multiSlot = !o.s && new Set(opts.map(p => p.slot)).size > 1;  // a slot row's own label says it (Laser / Light)
-    const empty = o.kind === 'unclear' ? 'Left at default' : loose ? 'None' : null;
+    const empty = o.kind === 'unclear' ? (o.s ? "Couldn't be read" : 'Left at default') : loose ? 'None' : null;
     const menu = [...(empty ? [{ id: '', text: empty }] : []),
       ...opts.map(p => ({ id: `${p.slot}|${p.id}`, text: multiSlot ? `${withPts(p)} (${slotName(p.slot)})` : withPts(p), pick: p }))];
     const start = o.kind === 'empty' ? `${o.s.defaultSlot ?? o.s.slot}|${o.s.defaultId}` : o.kind === 'unclear' ? '' : `${t.slot}|${t.id}`;
@@ -426,9 +429,9 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
     if (menu.length > 1) {
       sel = select(o.num ? `Attachment ${o.num}` : `${rowName(o.s)} (no tile)`, menu, start, () => {
         const p = picks.get(sel.value);
-        if (loose) slotEl.textContent = p ? slotName(p.slot) : o.kind === 'hidden' ? slotName(t.slot) : 'Unread';
+        if (loose && !o.s) slotEl.textContent = p ? slotName(p.slot) : o.kind === 'hidden' ? slotName(t.slot) : 'Unread';
         item.classList.toggle('is-changed', sel.value !== start);
-        noteEl.textContent = sel.value === start || o.kind === 'empty' ? '' : loose ? 'Chosen by you' : inSlot ? `Changed by you (stat panel showed ${t.name})` : `Changed by you (read as ${t.name})`;
+        noteEl.textContent = sel.value === start || o.kind === 'empty' || (loose && o.s) ? '' : loose ? 'Chosen by you' : inSlot ? `Changed by you (stat panel showed ${t.name})` : `Changed by you (read as ${t.name})`;
         noteEl.hidden = !noteEl.textContent;
       }, p => !takenBy(entry).has(key(p.slot)));
       item.appendChild(sel);

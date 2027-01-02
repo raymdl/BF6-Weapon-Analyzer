@@ -114,7 +114,8 @@ The upload button beside **Copy** reads a weapon and its attachments from a scre
 of the in-game loadout. Drop, paste or choose the image. A dialog shows what was read
 before anything changes: correct any attachment there, choose which weapon it goes to,
 and select **Apply**. A slot the screenshot shows empty, its name in place of a tile
-("+ MUZZLE"), is set to None. The first import loads the reader, about 46 MB of files before
+("+ MUZZLE"), is set to None. Use a full, uncropped screenshot: the points total and stats
+are used to check what was read, and a warning says when they are missing. The first import loads the reader, about 46 MB of files before
 compression, so it takes longer than later ones.
 
 The screenshot is read in the browser and is not uploaded.

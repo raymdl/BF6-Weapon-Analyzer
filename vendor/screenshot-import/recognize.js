@@ -367,6 +367,82 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     return found;
   }
 
+  // A tile partly under the "11/48 PLAYERS" banner (shown while a match fills), which covers its top edge and cost, so
+  // findTiles misses it. Only a laser or light can sit there. Its sides and bottom edge still show below the banner:
+  // find them on the spot, as thin lines or as the step into the tile's darker inside. Returns { box, open: the slots it can be } or null.
+  function coveredBox(gray, tiles, emptySlots, mounts) {
+    const [hits, anchor] = tileSpots(tiles);
+    if (!anchor) return null;
+    const g = gray.data, W = gray.cols, H = gray.rows, [mx, my, , mh] = anchor;
+    const sizes = tiles.map(t => Math.min(t.box[2], t.box[3])).sort((a, b) => a - b), size = sizes[sizes.length >> 1];
+    const at = (x, y) => g[y * W + x];
+    // across a side or bottom edge: a is outside the tile, b inside, 2-3 px from the edge pixel v
+    const edge = (v, a, b) => v - Math.max(a, b) >= 3 || a - b >= 3;
+    let best = null;
+    for (const [[sx, sy], sl] of SPOTS) {
+      // the spot above the magazine is the weapon's top rail, the one left of it its right rail: what they take settles laser or light
+      const rail = mounts[sx > -1 ? 'top' : 'right'], open = sl.filter(x => !emptySlots.has(x) && (!rail || rail.includes(x)));
+      if (sy > -5 || !sl.includes('laser') || !open.length || hits.some(h => h === sl)) continue;
+      const ex = mx + sx * mh, ey = my + sy * mh, tol = SPOT_TOL * mh;
+      for (let s = Math.round(0.9 * size); s <= 1.08 * size; s++) {
+        const rows = Math.round(0.35 * s);
+        for (let x = Math.max(4, Math.ceil(ex - tol)); x < ex + tol && x + s < W - 4; x++) {
+          for (let yb = Math.max(s + 3, Math.ceil(ey - tol + s)); yb < ey + tol + s && yb < H - 4; yb++) {
+            // each edge must show along most of its length; the quick check skips most positions
+            const bottom = i => edge(at(i, yb), at(i, yb + 3), at(i, yb - 3));
+            if (!bottom(x + (s >> 2)) && !bottom(x + (s >> 1))) continue;
+            let b = 0, l = 0, r = 0, n = 0;
+            for (let i = x + 4; i < x + s - 4; i++) { n++; if (bottom(i)) b++; }
+            if (b < 0.75 * n) continue;
+            // the banner's own bottom edge runs on past the corners; a tile's stops there
+            let on = 0;
+            for (let d = 5; d < 17; d++) { if (x >= d && bottom(x - d)) on++; if (x + s + d < W && bottom(x + s + d)) on++; }
+            if (on > 12) continue;
+            for (let y = yb - rows; y < yb - 3; y++) {
+              if (edge(at(x, y), at(x - 3, y), at(x + 3, y))) l++;
+              if (edge(at(x + s, y), at(x + s + 3, y), at(x + s - 3, y))) r++;
+            }
+            const q = Math.min(b / n, l / (rows - 3), r / (rows - 3));
+            if (q < 0.75) continue;
+            // an edge a few pixels wide fits several boxes equally: take their middle
+            if (!best || q > best.q + 0.01) best = { q, n: 0, sum: [0, 0, 0], open };
+            if (q >= best.q - 0.01 && best.open.join() === open.join()) { best.n++; [x, yb, s].forEach((v, i) => { best.sum[i] += v; }); }
+          }
+        }
+      }
+    }
+    if (!best) return null;
+    const [x, yb, s] = best.sum.map(v => Math.round(v / best.n));
+    return { box: [x, yb - s, s, s], open: best.open };
+  }
+  // The covered tile's icon is drawn over the banner at a set size and place in the tile, so each choice's outline is
+  // compared inside its own frame, which leaves the banner's text out. Returns [score, entry] pairs, best first.
+  function coveredIcon(gray, [x, y, s], entries) {
+    const g = gray.data, W = gray.cols, H = gray.rows, mid = [];
+    for (let yy = Math.round(y + 0.3 * s); yy < y + 0.45 * s; yy++) for (let xx = Math.round(x + 0.26 * s); xx < x + 0.74 * s; xx++) mid.push(g[yy * W + xx]);
+    const t = Math.max(60, percentile99(mid) * 0.45), k3 = ones3();
+    const out = entries.map(e => {
+      const sp = sprites[e.sprite]; let top = 0;
+      for (const k of [0.46, 0.48, 0.5]) {
+        const w = Math.round(sp.asp >= 1 ? k * s : k * s * sp.asp), h = Math.round(w / sp.asp), d = Math.max(w, h), ox = (d - w) >> 1, oy = (d - h) >> 1;
+        for (let dx = -2; dx <= 2; dx++) for (let dy = -3; dy <= 3; dy++) {
+          const x0 = Math.round(x + (s - w) / 2 + dx), y0 = Math.round(y + 0.265 * s + dy);
+          if (x0 < 0 || y0 < 0 || x0 + w > W || y0 + h > H) continue;
+          const m = cv.Mat.zeros(d, d, cv.CV_8U), r = new cv.Mat(), b = new cv.Mat();
+          for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (g[(y0 + yy) * W + x0 + xx] > t) m.data[(yy + oy) * d + xx + ox] = 255;
+          cv.resize(m, r, new cv.Size(N, N), 0, 0, cv.INTER_AREA); cv.threshold(r, r, 40, 1, cv.THRESH_BINARY); cv.dilate(r, b, k3);
+          let n = 0, i1 = 0, i2 = 0;
+          for (let i = 0; i < N * N; i++) if (b.data[i]) { n++; i1 += sp.l1[i]; i2 += sp.l2[i]; }
+          top = Math.max(top, 2 * i1 / (n + sp.l1Sum + 1e-6), 2 * i2 / (n + sp.l2Sum + 1e-6));
+          m.delete(); r.delete(); b.delete();
+        }
+      }
+      return [top, e];
+    }).sort((a, b) => b[0] - a[0]);
+    k3.delete();
+    return out;
+  }
+
   // ---- main -------------------------------------------------------------------------------------------------------------
   async function run(image, force, forcedHow = 'forced') {
     const rgba = cv.matFromImageData(image), img = new cv.Mat(); cv.cvtColor(rgba, img, cv.COLOR_RGBA2BGR); rgba.delete();
@@ -453,6 +529,17 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     }
     const isAcc = ti => !!spots[ti]?.includes('accessory');  // on the optic accessory spot (top row, right of the sight)
     const gray = new cv.Mat(); cv.cvtColor(img, gray, cv.COLOR_BGR2GRAY);
+    // points no tile accounts for: look for a tile under the banner, and read it when its icon is clearly one choice
+    const left = (readPanel(res)._pointsUsed ?? 100) - tiles.reduce((a, t) => a + t.cost, 0), exactLeft = '_pointsUsed' in readPanel(res);
+    const covered = wid !== null && left > 0 ? coveredBox(gray, tiles, emptySlots, mounts) : null;
+    let coveredRead = false;
+    if (covered) {
+      const [a, b] = coveredIcon(gray, covered.box, cands.filter(e => covered.open.includes(e.slot) && (exactLeft ? e.pts === left : e.pts <= left)));
+      if (a && a[0] >= 0.85 && a[0] - (b?.[0] ?? 0) >= 0.02) {
+        tiles.push({ box: covered.box, cost: a[1].pts, conf: a[0], covered: a[1] });
+        spots.push([a[1].slot]); coveredRead = true;
+      }
+    }
     const tall = new Map();  // sight shape scores from the taller crop that keeps the hood
     const has3 = s => /[A-Za-z]{3}|[A-Za-z]0[A-Za-z]/.test(s);  // a word, "SC0PE" included
     // a hovered tile shows its short name ("CRYO", "20 FAST"): a read that is exactly one of this weapon's labels
@@ -464,6 +551,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
     const magOk = (sl, i) => magn(i) === pmag;
     const known = new Set((CHOICES[wid] || []).map(([sl, id]) => labelOf(sl, id)).filter(Boolean));
     tiles.forEach((t, ti) => {
+      if (t.covered) { t.label = ''; t.lab = null; t.cut = new Set(); t.byLabel = true; scored.push([1, ti, t.covered]); return; }  // read above
       const [x, y, bw, bh] = t.box;
       const inside = textboxes.filter(([a, b, c, d, s]) => a >= x && c <= x + bw && b >= y + 0.3 * bh && d <= y + bh && has3(s));
       const icon = tileIcon(gray, t.box, inside), sght = tileIcon(gray, t.box, inside, 0.10);
@@ -654,9 +742,23 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       const nm = data.names[`${wid}|${hidden[1]}|${hidden[2]}`] ?? hidden[2];
       warns.push(`A ${total - seen}-point attachment is hidden; the stat panel shows it must be ${nm}: check it.`);
     }
+    if (coveredRead) {
+      if (!(ok && 'hipfire' in panel)) warns.push('The player count covers part of a tile, which was read from its icon: check it.');
+    } else if (covered && !guessed) {
+      // the tile is there but its icon was not clear: show it as unread, in place of the hidden-attachment warning
+      const i = warns.findIndex(w => w.includes('seems to be hidden')); if (i >= 0) warns.splice(i, 1);
+      tiles.push({ box: covered.box, cost: null, label: '', unclear: true, covered: true }); spots.push(covered.open);
+      warns.push(`The player count covers the ${covered.open.join(' or ')}, so it couldn't be read: choose it in the list.`);
+    }
     if (seen > 100) warns.push('Tile costs add up to more than 100: a cost was misread, so check the result.');
-    else if ('_pointsUsed' in panel && seen < total && !guessed && !warns.some(w => w.includes('seems to be hidden')))
+    else if (!('_pointsUsed' in panel) && seen < 100 && !guessed && !(covered && !coveredRead) && !(ok && 'hipfire' in panel)) {
+      // the picture is cropped: without the points total or hipfire, nothing shows whether a tile was missed
+      const i = warns.findIndex(w => w.includes('seems to be hidden')); if (i >= 0) warns.splice(i, 1);
+      warns.push(`The picture doesn't show the points total, and the tiles read add up to ${seen}. If your loadout uses more, one was missed: check the list.`);
+    } else if ('_pointsUsed' in panel && seen < total && !guessed && !(covered && !coveredRead) && !warns.some(w => w.includes('seems to be hidden')))
       warns.push(`A ${total - seen}-point attachment is hidden (an overlay covers it) and was left empty.`);
+    // with no stat to check against, look-alike icons (20 or 30 round magazines, some grips) can be misread unnoticed
+    if (wid !== null && tiles.length && !Object.keys(panel).some(k => !k.startsWith('_'))) warns.push("The weapon's stats are cut off or unreadable, so look-alike attachments couldn't be double-checked. A full, uncropped screenshot reads best.");
     if (chk && chk.mismatches.length) warns.push("The stat panel doesn't match the attachments read, so one may be hidden or misread.");
     if (how === 'forced') warns.push('The weapon name could not be read; the weapon was chosen by the stat panel and icons: check it.');
     // low resolution: tiles under ~80 px tall misread costs and icons; 85 px read fully
@@ -667,7 +769,7 @@ export function createRecognizer({ cv, ocr, features, data, simulate, fastCosts 
       panelCheck: chk && { mismatches: chk.mismatches, combos: chk.combos, equalAlternatives: chk.equalAlternatives, hiddenExact: chk.hiddenExact },
       hiddenTile: guessed ? { cost: total - seen, slot: hidden[1], id: hidden[2], inferred: true } : null,
       pointsSeen: seen, emptySlots: [...emptySlots].sort(),
-      tiles: tiles.map((t, ti) => { const [s, e] = pick.get(ti) || [null, null]; return { box: t.box, cost: t.cost, label: t.label, slot: e ? e.slot : null, id: e ? e.id : null, score: s, unclear: !!t.unclear, spot: spots[ti], panelChanged: !!t.panelChanged, secondLook: !!t.secondLook, zero: !!t.zero, byLabel: !!t.byLabel }; }),
+      tiles: tiles.map((t, ti) => { const [s, e] = pick.get(ti) || [null, null]; return { box: t.box, cost: t.cost, label: t.label, slot: e ? e.slot : null, id: e ? e.id : null, score: s, unclear: !!t.unclear, spot: spots[ti], panelChanged: !!t.panelChanged, secondLook: !!t.secondLook, zero: !!t.zero, byLabel: !!t.byLabel, covered: !!t.covered }; }),
     };
   }
   // weapon (optional): the visitor's choice when the weapon was misread or not found; the shot is read as that weapon

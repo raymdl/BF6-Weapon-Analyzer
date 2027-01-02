@@ -839,6 +839,9 @@ body.rc-plot-expanded{overflow:hidden}
 .import-row.is-unclear .import-num,.import-row.is-zero .import-num{color:var(--red)}
 .import-row.is-panel .import-num{color:var(--orange)}
 .import-row.is-unclear .import-name{color:var(--muted);font-weight:400}
+/* a covered tile in its own slot's row: outlined until the visitor picks what it is */
+.import-row.is-covered:not(.is-changed){box-shadow:inset 0 0 0 1px var(--red)}
+.import-row.is-covered:not(.is-changed) .import-sel{color:var(--red);font-weight:700}
 .import-warns{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid var(--border);padding-bottom:8px}
 .import-warn{font-size:.68rem;color:var(--muted);line-height:1.45}
 .import-foot{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;border-top:1px solid var(--border);flex-shrink:0}
