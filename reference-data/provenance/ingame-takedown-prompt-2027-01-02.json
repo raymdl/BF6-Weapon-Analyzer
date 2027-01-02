@@ -1,0 +1,214 @@
+{
+  "title": "When the takedown prompt appears in BF6, from two operator recordings of 2 January 2027",
+  "clips": [
+    {
+      "file": "Battlefield 6 2027.01.02 - 15.20.53.18.mp4",
+      "sha256": "db63750e898a6d5c24c84cbe94098b911aa3b9b88036309f48eeea6b3df31352",
+      "video": "2560x1440, 60 fps, 71.2 s"
+    },
+    {
+      "file": "Battlefield 6 2027.01.02 - 15.24.41.19.mp4",
+      "sha256": "c7b226df2a1541e2cbe89dee0fc816c6bddae6047d6aa29f5cf056aa15c431d5",
+      "video": "2560x1440, 60 fps, 7.7 s"
+    }
+  ],
+  "method": "The prompt stands at a fixed place on screen and was found by template match in every frame. Distance in the second clip: the soldier's apparent size by multi-scale template match, set by one still frame (4.7 s) whose feet, head and horizon give 4.29 m with a 103 degree horizontal field of view and an assumed 1.75 m tall stance. Distances are centre to centre, about +/-0.3 m.",
+  "measurements": {
+    "walkingIn": {
+      "firstVisibleAt_s": 5.6,
+      "distance_m": 1.8,
+      "fullyVisibleDistance_m": 1.6,
+      "speed_mps_about": 4
+    },
+    "backingOff": {
+      "goneAt_s": 6.867,
+      "distance_m": 2.9,
+      "speed_mps_about": 3.7
+    }
+  },
+  "promptChanges_s": {
+    "clip1": [
+      [
+        "5.833",
+        "ON"
+      ],
+      [
+        "8.133",
+        "OFF"
+      ],
+      [
+        "8.800",
+        "ON"
+      ],
+      [
+        "9.967",
+        "OFF"
+      ],
+      [
+        "16.067",
+        "ON"
+      ],
+      [
+        "17.100",
+        "OFF"
+      ],
+      [
+        "18.033",
+        "ON"
+      ],
+      [
+        "18.667",
+        "OFF"
+      ],
+      [
+        "20.267",
+        "ON"
+      ],
+      [
+        "20.733",
+        "OFF"
+      ],
+      [
+        "21.900",
+        "ON"
+      ],
+      [
+        "22.967",
+        "OFF"
+      ],
+      [
+        "24.550",
+        "ON"
+      ],
+      [
+        "25.400",
+        "OFF"
+      ],
+      [
+        "26.767",
+        "ON"
+      ],
+      [
+        "26.867",
+        "OFF"
+      ],
+      [
+        "28.850",
+        "ON"
+      ],
+      [
+        "28.967",
+        "OFF"
+      ],
+      [
+        "41.183",
+        "ON"
+      ],
+      [
+        "42.267",
+        "OFF"
+      ],
+      [
+        "45.800",
+        "ON"
+      ],
+      [
+        "47.167",
+        "OFF"
+      ],
+      [
+        "48.483",
+        "ON"
+      ],
+      [
+        "49.600",
+        "OFF"
+      ],
+      [
+        "51.667",
+        "ON"
+      ],
+      [
+        "52.633",
+        "OFF"
+      ],
+      [
+        "56.683",
+        "ON"
+      ],
+      [
+        "56.867",
+        "OFF"
+      ],
+      [
+        "57.583",
+        "ON"
+      ],
+      [
+        "57.700",
+        "OFF"
+      ],
+      [
+        "58.850",
+        "ON"
+      ],
+      [
+        "59.833",
+        "OFF"
+      ],
+      [
+        "60.767",
+        "ON"
+      ],
+      [
+        "61.733",
+        "OFF"
+      ],
+      [
+        "63.317",
+        "ON"
+      ],
+      [
+        "64.267",
+        "OFF"
+      ],
+      [
+        "64.917",
+        "ON"
+      ],
+      [
+        "65.733",
+        "OFF"
+      ],
+      [
+        "69.983",
+        "ON"
+      ]
+    ],
+    "clip2": [
+      [
+        "2.783",
+        "ON"
+      ],
+      [
+        "4.267",
+        "OFF"
+      ],
+      [
+        "5.617",
+        "ON"
+      ],
+      [
+        "6.867",
+        "OFF"
+      ]
+    ]
+  },
+  "reading": "The prompt comes up while the player is still moving, so standing still is not needed. One limit near 2.4 m and a delay of about 0.13 s fit both edges; that agrees with the stored 2.5 m melee reach (L4121). The stored 2.8 m for a moving attacker is not excluded. Angle not measured.",
+  "limits": [
+    "One clean walk-in and one clean back-off were measured for distance.",
+    "The field of view is the operator's earlier stated setting, not read from these clips.",
+    "The first clip has prompts of 0.1 to 0.2 s which were not explained."
+  ],
+  "stills": "reference-data/Recordings/_stills/01022027/takedown-prompt (local only)"
+}
