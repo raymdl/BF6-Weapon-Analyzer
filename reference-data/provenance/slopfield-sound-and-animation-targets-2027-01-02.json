@@ -1,0 +1,346 @@
+{
+  "title": "Gun, kill, knife, defibrillator and grenade sounds and timings from recordings",
+  "date": "2027-01-02",
+  "game": "Battlefield 6, operator recordings on a custom Portal server against bots and in the small firing range; build not read from the clips",
+  "use": "Targets for the Slopfield 6 prototype (prototypes/fps-range-prototype, own repository).",
+  "clips": [
+    {
+      "file": "M4A1 Unsuppresseed.mp4",
+      "sha256": "b2a45214a9188c49821746f292082a3f928b87789a2c76f87272f26063fa4cd7",
+      "bytes": 59815752,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.333,
+      "frames": 2396,
+      "seconds": 40.382378,
+      "kept": [
+        {
+          "clip": "m4a1-under-roof.mp4",
+          "source_seconds": [
+            4,
+            10.5
+          ],
+          "seconds": 6.500875,
+          "bytes": 9384297
+        }
+      ]
+    },
+    {
+      "file": "NSW4 Suppressed.mp4",
+      "sha256": "0f0be0d1e49b9e29ccfa9c58b4c145213da2456e7abe0ead638de6448e6e5bfe",
+      "bytes": 54059883,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.998,
+      "frames": 2172,
+      "seconds": 36.201256,
+      "kept": [
+        {
+          "clip": "nsw4-suppressed-under-roof.mp4",
+          "source_seconds": [
+            1,
+            7
+          ],
+          "seconds": 6.0,
+          "bytes": 8209195
+        }
+      ]
+    },
+    {
+      "file": "M4A1 Unsuppressed Outside.mp4",
+      "sha256": "b3b9cb1a8de65e608fcf76c62ea1972d5aa9b394ccfc943bf1d9a2f259bcdc3e",
+      "bytes": 50377020,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.998,
+      "frames": 2018,
+      "seconds": 33.634278,
+      "kept": [
+        {
+          "clip": "m4a1-outside-and-movement.mp4",
+          "source_seconds": [
+            1.5,
+            18
+          ],
+          "seconds": 16.516667,
+          "bytes": 26678502
+        }
+      ]
+    },
+    {
+      "file": "NSW4 Suppressed Outside.mp4",
+      "sha256": "eb4d21f59317da912bf2f6a5020cd1f9df332779444c0709e809ad97b3fe2348",
+      "bytes": 56445937,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.999,
+      "frames": 2269,
+      "seconds": 37.817289,
+      "kept": [
+        {
+          "clip": "nsw4-suppressed-outside-and-movement.mp4",
+          "source_seconds": [
+            1.5,
+            18
+          ],
+          "seconds": 16.5,
+          "bytes": 28481693
+        }
+      ]
+    },
+    {
+      "file": "Defib Alone.mp4",
+      "sha256": "e1a2a3790b821adb67ef3b993ded76bc45be5ac6fc283319515f1bc85426f025",
+      "bytes": 19468021,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.999,
+      "frames": 773,
+      "seconds": 12.883578,
+      "kept": [
+        {
+          "clip": "defib-alone.mp4",
+          "source_seconds": [
+            0.4,
+            12.6
+          ],
+          "seconds": 12.2,
+          "bytes": 16740629
+        }
+      ]
+    },
+    {
+      "file": "Defibs Takedowns Knife.mp4",
+      "sha256": "cb6c167cda118deff1b9d04fbb2641c9423a58a100502ebe41dae93e5429cc23",
+      "bytes": 97619913,
+      "width": 2560,
+      "height": 1440,
+      "fps": 60.001,
+      "frames": 3935,
+      "seconds": 65.582689,
+      "kept": [
+        {
+          "clip": "defib-charge-and-taps-on-soldiers.mp4",
+          "source_seconds": [
+            1,
+            12.4
+          ],
+          "seconds": 11.4,
+          "bytes": 21275578
+        },
+        {
+          "clip": "takedown-karambit.mp4",
+          "source_seconds": [
+            30,
+            38.6
+          ],
+          "seconds": 8.616667,
+          "bytes": 19944160
+        },
+        {
+          "clip": "knife-karambit.mp4",
+          "source_seconds": [
+            52.5,
+            58
+          ],
+          "seconds": 5.516667,
+          "bytes": 13401061
+        }
+      ]
+    },
+    {
+      "file": "Combat Knife.mp4",
+      "sha256": "7b958ee5b7fc1884700ee29dd7685b4a94b5a8824f3c1e8d50ab0eb439876642",
+      "bytes": 44276533,
+      "width": 2560,
+      "height": 1440,
+      "fps": 59.998,
+      "frames": 1795,
+      "seconds": 29.917533,
+      "kept": [
+        {
+          "clip": "knife-stock.mp4",
+          "source_seconds": [
+            2,
+            10.6
+          ],
+          "seconds": 8.616667,
+          "bytes": 19266310
+        },
+        {
+          "clip": "takedown-stock.mp4",
+          "source_seconds": [
+            13,
+            20.6
+          ],
+          "seconds": 7.616667,
+          "bytes": 17358672
+        }
+      ]
+    },
+    {
+      "file": "Grenade Bounce.mp4",
+      "sha256": "c9320d7324a5dbf007d1e1ad0586c78dca0211e42af7c53ed65c9ec15ab1066e",
+      "bytes": 124958333,
+      "width": 2560,
+      "height": 1440,
+      "fps": 60.0,
+      "frames": 5016,
+      "seconds": 83.599778,
+      "kept": [
+        {
+          "clip": "grenade-throws.mp4",
+          "source_seconds": [
+            4.8,
+            11.7
+          ],
+          "seconds": 6.9,
+          "bytes": 7507035
+        },
+        {
+          "clip": "grenade-throw-down-at-floor.mp4",
+          "source_seconds": [
+            15.4,
+            19
+          ],
+          "seconds": 3.600146,
+          "bytes": 4970565
+        },
+        {
+          "clip": "grenade-off-wall.mp4",
+          "source_seconds": [
+            72.6,
+            79.2
+          ],
+          "seconds": 6.616667,
+          "bytes": 7723775
+        }
+      ]
+    },
+    {
+      "file": "Kill and Headshot Kill Sounds.mp4",
+      "sha256": "b2a0173eec006c134dbdd45a8bd0920f75b3c55ba71aac82b7a1980d7efa4560",
+      "bytes": 69422982,
+      "width": 2560,
+      "height": 1440,
+      "fps": 60.0,
+      "frames": 2778,
+      "seconds": 46.300311,
+      "kept": [
+        {
+          "clip": "kill-body.mp4",
+          "source_seconds": [
+            1.9,
+            7.6
+          ],
+          "seconds": 5.716667,
+          "bytes": 8623130
+        },
+        {
+          "clip": "kill-headshot.mp4",
+          "source_seconds": [
+            12.1,
+            17.2
+          ],
+          "seconds": 5.116667,
+          "bytes": 6687262
+        }
+      ]
+    }
+  ],
+  "keptFolder": "reference-data/Recordings/_stills/01022027/slopfield-sounds-and-animations/ (not in the repository): short clips re-encoded to 1920 wide, a 10-frame sheet for each, one frame per source",
+  "method": "Sound: 48 kHz mono, band levels from FFT, dB relative to full scale. Kill sounds: medians over 5 body and 6 headshot kills compared with 8 hits that did not kill, each aligned to the shot. Animation times: read from video frames at 20 to 60 per second.",
+  "measurements": {
+    "gunfire": "M4A1: mostly 30 to 80 Hz push, a dip at 320 to 640 Hz, even from 640 Hz to 10 kHz; level falls 9 to 12 dB between rounds. Suppressed NSW4: low push, hollow middle, bright hiss at 1 to 10 kHz; outdoors 3 to 5 dB quieter than the M4A1.",
+    "bodyKill": {
+      "words": "No knock. A short soft blow about 0.04 s after the hit, then thin high tones that enter one group after another and are gone by about 0.65 s, 10 to 15 dB under the gunfire in the same bands.",
+      "tones_hz_by_entry_s": {
+        "0.13": [
+          12859,
+          8906
+        ],
+        "0.20": [
+          10617,
+          6031,
+          6438
+        ],
+        "0.42": [
+          8227,
+          12434,
+          10400
+        ],
+        "0.50": [
+          4471,
+          10154,
+          9016
+        ]
+      }
+    },
+    "headshotKill": {
+      "words": "As the body kill, plus a hiss at 5 to 17 kHz from about 0.1 to 0.6 s, 10 to 20 dB above a plain hit there, and tones that ring on after it.",
+      "tones_hz_by_entry_s": {
+        "0.35": [
+          13016,
+          7703,
+          10156
+        ],
+        "0.50": [
+          7828,
+          5656,
+          12688
+        ],
+        "0.62": [
+          6031,
+          10609,
+          14438
+        ]
+      }
+    },
+    "deathCry": "The victim often cries out 0.25 to 0.35 s after the kill: 500 to 1250 Hz with overtones, for 0.2 to 0.5 s, different each time. It is a voice, not part of the kill sound.",
+    "knife": {
+      "hit_to_hit_s": {
+        "stock": [
+          0.525,
+          0.525,
+          0.525,
+          0.53,
+          0.52,
+          0.52,
+          0.5,
+          0.55
+        ],
+        "karambit": [
+          0.5,
+          0.55
+        ]
+      },
+      "hits_to_kill": 3
+    },
+    "defibrillator": {
+      "tap_click_to_shock_s": [
+        0.351,
+        0.363
+      ],
+      "full_charge_s": 1.05,
+      "paddles": "Face to face from about 0.1 s after the click until full, then apart; the thrust starts about 0.07 s before the shock. Lamps lit from the start of the charge until about 0.6 s after the shock."
+    },
+    "grenade": {
+      "release_to_explosion_s": [
+        2.375,
+        2.395,
+        2.44
+      ],
+      "straight_down_throw_air_time_s": [
+        0.96,
+        1.0
+      ],
+      "look": "Small red-orange light from 0.11 to 0.17 s after release with a trail of about 0.3 s, and a puff of dust at each bounce."
+    }
+  },
+  "limits": [
+    "Hit and kill sounds are mixed with the gun, its echo and voices; tones are those that stand out in the median, and weaker ones may be missing.",
+    "Headshot kills include one that the clip marks only as a kill at 176 damage.",
+    "Knife times read at 20 frames per second are good to about 0.03 s.",
+    "Level comparisons hold within one clip, not between clips."
+  ]
+}
