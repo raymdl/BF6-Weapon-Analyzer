@@ -327,21 +327,15 @@ export function renderAttachmentSection({
     const accessoryData = weapon ? data.WEAPON_ACCESSORY?.[weapon.id] : null;
     if (accessoryData) {
       const options = availableAttachments(weapon, 'accessory', data, atts);
-      const optics = availableAttachments(weapon, 'sight', data).filter(sight => sight.id !== 'iron' && sight.category !== 'iron');
       if (options.length === 1) return;
       appendSelectRow(container, {
         label: 'OPT ACC',
         value: atts.accessory ?? 'none',
-        options: options.map(a => {
-          const rule = wa?.dependencies?.find(r => r.slot === 'accessory' && r.attachment === a.id);
-          const permitted = new Set(rule?.requiresAny.map(r => r.attachment));
-          const excluded = rule && optics.filter(sight => !permitted.has(sight.id)).map(sight => sight.name);
-          return {
-            id: a.id,
-            text: a.pts > 0 ? `${attDisplayName(a, weapon.id)} [${a.pts}]` : attDisplayName(a, weapon.id),
-            description: [a.description, excluded?.length && `Not with: ${excluded.join(', ')}.`].filter(Boolean).join('\n\n'),
-          };
-        }),
+        options: options.map(a => ({
+          id: a.id,
+          text: a.pts > 0 ? `${attDisplayName(a, weapon.id)} [${a.pts}]` : attDisplayName(a, weapon.id),
+          description: a.description,
+        })),
         onChange: value => handleChange('accessory', value),
         lock: lockFor('accessory', 'OPT ACC'),
       });
