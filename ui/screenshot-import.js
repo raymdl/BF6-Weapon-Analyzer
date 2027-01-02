@@ -7,6 +7,7 @@
  */
 
 import { attachStyledMenu } from './loadout.js';
+import { attPointLimit } from '../sim/loadout.js';
 import { SITE_URL as SITE_ADDRESS } from './capture.js';
 
 const ENGINE_URL = new URL('../vendor/screenshot-import/import-worker.mjs', import.meta.url);
@@ -463,8 +464,9 @@ function showResult(r, { g, status, weaponEl, list, warns, applyBtn, apply, cls,
     }
     refreshers.forEach(f => f());
     const total = entries.reduce((a, e) => a + (e.value()?.pts ?? 0), 0);
-    totalEl.textContent = `Total: ${total} pts`;
-    totalEl.classList.toggle('over', total > 100);
+    const limit = attPointLimit(r.weapons?.find(w => w.id === r.weapon));
+    totalEl.textContent = `Total: ${total}/${limit} pts`;
+    totalEl.classList.toggle('over', total > limit);
     if (unclearWarn) {
       const left = entries.filter(e => e.unclear && !e.value()).length;
       unclearWarn.style.visibility = left ? '' : 'hidden';  // keeps its line, so nothing below moves

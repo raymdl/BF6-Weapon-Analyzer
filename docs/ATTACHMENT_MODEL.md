@@ -52,7 +52,8 @@ ergo keys. Weapon defaults supply barrel/ammo/magazine IDs and replace shared
 category keys with a typed `rail` selection; neutral laser/light/grip records
 fill unused branches. Costs count the actual shared-slot choice once.
 Sight costs may be overridden per weapon; ammo costs are per-weapon; magazines
-carry their own costs. The UI warns above 100 points without rejecting the build.
+carry their own costs. The UI warns above the game's limit (60 points on a sidearm, 100 on
+any other weapon, as its customize screen shows) without rejecting the build.
 
 Physical grip/laser/light slots come from Frosty ability slot categories. Equipment
 dependency lists constrain attachment combinations through reviewed source IDs.

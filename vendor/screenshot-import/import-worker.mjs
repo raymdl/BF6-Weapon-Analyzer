@@ -36,7 +36,7 @@ async function init(site) {
   // what Apply leaves in a slot with no tile: the site's own weapon defaults
   // slots sharing one rail (e.g. laser or light): one attachment between them
   railOf = wid => A.WEAPON_ATTS[wid]?.slots?.rail?.accepts ?? [];
-  weaponList = W.map(w => ({ id: w.id, name: w.name }));
+  weaponList = W.map(w => ({ id: w.id, name: w.name, cls: w.cls }));
   // each slot's choices in the order the site's loadout sidebar lists them (ui/loadout.js renderSlot)
   sidebarRail = wid => { const weapon = W.find(x => x.id === wid); return weapon ? loadout.availableAttachments(weapon, 'rail', { ...A, ...AM }) : []; };
   sidebarOrder = (wid, slot) => {

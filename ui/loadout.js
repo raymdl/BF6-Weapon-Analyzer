@@ -1,5 +1,5 @@
 import { ATTACHMENT_SLOT_KEYS } from '../sim/attachments.js';
-import { availableAttachments, attachmentSlots, normalizeAttachments, computeAttPts, getAttPts, attDisplayName, isAssumedAtt, gameBugsFor, GAME_BUG_MARK } from '../sim/loadout.js';
+import { availableAttachments, attachmentSlots, normalizeAttachments, computeAttPts, attPointLimit, getAttPts, attDisplayName, isAssumedAtt, gameBugsFor, GAME_BUG_MARK } from '../sim/loadout.js';
 
 let selectSequence = 0;
 
@@ -160,9 +160,9 @@ export function attachStyledMenu(sel, options) {
 export function updateAttTotal(containerId, atts, weapon, data) {
   const el = document.getElementById(`${containerId}_total`);
   if (!el) return;
-  const pts = computeAttPts(atts, weapon, data);
-  el.textContent = `Total: ${pts} pts`;
-  el.classList.toggle('over', pts > 100);
+  const pts = computeAttPts(atts, weapon, data), limit = attPointLimit(weapon);
+  el.textContent = `Total: ${pts}/${limit} pts`;
+  el.classList.toggle('over', pts > limit);
 }
 
 function appendSelectRow(container, { label, value, options, onChange, disabled = false, lock = null }) {

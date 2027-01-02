@@ -31,7 +31,8 @@ selecting another magazine restores the choices. Some magazine-related ergonomic
 on AK-205, RPK-74M and RPKM are restricted in the same way. Removed attachments
 no longer add points or effects. Shared links also remove invalid combinations.
 
-Attachment labels include point costs. **More than 100 points produces a warning;
+Attachment labels include point costs, and the total is shown against the game's limit:
+60 points on a sidearm, 100 on any other weapon. **Going over it turns the total red;
 it does not block calculation or sharing.** An asterisk marks an attachment with
 assumed effects. A dagger (†) marks a choice whose in-game effect differs from its
 description because of a game bug, or a likely one such as the RSPR Single-Port Brake's

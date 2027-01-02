@@ -310,6 +310,9 @@ export function isAssumedAtt(a, weaponId = null) {
   return !!(a?.assumed || Object.keys(a?.assumedFields ?? {}).some(field => isAssumedField(a, field, weaponId)));
 }
 
+/** How many attachment points the game allows on a weapon: its customize screen shows 25/60 on every sidearm and 25/100 on the other classes. */
+export const attPointLimit = weapon => (weapon?.cls === 'Sidearm' ? 60 : 100);
+
 export function computeAttPts(atts, weapon, data) {
   const wid = weapon?.id;
   if (!wid) return 0;
