@@ -17,6 +17,13 @@
   "browser": {
     "binding": "BROWSER"
   },
+  "ratelimits": [
+    {
+      "name": "DRAW_LIMIT",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   "r2_buckets": [
     {
       "binding": "PICTURES",

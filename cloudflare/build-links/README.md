@@ -13,7 +13,7 @@ Browser Run photographs the site's card page (`index.html?card=1#<build>`,
 [build-card.js](../../ui/build-card.js)) and the R2 bucket `bf6-build-pictures` keeps
 it until the version or date in the site's header changes. Links written by hand or
 by a bot never draw one: they show the picture if it exists, otherwise the general
-one. The free plan draws one picture every 10 seconds and 10 minutes' worth a day.
+one. The free plan draws one picture every 10 seconds and 10 minutes' worth a day, and one address can ask for about 5 new pictures a minute.
 
 It reads `data/build-links.json` from the live site and keeps it for 10 minutes, so a
 data update needs no deploy. The site's publish job writes that file with

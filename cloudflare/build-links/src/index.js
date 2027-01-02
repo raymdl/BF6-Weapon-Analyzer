@@ -156,6 +156,9 @@ async function requestPicture(request, url, env, ctx, site) {
   const builds = readBuilds(url.searchParams.toString(), siteData);
   const name = await pictureName(builds, siteData);
   if (name && !pictureStatus(await env.PICTURES.head(name))) {
+    // A script could otherwise use up the day's drawings. The link still works, with the general picture.
+    const { success } = await env.DRAW_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '' });
+    if (!success) return new Response('Too many pictures', { status: 429 });
     await env.PICTURES.put(name, '', { customMetadata: { drawingSince: String(Date.now()) } });
     ctx.waitUntil(drawPicture(name, builds.plain, env, site));
   }
